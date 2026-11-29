@@ -199,7 +199,7 @@ function LanguageSwitch({ pathname, chinese }: { pathname: string; chinese: bool
       href={languageHref(pathname)}
       scroll={false}
       aria-label={chinese ? "English" : "中文"}
-      className="inline-flex overflow-hidden rounded-[2px] ring-1 ring-black/20"
+      className="inline-flex items-center text-[length:var(--text-small)] font-semibold tracking-wide text-white lg:overflow-hidden lg:rounded-[2px] lg:ring-1 lg:ring-black/20"
       onClick={() => {
         const next = languageHref(pathname);
         const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -209,7 +209,8 @@ function LanguageSwitch({ pathname, chinese }: { pathname: string; chinese: bool
         sessionStorage.setItem(SECTION_MARK, pageMark());
       }}
     >
-      {chinese ? <UkFlag /> : <HongKongFlag />}
+      <span className="lg:hidden">{chinese ? "EN" : "繁"}</span>
+      <span className="hidden lg:inline-flex">{chinese ? <UkFlag /> : <HongKongFlag />}</span>
     </Link>
   );
 }
