@@ -328,17 +328,17 @@ function MobileItems({ items, onNavigate }: { items: MenuItem[]; onNavigate: () 
     const toggle = () => setOpenKey(expanded ? null : key);
     return (
       <div key={key} className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          {item.href ? (
-            <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
-              {item.label}
-            </Link>
-          ) : (
-            <button type="button" className="min-w-0 flex-1 text-left" aria-expanded={hasChildren ? expanded : undefined} onClick={hasChildren ? toggle : undefined}>
-              {item.label}
-            </button>
-          )}
-          {hasChildren ? (
+        {hasChildren ? (
+          <div className="flex items-center justify-between gap-3">
+            {expanded && item.href ? (
+              <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
+                {item.label}
+              </Link>
+            ) : (
+              <button type="button" className="min-w-0 flex-1 text-left" aria-expanded={expanded} onClick={toggle}>
+                {item.label}
+              </button>
+            )}
             <button
               type="button"
               className="grid h-8 w-8 shrink-0 place-items-center"
@@ -346,12 +346,18 @@ function MobileItems({ items, onNavigate }: { items: MenuItem[]; onNavigate: () 
               aria-label={expanded ? `Hide ${item.label}` : `Show ${item.label}`}
               onClick={toggle}
             >
-              <span className={`grid place-items-center ${expanded ? "rotate-90" : ""}`}>
+              <span className={`grid place-items-center ${expanded ? "rotate-90" : ""}`} aria-hidden="true">
                 <SubmenuCaret className="h-2.5 w-2 shrink-0" />
               </span>
             </button>
-          ) : null}
-        </div>
+          </div>
+        ) : item.href ? (
+          <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
+            {item.label}
+          </Link>
+        ) : (
+          <span className="block">{item.label}</span>
+        )}
         {hasChildren && expanded ? (
           <div className="flex flex-col gap-3 border-l border-white/25 pl-3">
             <MobileItems items={item.children} onNavigate={onNavigate} />
