@@ -5,6 +5,7 @@ node_modules
 out
 .vercel
 *.log
+*.tsbuildinfo
 __pycache__/
 *.pyc
 content/raw-home-*.html
