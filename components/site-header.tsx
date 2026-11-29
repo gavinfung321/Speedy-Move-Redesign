@@ -514,11 +514,6 @@ export function SiteHeader() {
     const place = (next: "top" | "hidden" | "shown") => {
       setBar((current) => (current === next ? current : next));
     };
-    const heroOnScreen = () => {
-      const hero = document.querySelector("main .home-hero, main .page-hero, main .post-banner");
-      if (!hero) return false;
-      return hero.getBoundingClientRect().bottom > 64;
-    };
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
@@ -527,7 +522,7 @@ export function SiteHeader() {
         const y = window.scrollY;
         carry += y - last;
         last = y;
-        if (y <= 8 || heroOnScreen()) {
+        if (y <= 8) {
           carry = 0;
           place("top");
           return;
@@ -550,8 +545,7 @@ export function SiteHeader() {
       const delta = y - touchY;
       touchY = y;
       if (Math.abs(delta) < 4) return;
-      const hero = document.querySelector("main .home-hero, main .page-hero, main .post-banner");
-      if (window.scrollY <= 8 || (hero && hero.getBoundingClientRect().bottom > 64)) {
+      if (window.scrollY <= 8) {
         place("top");
         return;
       }
