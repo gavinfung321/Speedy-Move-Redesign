@@ -36,6 +36,10 @@ function cta(paragraph: string): string {
   return paragraph.replace("<p>", '<p class="cta">');
 }
 
+function isCtaParagraph(node: string): boolean {
+  return /^<p(?:\s[^>]*)?>\s*<a[\s\S]*?<\/a>\s*<\/p>$/i.test(node);
+}
+
 function introParagraph(node: string): string {
   const parts = node
     .replace(/^<p[^>]*>/, "")
@@ -268,6 +272,12 @@ function sharedWhy(): string {
 }
 
 function renderFaq(section: Section): string {
+  const firstH3 = section.nodes.findIndex((node) => node.startsWith("<h3"));
+  const preface = section.nodes
+    .slice(0, firstH3 === -1 ? 0 : firstH3)
+    .filter((node) => node.startsWith("<p"))
+    .map((node) => (isCtaParagraph(node) ? cta(node) : node))
+    .join("");
   const questions: string[] = [];
   for (let index = 0; index < section.nodes.length; index += 1) {
     if (!section.nodes[index].startsWith("<h3")) continue;
@@ -281,7 +291,7 @@ function renderFaq(section: Section): string {
     index = cursor - 1;
   }
   const more = section.nodes.find((node) => node.includes("更多常見問題"));
-  return `<section class="service-faq">${section.heading}${questions.join("")}${more ? cta(more) : ""}</section>`;
+  return `<section class="service-faq">${section.heading}${preface}${questions.join("")}${more ? cta(more) : ""}</section>`;
 }
 
 function renderBlock(section: Section): string {
@@ -293,7 +303,7 @@ function renderBlock(section: Section): string {
   const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
   const rest = section.nodes
     .filter((node) => node !== image)
-    .map((node) => (node.startsWith("<p") && node.includes("<a") && !node.includes("<br") ? cta(node) : node))
+    .map((node) => (isCtaParagraph(node) ? cta(node) : node))
     .join("");
   if (image) return `<div class="service-split">${image}<div>${section.heading}${rest}</div></div>`;
   return `<div class="service-detail">${section.heading}${rest}</div>`;
@@ -472,7 +482,11 @@ export function layoutChineseDemolition(html: string): string {
             return `<article class="demo-case"><div><h3>${textOf(item.heading)}</h3>${copy}</div>${image}</article>`;
           })
           .join("");
-        out.push(`<div class="service-detail">${plain(section.heading)}${articles}</div>`);
+        const preface = section.nodes
+          .filter((node) => node.startsWith("<p"))
+          .map((node) => (isCtaParagraph(node) ? cta(node) : node))
+          .join("");
+        out.push(`<div class="service-detail">${plain(section.heading)}${preface}${articles}</div>`);
         continue;
       }
     }
