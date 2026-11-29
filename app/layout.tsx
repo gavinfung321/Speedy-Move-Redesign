@@ -32,6 +32,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const lang = (await headers()).get("x-speedy-lang") === "zh-HK" ? "zh-HK" : "en-HK";
   return (
     <html lang={lang}>
+      <head>
+        <meta name="format-detection" content="telephone=no" />
+      </head>
       <body className={`${inter.className} ${inter.variable} ${playfair.variable} antialiased`}>
         <SiteHeader />
         <main>{children}</main>

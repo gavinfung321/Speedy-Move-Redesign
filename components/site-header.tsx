@@ -222,9 +222,9 @@ function MenuCaret() {
   );
 }
 
-function SubmenuCaret() {
+function SubmenuCaret({ className = "ml-3 h-2.5 w-2 shrink-0" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 8 12" className="ml-3 h-2.5 w-2 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 8 12" className={className} aria-hidden="true">
       <path d="M1.5 1 6.5 6 1.5 11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -320,22 +320,46 @@ function Flyout({ items, depth, dark }: { items: MenuItem[]; depth: number; dark
 }
 
 function MobileItems({ items, onNavigate }: { items: MenuItem[]; onNavigate: () => void }) {
-  return items.map((item) => (
-    <div key={`${item.label}-${item.href ?? "group"}`} className="flex flex-col gap-3">
-      {item.href ? (
-        <Link href={item.href} onClick={onNavigate}>
-          {item.label}
-        </Link>
-      ) : (
-        <span>{item.label}</span>
-      )}
-      {item.children.length > 0 ? (
-        <div className="flex flex-col gap-3 border-l border-white/25 pl-3">
-          <MobileItems items={item.children} onNavigate={onNavigate} />
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  return items.map((item) => {
+    const key = `${item.label}-${item.href ?? "group"}`;
+    const expanded = openKey === key;
+    const hasChildren = item.children.length > 0;
+    const toggle = () => setOpenKey(expanded ? null : key);
+    return (
+      <div key={key} className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          {item.href ? (
+            <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
+              {item.label}
+            </Link>
+          ) : (
+            <button type="button" className="min-w-0 flex-1 text-left" aria-expanded={hasChildren ? expanded : undefined} onClick={hasChildren ? toggle : undefined}>
+              {item.label}
+            </button>
+          )}
+          {hasChildren ? (
+            <button
+              type="button"
+              className="grid h-8 w-8 shrink-0 place-items-center"
+              aria-expanded={expanded}
+              aria-label={expanded ? `Hide ${item.label}` : `Show ${item.label}`}
+              onClick={toggle}
+            >
+              <span className={`grid place-items-center ${expanded ? "rotate-90" : ""}`}>
+                <SubmenuCaret className="h-2.5 w-2 shrink-0" />
+              </span>
+            </button>
+          ) : null}
         </div>
-      ) : null}
-    </div>
-  ));
+        {hasChildren && expanded ? (
+          <div className="flex flex-col gap-3 border-l border-white/25 pl-3">
+            <MobileItems items={item.children} onNavigate={onNavigate} />
+          </div>
+        ) : null}
+      </div>
+    );
+  });
 }
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -490,6 +514,11 @@ export function SiteHeader() {
     const place = (next: "top" | "hidden" | "shown") => {
       setBar((current) => (current === next ? current : next));
     };
+    const heroOnScreen = () => {
+      const hero = document.querySelector("main .home-hero, main .page-hero, main .post-banner");
+      if (!hero) return false;
+      return hero.getBoundingClientRect().bottom > 64;
+    };
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
@@ -498,7 +527,7 @@ export function SiteHeader() {
         const y = window.scrollY;
         carry += y - last;
         last = y;
-        if (y <= 8) {
+        if (y <= 8 || heroOnScreen()) {
           carry = 0;
           place("top");
           return;
@@ -521,7 +550,8 @@ export function SiteHeader() {
       const delta = y - touchY;
       touchY = y;
       if (Math.abs(delta) < 4) return;
-      if (window.scrollY <= 8) {
+      const hero = document.querySelector("main .home-hero, main .page-hero, main .post-banner");
+      if (window.scrollY <= 8 || (hero && hero.getBoundingClientRect().bottom > 64)) {
         place("top");
         return;
       }
@@ -540,11 +570,7 @@ export function SiteHeader() {
 
   return (
     <header
-        className={
-          open
-            ? "site-nav sticky top-0 z-[70] bg-[var(--ink)] text-white"
-            : `site-nav fixed inset-x-0 top-0 z-40 text-white${bar === "shown" || (bar === "top" && !overPhoto) ? " is-raised" : ""}${bar === "hidden" ? " is-away" : ""}`
-        }
+        className={`site-nav fixed inset-x-0 top-0 text-white${open ? " z-[70] bg-[var(--ink)]" : ` z-40${bar === "shown" || (bar === "top" && !overPhoto) ? " is-raised" : ""}${bar === "hidden" ? " is-away" : ""}`}`}
     >
       <div className={`header-bar relative z-[80] mx-auto flex w-full items-center justify-between gap-4 px-4 py-3${open ? " bg-[var(--ink)]" : ""}`}>
         <Link href={chinese ? "/zh/首頁/" : "/"} className="shrink-0">
@@ -581,7 +607,7 @@ export function SiteHeader() {
       </div>
       {open ? (
         <nav
-          className="absolute inset-x-0 top-full z-[60] max-h-[calc(100svh-4.5rem)] overflow-auto bg-[var(--ink)] px-6 pt-6 pb-6 text-base font-semibold text-white lg:hidden"
+          className="absolute inset-x-0 top-full z-[60] max-h-[calc(100dvh-4.5rem)] overflow-auto overscroll-contain bg-[var(--ink)] px-6 pt-6 pb-6 text-base font-semibold text-white lg:hidden"
           aria-label="Mobile"
         >
           <div className="flex flex-col gap-4">
