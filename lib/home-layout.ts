@@ -239,6 +239,51 @@ export function layoutChineseHome(html: string): string {
   ].join("\n");
 }
 
+function furnitureFaq(): string {
+  const items = [
+    [
+      "在香港怎樣處理舊傢俬？",
+      `<p>換屋或搬家時，舊傢俬往往最難處理。<br><strong>可以參考這篇：<a href="/zh/香港最佳處理舊傢俬的7種方法/">香港處理舊傢俬的方法</a></strong>。<br>1. <strong>捐給慈善機構</strong><br>狀況良好的傢俬，香港不少慈善團體會收下，轉給有需要的人，或用於庇護中心和社區設施。<br>2. <strong>出售或送人</strong><br>可以延長使用時間，也讓其他人用較低的價錢得到傢俬。<br>3. <strong>使用政府的大型垃圾服務</strong><br>政府有處理粗大廢物的安排，可以按規定清走。<br>4. <strong>交給專門回收計劃</strong><br>回收可以把仍然有用的物料抽出來再用。香港有機構按傢俬和物料種類回收。<br>5. <strong>改造再用</strong><br>把舊傢俬改成仍然用得上的東西。<br>6. <strong>傢俬交換</strong><br>用舊傢俬換其他物品，或換成購買新傢俬、二手傢俬的額度。<br>7. <strong>找清運公司</strong><br>壞到不能賣、不能捐的，可以找 <a href="/zh/首頁/">Speedy Move</a> 這類公司上門處理。他們可以搬走大件，並按情況妥善清走。</p>`,
+    ],
+    [
+      "梳化可以丟進垃圾箱嗎？",
+      "<p>梳化最好不要丟進垃圾箱，或放在垃圾箱旁邊。很多垃圾收集服務不收梳化。即使收，也通常要先拆開。</p>",
+    ],
+    [
+      "棄置前怎樣拆梳化？",
+      "<p>可以按這些步驟拆：</p><ol><li>準備工具，例如螺絲批、六角匙、起釘器和界刀</li><li>拿走坐墊</li><li>把梳化反轉，拆下腳</li><li>用起釘器或螺絲批拆開布面</li><li>拆開木架</li><li>拆開之後，就可以分開處理各個部分</li></ol>",
+    ],
+    [
+      "誰可以上門收舊傢俬？",
+      `<p>可以考慮這些做法：</p><ul><li>向所在地區查詢大型垃圾有沒有預約收取。各地安排不同。</li><li>賣出或送人，讓對方上門取。</li><li>捐給本地慈善團體。有些可以上門收，有些要自己送去。</li><li>自己運去垃圾站。如果沒有合適的車，會比較難安排。</li><li>找 <a href="/zh/清理垃圾/">垃圾清理</a> 公司，例如 <a href="/zh/首頁/">Speedy Move</a>，上門收走。</li></ul>`,
+    ],
+    [
+      "傢俬清運怎樣計費？",
+      `<p>收費按物品在貨車裡佔用的空間計算。大件或小件，都只計算實際佔用的位置。不同地區的棄置費不同，所以價錢會有分別。詳情可以看 <a href="/pricing/">收費</a>。</p>`,
+    ],
+    [
+      "辦公室搬遷，舊辦公室傢俬可以怎樣處理？",
+      `<p>辦公室傢俬通常很多。搬之前先列出不用帶走的項目，分清要留和要清走的。<br>可以賣給或送給同事，也可以捐給慈善團體。也可以找 <a href="/zh/首頁/">Speedy Move</a> 上門清走。</p>`,
+    ],
+    [
+      "木傢俬可以回收嗎？",
+      "<p>視乎木材。未經處理的木可以回收，有時也可以堆肥。大部分傢俬是經過處理的木材，例如加壓、染色、油漆或上清漆。這類木材，連同刨花板和纖維板，因為油漆、清漆和膠水含有化學物，很難回收。處理過的舊木傢俬，最好是找方法再用。</p>",
+    ],
+    [
+      "有沒有不收的垃圾？",
+      `<p>大部分舊傢俬我們都收。化學品、溶劑、油類和石棉這類有害物料不收。儲物桶和油桶要清空，並且拆走頂部和底部，否則不收。油缸和廢料儲存缸也不在處理範圍內。可收的物品見 <a href="/zh/清理垃圾/">垃圾清理</a>。</p>`,
+    ],
+    [
+      "舊傢俬可以送到哪裡？",
+      "<p>舊傢俬又大又重，搬出門外並不容易。<br>可以按狀況處理。<br><strong>仍可使用</strong><br>捐給慈善機構或非政府組織，或放上網出售。<br><br><strong>破損、不能再用</strong><br>送到垃圾站，或找清運公司回收和妥善清走。<br><br>Speedy Move 會按狀況處理。狀況良好的捐給慈善機構，破損到不能再用的送到回收設施。重的部分由我們搬運。</p>",
+    ],
+  ];
+  const details = items
+    .map(([question, answer]) => `<details name="faq"><summary>${question}</summary><div class="faq-a">${answer}</div></details>`)
+    .join("");
+  return `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${details}${cta(readSection("faq-zh"))}</section>`;
+}
+
 const junkQuestions = [
   "到你達之前 我能得到確實報價嗎？",
   "如何取消或更改預約？",
@@ -304,7 +349,9 @@ export function layoutChineseJunk(html: string): string {
   const faqItems = answers
     .map((answer, answerIndex) => `<details name="faq"><summary>${junkQuestions[answerIndex] ?? ""}</summary>${answer}</details>`)
     .join("");
-  const faq = `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`;
+  const faq = html.includes("棄置傢俬服務包括")
+    ? furnitureFaq()
+    : `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`;
 
   const nearStart = lines.findIndex((line) => line.includes("附近的"));
   const nearTitle = lines[nearStart] ?? "";
@@ -321,10 +368,21 @@ export function layoutChineseJunk(html: string): string {
     hero,
     `<div data-shared="how-it-works-zh"></div>`,
     `<div class="feature-row">${features.join("")}</div>`,
-    `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div>${haulTitle}<div class="haul-grid">${hauls.join("")}</div></div>`,
+    `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div></div>`,
+    `<div class="service-detail" data-section="haul">${haulTitle}<div class="haul-grid">${hauls.join("")}</div></div>`,
+    ...(html.includes("棄置傢俬服務包括")
+      ? [
+          `<div class="home-donate" data-section="why"><div class="split-photo"><img src="https://speedy-move.com/wp-content/uploads/mattress-removal-scaled.webp" alt="棄置床褥"></div><div><h2>為什麼選擇 Speedy Move 處理舊傢俬</h2><p>Speedy Move 上門收取舊傢俬。你不用自己搬到路邊。重的傢俬我們從原位抬走，裝上車。可以回收的送去處理，其餘妥善清走。</p><p><a href="/locations/causeway-bay/">銅鑼灣</a>、<a href="/locations/north-point/">北角</a>和<a href="/locations/mid-levels/">半山</a>都有上門服務。想看其他地區，可以查看<a href="/locations/">服務地區</a>。</p></div></div>`,
+        ]
+      : []),
     `<div class="price-layout"><div class="split-photo">${priceImage}</div><div>${priceTitle}${priceIntro}${priceList}${priceLink}</div></div>`,
-    faq,
-    near,
+    ...(html.includes("棄置傢俬服務包括")
+      ? [
+          `<div class="home-donate" data-section="donate"><div class="split-photo"><img src="https://speedy-move.com/wp-content/uploads/furniture-donation-1024x683.png" alt="捐贈傢俬"></div><div><h2>回收及捐贈舊傢俬</h2><p>Speedy Move 處理舊傢俬時，會先考慮減廢、再用和回收。梳化、書櫃、書枱和床架送到合適的回收設施，就可以循環再造。可以回收的，我們會送去處理。</p><p>不能回收的，我們會聯絡本地慈善團體，看看是否需要捐贈。破損，或者不能回收、不能捐贈的，我們會妥善清走。</p><p class="cta"><a href="/zh/捐贈電器傢俬/">捐贈流程</a></p></div></div>`,
+          near,
+          faq,
+        ]
+      : [faq, near]),
     layoutBlog(),
     layoutKinds(),
     layoutChineseContact(),

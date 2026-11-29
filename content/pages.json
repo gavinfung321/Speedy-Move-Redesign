@@ -128,7 +128,7 @@
   {
     "path": "/contact/",
     "title": "Contact",
-    "description": "Here is our email, address and phone number. You can use our contact form and we will get back to you asap. Book you junk removal now!",
+    "description": "Here is our email, address and phone number. You can use our contact form and we will get back to you asap. Book your junk removal now!",
     "seoTitle": "Contact Us",
     "language": "en",
     "template": "company",
@@ -380,7 +380,7 @@
   {
     "path": "/locations/eastern-district/",
     "title": "Eastern District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!47 7838",
+    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
     "seoTitle": "Junk Removal Near Eastern District - Speedy Move Hong Kong",
     "language": "en",
     "template": "location",
@@ -444,7 +444,7 @@
     "path": "/locations/hung-hom/",
     "title": "Hung Hom",
     "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Causeway Bay - Speedy Move Hong Kong",
+    "seoTitle": "Junk Removal Near Hung Hom - Speedy Move Hong Kong",
     "language": "en",
     "template": "location",
     "postType": "page"
@@ -903,7 +903,7 @@
     "path": "/locations/sai-kung/",
     "title": "Sai Kung",
     "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Aberdeen - Speedy Move Hong Kong",
+    "seoTitle": "Junk Removal Near Sai Kung - Speedy Move Hong Kong",
     "language": "en",
     "template": "location",
     "postType": "page"

@@ -1,14 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { unstable_cache } from "next/cache";
 import { gbpClient } from "@/lib/gbp-auth";
 
-const STAR_VALUE: Record<string, number> = {
-  ONE: 1,
-  TWO: 2,
-  THREE: 3,
-  FOUR: 4,
-  FIVE: 5,
-};
+const REVIEW_CACHE_SECONDS = 60 * 60 * 24 * 7;
 
 type GoogleReview = {
   reviewer?: { displayName?: string; profilePhotoUrl?: string };
@@ -23,6 +18,14 @@ type ReviewsPayload = {
   averageRating?: number;
   totalReviewCount?: number;
   nextPageToken?: string;
+};
+
+const STAR_VALUE: Record<string, number> = {
+  ONE: 1,
+  TWO: 2,
+  THREE: 3,
+  FOUR: 4,
+  FIVE: 5,
 };
 
 export type HomepageReviews = {
@@ -150,14 +153,11 @@ ${googleCardMark}
 </blockquote>`;
     })
     .join("");
-
   const arrow = (direction: "prev" | "next", label: string, path: string) =>
     `<button type="button" class="google-arrow google-arrow-${direction}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-
   const scoreArrow = `<svg class="google-score-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const score = `<strong>${rating}</strong><span class="review-stars" role="img" aria-label="${rating} out of 5 stars">${starSpans(data.averageRating)}</span><span class="google-count">${data.totalReviewCount.toLocaleString("en-HK")} ${countLabel}</span>${googleWordmark}<span class="google-view">${viewLabel}${scoreArrow}</span>`;
   const profile = `<a class="google-score" href="https://share.google/3IVMyLSjZERIBvTpV" target="_blank" rel="noopener noreferrer">${score}</a>`;
-
   return `<div class="google-live">
 ${profile}
 <div class="google-carousel">
@@ -194,51 +194,59 @@ async function speedyMoveLocation(token: string) {
   return null;
 }
 
+async function fetchGoogleSummary(): Promise<HomepageReviews> {
+  const token = await accessToken();
+  if (!token) throw new Error("Missing Google token");
+  const listing = await speedyMoveLocation(token);
+  if (!listing?.accountId || !listing.locationId) throw new Error("Missing Google listing");
+
+  const url = new URL(
+    `https://mybusiness.googleapis.com/v4/accounts/${listing.accountId}/locations/${listing.locationId}/reviews`,
+  );
+  url.searchParams.set("pageSize", "50");
+  url.searchParams.set("orderBy", "updateTime desc");
+  const headers = { Authorization: `Bearer ${token}` };
+  const picked: HomepageReviews["reviews"] = [];
+  let averageRating = 0;
+  let totalReviewCount = 0;
+  let pageToken = "";
+
+  for (let page = 0; page < 3 && picked.length < 6; page += 1) {
+    if (pageToken) url.searchParams.set("pageToken", pageToken);
+    const response = await fetch(url, { headers, cache: "no-store" });
+    if (!response.ok) throw new Error("Google reviews request failed");
+    const payload = (await response.json()) as ReviewsPayload;
+    averageRating = payload.averageRating ?? averageRating;
+    totalReviewCount = payload.totalReviewCount ?? totalReviewCount;
+    for (const review of payload.reviews || []) {
+      const text = originalComment(review.comment || "");
+      const stars = STAR_VALUE[review.starRating || ""] || 0;
+      const name = review.reviewer?.displayName?.trim() || "Google user";
+      if (!text || !stars || skipReviewer(name)) continue;
+      picked.push({
+        name,
+        stars,
+        text,
+        photo: review.reviewer?.profilePhotoUrl || "",
+        when: review.createTime || review.updateTime || "",
+      });
+      if (picked.length === 6) break;
+    }
+    pageToken = payload.nextPageToken || "";
+    if (!pageToken) break;
+  }
+
+  if (!totalReviewCount) throw new Error("Google reviews missing");
+  return { averageRating, totalReviewCount, reviews: picked };
+}
+
+const cachedGoogleSummary = unstable_cache(fetchGoogleSummary, ["google-review-carousel"], {
+  revalidate: REVIEW_CACHE_SECONDS,
+});
+
 export async function loadGoogleReviews(): Promise<HomepageReviews | null> {
   try {
-    const token = await accessToken();
-    if (!token) return null;
-    const listing = await speedyMoveLocation(token);
-    if (!listing?.accountId || !listing.locationId) return null;
-
-    const headers = { Authorization: `Bearer ${token}` };
-    const picked: HomepageReviews["reviews"] = [];
-    let averageRating = 0;
-    let totalReviewCount = 0;
-    let pageToken = "";
-
-    for (let page = 0; page < 3 && picked.length < 6; page += 1) {
-      const url = new URL(
-        `https://mybusiness.googleapis.com/v4/accounts/${listing.accountId}/locations/${listing.locationId}/reviews`,
-      );
-      url.searchParams.set("pageSize", "50");
-      url.searchParams.set("orderBy", "updateTime desc");
-      if (pageToken) url.searchParams.set("pageToken", pageToken);
-      const response = await fetch(url, { headers, cache: "no-store" });
-      if (!response.ok) return null;
-      const payload = (await response.json()) as ReviewsPayload;
-      averageRating = payload.averageRating ?? averageRating;
-      totalReviewCount = payload.totalReviewCount ?? totalReviewCount;
-      for (const review of payload.reviews || []) {
-        const text = originalComment(review.comment || "");
-        const stars = STAR_VALUE[review.starRating || ""] || 0;
-        const name = review.reviewer?.displayName?.trim() || "Google user";
-        if (!text || !stars || skipReviewer(name)) continue;
-        picked.push({
-          name,
-          stars,
-          text,
-          photo: review.reviewer?.profilePhotoUrl || "",
-          when: review.createTime || review.updateTime || "",
-        });
-        if (picked.length === 6) break;
-      }
-      pageToken = payload.nextPageToken || "";
-      if (!pageToken) break;
-    }
-
-    if (!totalReviewCount) return null;
-    return { averageRating, totalReviewCount, reviews: picked };
+    return await cachedGoogleSummary();
   } catch {
     return null;
   }
