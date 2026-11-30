@@ -110,7 +110,7 @@ function sectionsAfter(lines: string[]): Section[] {
 
 function isShortCell(line: string): boolean {
   if (!line.startsWith("<p")) return false;
-  if (/<a|📊|🔨|🏷️|⚠️|費用全包|注意事項/.test(line)) return false;
+  if (/<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積/.test(line)) return false;
   const label = textOf(line);
   return label.length > 0 && label.length < 48;
 }
@@ -457,7 +457,7 @@ export function layoutChineseDemolition(html: string): string {
       while (cursor < sections.length && kindOf(sections[cursor].heading) === "district") districts.push(sections[cursor++]);
       index = cursor - 1;
       const places = districts
-        .map((place) => `<div><h2>${textOf(place.heading)}</h2>${place.nodes.find((node) => node.startsWith("<ul")) ?? ""}</div>`)
+        .map((place) => `<div><h3>${textOf(place.heading)}</h3>${place.nodes.find((node) => node.startsWith("<ul")) ?? ""}</div>`)
         .join("");
       const intro = section.nodes.find((node) => node.startsWith("<p")) ?? "";
       out.push(`<div class="near-band"><div class="near-layout">${section.heading}${intro}</div></div><div class="district-grid">${places}</div>`);
