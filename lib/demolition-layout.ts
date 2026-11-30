@@ -1,6 +1,16 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { layoutChineseContact } from "@/lib/home-layout";
 
 type Section = { heading: string; nodes: string[] };
+
+const sectionsDir = path.join(process.cwd(), "content", "sections");
+
+function expandDemoShared(html: string): string {
+  return html.replace(/<div\s+data-shared="demo-process-zh"\s*><\/div>/gi, () =>
+    readFileSync(path.join(sectionsDir, "demo-process-zh.html"), "utf8").trim(),
+  );
+}
 
 const reviewPortraits: Record<string, string> = {
   陳先生: "/demolition/review-chan.webp",
@@ -91,7 +101,15 @@ function sectionsAfter(lines: string[]): Section[] {
       const moved: string[] = [];
       if (current) {
         const nextKind = kindOf(heading);
-        if ((nextKind === "tab" || nextKind === "why" || nextKind === "price") && current.nodes.at(-1)?.startsWith("<img")) moved.push(current.nodes.pop()!);
+        const currentKind = kindOf(current.heading);
+        // Price/tab/why often own the photo just above their heading — but never steal the process section photo.
+        if (
+          currentKind !== "process" &&
+          (nextKind === "tab" || nextKind === "why" || nextKind === "price") &&
+          current.nodes.at(-1)?.startsWith("<img")
+        ) {
+          moved.push(current.nodes.pop()!);
+        }
         sections.push(current);
       }
       current = { heading, nodes: [...leading.splice(0), ...moved] };
@@ -106,7 +124,7 @@ function sectionsAfter(lines: string[]): Section[] {
 
 function isShortCell(line: string): boolean {
   if (!line.startsWith("<p")) return false;
-  if (/<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積/.test(line)) return false;
+  if (/<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積|全屋清拆|局部清拆/.test(line)) return false;
   const label = textOf(line);
   return label.length > 0 && label.length < 48;
 }
@@ -207,11 +225,31 @@ function renderServices(section: Section): string {
   for (let index = 0; index < section.nodes.length; index += 1) {
     if (!section.nodes[index].startsWith("<img")) continue;
     const heading = section.nodes[index + 1]?.startsWith("<h3") ? plain(section.nodes[index + 1]) : "";
-    const copy = section.nodes[index + 2]?.startsWith("<p") ? section.nodes[index + 2] : "";
+    let cursor = index + 2;
+    let list = "";
+    if (section.nodes[cursor]?.startsWith("<ul") || section.nodes[cursor]?.startsWith("<ol")) {
+      if (section.nodes[cursor].includes("</ul>") || section.nodes[cursor].includes("</ol>")) {
+        list = section.nodes[cursor];
+        cursor += 1;
+      } else {
+        while (cursor < section.nodes.length) {
+          list += section.nodes[cursor];
+          const done = section.nodes[cursor].includes("</ul>") || section.nodes[cursor].includes("</ol>");
+          cursor += 1;
+          if (done) break;
+        }
+      }
+    }
+    const para = !list && section.nodes[cursor]?.startsWith("<p") ? section.nodes[cursor++] : "";
+    const more =
+      list && section.nodes[cursor]?.startsWith("<p") && section.nodes[cursor].includes("href=")
+        ? cta(section.nodes[cursor++])
+        : "";
+    const copy = list ? `${list}${more}` : para;
     articles.push(`<article>${section.nodes[index]}${heading}${copy}</article>`);
-    index += copy ? 2 : 1;
+    index = cursor - 1;
   }
-  return `<div class="demo-included"><div class="service-detail">${section.heading}<div class="haul-grid titles-left">${articles.join("")}</div></div></div>`;
+  return `<div class="demo-included"><div class="service-detail">${section.heading}<div class="haul-grid">${articles.join("")}</div></div></div>`;
 }
 
 function renderExpert(section: Section, scene: string): string {
@@ -315,7 +353,7 @@ function renderBlock(section: Section): string {
 }
 
 export function layoutChineseDemolition(html: string): string {
-  const lines = html
+  const lines = expandDemoShared(html)
     .replaceAll("\u00a0", " ")
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -472,7 +510,10 @@ export function layoutChineseDemolition(html: string): string {
       out.push(`<div class="near-band"><div class="near-layout">${section.heading}${intro}</div></div>${grid}`);
       continue;
     }
-    if (kind === "block" && textOf(section.heading).includes("專家")) {
+    if (
+      kind === "block" &&
+      (textOf(section.heading).includes("專家") || textOf(section.heading).includes("邊類"))
+    ) {
       out.push(renderExpert(section, scene));
       continue;
     }

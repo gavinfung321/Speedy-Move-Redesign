@@ -1923,6 +1923,19 @@ section.home-copy[data-shared="near-you"]::before,
   margin-top: 1.5rem;
 }
 
+.price-layout h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.price-layout .price-scroll + h3 {
+  margin-top: 2.15rem;
+}
+
 .price-layout p + ul,
 .home-donate p + ul {
   margin-top: 0.85rem;
@@ -3340,7 +3353,7 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
 
 .price-scroll {
   overflow-x: auto;
-  margin-top: 0.35rem;
+  margin-top: 0.65rem;
 }
 
 .price-layout .notes,
@@ -3406,19 +3419,25 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
 }
 
 .move-prices col.col-item {
-  width: 12%;
-}
-
-.move-prices col.col-rate {
   width: 16%;
 }
 
+.move-prices col.col-rate {
+  width: 20%;
+}
+
 .move-prices col.col-time {
-  width: 18%;
+  width: 24%;
 }
 
 .move-prices col.col-detail {
-  width: 54%;
+  width: 40%;
+}
+
+.move-prices th:nth-child(3),
+.move-prices td:nth-child(3) {
+  word-break: break-word;
+  line-height: 1.35;
 }
 
 .why-move .service-types {
@@ -3543,6 +3562,67 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
   text-align: center;
 }
 
+article.service-page .service-split:has(ul) > div {
+  max-width: 28rem;
+}
+
+article.service-page.home-copy .service-detail > h2,
+article.service-page.home-copy .service-faq > h2,
+article.service-page.home-copy .price-block .move-intro h2,
+article.service-page .service-split:has(ul) > div > h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+article.service-page .service-split:has(ul) h2 {
+  margin-bottom: 0.85rem;
+  text-align: left;
+}
+
+article.service-page .service-split:has(ul) > div > p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+article.service-page .service-split:has(ul) > div > p + ul {
+  margin-top: 1rem;
+}
+
+article.service-page .service-split:has(ul) ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.service-page .service-split:has(ul) li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+article.service-page .service-split:has(ul) li + li {
+  margin-top: 0.55rem;
+}
+
+article.service-page .service-split:has(ul) li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--orange-deep);
+}
+
+article.service-page .service-split:has(ul) > div > ul + p {
+  margin-top: 1.25rem;
+}
+
 .service-split h3,
 .home-donate h3 {
   margin: 1.35rem 0 0.45rem;
@@ -3568,6 +3648,8 @@ article.service-page .service-split h2 ~ h2 {
 }
 
 .haul-grid article {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--sand);
   border-radius: 1.25rem;
@@ -3662,7 +3744,27 @@ article.service-page .service-split h2 ~ h2 {
 }
 
 .haul-grid ul {
-  padding-left: 1.15rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.haul-grid li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.haul-grid li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--orange-deep);
 }
 
 .haul-grid h3 + h3 {
@@ -3671,7 +3773,13 @@ article.service-page .service-split h2 ~ h2 {
 }
 
 .haul-grid li + li {
-  margin-top: 0.28rem;
+  margin-top: 0.4rem;
+}
+
+.haul-grid ul + p.cta,
+.haul-grid ul + p {
+  margin-top: auto;
+  padding-top: 0.85rem;
 }
 
 .demo-intro {
@@ -4053,7 +4161,9 @@ article.service-page:not(:has(.demo-service:target)) .demo-service:first-of-type
 }
 
 .demo-service h2 {
+  font-family: var(--font-body), Inter, sans-serif;
   font-size: 1.75rem;
+  font-weight: 600;
 }
 
 article.service-page .demo-service h2 {
@@ -4159,13 +4269,24 @@ article.service-page .demo-points + .service-detail > h2:first-child {
 
 article.home-copy .demo-points .feature {
   align-items: start;
+  gap: 0.35rem 0.9rem;
   background: transparent;
   padding: 0;
+}
+
+article.home-copy .demo-points .feature h2,
+article.home-copy .demo-points .feature h3 {
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 article.home-copy .demo-points .feature p {
   grid-column: 2;
   grid-row: 2;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .demo-icon {
@@ -4173,8 +4294,9 @@ article.home-copy .demo-points .feature p {
   place-items: center;
   width: 3.4rem;
   height: 3.4rem;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   grid-column: 1;
+  align-self: start;
   border-radius: 0.8rem;
   background: var(--orange);
   color: var(--ink);
@@ -4274,11 +4396,13 @@ article.home-copy .feature .demo-icon svg {
   }
 
   article.service-page .price-block .move-intro h2 {
-    font-size: 1.25rem;
+    font-size: 1.875rem;
+    font-weight: 600;
   }
 
   article.service-page.home-copy h2 {
-    font-size: 1.5rem;
+    font-size: 1.875rem;
+    font-weight: 600;
   }
 
   article.service-page .service-split h2 ~ h2 {
@@ -4435,6 +4559,7 @@ article.home-copy .feature .demo-icon svg {
   article.service-page.home-copy h2,
   article.service-page .service-types h2 {
     font-size: 2.5rem;
+    font-weight: 600;
   }
 
   article.service-page .service-split h2 ~ h2,
@@ -4445,6 +4570,7 @@ article.home-copy .feature .demo-icon svg {
   article.service-page.home-copy .demo-service h2,
   article.service-page.home-copy .demo-case h3 {
     font-size: 1.125rem;
+    font-weight: 600;
   }
 
   article.service-page .service-types article::before {
@@ -4498,11 +4624,13 @@ article.home-copy .feature .demo-icon svg {
   article.service-page .service-types h2,
   .home-donate h2,
   .price-layout h2 {
-    font-size: 1.5rem;
+    font-size: 2rem;
+    font-weight: 600;
   }
 
   article.service-page .price-block .move-intro h2 {
-    font-size: 1.25rem;
+    font-size: 2rem;
+    font-weight: 600;
   }
 
   article.service-page .service-types h3,
@@ -4536,7 +4664,7 @@ article.home-copy .feature .demo-icon svg {
 
   article.service-page.home-copy,
   article.service-page .home-copy {
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   article.service-page .home-copy > img {
@@ -4603,8 +4731,18 @@ article.home-copy .feature .demo-icon svg {
 
   .service-detail > p,
   .move-intro > p {
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  article.service-page .demo-banner p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  article.service-page .service-types article p {
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .haul-grid p {
@@ -4628,15 +4766,16 @@ article.home-copy .feature .demo-icon svg {
   }
 
   .haul-grid h3 {
-    margin: 0.5rem 0.55rem 0.3rem;
-    font-size: 0.875rem;
+    margin: 0.5rem 0.55rem 0.35rem;
+    font-size: 1rem;
+    line-height: 1.25;
   }
 
   .haul-grid ul,
   .haul-grid p {
     margin-inline: 0.55rem;
-    font-size: 0.75rem;
-    line-height: 1.35;
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
 
   .home-copy > .service-detail:first-of-type > .haul-grid {
@@ -4649,8 +4788,9 @@ article.home-copy .feature .demo-icon svg {
   }
 
   .home-copy > .service-detail:first-of-type > .haul-grid h3 {
-    margin: 0.5rem 0.55rem 0.3rem;
-    font-size: 0.875rem;
+    margin: 0.5rem 0.55rem 0.35rem;
+    font-size: 1rem;
+    line-height: 1.25;
   }
 
   .home-copy > .service-detail:first-of-type > .haul-grid ul,
@@ -4660,8 +4800,8 @@ article.home-copy .feature .demo-icon svg {
 
   .home-copy > .service-detail:first-of-type > .haul-grid li,
   .home-copy > .service-detail:first-of-type > .haul-grid p {
-    font-size: 0.75rem;
-    line-height: 1.35;
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
 
   section.home-copy[data-shared^="how-it-works"] li,
@@ -4714,7 +4854,8 @@ article.home-copy .feature .demo-icon svg {
   }
 
   article.service-page .price-block .move-intro h2 {
-    font-size: 1.125rem;
+    font-size: 1.75rem;
+    font-weight: 600;
   }
 
   .service-split img,
@@ -4766,6 +4907,34 @@ article.home-copy .feature .demo-icon svg {
   article.home-copy .feature-row .feature p {
     font-size: 0.8125rem;
     line-height: 1.4;
+  }
+
+  article.home-copy .feature-row.demo-points .feature h2,
+  article.home-copy .feature-row.demo-points .feature h3,
+  article.home-copy .demo-points .feature h2,
+  article.home-copy .demo-points .feature h3 {
+    font-family: var(--font-body), Inter, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  article.home-copy .feature-row.demo-points .feature p,
+  article.home-copy .demo-points .feature p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  article.service-page .demo-service h2 {
+    font-family: var(--font-body), Inter, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  article.service-page .demo-service p,
+  article.service-page .demo-case p {
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .move-reviews,
@@ -4871,11 +5040,11 @@ article.home-copy .feature .demo-icon svg {
 
   section.service-faq summary {
     padding: 0.6rem 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   section.service-faq .faq-a {
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
@@ -4914,12 +5083,13 @@ article.home-copy .feature .demo-icon svg {
   article.service-page .page-hero p,
   article.service-page .page-hero h2,
   article.service-page .page-hero p.hero-sub {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .home-copy h2,
   .imported-body h2 {
     font-size: 1.75rem;
+    font-weight: 600;
   }
 
   .district-grid h2 {
@@ -4928,7 +5098,8 @@ article.home-copy .feature .demo-icon svg {
 
   .price-layout .notes,
   .price-layout .move-pair ul {
-    font-size: 0.6875rem;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .move-prices {
@@ -4986,16 +5157,23 @@ article.home-copy .feature .demo-icon svg {
     font-size: 1.375rem;
   }
 
-  article.service-page .demo-service h2,
+  article.service-page .demo-service h2 {
+    font-size: 1.125rem;
+  }
+
   article.service-page .demo-flow h3 {
     font-size: 1rem;
   }
 
-  article.service-page .demo-flow .service-types article p,
+  article.service-page .demo-flow .service-types article p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
   article.service-page .demo-case p,
   article.service-page .demo-service p {
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .donate-flow .donate-offers h2 {
@@ -5008,11 +5186,11 @@ article.home-copy .feature .demo-icon svg {
 
   article.service-page section.service-faq summary {
     padding: 0.6rem 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   article.service-page section.service-faq .faq-a {
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 }
 
