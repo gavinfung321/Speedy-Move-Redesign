@@ -1,0 +1,36 @@
+---
+description: Keep Chinese/English page copy changes SEO-first (Google helpful content), not CRO polish.
+globs: content/bodies/**/*.{html,json}
+alwaysApply: true
+---
+
+# SEO copy gate
+
+Page copy edits are **SEO-first** (Google helpful, people-first content). Conversion and design polish are secondary and must not overwrite topic clarity.
+
+## Before changing copy
+
+Ask all four. If any fail, stop or propose — do not implement as a silent “upgrade.”
+
+1. **Search intent** — Does this help someone searching the page’s primary query understand the topic better?
+2. **Prominent topic words** — For H1, hero support, title, and first viewport: keep service/scope words people search. Do not replace them with trust slogans, process, or CTA copy that already exists lower on the page.
+3. **Honesty** — Only keep claims that are true and proveable on-page or confirmed by Gavin.
+4. **Job of the line** — If the edit changes what the line *does* (e.g. scope → trust, answer → slogan), show Before / After / Reason and wait for approval.
+
+## Allowed without re-approval
+
+- Tightening vague wording while keeping the same job
+- Adding specificity (區、呎數、日數、文件名) to proof/reviews/cases
+- Removing unproven soft claims
+- Adding a CTA *in addition to* existing topic/scope lines
+
+## Not allowed as a “9/10” fix
+
+- Swapping hero scope/support for 認可 / 報價 / promise lines
+- Keyword stuffing or repeating the full query in every H2
+- Inventing licences, years, prices, rankings, or guarantees
+- Treating a conversion/design plan as an SEO mandate
+
+## Plans
+
+When a section score plan mixes SEO + CRO, label each item: `SEO` or `CRO`. Implement `SEO` first. `CRO` never replaces topic clarity in title, H1, or hero support.

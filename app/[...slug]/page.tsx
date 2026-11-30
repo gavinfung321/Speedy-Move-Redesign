@@ -10,7 +10,7 @@ import { ImportedBody } from "@/components/imported-body";
 import bodyIndex from "@/content/body-index.json";
 import { PostFooter } from "@/components/post-footer";
 import { layoutCategoryPage, layoutChineseBlog, layoutChineseDonation, layoutCompanyPage, layoutContactPage, layoutMovingProcess, layoutPostPage, postCategory, relatedPosts } from "@/lib/company-layout";
-import { layoutChineseDemolition } from "@/lib/demolition-layout";
+import { demolitionFaqEntities, layoutChineseDemolition } from "@/lib/demolition-layout";
 import { layoutChineseHome, layoutChineseJunk, layoutChineseMoving, layoutChineseProcess } from "@/lib/home-layout";
 import { layoutItemPage } from "@/lib/item-layout";
 import { layoutLocationsPage, layoutNeighbourhoodPage } from "@/lib/location-layout";
@@ -200,11 +200,29 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   }
 
   if (page.language === "zh" && (page.template === "demolition" || page.path === "/zh/清拆常見問題/" || page.path === "/zh/工程案例/")) {
+    const faqs = demolitionFaqEntities(body);
+    const faqSchema =
+      faqs.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }
+        : null;
     return (
-      <article className="home-copy service-page">
-        <ImportedBody html={layoutChineseDemolition(body)} variant="home" />
-        <CarouselControls />
-      </article>
+      <>
+        {faqSchema ? (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        ) : null}
+        <article className="home-copy service-page">
+          <ImportedBody html={layoutChineseDemolition(body)} variant="home" />
+          <CarouselControls />
+        </article>
+      </>
     );
   }
 

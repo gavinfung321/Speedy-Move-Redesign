@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { layoutChineseContact } from "@/lib/home-layout";
 
 type Section = { heading: string; nodes: string[] };
@@ -86,8 +84,6 @@ function sectionsAfter(lines: string[]): Section[] {
   const leading: string[] = [];
   for (const line of lines) {
     if (line.includes('data-shared="demo-why-zh"')) {
-      if (current) sections.push(current);
-      current = { heading: "demo-why-zh", nodes: [] };
       continue;
     }
     if (line.startsWith("<h2")) {
@@ -185,7 +181,7 @@ function renderRich(nodes: string[]): string {
       html += cta(nodes[index++]);
       continue;
     }
-    if (nodes[index].startsWith("<p") && /費用全包|注意事項|價格浮動/.test(nodes[index])) {
+    if (nodes[index].startsWith("<p") && /費用全包|注意事項|價格浮動|無電梯單位|夜間施工/.test(nodes[index])) {
       html += notesBlock(nodes[index++]);
       continue;
     }
@@ -249,26 +245,22 @@ function renderPoints(nodes: string[]): string {
   return `<div class="feature-row demo-points">${cards.join("")}</div>`;
 }
 
-function renderWhy(section: Section): string {
-  const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
-  const articles: string[] = [];
+function faqPairs(section: Section): { question: string; answer: string }[] {
+  const pairs: { question: string; answer: string }[] = [];
   for (let index = 0; index < section.nodes.length; index += 1) {
     if (!section.nodes[index].startsWith("<h3")) continue;
-    const copy = section.nodes[index + 1]?.startsWith("<p") ? section.nodes[index + 1] : "";
-    articles.push(`<article>${plain(section.nodes[index])}${copy}</article>`);
-    if (copy) index += 1;
+    let answer = "";
+    let cursor = index + 1;
+    while (section.nodes[cursor] && !section.nodes[cursor].startsWith("<h3") && !section.nodes[cursor].includes("更多常見問題")) {
+      answer += section.nodes[cursor];
+      cursor += 1;
+    }
+    const question = textOf(section.nodes[index]);
+    const text = textOf(answer);
+    if (question && text) pairs.push({ question, answer: text });
+    index = cursor - 1;
   }
-  return `<div class="service-detail">${section.heading}<div class="service-split">${image}<div class="service-types">${articles.join("")}</div></div></div>`;
-}
-
-function sharedWhy(): string {
-  const html = readFileSync(path.join(process.cwd(), "content", "sections", "demo-why-zh.html"), "utf8").replaceAll("\u00a0", " ");
-  const lines = html
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const heading = lines.find((line) => line.startsWith("<h2")) ?? "";
-  return renderWhy({ heading: plain(heading), nodes: lines.filter((line) => line !== heading) });
+  return pairs;
 }
 
 function renderFaq(section: Section): string {
@@ -292,6 +284,19 @@ function renderFaq(section: Section): string {
   }
   const more = section.nodes.find((node) => node.includes("更多常見問題"));
   return `<section class="service-faq">${section.heading}${preface}${questions.join("")}${more ? cta(more) : ""}</section>`;
+}
+
+/** FAQPage entities from visible demolition FAQ copy (must match on-page answers). */
+export function demolitionFaqEntities(html: string): { question: string; answer: string }[] {
+  const lines = html
+    .replaceAll("\u00a0", " ")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const heroStart = lines.findIndex((line) => line.startsWith("<section"));
+  const heroEnd = lines.findIndex((line, lineIndex) => lineIndex > heroStart && line === "</section>");
+  const sections = sectionsAfter(lines.slice(heroEnd + 1));
+  return sections.filter((section) => kindOf(section.heading) === "faq").flatMap((section) => faqPairs(section));
 }
 
 function renderBlock(section: Section): string {
@@ -330,10 +335,7 @@ export function layoutChineseDemolition(html: string): string {
   for (let index = 0; index < sections.length; index += 1) {
     const section = sections[index];
     const kind = kindOf(section.heading);
-    if (section.heading === "demo-why-zh" || kind === "why") {
-      out.push(sharedWhy());
-      continue;
-    }
+    if (section.heading === "demo-why-zh" || kind === "why") continue;
     if (kind === "district") continue;
     if (kind === "contact") continue;
     if (kind === "services") {
@@ -379,10 +381,6 @@ export function layoutChineseDemolition(html: string): string {
       out.push(`<div class="demo-approved" style="--banner:url('/demolition/approved.webp')"><h2><svg class="demo-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${textOf(section.heading)}</h2>${copy}</div>${renderPoints(section.nodes)}`);
       continue;
     }
-    if (kind === "why") {
-      out.push(renderWhy(section));
-      continue;
-    }
     if (kind === "cases") {
       const cases: Section[] = [];
       let cursor = index + 1;
@@ -406,21 +404,26 @@ export function layoutChineseDemolition(html: string): string {
       const quotes = section.nodes
         .filter((node) => node.startsWith("<blockquote"))
         .map((node) => {
-          const match = node.match(/<blockquote>([\s\S]*?)<strong>([\s\S]*?)<\/strong>/i);
+          const match = node.match(/<blockquote>([\s\S]*?)<strong>([\s\S]*?)<\/strong>(?:\s*<span>([\s\S]*?)<\/span>)?/i);
           if (!match) return "";
           const name = textOf(match[2]);
+          const title = match[3] ? textOf(match[3]) : "";
           const portrait = Object.entries(reviewPortraits).find(([key]) => name.startsWith(key))?.[1] ?? "";
           const photo = portrait ? `<img src="${portrait}" alt="">` : "";
-          return `<blockquote>${stars}<p>${match[1].trim()}</p><div class="move-person">${photo}<span><strong>${name}</strong></span></div></blockquote>`;
+          const titleHtml = title ? `<span>${title}</span>` : "";
+          return `<blockquote>${stars}<p>${match[1].trim()}</p><div class="move-person">${photo}<span><strong>${name}</strong>${titleHtml}</span></div></blockquote>`;
         })
         .join("");
       out.push(`<div class="service-detail">${section.heading}<div class="move-reviews demo-reviews">${quotes}</div></div>`);
       continue;
     }
     if (kind === "partners") {
-      const intro = section.nodes.find((node) => node.startsWith("<p")) ?? "";
+      const intro = section.nodes.find((node) => node.startsWith("<p") && !node.includes("href=")) ?? "";
       const grid = section.nodes.find((node) => node.includes("partner-grid")) ?? "";
-      out.push(`<div class="service-detail">${section.heading}${intro ? `<p>${textOf(intro)}</p>` : ""}${grid}</div>`);
+      const more = section.nodes.find((node) => node.includes("工程案例") && node.includes("href=")) ?? "";
+      out.push(
+        `<div class="service-detail">${section.heading}${intro ? `<p>${textOf(intro)}</p>` : ""}${grid}${more ? cta(more) : ""}</div>`,
+      );
       continue;
     }
     if (kind === "price") {

@@ -492,6 +492,18 @@ article.service-page .page-hero h2 {
   }
 }
 
+@media (min-width: 1024px) {
+  article.service-page .partner-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem 0.65rem;
+  }
+
+  article.service-page .partner-card img,
+  article.service-page .home-copy .partner-card img {
+    height: 4.75rem;
+  }
+}
+
 .home-copy {
   margin: 0 auto;
   max-width: 88rem;
@@ -4037,7 +4049,7 @@ article.service-page:not(:has(.demo-service:target)) .demo-service:first-of-type
 .demo-case h3 {
   font-size: 1.25rem;
   line-height: 1.25;
-  text-align: center;
+  text-align: left;
 }
 
 .demo-service h2 {
@@ -4199,8 +4211,9 @@ article.home-copy .feature .demo-icon svg {
   }
 
   .demo-case {
-    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.82fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
+    min-height: 20rem;
   }
 
   .demo-case > div {
@@ -4454,7 +4467,7 @@ article.home-copy .feature .demo-icon svg {
   }
 
   article.service-page .page-hero p {
-    max-width: 16em;
+    max-width: max-content;
   }
 
   article.service-page .page-hero h2 {
