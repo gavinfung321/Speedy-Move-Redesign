@@ -460,7 +460,13 @@ export function layoutChineseDemolition(html: string): string {
         .map((place) => `<div><h3>${textOf(place.heading)}</h3>${place.nodes.find((node) => node.startsWith("<ul")) ?? ""}</div>`)
         .join("");
       const intro = section.nodes.find((node) => node.startsWith("<p")) ?? "";
-      out.push(`<div class="near-band"><div class="near-layout">${section.heading}${intro}</div></div><div class="district-grid">${places}</div>`);
+      const localList = section.nodes.find((node) => node.startsWith("<ul")) ?? "";
+      const grid = places
+        ? `<div class="district-grid">${places}</div>`
+        : localList
+          ? `<div class="district-grid"><div>${localList}</div></div>`
+          : "";
+      out.push(`<div class="near-band"><div class="near-layout">${section.heading}${intro}</div></div>${grid}`);
       continue;
     }
     if (kind === "block" && textOf(section.heading).includes("專家")) {
