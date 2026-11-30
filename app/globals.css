@@ -2733,10 +2733,13 @@ section.contact-zh .contact-layout {
   margin-right: auto;
   margin-left: 0;
   text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
 .service-detail > .price-scroll ~ p.notes {
   margin-top: 1.35rem;
+  font-weight: 600;
 }
 
 .service-detail > .price-scroll ~ ul {
