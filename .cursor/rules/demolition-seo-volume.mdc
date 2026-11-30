@@ -1,0 +1,75 @@
+---
+description: Chinese demolition SEO — match competitor helpful content volume, not just structure or CRO polish.
+globs: content/bodies/**/*.{html,json}
+alwaysApply: true
+---
+
+# Demolition SEO — depth & volume
+
+For `/zh/*清拆*` pages (hub + siblings), SEO success is **topic clarity + enough useful copy**. Tight cards alone lose to long competitor guides (e.g. Hunghing) that answer every buyer question on one URL.
+
+Design stays our edge. **Do not trade depth for shortness.** Padding and soft claims still fail `seo-copy-gate`.
+
+## Learn from long competitors
+
+Compare **information strategy and volume**, not wording or layout:
+
+1. Section count and jobs (定義、點解要做、細項、差異、流程、價錢因素、FAQ)
+2. Visible body length vs our page (rough Chinese character / paragraph count)
+3. FAQ count and whether answers are specific
+4. Subtype splits (茶餐廳 vs 酒樓；商場 vs 地舖；公屋 vs 私樓)
+
+If a top-3 page is a full guide and ours is hero + short cards + thin FAQ, treat that as an **SEO gap**, not a design win.
+
+## Volume target
+
+- **Sibling pages**（住宅／公屋／商舖／餐廳／辦公室等）: match or exceed the *useful* depth of the strongest long-form competitor on that query. Aim for a guide-scale body: intro proof + detailed scope + at least one educational block（定義／差異／點解）+ process + pricing + **6–10** honest FAQs.
+- **Hub**（`/zh/清拆服務/`）: can stay shorter as a router + proof; still need clear scope tabs and enough FAQ/schema.
+- Expand **mid-page** first (介紹、差異、細項、FAQ). Do not lengthen the hero past brand + one scope line + one support + CTA.
+
+## What counts as useful volume
+
+Allowed depth (factual only):
+
+- 咩係清拆還原／幾時要做（租約、交吉、按金風險 — 唔好扮律師）
+- 舖型／單位類型差異
+- 工序次序與要注意（斷水電煤、油煙、隔油、管理處 — 只寫真做得到）
+- 報價睇咩（呎數以外因素）
+- 文件／證明（只寫實際提供）
+- FAQ that answer real objections
+
+## What does not count
+
+- Keyword stuffing or repeating the full query in every H2
+- Soft guarantees（最快72小時、全包代辦、24小時熱線）unless Gavin confirms
+- Wall-of-text hero or CRO slogans replacing scope
+- Cloning the same long essay onto every sibling with only the H1 swapped
+- Inventing licences, departments「代辦」、or procedures
+
+## Ranking-safe expansion
+
+When the page already ranks (any page of Google):
+
+- Lock `seoTitle` unless Gavin approves a change
+- Keep AI-cited price rows / hero photo unless approved
+- Keep SERP-used expert paragraph unless replacing with equal topical strength
+- Add depth **below** the fold; do not gut the snippet-critical block
+
+## Planning format
+
+For demolition SEO plans, always include:
+
+1. **Coverage gaps** — missing buyer questions vs competitors  
+2. **Volume gaps** — too thin vs long-form top results  
+3. Label each item `SEO` or `CRO`  
+4. Propose a **depth pack** (定義／差異／細項／FAQ) when volume is the gap — still Before/After for job-changing lines (title, H1, hero)
+
+Implement SEO depth before CRO polish.
+
+## Section images
+
+New demolition section photos ship as **WebP** (not JPG/PNG in the page). Prefer `/demolition/*.webp` like the EN hub, or a WebP under `public/` / CDN with a `.webp` URL. Convert Gemini/JPG exports before wiring into bodies.
+
+## Language register
+
+Use **formal Hong Kong written Chinese（書面語）** on demolition pages for Google SEO and clarity. Prefer 甚麼／如何／與／須／是否 over colloquial 咩／點／同／要唔要／幾耐. Keep local nouns customers search (茶餐廳、交吉、貨𨋢、隔油池). Do not write Mainland-style marketing fluff or forced Classical.

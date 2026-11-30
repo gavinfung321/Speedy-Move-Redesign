@@ -337,11 +337,37 @@ export function demolitionFaqEntities(html: string): { question: string; answer:
   return sections.filter((section) => kindOf(section.heading) === "faq").flatMap((section) => faqPairs(section));
 }
 
+function renderWorkstreams(section: Section): string {
+  const firstH3 = section.nodes.findIndex((node) => node.startsWith("<h3"));
+  const preface = section.nodes
+    .slice(0, firstH3 === -1 ? section.nodes.length : firstH3)
+    .filter((node) => !node.startsWith("<img"))
+    .map((node) => (isCtaParagraph(node) ? cta(node) : node))
+    .join("");
+  const articles: string[] = [];
+  for (let index = 0; index < section.nodes.length; index += 1) {
+    if (!section.nodes[index].startsWith("<h3")) continue;
+    let body = "";
+    let cursor = index + 1;
+    while (section.nodes[cursor] && !section.nodes[cursor].startsWith("<h3")) {
+      body += isCtaParagraph(section.nodes[cursor]) ? cta(section.nodes[cursor]) : section.nodes[cursor];
+      cursor += 1;
+    }
+    articles.push(`<article><h3>${textOf(section.nodes[index])}</h3>${body}</article>`);
+    index = cursor - 1;
+  }
+  if (articles.length === 0) {
+    return `<div class="service-detail">${section.heading}${preface}</div>`;
+  }
+  return `<div class="service-detail demo-workstreams">${section.heading}${preface}<div class="workstream-list">${articles.join("")}</div></div>`;
+}
+
 function renderBlock(section: Section): string {
   const photos = section.nodes.filter((node) => node.startsWith("<img")).length;
   if (photos >= 2 && section.nodes.some((node) => node.startsWith("<h3"))) return renderServices(section);
+  // Educational H3 blocks (細項 / 為甚麼) — open prose, never FAQ accordion.
   if (section.nodes.some((node) => node.startsWith("<h3")) && !section.nodes.some((node) => node.startsWith("<img"))) {
-    return renderFaq(section);
+    return renderWorkstreams(section);
   }
   const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
   const rest = section.nodes
@@ -512,7 +538,9 @@ export function layoutChineseDemolition(html: string): string {
     }
     if (
       kind === "block" &&
-      (textOf(section.heading).includes("專家") || textOf(section.heading).includes("邊類"))
+      (textOf(section.heading).includes("專家") ||
+        textOf(section.heading).includes("邊類") ||
+        textOf(section.heading).includes("哪類"))
     ) {
       out.push(renderExpert(section, scene));
       continue;
