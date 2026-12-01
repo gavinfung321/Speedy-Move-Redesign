@@ -5,7 +5,7 @@ import { GoogleCarousel } from "@/components/google-carousel";
 import { faqs } from "@/components/home-page";
 import { ImportedBody } from "@/components/imported-body";
 import { googleCardMark, googleReviewsHtml, loadGoogleReviews, reviewDateLabel } from "@/lib/gbp-reviews";
-import { languageAlternates } from "@/lib/pages";
+import { languageAlternates, socialMetadata } from "@/lib/pages";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +15,12 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: languageAlternates("/"),
   },
+  ...socialMetadata({
+    title: site.title,
+    description: site.description,
+    path: "/",
+    language: "en",
+  }),
 };
 
 export const revalidate = 3600;

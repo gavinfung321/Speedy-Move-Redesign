@@ -398,8 +398,8 @@ function renderWorkstreams(section: Section): string {
       ? ""
       : `<div class="workstream-list">${articles.join("")}</div>`;
   const detail = `<div class="service-detail demo-workstreams">${section.heading}${preface}${list}</div>`;
-  // Optional lead photo beside educational H3 blocks (細項 / 為甚麼) without flattening them.
-  if (image) return `<div class="service-split">${image}${detail}</div>`;
+  // Lead photo above H3 workstreams (not beside) — long 細項 lists leave a dead column in service-split.
+  if (image) return `<div class="demo-workstreams-stack">${image}${detail}</div>`;
   return detail;
 }
 

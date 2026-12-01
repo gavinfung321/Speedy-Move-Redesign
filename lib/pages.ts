@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
+import blogCovers from "@/content/blog-covers.json";
 import languagePairs from "@/content/language-pairs.json";
 import pages from "@/content/pages.json";
 import { site } from "@/lib/site";
 
 const pairs = languagePairs as Record<string, string>;
+const covers = blogCovers as Record<string, string>;
+const defaultOgImage = "/how-our-service-works.jpg";
 
 export type PageRecord = {
   path: string;
@@ -42,4 +46,32 @@ export function seoTitle(page: PageRecord): string {
     .replace(/%page%/gi, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+export function socialMetadata(input: {
+  title: string;
+  description?: string;
+  path: string;
+  language?: string;
+}): Pick<Metadata, "openGraph" | "twitter"> {
+  const description = input.description || undefined;
+  const image = covers[input.path] || defaultOgImage;
+  const locale = input.language === "zh" ? "zh_HK" : "en_HK";
+  return {
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: input.title,
+      description,
+      url: input.path,
+      locale,
+      images: [{ url: image }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: input.title,
+      description,
+      images: [image],
+    },
+  };
 }

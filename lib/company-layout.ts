@@ -439,9 +439,29 @@ const blogSectionIds: Record<string, string> = {
   回收: "recycling",
 };
 
+const englishCategoryPaths = new Set([
+  "/category/junk-removal/",
+  "/category/furniture-disposal/",
+  "/category/home-moving/",
+  "/category/office-moving/",
+  "/category/recycling/",
+]);
+
+function categoryPath(name: string): string | null {
+  const slug = blogSectionIds[name];
+  if (!slug || slug === "talk") return null;
+  const path = `/category/${slug}/`;
+  return englishCategoryPaths.has(path) ? path : null;
+}
+
 function blogSectionAttr(name: string): string {
   const id = blogSectionIds[name];
   return id ? ` id="${id}" data-section="${id}"` : "";
+}
+
+function categoryHeading(category: string, fallback: string): string {
+  const href = categoryPath(category);
+  return href ? `<h2><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></h2>` : fallback;
 }
 
 function layoutBlogPage(html: string): string {
@@ -450,11 +470,12 @@ function layoutBlogPage(html: string): string {
   const groups = groupByH2(content).map((group) => {
     const list = group.body.find((node) => isTag(node, "ul"));
     const category = decodeText(group.heading);
-    if (!list) return `<div class="service-detail"${blogSectionAttr(category)}>${group.heading}${withCta(group.body.map(markNotes))}</div>`;
+    const heading = categoryHeading(category, group.heading);
+    if (!list) return `<div class="service-detail"${blogSectionAttr(category)}>${heading}${withCta(group.body.map(markNotes))}</div>`;
     const cards = [...list.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gi)].map((match) =>
       blogCard(match[1], match[2], category),
     );
-    return `<section class="blog-index"${blogSectionAttr(category)}>${group.heading}<div class="blog-grid">${cards.join("")}</div></section>`;
+    return `<section class="blog-index"${blogSectionAttr(category)}>${heading}<div class="blog-grid">${cards.join("")}</div></section>`;
   });
 
   return [...nodes.filter((node) => isTag(node, "section")), ...groups, ...nodes.filter(isShared)].join("\n");
@@ -501,7 +522,12 @@ export function layoutPostPage(pagePath: string, title: string, category: string
   const banner = cover
     ? `<div class="post-banner" style="--hero:url(&quot;${escapeHtml(cover)}&quot;)"></div>`
     : "";
-  const kicker = category ? `<p class="blog-kicker">${escapeHtml(category)}</p>` : "";
+  const href = categoryPath(category);
+  const kicker = category
+    ? href
+      ? `<p class="blog-kicker"><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></p>`
+      : `<p class="blog-kicker">${escapeHtml(category)}</p>`
+    : "";
   return `${banner}<div class="post-article">${kicker}<h1>${escapeHtml(title)}</h1>${html}</div>`;
 }
 

@@ -14,7 +14,7 @@ import { demolitionFaqEntities, layoutChineseDemolition } from "@/lib/demolition
 import { layoutChineseHome, layoutChineseJunk, layoutChineseMoving, layoutChineseProcess } from "@/lib/home-layout";
 import { layoutItemPage } from "@/lib/item-layout";
 import { layoutLocationsPage, layoutNeighbourhoodPage } from "@/lib/location-layout";
-import { allPages, findPage, languageAlternates, pageSlug, seoTitle } from "@/lib/pages";
+import { allPages, findPage, languageAlternates, pageSlug, seoTitle, socialMetadata } from "@/lib/pages";
 import { googleCardMark, googleReviewsHtml, loadGoogleReviews, reviewDateLabel } from "@/lib/gbp-reviews";
 import { site } from "@/lib/site";
 
@@ -53,10 +53,18 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
   const { slug } = await params;
   const page = findPage(routePath(slug));
   if (!page) return {};
+  const title = seoTitle(page);
+  const description = page.description || undefined;
   return {
-    title: { absolute: seoTitle(page) },
-    description: page.description || undefined,
+    title: { absolute: title },
+    description,
     alternates: { canonical: page.path, languages: languageAlternates(page.path) },
+    ...socialMetadata({
+      title,
+      description,
+      path: page.path,
+      language: page.language,
+    }),
   };
 }
 

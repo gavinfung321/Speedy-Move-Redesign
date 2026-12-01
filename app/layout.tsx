@@ -26,6 +26,21 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: "/",
+    locale: "en_HK",
+    images: [{ url: "/how-our-service-works.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: ["/how-our-service-works.jpg"],
+  },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
