@@ -3521,17 +3521,37 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
 }
 
 .price-layout .notes,
-.price-layout .move-pair ul {
+.price-layout .move-pair ul,
+.price-layout .price-notes,
+.price-layout .price-notes p,
+.price-layout .price-notes ul,
+.price-layout .price-notes .notes {
   margin-top: 0.85rem;
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.45;
 }
 
+.price-layout .price-notes {
+  margin-top: 0.85rem;
+}
+
+.price-layout .price-notes > :first-child {
+  margin-top: 0;
+}
+
+/* Intro copy only — not 注意事項 / 另計 / footer links under the table. */
 .price-layout .move-pair > div > p:not(.notes):not(.cta) {
   color: var(--ink-soft);
   font-size: 1rem;
   line-height: 1.55;
+}
+
+.price-layout .move-pair > div > .price-notes p,
+.price-layout .move-pair > div > .price-notes .notes {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
 .move-prices {
@@ -4065,9 +4085,15 @@ article.service-page .price-label + .price-block {
   padding-top: 0.75rem;
 }
 
+article.service-page .price-block .move-intro,
+article.service-page .price-layout.move-offer .move-intro {
+  text-align: left;
+}
+
 article.service-page .price-block .move-intro h2,
 article.service-page .price-layout.move-offer .move-intro h2 {
   font-size: 1.75rem;
+  text-align: left;
 }
 
 article.service-page .price-block .move-pair,
@@ -4075,10 +4101,28 @@ article.service-page .price-layout.move-offer .move-pair {
   align-items: start;
 }
 
+/* Match sibling demolition price pairs: same column ratio + 3:2 photo band as .move-pair / .split-photo. */
 @media (min-width: 1024px) {
   article.service-page .price-layout.move-offer .move-pair {
-    grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 22rem);
-    column-gap: 1.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.95fr);
+  }
+
+  article.service-page .price-layout.move-offer .move-pair .split-photo {
+    position: relative;
+    min-height: 22rem;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+
+  article.service-page .price-layout.move-offer .move-pair .split-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
   }
 }
 
@@ -4098,25 +4142,6 @@ article.service-page .price-layout.move-offer .move-pair > div > :first-child {
   margin-top: 0;
 }
 
-/* Keep price photo a short band beside long notes — don’t stretch to full copy height. */
-article.service-page .price-layout.move-offer .move-pair .split-photo {
-  position: relative;
-  height: 18rem;
-  max-height: 18rem;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-
-article.service-page .price-layout.move-offer .move-pair .split-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-  object-position: center;
-}
-
 .demo-flow > .service-actions {
   margin-top: 2.5rem;
 }
@@ -4131,9 +4156,13 @@ article.service-page .price-layout.move-offer .move-pair .split-photo img {
 }
 
 .demo-flow > .price-layout .notes,
-.demo-flow > .price-layout ul {
+.demo-flow > .price-layout ul,
+.demo-flow > .price-layout .price-notes,
+.demo-flow > .price-layout .price-notes p,
+.demo-flow > .price-layout .price-notes ul {
   font-size: 0.8125rem;
   line-height: 1.45;
+  color: var(--muted);
 }
 
 .page-hero + .donate-flow {

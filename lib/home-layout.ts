@@ -482,7 +482,7 @@ export function layoutChineseMoving(html: string): string {
   const priceCells = [0, 1, 2].map(() => paragraphInner(lines[index++] ?? ""));
   const itemLabel = paragraphInner(lines[index++] ?? "");
   const itemCells = [0, 1, 2].map(() => paragraphInner(lines[index++] ?? ""));
-  const notes = lines[index]?.startsWith("<p") ? `<p class="notes">${paragraphInner(lines[index++])}</p>` : "";
+  const notes = lines[index]?.startsWith("<p") ? `<div class="price-notes"><p class="notes">${paragraphInner(lines[index++])}</p></div>` : "";
   const priceImage = lines[index]?.startsWith("<img") ? lines[index++] : "";
 
   const faqTitle = lines[index]?.includes("常見問題") ? `<h2>${textOf(lines[index++])}</h2>` : "";

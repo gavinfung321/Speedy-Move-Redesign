@@ -209,6 +209,20 @@ function renderRich(nodes: string[]): string {
   return html;
 }
 
+/** Intro + tables stay above; 注意事項 / 另計 / links sit under the table in the left column. */
+function splitPriceNodes(nodes: string[]): { main: string[]; notes: string[] } {
+  const idx = nodes.findIndex((node, index) => {
+    if (node.startsWith("<p") && /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目/.test(node)) return true;
+    if (node.startsWith("<ul")) {
+      const prev = nodes[index - 1] ?? "";
+      return /注意事項|費用全包|價格浮動/.test(prev);
+    }
+    return false;
+  });
+  if (idx === -1) return { main: nodes, notes: [] };
+  return { main: nodes.slice(0, idx), notes: nodes.slice(idx) };
+}
+
 function renderServices(section: Section): string {
   const cards = section.nodes.filter((node) => node.includes("item-card"));
   if (cards.length > 0) {
@@ -540,20 +554,29 @@ export function layoutChineseDemolition(html: string): string {
         continue;
       }
       const images = section.nodes.filter((node) => node.startsWith("<img"));
-      const body = renderRich(section.nodes.filter((node) => !node.startsWith("<img")));
+      const contentNodes = section.nodes.filter((node) => !node.startsWith("<img"));
+      const { main, notes } = splitPriceNodes(contentNodes);
+      const body = renderRich(main);
+      const notesHtml = notes.length ? `<div class="price-notes">${renderRich(notes)}</div>` : "";
+      const left = `${body}${notesHtml}`;
       if (priceIndex) {
-        if (!body) {
+        if (!left) {
           out.push(`<div class="service-detail price-label" data-section="pricing">${section.heading}</div>`);
           continue;
         }
         const photo = images[0] ? `<div class="split-photo">${images[0]}</div>` : "";
-        out.push(`<div class="price-layout move-offer price-block" data-section="pricing"><div class="move-intro">${section.heading}</div><div class="move-pair">${photo}<div>${body}</div></div></div>`);
+        out.push(
+          `<div class="price-layout move-offer price-block" data-section="pricing"><div class="move-intro">${section.heading}</div><div class="move-pair">${photo}<div>${left}</div></div></div>`,
+        );
         continue;
       }
       const image = images[0] ?? "";
-      if (image && body) out.push(`<div class="price-layout move-offer" data-section="pricing"><div class="move-intro">${section.heading}</div><div class="move-pair"><div>${body}</div><div class="split-photo">${image}</div></div></div>`);
-      else if (image) out.push(`<div class="service-detail" data-section="pricing">${section.heading}<div class="split-photo">${image}</div></div>`);
-      else out.push(`<div class="service-detail" data-section="pricing">${section.heading}${body}</div>`);
+      if (image && left) {
+        out.push(
+          `<div class="price-layout move-offer" data-section="pricing"><div class="move-intro">${section.heading}</div><div class="move-pair"><div>${left}</div><div class="split-photo">${image}</div></div></div>`,
+        );
+      } else if (image) out.push(`<div class="service-detail" data-section="pricing">${section.heading}<div class="split-photo">${image}</div></div>`);
+      else out.push(`<div class="service-detail" data-section="pricing">${section.heading}${left}</div>`);
       continue;
     }
     if (kind === "faq") {
