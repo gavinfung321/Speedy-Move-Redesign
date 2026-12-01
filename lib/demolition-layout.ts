@@ -195,7 +195,8 @@ function renderRich(nodes: string[]): string {
       html += tableFrom(run);
       continue;
     }
-    if (nodes[index].startsWith("<p") && nodes[index].includes("<a") && !nodes[index].includes("<br")) {
+    // Only bare link paragraphs become orange CTAs — inline “見<a>…</a>” stays body text.
+    if (isCtaParagraph(nodes[index])) {
       html += cta(nodes[index++]);
       continue;
     }

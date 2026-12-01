@@ -3523,8 +3523,15 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
 .price-layout .notes,
 .price-layout .move-pair ul {
   margin-top: 0.85rem;
+  color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.45;
+}
+
+.price-layout .move-pair > div > p:not(.notes):not(.cta) {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .move-prices {
@@ -3536,6 +3543,7 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
   border-radius: 0.75rem;
   overflow: hidden;
   table-layout: fixed;
+  font-family: var(--font-body), Inter, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   font-size: 0.9375rem;
   line-height: 1.35;
 }
@@ -3730,9 +3738,23 @@ article.service-page .service-split:has(ul) > div {
   max-width: 28rem;
 }
 
+/* Chinese service pages: body stack for H2/H3 so CJK doesn’t fall back to Songti via Playfair’s serif. */
+article.service-page .home-copy h2,
+article.service-page .home-copy h3,
+article.service-page .home-copy .price-layout h2,
+article.service-page .home-copy .move-intro h2,
+article.service-page .home-copy .haul-grid h3,
+article.service-page .home-copy .workstream-list h3,
+article.service-page .home-copy .demo-banner h2,
+article.service-page .home-copy .service-faq > h2 {
+  font-family: var(--font-body), Inter, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 600;
+}
+
 article.service-page.home-copy .service-detail > h2,
 article.service-page.home-copy .service-faq > h2,
 article.service-page.home-copy .price-block .move-intro h2,
+article.service-page.home-copy .price-layout.move-offer .move-intro h2,
 article.service-page.home-copy .service-split > div > h2,
 article.service-page.home-copy .service-types > h2 {
   font-size: 1.875rem;
@@ -4043,23 +4065,56 @@ article.service-page .price-label + .price-block {
   padding-top: 0.75rem;
 }
 
-article.service-page .price-block .move-intro h2 {
+article.service-page .price-block .move-intro h2,
+article.service-page .price-layout.move-offer .move-intro h2 {
   font-size: 1.75rem;
 }
 
-article.service-page .price-block .move-pair {
-  align-items: center;
+article.service-page .price-block .move-pair,
+article.service-page .price-layout.move-offer .move-pair {
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  article.service-page .price-layout.move-offer .move-pair {
+    grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 22rem);
+    column-gap: 1.75rem;
+  }
 }
 
 article.service-page .price-block .move-pair p,
 article.service-page .price-block .move-pair .price-scroll,
-article.service-page .price-block .move-pair ul {
+article.service-page .price-block .move-pair ul,
+article.service-page .price-layout.move-offer .move-pair p,
+article.service-page .price-layout.move-offer .move-pair .price-scroll,
+article.service-page .price-layout.move-offer .move-pair ul,
+article.service-page .price-layout.move-offer .move-pair h3 {
   margin-top: 0.85rem;
   text-align: left;
 }
 
-article.service-page .price-block .move-pair > div > :first-child {
+article.service-page .price-block .move-pair > div > :first-child,
+article.service-page .price-layout.move-offer .move-pair > div > :first-child {
   margin-top: 0;
+}
+
+/* Keep price photo a short band beside long notes — don’t stretch to full copy height. */
+article.service-page .price-layout.move-offer .move-pair .split-photo {
+  position: relative;
+  height: 18rem;
+  max-height: 18rem;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+article.service-page .price-layout.move-offer .move-pair .split-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
 }
 
 .demo-flow > .service-actions {
