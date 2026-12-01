@@ -71,7 +71,7 @@ function introParagraph(node: string): string {
 
 function kindOf(heading: string): string {
   const label = textOf(heading);
-  if (label.includes("流程")) return "process";
+  if (label.includes("流程") || label.includes("過程")) return "process";
   if (label.includes("服務包括")) return "services";
   if (label.includes("具體說明")) return "details";
   if (/id="tab-/.test(heading)) return "tab";
@@ -241,9 +241,10 @@ function renderServices(section: Section): string {
       }
     }
     const para = !list && section.nodes[cursor]?.startsWith("<p") ? section.nodes[cursor++] : "";
+    // Card "詳細" links stay quiet text links — not primary orange CTAs.
     const more =
       list && section.nodes[cursor]?.startsWith("<p") && section.nodes[cursor].includes("href=")
-        ? cta(section.nodes[cursor++])
+        ? section.nodes[cursor++]
         : "";
     const copy = list ? `${list}${more}` : para;
     articles.push(`<article>${section.nodes[index]}${heading}${copy}</article>`);
@@ -253,17 +254,52 @@ function renderServices(section: Section): string {
 }
 
 function renderExpert(section: Section, scene: string): string {
-  const copy = section.nodes.filter((node) => node.startsWith("<p") && !node.includes("<a")).join("");
-  const button = section.nodes.find((node) => node.includes("<a")) ?? "";
+  const paragraphs = section.nodes.filter((node) => node.startsWith("<p"));
+  const button = paragraphs.find((node) => isCtaParagraph(node)) ?? "";
+  const copy = paragraphs.filter((node) => node !== button).join("");
   const photo = scene ? ` style="--banner:url('${scene}')"` : "";
   return `<div class="demo-banner"${photo}><div class="demo-banner-copy">${section.heading}${copy}${button ? cta(button) : ""}</div></div>`;
 }
 
 function renderProcess(section: Section): string {
-  const list = section.nodes.find((node) => node.startsWith("<ol")) ?? "";
   const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
+  const button = section.nodes.find((node) => isCtaParagraph(node) && node.includes("wa.me")) ?? "";
+  const hasH3 = section.nodes.some((node) => node.startsWith("<h3"));
+
+  // H3 process guides: steps 1–2, photo break, then 3–5 (avoids one tall side-by-side).
+  if (hasH3) {
+    const firstH3 = section.nodes.findIndex((node) => node.startsWith("<h3"));
+    const preface = section.nodes
+      .slice(0, firstH3 === -1 ? section.nodes.length : firstH3)
+      .filter((node) => !node.startsWith("<img") && node !== button)
+      .map((node) => (isCtaParagraph(node) ? cta(node) : node))
+      .join("");
+    const articles: string[] = [];
+    for (let index = 0; index < section.nodes.length; index += 1) {
+      if (!section.nodes[index].startsWith("<h3")) continue;
+      let body = "";
+      let cursor = index + 1;
+      while (section.nodes[cursor] && !section.nodes[cursor].startsWith("<h3")) {
+        if (section.nodes[cursor].startsWith("<img")) {
+          cursor += 1;
+          continue;
+        }
+        body += isCtaParagraph(section.nodes[cursor]) ? cta(section.nodes[cursor]) : section.nodes[cursor];
+        cursor += 1;
+      }
+      articles.push(`<article><h3>${textOf(section.nodes[index])}</h3>${body}</article>`);
+      index = cursor - 1;
+    }
+    const lead = articles.slice(0, 2);
+    const rest = articles.slice(2);
+    const leadList = lead.length ? `<div class="workstream-list process-lead">${lead.join("")}</div>` : "";
+    const restList = rest.length ? `<div class="workstream-list process-rest">${rest.join("")}</div>` : "";
+    const photo = image ? `<div class="process-photo">${image}</div>` : "";
+    return `<div class="service-detail demo-workstreams demo-process" data-section="process">${section.heading}${preface}${leadList}${photo}${restList}</div>${button ? `<div class="service-actions">${cta(button)}</div>` : ""}`;
+  }
+
+  const list = section.nodes.find((node) => node.startsWith("<ol")) ?? "";
   const intro = section.nodes.find((node) => node.startsWith("<p") && !node.includes("<a")) ?? "";
-  const button = section.nodes.find((node) => node.includes("wa.me")) ?? "";
   const steps = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((match) => {
     const [title, ...rest] = match[1].split(/<br\s*\/?>/i);
     return `<article><h3>${textOf(title)}</h3><p>${rest.join(" ").trim()}</p></article>`;
@@ -338,6 +374,7 @@ export function demolitionFaqEntities(html: string): { question: string; answer:
 }
 
 function renderWorkstreams(section: Section): string {
+  const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
   const firstH3 = section.nodes.findIndex((node) => node.startsWith("<h3"));
   const preface = section.nodes
     .slice(0, firstH3 === -1 ? section.nodes.length : firstH3)
@@ -356,17 +393,21 @@ function renderWorkstreams(section: Section): string {
     articles.push(`<article><h3>${textOf(section.nodes[index])}</h3>${body}</article>`);
     index = cursor - 1;
   }
-  if (articles.length === 0) {
-    return `<div class="service-detail">${section.heading}${preface}</div>`;
-  }
-  return `<div class="service-detail demo-workstreams">${section.heading}${preface}<div class="workstream-list">${articles.join("")}</div></div>`;
+  const list =
+    articles.length === 0
+      ? ""
+      : `<div class="workstream-list">${articles.join("")}</div>`;
+  const detail = `<div class="service-detail demo-workstreams">${section.heading}${preface}${list}</div>`;
+  // Optional lead photo beside educational H3 blocks (細項 / 為甚麼) without flattening them.
+  if (image) return `<div class="service-split">${image}${detail}</div>`;
+  return detail;
 }
 
 function renderBlock(section: Section): string {
   const photos = section.nodes.filter((node) => node.startsWith("<img")).length;
   if (photos >= 2 && section.nodes.some((node) => node.startsWith("<h3"))) return renderServices(section);
   // Educational H3 blocks (細項 / 為甚麼) — open prose, never FAQ accordion.
-  if (section.nodes.some((node) => node.startsWith("<h3")) && !section.nodes.some((node) => node.startsWith("<img"))) {
+  if (section.nodes.some((node) => node.startsWith("<h3"))) {
     return renderWorkstreams(section);
   }
   const image = section.nodes.find((node) => node.startsWith("<img")) ?? "";
