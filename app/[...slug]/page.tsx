@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { CarouselControls } from "@/components/carousel-controls";
 import { GoogleCarousel } from "@/components/google-carousel";
 import { ContactForm } from "@/components/contact-form";
@@ -71,6 +71,9 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
 export default async function ChecklistPage({ params }: { params: Promise<RouteParams> }) {
   const { slug } = await params;
   const pagePath = routePath(slug);
+  if (pagePath === "/zh/\u5bb6\u5c45\u5783\u573e/") {
+    permanentRedirect("/zh/\u5bb6\u5c45\u5783\u573e\u8655\u7406/");
+  }
   const page = findPage(pagePath);
   if (!page) notFound();
   const body = await readBody(pagePath);
