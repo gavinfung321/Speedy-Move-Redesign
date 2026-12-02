@@ -80,8 +80,8 @@ function kindOf(heading: string): string {
   if (label.includes("客戶案例")) return "cases";
   if (label.includes("評價")) return "reviews";
   if (label.includes("合作夥伴")) return "partners";
-  if (label.includes("價目") || label.includes("價錢")) return "price";
   if (label.includes("常見問題")) return "faq";
+  if (label.includes("價目") || label.includes("價錢")) return "price";
   if (label.includes("18區") || label.includes("附近")) return "near";
   if (label === "香港島" || label === "九龍" || label === "新界") return "district";
   if (label.includes("聯繫我們")) return "contact";

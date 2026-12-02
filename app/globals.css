@@ -2802,9 +2802,10 @@ section.contact-zh .contact-layout {
   text-align: left;
 }
 
-/* Text-only blocks (e.g. 住宅 vs 裝修打拆): keep a readable measure on tablet/desktop. */
+/* Text-only blocks (e.g. 住宅 vs 裝修打拆 / 報價前要問清): keep a readable measure on tablet/desktop. */
 .service-detail > p:not(.notes),
-.service-detail > ul {
+.service-detail > ul,
+.service-detail > ol {
   max-width: 42rem;
   margin-inline: auto;
   text-align: left;
