@@ -26,6 +26,17 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: site.description,
+  icons: {
+    icon: [
+      {
+        url: "/wp-content/uploads/2023/10/cropped-Junk-removal-Hong-Kong-1-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/wp-content/uploads/2023/10/cropped-Junk-removal-Hong-Kong-1-180x180.png",
+  },
   openGraph: {
     type: "website",
     siteName: site.name,
