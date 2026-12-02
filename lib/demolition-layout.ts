@@ -313,11 +313,26 @@ function renderProcess(section: Section): string {
     return `<div class="service-detail demo-workstreams demo-process" data-section="process">${section.heading}${preface}${leadList}${photo}${restList}</div>${button ? `<div class="service-actions">${cta(button)}</div>` : ""}`;
   }
 
-  const list = section.nodes.find((node) => node.startsWith("<ol")) ?? "";
+  // Body HTML often splits <ol> across lines — join until </ol> so <li> are not dropped.
+  let list = "";
+  const olStart = section.nodes.findIndex((node) => node.startsWith("<ol"));
+  if (olStart !== -1) {
+    if (section.nodes[olStart].includes("</ol>")) list = section.nodes[olStart];
+    else {
+      const parts: string[] = [];
+      for (let cursor = olStart; cursor < section.nodes.length; cursor += 1) {
+        parts.push(section.nodes[cursor]);
+        if (section.nodes[cursor].includes("</ol>")) break;
+      }
+      list = parts.join("");
+    }
+  }
   const intro = section.nodes.find((node) => node.startsWith("<p") && !node.includes("<a")) ?? "";
   const steps = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((match) => {
-    const [title, ...rest] = match[1].split(/<br\s*\/?>/i);
-    return `<article><h3>${textOf(title)}</h3><p>${rest.join(" ").trim()}</p></article>`;
+    const raw = match[1];
+    const [title, ...rest] = raw.split(/<br\s*\/?>|(?:\s+[—–-]\s+)/i);
+    const body = rest.join(" ").trim();
+    return `<article><h3>${textOf(title)}</h3>${body ? `<p>${body}</p>` : ""}</article>`;
   });
   return `<div class="service-split" data-section="process"><div class="service-types">${section.heading}${intro}${steps.join("")}</div>${image}</div>${button ? `<div class="service-actions">${cta(button)}</div>` : ""}`;
 }
