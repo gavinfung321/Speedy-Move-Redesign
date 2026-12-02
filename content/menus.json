@@ -112,8 +112,8 @@
   {
     "menu": "main-menu",
     "id": "120011",
-    "order": 7,
-    "parent": "5639",
+    "order": 1,
+    "parent": "5571",
     "title": "Home Demolition",
     "type": "post_type",
     "object": "page",
@@ -123,13 +123,46 @@
   {
     "menu": "main-menu",
     "id": "120021",
-    "order": 8,
-    "parent": "5639",
+    "order": 2,
+    "parent": "5571",
     "title": "Shop Demolition",
     "type": "post_type",
     "object": "page",
     "objectId": "12002",
     "url": "/shop-demolition/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "120031",
+    "order": 3,
+    "parent": "5571",
+    "title": "Restaurant Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12003",
+    "url": "/restaurant-demolition/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "120041",
+    "order": 4,
+    "parent": "5571",
+    "title": "Office Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12004",
+    "url": "/office-demolition/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "120051",
+    "order": 5,
+    "parent": "5571",
+    "title": "Unauthorized Structure Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12005",
+    "url": "/unauthorized-structure-demolition/"
   },
   {
     "menu": "main-menu",

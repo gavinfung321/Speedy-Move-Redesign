@@ -84,6 +84,21 @@
     "words": 2600,
     "kind": "page"
   },
+  "/restaurant-demolition/": {
+    "id": "12003",
+    "words": 2800,
+    "kind": "page"
+  },
+  "/office-demolition/": {
+    "id": "12004",
+    "words": 2400,
+    "kind": "page"
+  },
+  "/unauthorized-structure-demolition/": {
+    "id": "12005",
+    "words": 2300,
+    "kind": "page"
+  },
   "/dishwasher-removal/": {
     "id": "8732",
     "words": 1939,

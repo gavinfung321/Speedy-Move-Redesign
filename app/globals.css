@@ -2121,6 +2121,11 @@ section.service-faq details {
   background: var(--sand);
 }
 
+section.service-faq > p + details,
+section.service-faq > .cta + details {
+  margin-top: 1.35rem;
+}
+
 section.service-faq details + details {
   margin-top: 0.65rem;
 }
