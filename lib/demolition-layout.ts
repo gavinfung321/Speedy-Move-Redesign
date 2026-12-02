@@ -75,7 +75,7 @@ function kindOf(heading: string): string {
   if (label.includes("服務包括")) return "services";
   if (label.includes("具體說明")) return "details";
   if (/id="tab-/.test(heading)) return "tab";
-  if (label.includes("認可")) return "approved";
+  if (label.includes("認可") || label.includes("註冊小型工程承建商") || label.includes("Registered Minor Works")) return "approved";
   if (label.includes("優勢")) return "why";
   if (label.includes("客戶案例")) return "cases";
   if (label.includes("評價")) return "reviews";
@@ -517,7 +517,19 @@ export function layoutChineseDemolition(html: string): string {
     }
     if (kind === "approved") {
       const copy = section.nodes.find((node) => node.startsWith("<p")) ?? "";
-      out.push(`<div class="demo-approved" style="--banner:url('/demolition/approved.webp')"><h2><svg class="demo-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${textOf(section.heading)}</h2>${copy}</div>${renderPoints(section.nodes)}`);
+      const headingParts = section.heading
+        .replace(/^<h2[^>]*>|<\/h2>$/gi, "")
+        .replace(/<\/?strong>/gi, "")
+        .split(/<br\s*\/?>/i)
+        .map((part) => part.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      const headingMain = headingParts[0] ?? textOf(section.heading);
+      const headingSub = headingParts[1] ?? "";
+      const check = `<svg class="demo-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const heading = headingSub
+        ? `<span class="demo-approved-heading">${check}${headingMain}</span><span class="demo-approved-code">${headingSub}</span>`
+        : `${check}${headingMain}`;
+      out.push(`<div class="demo-approved" style="--banner:url('/demolition/approved.webp')"><h2>${heading}</h2>${copy}</div>${renderPoints(section.nodes)}`);
       continue;
     }
     if (kind === "cases") {

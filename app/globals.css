@@ -4339,13 +4339,29 @@ article.service-page .page-hero.donate-hero::before {
 
 .demo-approved h2 {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.4rem;
   max-width: 44rem;
   margin: 0 auto 1.15rem;
   color: white;
   text-align: center;
+}
+
+.demo-approved-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.demo-approved-code {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.95;
 }
 
 .demo-approved p {
