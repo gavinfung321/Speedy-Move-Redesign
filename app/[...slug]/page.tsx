@@ -6,6 +6,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CarouselControls } from "@/components/carousel-controls";
 import { GoogleCarousel } from "@/components/google-carousel";
 import { ContactForm } from "@/components/contact-form";
+import { DemoServiceTabs } from "@/components/demo-service-tabs";
 import { ImportedBody } from "@/components/imported-body";
 import bodyIndex from "@/content/body-index.json";
 import { PostFooter } from "@/components/post-footer";
@@ -231,6 +232,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
         ) : null}
         <article className="home-copy service-page">
           <ImportedBody html={layoutChineseDemolition(body)} variant="home" />
+          <DemoServiceTabs />
           <CarouselControls />
         </article>
       </>

@@ -495,12 +495,12 @@ article.service-page .page-hero h2 {
 @media (min-width: 1024px) {
   article.service-page .partner-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.5rem 0.65rem;
+    gap: 0.65rem 0.85rem;
   }
 
   article.service-page .partner-card img,
   article.service-page .home-copy .partner-card img {
-    height: 4.75rem;
+    height: 6.5rem;
   }
 }
 
@@ -4416,8 +4416,9 @@ article.service-page .demo-banner p:not(.cta) a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem 0.7rem;
-  max-width: 48rem;
-  margin-inline: auto;
+  /* Match .demo-service card width (was 48rem — narrower than the panel). */
+  max-width: none;
+  margin-inline: 0;
 }
 
 .home-copy .demo-services a {
@@ -4433,21 +4434,34 @@ article.service-page .demo-banner p:not(.cta) a {
   line-height: 1.2;
   padding: 0.7rem 1.15rem;
   text-align: center;
+  transition: transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background 160ms ease;
 }
 
-article.service-page:not(:has(.demo-service:target)) .demo-services a:first-child,
-article.service-page:has(#tab-homedemolition:target) .demo-services a[href="#tab-homedemolition"],
-article.service-page:has(#tab-shopdemolition:target) .demo-services a[href="#tab-shopdemolition"],
-article.service-page:has(#tab-restaurantdemolition:target) .demo-services a[href="#tab-restaurantdemolition"],
-article.service-page:has(#tab-officedemolition:target) .demo-services a[href="#tab-officedemolition"],
-article.service-page:has(#tab-unauthorizedstructures:target) .demo-services a[href="#tab-unauthorizedstructures"],
-article.service-page:has(#tab-structuralrestoration:target) .demo-services a[href="#tab-structuralrestoration"],
-article.service-page:has(#tab-住宅清拆:target) .demo-services a[href="#tab-住宅清拆"],
-article.service-page:has(#tab-店鋪清拆:target) .demo-services a[href="#tab-店鋪清拆"],
-article.service-page:has(#tab-餐廳清拆:target) .demo-services a[href="#tab-餐廳清拆"],
-article.service-page:has(#tab-辦公室清拆:target) .demo-services a[href="#tab-辦公室清拆"],
-article.service-page:has(#tab-僭建物清拆:target) .demo-services a[href="#tab-僭建物清拆"],
-article.service-page:has(#tab-結構還原:target) .demo-services a[href="#tab-結構還原"] {
+.home-copy .demo-services a:active {
+  transform: scale(0.97);
+}
+
+/* JS tabs (.is-active): only the active pill is orange — ignore stale :target. */
+article.service-page:has(.demo-service.is-active) .demo-services a {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+article.service-page:has(.demo-service.is-active) .demo-services a.is-active,
+article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active)) .demo-services a:first-child,
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-homedemolition:target) .demo-services a[href="#tab-homedemolition"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-shopdemolition:target) .demo-services a[href="#tab-shopdemolition"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-restaurantdemolition:target) .demo-services a[href="#tab-restaurantdemolition"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-officedemolition:target) .demo-services a[href="#tab-officedemolition"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-unauthorizedstructures:target) .demo-services a[href="#tab-unauthorizedstructures"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-structuralrestoration:target) .demo-services a[href="#tab-structuralrestoration"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-住宅清拆:target) .demo-services a[href="#tab-住宅清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-店鋪清拆:target) .demo-services a[href="#tab-店鋪清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-商舖清拆:target) .demo-services a[href="#tab-商舖清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-餐廳清拆:target) .demo-services a[href="#tab-餐廳清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-辦公室清拆:target) .demo-services a[href="#tab-辦公室清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-僭建物清拆:target) .demo-services a[href="#tab-僭建物清拆"],
+article.service-page:not(:has(.demo-service.is-active)):has(#tab-結構還原:target) .demo-services a[href="#tab-結構還原"] {
   background: var(--orange);
   color: var(--ink);
 }
@@ -4458,37 +4472,104 @@ article.service-page:has(#tab-結構還原:target) .demo-services a[href="#tab-�
     color: var(--ink);
   }
 
-  article.service-page:not(:has(.demo-service:target)) .demo-services a:first-child:hover,
-  article.service-page:has(#tab-homedemolition:target) .demo-services a[href="#tab-homedemolition"]:hover,
-  article.service-page:has(#tab-shopdemolition:target) .demo-services a[href="#tab-shopdemolition"]:hover,
-  article.service-page:has(#tab-restaurantdemolition:target) .demo-services a[href="#tab-restaurantdemolition"]:hover,
-  article.service-page:has(#tab-officedemolition:target) .demo-services a[href="#tab-officedemolition"]:hover,
-  article.service-page:has(#tab-unauthorizedstructures:target) .demo-services a[href="#tab-unauthorizedstructures"]:hover,
-  article.service-page:has(#tab-structuralrestoration:target) .demo-services a[href="#tab-structuralrestoration"]:hover,
-  article.service-page:has(#tab-住宅清拆:target) .demo-services a[href="#tab-住宅清拆"]:hover,
-  article.service-page:has(#tab-店鋪清拆:target) .demo-services a[href="#tab-店鋪清拆"]:hover,
-  article.service-page:has(#tab-餐廳清拆:target) .demo-services a[href="#tab-餐廳清拆"]:hover,
-  article.service-page:has(#tab-辦公室清拆:target) .demo-services a[href="#tab-辦公室清拆"]:hover,
-  article.service-page:has(#tab-僭建物清拆:target) .demo-services a[href="#tab-僭建物清拆"]:hover,
-  article.service-page:has(#tab-結構還原:target) .demo-services a[href="#tab-結構還原"]:hover {
+  article.service-page:has(.demo-service.is-active) .demo-services a:hover {
+    background: var(--sand-deep);
+    color: var(--ink);
+  }
+
+  article.service-page:has(.demo-service.is-active) .demo-services a.is-active:hover,
+  article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active)) .demo-services a:first-child:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-homedemolition:target) .demo-services a[href="#tab-homedemolition"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-shopdemolition:target) .demo-services a[href="#tab-shopdemolition"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-restaurantdemolition:target) .demo-services a[href="#tab-restaurantdemolition"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-officedemolition:target) .demo-services a[href="#tab-officedemolition"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-unauthorizedstructures:target) .demo-services a[href="#tab-unauthorizedstructures"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-structuralrestoration:target) .demo-services a[href="#tab-structuralrestoration"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-住宅清拆:target) .demo-services a[href="#tab-住宅清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-店鋪清拆:target) .demo-services a[href="#tab-店鋪清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-商舖清拆:target) .demo-services a[href="#tab-商舖清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-餐廳清拆:target) .demo-services a[href="#tab-餐廳清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-辦公室清拆:target) .demo-services a[href="#tab-辦公室清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-僭建物清拆:target) .demo-services a[href="#tab-僭建物清拆"]:hover,
+  article.service-page:not(:has(.demo-service.is-active)):has(#tab-結構還原:target) .demo-services a[href="#tab-結構還原"]:hover {
     background: var(--orange-deep);
     color: var(--ink);
   }
 }
 
-.demo-service {
+/* All panels share one grid cell → height = tallest tab (no jump). */
+.demo-service-stack {
+  display: grid;
+  margin-top: 1.25rem;
+}
+
+.demo-service-stack > .demo-service {
+  grid-area: 1 / 1;
+  display: grid;
+  overflow: hidden;
+  background: var(--sand);
+  border-radius: 1.25rem;
+  scroll-margin-top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.demo-service-stack > .demo-service:target,
+.demo-service-stack > .demo-service.is-active,
+article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active))
+  .demo-service-stack
+  > .demo-service:first-of-type {
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+  animation: demo-service-in 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+.demo-service-stack > .demo-service.is-active {
+  z-index: 2;
+}
+
+.demo-service-stack:has(> .demo-service.is-active) > .demo-service:not(.is-active) {
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Legacy pages without .demo-service-stack */
+.demo-service:not(.demo-service-stack > .demo-service) {
   display: none;
   margin-top: 1.25rem;
   overflow: hidden;
   background: var(--sand);
   border-radius: 1.25rem;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 0;
 }
 
-.demo-service:target,
-article.service-page:not(:has(.demo-service:target)) #tab-homedemolition,
-article.service-page:not(:has(.demo-service:target)) .demo-service:first-of-type {
+.demo-service:not(.demo-service-stack > .demo-service):target,
+.demo-service:not(.demo-service-stack > .demo-service).is-active,
+article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active))
+  .demo-service:not(.demo-service-stack > .demo-service):first-of-type {
   display: grid;
+}
+
+@keyframes demo-service-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-service-stack > .demo-service:target,
+  .demo-service-stack > .demo-service.is-active,
+  article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active))
+    .demo-service-stack
+    > .demo-service:first-of-type {
+    animation: none;
+  }
 }
 
 .demo-service img {
@@ -4720,23 +4801,32 @@ article.home-copy .feature .demo-icon svg {
     padding: 1.5rem 1.75rem;
   }
 
-  .demo-service:target,
-  article.service-page:not(:has(.demo-service:target)) #tab-homedemolition,
-  article.service-page:not(:has(.demo-service:target)) .demo-service:first-of-type {
+  .demo-service-stack > .demo-service,
+  .demo-service:not(.demo-service-stack > .demo-service):target,
+  .demo-service:not(.demo-service-stack > .demo-service).is-active,
+  article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-active))
+    .demo-service:not(.demo-service-stack > .demo-service):first-of-type {
     grid-template-columns: minmax(16rem, 0.95fr) minmax(0, 1.05fr);
     align-items: stretch;
   }
 
   .demo-service img {
     height: 100%;
-    min-height: 18rem;
+    min-height: 100%;
+    object-fit: cover;
   }
 
   .demo-service > div {
-    padding: 2rem 2.25rem;
+    padding: 1.75rem 2rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    height: 100%;
+  }
+
+  .demo-service > div > .cta {
+    margin-top: auto;
   }
 
   .demo-case img {
@@ -5340,12 +5430,12 @@ article.home-copy .feature .demo-icon svg {
 
   .partner-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.35rem 0.5rem;
+    gap: 0.5rem 0.65rem;
   }
 
   .partner-card img,
   .home-copy .partner-card img {
-    height: 3.25rem;
+    height: 4.5rem;
   }
 
   .district-grid {

@@ -506,7 +506,9 @@ export function layoutChineseDemolition(html: string): string {
           return `<article class="demo-service" id="${id}">${image}<div>${plain(tab.heading.replace(/ id="[^"]+"/, ""))}${copy}${more ? cta(more) : ""}</div></article>`;
         })
         .join("");
-      out.push(`<div class="demo-flow"><div class="service-detail">${section.heading}${intro}<div class="demo-services">${anchors}</div>${articles}</div></div>`);
+      out.push(
+        `<div class="demo-flow"><div class="service-detail">${section.heading}${intro}<div class="demo-services">${anchors}</div><div class="demo-service-stack">${articles}</div></div></div>`,
+      );
       continue;
     }
     if (kind === "process") {
