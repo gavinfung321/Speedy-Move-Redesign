@@ -216,6 +216,15 @@
     "postType": "page"
   },
   {
+    "path": "/demolition-projects/",
+    "title": "Demolition Projects",
+    "description": "Hong Kong demolition projects for homes, shops, restaurants and offices: location, size, days and scope. WhatsApp photos for a preliminary quote.",
+    "seoTitle": "Demolition Projects Hong Kong | Home Shop Restaurant Office",
+    "language": "en",
+    "template": "demolition",
+    "postType": "page"
+  },
+  {
     "path": "/dishwasher-removal/",
     "title": "Dishwasher Removal",
     "description": "Speedy Move offers Dishwasher removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",

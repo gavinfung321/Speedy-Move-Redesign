@@ -85,7 +85,13 @@ function kindOf(heading: string): string {
   if (/id="tab-/.test(heading)) return "tab";
   if (label.includes("認可") || label.includes("註冊小型工程承建商") || label.includes("Registered Minor Works")) return "approved";
   if (label.includes("優勢") || /^why choose/i.test(label)) return "why";
-  if (label.includes("客戶案例") || /^case stud/i.test(label) || label === "Customer cases") return "cases";
+  if (
+    label.includes("客戶案例") ||
+    /^case stud/i.test(label) ||
+    label === "Customer cases" ||
+    /^projects?$/i.test(label)
+  )
+    return "cases";
   if (label.includes("評價") || /^testimonials?$/i.test(label) || /^customer reviews$/i.test(label)) return "reviews";
   if (label.includes("合作夥伴") || /partners?/i.test(label)) return "partners";
   if (label.includes("常見問題") || /\bFAQ\b/i.test(label)) return "faq";
@@ -686,10 +692,31 @@ export function layoutChineseDemolition(html: string, options?: { locale?: "zh" 
       out.push(renderExpert(section, scene));
       continue;
     }
-    if (kind === "block" && textOf(section.heading).includes("案例") && !section.nodes.some((node) => node.startsWith("<img"))) {
+    if (
+      kind === "block" &&
+      (textOf(section.heading).includes("案例") ||
+        /case stud/i.test(textOf(section.heading)) ||
+        /\bcases\b/i.test(textOf(section.heading)) ||
+        /\bprojects\b/i.test(textOf(section.heading))) &&
+      !section.nodes.some((node) => node.startsWith("<img"))
+    ) {
       const studies: Section[] = [];
       let cursor = index + 1;
-      while (cursor < sections.length && kindOf(sections[cursor].heading) === "block" && sections[cursor].nodes.some((node) => node.startsWith("<img")) && !textOf(sections[cursor].heading).includes("案例")) {
+      const isCaseCategory = (heading: string) => {
+        const label = textOf(heading);
+        return (
+          label.includes("案例") ||
+          /case stud/i.test(label) ||
+          /\bcases\b/i.test(label) ||
+          /\bprojects\b/i.test(label)
+        );
+      };
+      while (
+        cursor < sections.length &&
+        kindOf(sections[cursor].heading) === "block" &&
+        sections[cursor].nodes.some((node) => node.startsWith("<img")) &&
+        !isCaseCategory(sections[cursor].heading)
+      ) {
         studies.push(sections[cursor++]);
       }
       if (studies.length > 0) {
