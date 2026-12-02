@@ -269,15 +269,27 @@ function DesktopItems({ items, linkClass, dark }: { items: MenuItem[]; linkClass
   );
 }
 
+function flyoutPanelClass(depth: number): string {
+  // Each nested panel must listen only to its immediate named group.
+  // Using group-hover/sub on depth-2 panels made Public Housing open whenever Demolition was hovered.
+  if (depth === 0) {
+    return "menu-flyout invisible absolute left-0 top-full z-50 min-w-56 pt-2 opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100";
+  }
+  if (depth === 1) {
+    return "invisible absolute left-full top-0 z-50 min-w-52 pl-2 opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100";
+  }
+  return "invisible absolute left-full top-0 z-50 min-w-52 pl-2 opacity-0 group-hover/deep:visible group-hover/deep:opacity-100 group-focus-within/deep:visible group-focus-within/deep:opacity-100";
+}
+
+function flyoutItemGroupClass(depth: number): string {
+  if (depth === 0) return "group/sub relative";
+  if (depth === 1) return "group/deep relative";
+  return "relative";
+}
+
 function Flyout({ items, depth, dark }: { items: MenuItem[]; depth: number; dark: boolean }) {
   return (
-    <div
-      className={
-        depth === 0
-          ? "menu-flyout invisible absolute left-0 top-full z-50 min-w-56 pt-2 opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
-          : "invisible absolute left-full top-0 z-50 min-w-52 pl-2 opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100"
-      }
-    >
+    <div className={flyoutPanelClass(depth)}>
       <div
         className={
           dark
@@ -288,7 +300,7 @@ function Flyout({ items, depth, dark }: { items: MenuItem[]; depth: number; dark
         {items.map((item) => (
           <div
             key={`${item.label}-${item.href ?? "group"}`}
-            className={depth === 0 ? "group/sub relative" : "group/deep relative"}
+            className={flyoutItemGroupClass(depth)}
           >
             {item.href ? (
               <Link
