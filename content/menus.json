@@ -122,6 +122,17 @@
   },
   {
     "menu": "main-menu",
+    "id": "120021",
+    "order": 8,
+    "parent": "5639",
+    "title": "Shop Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12002",
+    "url": "/shop-demolition/"
+  },
+  {
+    "menu": "main-menu",
     "id": "5639",
     "order": 2,
     "parent": "0",
