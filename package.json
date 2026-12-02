@@ -4,7 +4,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:demolition": "node scripts/indexnow.mjs --demolition",
+    "deploy:prod": "npx vercel --prod --yes && npm run indexnow"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",

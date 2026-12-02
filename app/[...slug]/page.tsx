@@ -11,7 +11,8 @@ import { ImportedBody } from "@/components/imported-body";
 import bodyIndex from "@/content/body-index.json";
 import { PostFooter } from "@/components/post-footer";
 import { layoutCategoryPage, layoutChineseBlog, layoutChineseDonation, layoutCompanyPage, layoutContactPage, layoutMovingProcess, layoutPostPage, postCategory, relatedPosts } from "@/lib/company-layout";
-import { demolitionFaqEntities, layoutChineseDemolition } from "@/lib/demolition-layout";
+import { layoutChineseDemolition } from "@/lib/demolition-layout";
+import { demolitionJsonLd } from "@/lib/demolition-schema";
 import { layoutChineseHome, layoutChineseJunk, layoutChineseMoving, layoutChineseProcess } from "@/lib/home-layout";
 import { layoutItemPage } from "@/lib/item-layout";
 import { layoutLocationsPage, layoutNeighbourhoodPage } from "@/lib/location-layout";
@@ -160,24 +161,10 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   }
 
   if (page.language === "en" && page.template === "demolition") {
-    const faqs = demolitionFaqEntities(body);
-    const faqSchema =
-      faqs.length > 0
-        ? {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: { "@type": "Answer", text: faq.answer },
-            })),
-          }
-        : null;
+    const schema = demolitionJsonLd(page, body);
     return (
       <>
-        {faqSchema ? (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        ) : null}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <article className="home-copy service-page">
           <ImportedBody html={layoutChineseDemolition(body, { locale: "en" })} variant="home" />
           <DemoServiceTabs />
@@ -240,24 +227,10 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   }
 
   if (page.language === "zh" && (page.template === "demolition" || page.path === "/zh/清拆常見問題/" || page.path === "/zh/工程案例/")) {
-    const faqs = demolitionFaqEntities(body);
-    const faqSchema =
-      faqs.length > 0
-        ? {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: { "@type": "Answer", text: faq.answer },
-            })),
-          }
-        : null;
+    const schema = demolitionJsonLd(page, body);
     return (
       <>
-        {faqSchema ? (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        ) : null}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <article className="home-copy service-page">
           <ImportedBody html={layoutChineseDemolition(body)} variant="home" />
           <DemoServiceTabs />

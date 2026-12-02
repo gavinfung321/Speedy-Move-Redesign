@@ -78,7 +78,13 @@ function introParagraph(node: string): string {
 
 function kindOf(heading: string): string {
   const label = textOf(heading);
-  if (label.includes("流程") || label.includes("過程") || /demolition process/i.test(label) || /how (our )?service works/i.test(label))
+  if (
+    label.includes("流程") ||
+    label.includes("過程") ||
+    /demolition process/i.test(label) ||
+    /restoration process/i.test(label) ||
+    /how (our )?service works/i.test(label)
+  )
     return "process";
   if (label.includes("服務包括") || /service includes/i.test(label)) return "services";
   if (label.includes("具體說明") || /service details/i.test(label) || /demolition details/i.test(label)) return "details";
@@ -595,7 +601,9 @@ export function layoutChineseDemolition(html: string, options?: { locale?: "zh" 
           return `<article class="demo-case"><div><h3>${textOf(item.heading)}</h3>${copy}</div>${image}</article>`;
         })
         .join("");
-      const more = cases.flatMap((item) => item.nodes).find((node) => node.includes("工程案例"));
+      const more = cases
+        .flatMap((item) => item.nodes)
+        .find((node) => node.includes("工程案例") || node.includes("/demolition-projects/"));
       out.push(`<div class="service-detail">${section.heading}${articles}${more ? cta(more) : ""}</div>`);
       continue;
     }
@@ -620,7 +628,11 @@ export function layoutChineseDemolition(html: string, options?: { locale?: "zh" 
     if (kind === "partners") {
       const intro = section.nodes.find((node) => node.startsWith("<p") && !node.includes("href=")) ?? "";
       const grid = section.nodes.find((node) => node.includes("partner-grid")) ?? "";
-      const more = section.nodes.find((node) => node.includes("工程案例") && node.includes("href=")) ?? "";
+      const more =
+        section.nodes.find(
+          (node) =>
+            node.includes("href=") && (node.includes("工程案例") || node.includes("/demolition-projects/")),
+        ) ?? "";
       out.push(
         `<div class="service-detail">${section.heading}${intro ? `<p>${textOf(intro)}</p>` : ""}${grid}${more ? cta(more) : ""}</div>`,
       );
@@ -687,6 +699,7 @@ export function layoutChineseDemolition(html: string, options?: { locale?: "zh" 
         textOf(section.heading).includes("邊類") ||
         textOf(section.heading).includes("哪類") ||
         /which .*demolition/i.test(textOf(section.heading)) ||
+        /which .*restoration/i.test(textOf(section.heading)) ||
         /who (is|are) .*demolition/i.test(textOf(section.heading)))
     ) {
       out.push(renderExpert(section, scene));
