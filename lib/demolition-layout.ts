@@ -80,7 +80,7 @@ function kindOf(heading: string): string {
   const label = textOf(heading);
   if (label.includes("流程") || label.includes("過程") || /demolition process/i.test(label) || /how (our )?service works/i.test(label))
     return "process";
-  if (label.includes("服務包括")) return "services";
+  if (label.includes("服務包括") || /service includes/i.test(label)) return "services";
   if (label.includes("具體說明") || /service details/i.test(label) || /demolition details/i.test(label)) return "details";
   if (/id="tab-/.test(heading)) return "tab";
   if (label.includes("認可") || label.includes("註冊小型工程承建商") || label.includes("Registered Minor Works")) return "approved";
@@ -89,7 +89,8 @@ function kindOf(heading: string): string {
   if (label.includes("評價") || /^testimonials?$/i.test(label) || /^customer reviews$/i.test(label)) return "reviews";
   if (label.includes("合作夥伴") || /partners?/i.test(label)) return "partners";
   if (label.includes("常見問題") || /\bFAQ\b/i.test(label)) return "faq";
-  if (label.includes("價目") || label.includes("價錢") || /price list/i.test(label) || /pricing/i.test(label)) return "price";
+  if (label.includes("價目") || label.includes("價錢") || /price list/i.test(label) || /pricing/i.test(label) || /\bprices?\b/i.test(label))
+    return "price";
   if (
     label.includes("18區") ||
     label.includes("附近") ||
@@ -141,7 +142,7 @@ function sectionsAfter(lines: string[]): Section[] {
 function isShortCell(line: string): boolean {
   if (!line.startsWith("<p")) return false;
   if (
-    /<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積|全屋清拆|局部清拆|per square foot|usable area|sq\.?\s*ft charges/i.test(
+    /<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積|全屋清拆|局部清拆|per square foot|usable area|sq\.?\s*ft charges|<strong>Notes<\/strong>|Often quoted separately/i.test(
       line,
     )
   )
@@ -223,7 +224,9 @@ function renderRich(nodes: string[]): string {
     }
     if (
       nodes[index].startsWith("<p") &&
-      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|Walk-up units|Night work|Complex jobs need/i.test(nodes[index])
+      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|Walk-up units|Night work|Complex jobs need|<strong>Notes<\/strong>|Often quoted separately/i.test(
+        nodes[index],
+      )
     ) {
       html += notesBlock(nodes[index++]);
       continue;
@@ -240,12 +243,14 @@ function splitPriceNodes(nodes: string[]): { main: string[]; notes: string[] } {
     if (isShortCell(node)) return false;
     if (
       node.startsWith("<p") &&
-      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目|Walk-up units|Night work|Complex jobs need/i.test(node)
+      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目|Walk-up units|Night work|Complex jobs need|<strong>Notes<\/strong>|Often quoted separately/i.test(
+        node,
+      )
     )
       return true;
     if (node.startsWith("<ul")) {
       const prev = nodes[index - 1] ?? "";
-      return /注意事項|費用全包|價格浮動/.test(prev);
+      return /注意事項|費用全包|價格浮動|<strong>Notes<\/strong>/i.test(prev);
     }
     return false;
   });
@@ -674,7 +679,9 @@ export function layoutChineseDemolition(html: string, options?: { locale?: "zh" 
       kind === "block" &&
       (textOf(section.heading).includes("專家") ||
         textOf(section.heading).includes("邊類") ||
-        textOf(section.heading).includes("哪類"))
+        textOf(section.heading).includes("哪類") ||
+        /which .*demolition/i.test(textOf(section.heading)) ||
+        /who (is|are) .*demolition/i.test(textOf(section.heading)))
     ) {
       out.push(renderExpert(section, scene));
       continue;

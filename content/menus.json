@@ -111,6 +111,17 @@
   },
   {
     "menu": "main-menu",
+    "id": "120011",
+    "order": 7,
+    "parent": "5639",
+    "title": "Home Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12001",
+    "url": "/home-demolition/"
+  },
+  {
+    "menu": "main-menu",
     "id": "5639",
     "order": 2,
     "parent": "0",

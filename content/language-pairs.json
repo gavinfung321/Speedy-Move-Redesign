@@ -21,6 +21,8 @@
   "/zh/聯絡我們/": "/contact/",
   "/demolition-and-restoration/": "/zh/清拆服務/",
   "/zh/清拆服務/": "/demolition-and-restoration/",
+  "/home-demolition/": "/zh/住宅清拆/",
+  "/zh/住宅清拆/": "/home-demolition/",
   "/dishwasher-removal/": "/zh/棄置洗碗機/",
   "/zh/棄置洗碗機/": "/dishwasher-removal/",
   "/donation/": "/zh/捐贈電器傢俬/",
