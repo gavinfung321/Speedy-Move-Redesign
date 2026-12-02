@@ -2793,17 +2793,31 @@ section.contact-zh .contact-layout {
   text-align: center;
 }
 
-.service-detail > .cta {
+.service-detail > .cta,
+.service-detail > p.cta {
   text-align: center;
+  max-width: none;
+}
+
+/* Price intro under H2 (e.g. 每平方呎收費…) — match centered heading. */
+.service-detail[data-section="pricing"] > h2 + p:not(.notes):not(.cta) {
+  text-align: center;
+  max-width: none;
+}
+
+/* Partner intro under 合作夥伴 — match centered heading. */
+.service-detail:has(.partner-grid) > h2 + p:not(.notes):not(.cta) {
+  text-align: center;
+  max-width: none;
 }
 
 /* Body intros/lists: left-align for reading; H2 stays centered. */
-.service-detail > p {
+.service-detail > p:not(.cta) {
   text-align: left;
 }
 
 /* Text-only blocks (e.g. 住宅 vs 裝修打拆 / 報價前要問清): keep a readable measure on tablet/desktop. */
-.service-detail > p:not(.notes),
+.service-detail > p:not(.notes):not(.cta),
 .service-detail > ul,
 .service-detail > ol {
   max-width: 42rem;
@@ -2823,8 +2837,23 @@ section.contact-zh .contact-layout {
   margin-right: auto;
   margin-left: 0;
   text-align: left;
+}
+
+.service-detail .price-notes {
+  margin-top: 1.35rem;
+  max-width: none;
+  text-align: left;
+}
+
+.service-detail > .price-scroll ~ p.notes,
+.service-detail > .price-scroll ~ ul,
+.service-detail .price-notes ul,
+.service-detail .price-notes p:not(.cta),
+.service-detail .price-notes .notes {
+  max-width: 40rem;
+  color: var(--muted);
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .service-detail > .price-scroll ~ p.notes {
@@ -2832,9 +2861,21 @@ section.contact-zh .contact-layout {
   font-weight: 600;
 }
 
-.service-detail > .price-scroll ~ ul {
+.service-detail > .price-scroll ~ ul,
+.service-detail .price-notes ul {
   margin-top: 0.45rem;
   padding-left: 1.15rem;
+}
+
+.service-detail .price-notes ul li + li {
+  margin-top: 0.4rem;
+}
+
+.service-detail .price-notes > .cta,
+.service-detail .price-notes p.cta {
+  text-align: center;
+  max-width: none;
+  margin-top: 1.25rem;
 }
 
 .service-detail > p + p,

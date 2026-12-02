@@ -212,6 +212,8 @@ function renderRich(nodes: string[]): string {
 /** Intro + tables stay above; 注意事項 / 另計 / links sit under the table in the left column. */
 function splitPriceNodes(nodes: string[]): { main: string[]; notes: string[] } {
   const idx = nodes.findIndex((node, index) => {
+    // Short price-table cells can mention 夜間施工 etc. — do not treat those as notes.
+    if (isShortCell(node)) return false;
     if (node.startsWith("<p") && /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目/.test(node)) return true;
     if (node.startsWith("<ul")) {
       const prev = nodes[index - 1] ?? "";
@@ -491,7 +493,7 @@ export function layoutChineseDemolition(html: string): string {
         .filter((node) => node.startsWith("<p"))
         .map((node) =>
           node.includes("處理以下工程")
-            ? `<p class="demo-intro">Speedy Move 提供住宅、商業及特殊清拆服務，團隊持有政府認證資格。施工符合《建築物條例》及環保規範。</p>`
+            ? `<p class="demo-intro">Speedy Move 提供住宅、商業及特殊清拆服務。屋宇署註冊小型工程承建商（MWC 80/2010）。</p>`
             : introParagraph(node),
         )
         .join("");
