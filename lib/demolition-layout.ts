@@ -19,6 +19,13 @@ const reviewPortraits: Record<string, string> = {
   王經理: "/demolition/review-wong.webp",
   何婆婆: "/demolition/review-ho.webp",
   林先生: "/demolition/review-lam.webp",
+  "Mr. Chan": "/demolition/review-chan.webp",
+  "Mrs. Lee": "/demolition/review-lee.webp",
+  "Miss Cheung": "/demolition/review-cheung.webp",
+  "Mr. Wong": "/demolition/review-wong.webp",
+  "Grandma Ho": "/demolition/review-ho.webp",
+  "Mrs. Ho": "/demolition/review-ho.webp",
+  "Mr. Lam": "/demolition/review-lam.webp",
 };
 
 const pointIcons = [
@@ -71,20 +78,29 @@ function introParagraph(node: string): string {
 
 function kindOf(heading: string): string {
   const label = textOf(heading);
-  if (label.includes("流程") || label.includes("過程")) return "process";
+  if (label.includes("流程") || label.includes("過程") || /demolition process/i.test(label) || /how (our )?service works/i.test(label))
+    return "process";
   if (label.includes("服務包括")) return "services";
-  if (label.includes("具體說明")) return "details";
+  if (label.includes("具體說明") || /service details/i.test(label) || /demolition details/i.test(label)) return "details";
   if (/id="tab-/.test(heading)) return "tab";
   if (label.includes("認可") || label.includes("註冊小型工程承建商") || label.includes("Registered Minor Works")) return "approved";
-  if (label.includes("優勢")) return "why";
-  if (label.includes("客戶案例")) return "cases";
-  if (label.includes("評價")) return "reviews";
-  if (label.includes("合作夥伴")) return "partners";
-  if (label.includes("常見問題")) return "faq";
-  if (label.includes("價目") || label.includes("價錢")) return "price";
-  if (label.includes("18區") || label.includes("附近") || label.includes("服務地區")) return "near";
-  if (label === "香港島" || label === "九龍" || label === "新界") return "district";
-  if (label.includes("聯繫我們")) return "contact";
+  if (label.includes("優勢") || /^why choose/i.test(label)) return "why";
+  if (label.includes("客戶案例") || /^case stud/i.test(label) || label === "Customer cases") return "cases";
+  if (label.includes("評價") || /^testimonials?$/i.test(label) || /^customer reviews$/i.test(label)) return "reviews";
+  if (label.includes("合作夥伴") || /partners?/i.test(label)) return "partners";
+  if (label.includes("常見問題") || /\bFAQ\b/i.test(label)) return "faq";
+  if (label.includes("價目") || label.includes("價錢") || /price list/i.test(label) || /pricing/i.test(label)) return "price";
+  if (
+    label.includes("18區") ||
+    label.includes("附近") ||
+    label.includes("服務地區") ||
+    /service areas?/i.test(label) ||
+    /service coverage/i.test(label)
+  )
+    return "near";
+  if (label === "香港島" || label === "九龍" || label === "新界" || label === "Hong Kong Island" || label === "Kowloon" || label === "New Territories")
+    return "district";
+  if (label.includes("聯繫我們") || /^contact( us| info)?$/i.test(label)) return "contact";
   return "block";
 }
 
@@ -124,7 +140,12 @@ function sectionsAfter(lines: string[]): Section[] {
 
 function isShortCell(line: string): boolean {
   if (!line.startsWith("<p")) return false;
-  if (/<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積|全屋清拆|局部清拆/.test(line)) return false;
+  if (
+    /<a|📊|🔨|🏷️|⚠️|費用全包|注意事項|每平方呎|實用面積|全屋清拆|局部清拆|per square foot|usable area|sq\.?\s*ft charges/i.test(
+      line,
+    )
+  )
+    return false;
   const label = textOf(line);
   return label.length > 0 && label.length < 48;
 }
@@ -200,7 +221,10 @@ function renderRich(nodes: string[]): string {
       html += cta(nodes[index++]);
       continue;
     }
-    if (nodes[index].startsWith("<p") && /費用全包|注意事項|價格浮動|無電梯單位|夜間施工/.test(nodes[index])) {
+    if (
+      nodes[index].startsWith("<p") &&
+      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|Walk-up units|Night work|Complex jobs need/i.test(nodes[index])
+    ) {
       html += notesBlock(nodes[index++]);
       continue;
     }
@@ -214,7 +238,11 @@ function splitPriceNodes(nodes: string[]): { main: string[]; notes: string[] } {
   const idx = nodes.findIndex((node, index) => {
     // Short price-table cells can mention 夜間施工 etc. — do not treat those as notes.
     if (isShortCell(node)) return false;
-    if (node.startsWith("<p") && /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目/.test(node)) return true;
+    if (
+      node.startsWith("<p") &&
+      /費用全包|注意事項|價格浮動|無電梯單位|夜間施工|另計項目|Walk-up units|Night work|Complex jobs need/i.test(node)
+    )
+      return true;
     if (node.startsWith("<ul")) {
       const prev = nodes[index - 1] ?? "";
       return /注意事項|費用全包|價格浮動/.test(prev);
@@ -381,14 +409,21 @@ function renderFaq(section: Section): string {
     if (!section.nodes[index].startsWith("<h3")) continue;
     let answer = "";
     let cursor = index + 1;
-    while (section.nodes[cursor] && !section.nodes[cursor].startsWith("<h3") && !section.nodes[cursor].includes("更多常見問題")) {
+    while (
+      section.nodes[cursor] &&
+      !section.nodes[cursor].startsWith("<h3") &&
+      !section.nodes[cursor].includes("更多常見問題") &&
+      !/more (faqs?|questions)/i.test(section.nodes[cursor])
+    ) {
       answer += section.nodes[cursor];
       cursor += 1;
     }
     questions.push(`<details name="faq"><summary>${textOf(section.nodes[index])}</summary><div class="faq-a">${answer}</div></details>`);
     index = cursor - 1;
   }
-  const more = section.nodes.find((node) => node.includes("更多常見問題"));
+  const more =
+    section.nodes.find((node) => node.includes("更多常見問題")) ??
+    section.nodes.find((node) => /more (faqs?|questions)/i.test(node));
   return `<section class="service-faq">${section.heading}${preface}${questions.join("")}${more ? cta(more) : ""}</section>`;
 }
 
@@ -451,7 +486,8 @@ function renderBlock(section: Section): string {
   return `<div class="service-detail">${section.heading}${rest}</div>`;
 }
 
-export function layoutChineseDemolition(html: string): string {
+export function layoutChineseDemolition(html: string, options?: { locale?: "zh" | "en" }): string {
+  const locale = options?.locale ?? "zh";
   const lines = expandDemoShared(html)
     .replaceAll("\u00a0", " ")
     .split(/\r?\n/)
@@ -464,7 +500,7 @@ export function layoutChineseDemolition(html: string): string {
     .join("")
     .replace('class="page-hero"', 'class="page-hero hero-copy-left"');
   const afterHero = lines.slice(heroEnd + 1);
-  const priceIndex = /<h1>[^<]*清拆價錢/.test(hero);
+  const priceIndex = /<h1>[^<]*清拆價錢/.test(hero) || /<h1>[^<]*[Pp]rice/.test(hero);
   const scene = afterHero.find((line) => line.startsWith("<img"))?.match(/src="([^"]+)"/)?.[1] ?? "";
   const sections = sectionsAfter(afterHero);
   const out: string[] = [hero];
@@ -501,8 +537,10 @@ export function layoutChineseDemolition(html: string): string {
         .map((tab) => {
           const id = tab.heading.match(/id="([^"]+)"/)?.[1] ?? "";
           const image = tab.nodes.find((node) => node.startsWith("<img")) ?? "";
-          const copy = tab.nodes.filter((node) => node.startsWith("<p") && !node.includes("詳細")).join("");
-          const more = tab.nodes.find((node) => node.includes("詳細"));
+          const more =
+            tab.nodes.find((node) => node.includes("詳細")) ??
+            tab.nodes.find((node) => isCtaParagraph(node) && (node.includes("wa.me") || /details|quote/i.test(node)));
+          const copy = tab.nodes.filter((node) => node.startsWith("<p") && node !== more).join("");
           return `<article class="demo-service" id="${id}">${image}<div>${plain(tab.heading.replace(/ id="[^"]+"/, ""))}${copy}${more ? cta(more) : ""}</div></article>`;
         })
         .join("");
@@ -667,6 +705,6 @@ export function layoutChineseDemolition(html: string): string {
     out.push(renderBlock(section));
   }
 
-  out.push(layoutChineseContact());
+  out.push(locale === "en" ? `<div data-shared="contact-info"></div>` : layoutChineseContact());
   return out.filter(Boolean).join("\n");
 }

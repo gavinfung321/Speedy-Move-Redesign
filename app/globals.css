@@ -381,6 +381,12 @@ article.service-page .page-hero h2 {
     font-size: 1rem;
   }
 
+  /* Keep long hero support lines readable on tablet/phone (desktop already uses --hero-copy). */
+  article.service-page .page-hero > p:not(:has(> a:only-child)) {
+    max-width: min(var(--hero-copy), 100%);
+    margin-inline: auto;
+  }
+
   article.service-page .page-hero::before {
     background:
       linear-gradient(to bottom, rgb(0 0 0 / 50%) 0, rgb(0 0 0 / 26%) 4.5rem, transparent 8rem),
@@ -4349,6 +4355,12 @@ article.service-page .page-hero.donate-hero::before {
   text-align: center;
 }
 
+article.service-page .demo-approved h2 {
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
 .demo-approved-heading {
   display: inline-flex;
   align-items: center;
@@ -4365,9 +4377,11 @@ article.service-page .page-hero.donate-hero::before {
 }
 
 .demo-approved p {
-  max-width: 40rem;
+  max-width: 34rem;
   margin: 0 auto;
   color: white;
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
 article.service-page .demo-banner {
@@ -4627,7 +4641,8 @@ article.service-page:not(:has(.demo-service:target)):not(:has(.demo-service.is-a
 }
 
 .demo-case h3 {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
   line-height: 1.25;
   text-align: left;
 }
@@ -4651,8 +4666,8 @@ article.service-page .demo-service h2 {
 
 .demo-case p {
   margin: 0.7rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 article.home-copy .demo-points {
@@ -4890,9 +4905,12 @@ article.home-copy .feature .demo-icon svg {
     font-size: 1.0625rem;
   }
 
-  article.service-page .demo-service h2,
+  article.service-page .demo-service h2 {
+    font-size: 1.125rem;
+  }
+
   article.service-page .demo-case h3 {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
   }
 
   .donate-flow .donate-offers h2 {
@@ -5053,9 +5071,13 @@ article.home-copy .feature .demo-icon svg {
   article.service-page .haul-grid h3,
   article.service-page.home-copy .feature h2,
   article.service-page.home-copy .feature h3,
-  article.service-page.home-copy .demo-service h2,
-  article.service-page.home-copy .demo-case h3 {
+  article.service-page.home-copy .demo-service h2 {
     font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  article.service-page.home-copy .demo-case h3 {
+    font-size: 1.35rem;
     font-weight: 600;
   }
 
@@ -5123,9 +5145,12 @@ article.home-copy .feature .demo-icon svg {
   article.service-page .haul-grid h3,
   article.service-page .feature h2,
   article.service-page .feature h3,
-  article.service-page .demo-service h2,
-  article.service-page .demo-case h3 {
+  article.service-page .demo-service h2 {
     font-size: 1.0625rem;
+  }
+
+  article.service-page .demo-case h3 {
+    font-size: 1.25rem;
   }
 
   article.service-page .service-types article::before {

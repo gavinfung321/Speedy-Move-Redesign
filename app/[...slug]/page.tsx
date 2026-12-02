@@ -159,6 +159,34 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
     );
   }
 
+  if (page.language === "en" && page.template === "demolition") {
+    const faqs = demolitionFaqEntities(body);
+    const faqSchema =
+      faqs.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }
+        : null;
+    return (
+      <>
+        {faqSchema ? (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        ) : null}
+        <article className="home-copy service-page">
+          <ImportedBody html={layoutChineseDemolition(body, { locale: "en" })} variant="home" />
+          <DemoServiceTabs />
+          <CarouselControls />
+        </article>
+      </>
+    );
+  }
+
   if (page.language === "en" && (serviceTemplates.has(page.template) || page.path === "/donation/")) {
     return (
       <article className="home-copy service-page">
