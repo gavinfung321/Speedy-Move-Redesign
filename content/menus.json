@@ -166,6 +166,39 @@
   },
   {
     "menu": "main-menu",
+    "id": "120061",
+    "order": 6,
+    "parent": "5571",
+    "title": "Demolition Prices",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12006",
+    "url": "/demolition-prices/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "120071",
+    "order": 7,
+    "parent": "5571",
+    "title": "Demolition FAQ",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12007",
+    "url": "/demolition-faq/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "120081",
+    "order": 2,
+    "parent": "120011",
+    "title": "Public Housing Demolition",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "12008",
+    "url": "/public-housing-demolition/"
+  },
+  {
+    "menu": "main-menu",
     "id": "5639",
     "order": 2,
     "parent": "0",

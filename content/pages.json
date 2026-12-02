@@ -189,6 +189,33 @@
     "postType": "page"
   },
   {
+    "path": "/demolition-prices/",
+    "title": "Demolition Prices",
+    "description": "Hong Kong demolition price guides by type for homes, shops, restaurants, offices and unauthorized structures, plus what to ask before comparing quotes. WhatsApp photos for a preliminary quote.",
+    "seoTitle": "Demolition Prices in Hong Kong | Guides by Type",
+    "language": "en",
+    "template": "demolition",
+    "postType": "page"
+  },
+  {
+    "path": "/demolition-faq/",
+    "title": "Demolition FAQ",
+    "description": "Demolition FAQ for home, shop, restaurant, office and unauthorized structure jobs in Hong Kong: days, quotes, documents and reinstatement. WhatsApp photos for a preliminary quote.",
+    "seoTitle": "Demolition FAQ Hong Kong | Home Shop Restaurant Office UBW",
+    "language": "en",
+    "template": "demolition",
+    "postType": "page"
+  },
+  {
+    "path": "/public-housing-demolition/",
+    "title": "Public Housing Demolition",
+    "description": "Public housing demolition and move-out clearance for HA / public rental flats: strip added fit-out, clear furniture and waste to the estate return list. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
+    "seoTitle": "Public Housing Demolition Hong Kong | Move-out Clearance",
+    "language": "en",
+    "template": "demolition",
+    "postType": "page"
+  },
+  {
     "path": "/dishwasher-removal/",
     "title": "Dishwasher Removal",
     "description": "Speedy Move offers Dishwasher removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
