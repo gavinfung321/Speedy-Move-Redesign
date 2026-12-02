@@ -431,7 +431,7 @@
   {
     "menu": "menu-hk",
     "id": "9089",
-    "order": 18,
+    "order": 6,
     "parent": "6805",
     "title": "清拆價錢",
     "type": "post_type",
@@ -442,7 +442,7 @@
   {
     "menu": "menu-hk",
     "id": "9153",
-    "order": 14,
+    "order": 2,
     "parent": "6805",
     "title": "商舖清拆",
     "type": "post_type",
@@ -453,7 +453,7 @@
   {
     "menu": "menu-hk",
     "id": "9188",
-    "order": 12,
+    "order": 1,
     "parent": "6805",
     "title": "住宅清拆",
     "type": "post_type",
@@ -464,7 +464,7 @@
   {
     "menu": "menu-hk",
     "id": "9258",
-    "order": 15,
+    "order": 3,
     "parent": "6805",
     "title": "餐廳清拆",
     "type": "post_type",
@@ -475,7 +475,7 @@
   {
     "menu": "menu-hk",
     "id": "9309",
-    "order": 17,
+    "order": 5,
     "parent": "6805",
     "title": "清拆僭建物",
     "type": "post_type",
@@ -486,7 +486,7 @@
   {
     "menu": "menu-hk",
     "id": "9409",
-    "order": 16,
+    "order": 4,
     "parent": "6805",
     "title": "辦公室清拆",
     "type": "post_type",
@@ -497,7 +497,7 @@
   {
     "menu": "menu-hk",
     "id": "9514",
-    "order": 19,
+    "order": 7,
     "parent": "6805",
     "title": "清拆常見問題",
     "type": "post_type",
@@ -508,7 +508,7 @@
   {
     "menu": "menu-hk",
     "id": "9581",
-    "order": 11,
+    "order": 8,
     "parent": "6805",
     "title": "工程案例",
     "type": "post_type",
@@ -519,7 +519,7 @@
   {
     "menu": "menu-hk",
     "id": "9786",
-    "order": 13,
+    "order": 1,
     "parent": "9188",
     "title": "公屋清拆",
     "type": "post_type",
