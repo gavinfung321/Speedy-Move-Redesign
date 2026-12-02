@@ -26,14 +26,15 @@ export function DemoServiceTabs() {
     };
     fromHash();
 
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest?.(".demo-services a[href^='#tab-']");
+    const onClick = (event: Event) => {
+      const mouse = event as MouseEvent;
+      const link = (mouse.target as Element | null)?.closest?.(".demo-services a[href^='#tab-']");
       if (!link || !root.contains(link)) return;
       const href = link.getAttribute("href");
       if (!href?.startsWith("#")) return;
       const id = decodeURIComponent(href.slice(1));
       if (!activateTab(id)) return;
-      event.preventDefault();
+      mouse.preventDefault();
       const { pathname, search } = window.location;
       history.replaceState(null, "", `${pathname}${search}${href}`);
     };
