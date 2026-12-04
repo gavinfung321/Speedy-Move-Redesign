@@ -29,7 +29,7 @@ const SECTION_ALIASES: Record<string, string> = {
 const SECTION_TARGETS: Record<string, string[]> = {
   faq: ["main .service-faq", "main [data-shared='faq']", "main [data-shared='faq-zh']"],
   contact: ["main [data-section='talk']", "main [data-shared='contact-info']", "main [data-shared='contact-info-zh']"],
-  how: ["main [data-shared='how-it-works']", "main [data-shared='how-it-works-zh']"],
+  how: ["main [data-shared='how-it-works']", "main [data-shared='how-it-works-zh']", "main [data-shared='how-it-works-furniture-zh']"],
   kinds: ["main [data-shared='all-kinds']", "main [data-shared='all-kinds-zh']"],
   near: ["main [data-section='near']", "main [data-shared='near-you']", "main [data-shared='near-you-zh']", "main .near-band", "main .service-faq", "main [data-shared='faq']", "main [data-shared='faq-zh']"],
   blog: ["main [data-shared='blog-teaser']", "main [data-shared='blog-teaser-zh']"],
@@ -588,7 +588,7 @@ export function SiteHeader() {
       <div className={`header-bar relative z-[80] mx-auto flex w-full items-center justify-between gap-4 px-4 py-3${open ? " bg-[var(--ink)]" : ""}`}>
         <Link href={chinese ? "/zh/首頁/" : "/"} className="shrink-0">
           <img
-            src="https://speedy-move.com/wp-content/uploads/2023/10/Junk-removal-Hong-Kong-2.png"
+            src="/wp-content/uploads/2023/10/Junk-removal-Hong-Kong-2.png"
             alt="Speedy Move"
             className="site-logo h-9 w-auto lg:h-12"
           />

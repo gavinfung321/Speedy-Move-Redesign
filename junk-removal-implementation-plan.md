@@ -1,0 +1,8 @@
+# Junk removal service page planning notes
+
+Page: `/zh/清理垃圾/`. These are the owner's first-hand examples for future copy.
+
+- [ ] **Warehouse and storeroom clearance.** In industrial buildings, the team can dismantle shelving and remove unwanted stock. Customers also ask for expired goods to be cleared. Ask what the goods are before describing which types can be accepted. This is a separate use case from packaging collection.
+- [ ] **Recurring packaging collection.** Large corporate customers have requested collection roughly once a month for accumulated cardboard cartons, foam, wrapping materials and wooden packing frames. A useful future FAQ is whether businesses can arrange regular collections. Describe monthly collection as a real example of frequency.
+- [ ] **Potential corporate example.** The owner recalled a large company as “wawei”. Keep the example anonymous in draft copy. Confirm the identity, job details and permission if naming a client later.
+- [ ] **Storage clearance video.** Review the owner's pre-clearance footage for the storage clearance example. If it shows the volume of boxes or the route to the door, use a short excerpt labelled 「儲物倉清場前實況」. Omit it if it shows only close-ups of cartons.

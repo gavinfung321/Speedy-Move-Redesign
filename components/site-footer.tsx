@@ -29,6 +29,9 @@ export function SiteFooter() {
               ? "香港清理垃圾、棄置傢俬、搬屋及清拆服務。"
               : "Junk removal, furniture disposal, moving, and demolition across Hong Kong."}
           </p>
+          <p className="mt-3 text-sm text-white/80">
+            Website by <a href="https://hkaiautomation.com/" className="underline underline-offset-4 hover:text-[var(--orange)]">HKAAA</a>
+          </p>
         </div>
         <div>
           <p className="text-sm font-bold uppercase tracking-wide text-white/70">{chinese ? "選單" : "Menu"}</p>
@@ -47,7 +50,12 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm leading-6">
             <li>
               <a href={site.whatsapp} className="transition-colors duration-150 hover:text-[var(--orange)]">
-                {chinese ? `WhatsApp 或 致電 ${site.phoneDisplay}` : `WhatsApp or call ${site.phoneDisplay}`}
+                {chinese ? "WhatsApp 報價" : "WhatsApp"}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${site.phoneTel}`} className="transition-colors duration-150 hover:text-[var(--orange)]">
+                {chinese ? "致電" : "Call"} {site.phoneDisplay}
               </a>
             </li>
             <li>

@@ -518,6 +518,17 @@
   },
   {
     "menu": "menu-hk",
+    "id": "97951",
+    "order": 9,
+    "parent": "6805",
+    "title": "結構還原",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "9795",
+    "url": "/zh/清拆服務/#tab-結構還原"
+  },
+  {
+    "menu": "menu-hk",
     "id": "9786",
     "order": 1,
     "parent": "9188",

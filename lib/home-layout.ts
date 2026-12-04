@@ -109,7 +109,7 @@ function layoutNear(): string {
   return `<section class="home-copy" data-shared="near-you"><div class="near-layout"><div>${body}<div class="near-places">${places}</div></div></div></section>`;
 }
 
-function layoutKinds(): string {
+function layoutKinds(forFurniture = false): string {
   const lines = readSection("all-kinds-zh")
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -141,11 +141,12 @@ function layoutKinds(): string {
     else note = line;
   }
   flush();
-  return `<section class="home-copy" data-shared="all-kinds">${title}<div class="kind-grid">${cards.join("")}</div>${note}</section>`;
+  const sectionTitle = forFurniture ? "<h2>清走傢俬時，還可一併清走哪些物品？</h2>" : title;
+  return `<section class="home-copy" data-shared="all-kinds"${forFurniture ? ' id="furniture-items"' : ""}>${sectionTitle}<div class="kind-grid">${cards.join("")}</div>${note}</section>`;
 }
 
-function layoutBlog(): string {
-  const html = readSection("blog-teaser-zh");
+function layoutBlog(section = "blog-teaser-zh"): string {
+  const html = readSection(section);
   const title = html.match(/<h2>[\s\S]*?<\/h2>/)?.[0] ?? "";
   const more = html.match(/<p><a[\s\S]*?<\/p>/)?.[0] ?? "";
   const cards = [...html.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a><\/li>/g)].map(([, href, label]) => {
@@ -156,7 +157,8 @@ function layoutBlog(): string {
     const kicker = group ? `<p class="blog-kicker">${group}</p>` : "";
     return `<article class="blog-card"><a href="${pagePath}">${image}${kicker}<h3>${label}</h3><p class="blog-more">更多 <span aria-hidden="true">→</span></p></a></article>`;
   });
-  return `<section class="home-copy" data-shared="blog-teaser">${title}<div class="blog-grid">${cards.join("")}</div>${cta(more)}</section>`;
+  const sectionId = section === "furniture-guides-zh" ? ' id="furniture-guides"' : "";
+  return `<section${sectionId} class="home-copy" data-shared="blog-teaser">${title}<div class="blog-grid">${cards.join("")}</div>${cta(more)}</section>`;
 }
 
 export function layoutChineseContact(): string {
@@ -190,7 +192,6 @@ export function layoutChineseHome(html: string): string {
   const moreItems = lines[reviewStart - 1];
   const items = layoutItems(lines.slice(itemStart + 1, reviewStart - 1), moreItems);
   const reviews = layoutReviews(lines.slice(reviewStart + 1, awardStart));
-  const awardLines = lines.slice(awardStart, storyImage);
   const story = lines.slice(storyImage + 1, donateStart);
   const donateList = lines.find((line) => line.includes("家庭傢俬")) ?? "";
   const donateLink = lines.find((line) => line.includes("更多有關捐贈")) ?? "";
@@ -208,9 +209,6 @@ export function layoutChineseHome(html: string): string {
     "Speedy Move 的營業時間是？",
   ];
 
-  const award = `<section class="home-award" data-section="award"><figure><img src="https://speedy-move.com/wp-content/uploads/Hong-Kong-Commercial-Times-Business-Awards-2024.webp" alt="${textOf(awardLines[0])}"><h2>${awardLines
-    .map((line, index) => `<span${index === 1 ? ' class="award-prize"' : ""}>${textOf(line)}</span>`)
-    .join("")}</h2></figure></section>`;
   const trust = `<section class="home-trust" data-section="story"><div class="trust-layout"><div class="trust-photo">${lines[storyImage]}</div><div>${story
     .map((line) => (line.startsWith("<p><a") ? cta(line) : line))
     .join("")}</div></div></section>`;
@@ -227,7 +225,7 @@ export function layoutChineseHome(html: string): string {
     services,
     items,
     reviews,
-    award,
+    readSection("hkct-award-zh"),
     trust,
     layoutNear(),
     pricing,
@@ -242,46 +240,46 @@ export function layoutChineseHome(html: string): string {
 function furnitureFaq(): string {
   const items = [
     [
-      "在香港怎樣處理舊傢俬？",
-      `<p>換屋或搬家時，舊傢俬往往最難處理。<br><strong>可以參考這篇：<a href="/zh/香港最佳處理舊傢俬的7種方法/">香港處理舊傢俬的方法</a></strong>。<br>1. <strong>捐給慈善機構</strong><br>狀況良好的傢俬，香港不少慈善團體會收下，轉給有需要的人，或用於庇護中心和社區設施。<br>2. <strong>出售或送人</strong><br>可以延長使用時間，也讓其他人用較低的價錢得到傢俬。<br>3. <strong>使用政府的大型垃圾服務</strong><br>政府有處理粗大廢物的安排，可以按規定清走。<br>4. <strong>交給專門回收計劃</strong><br>回收可以把仍然有用的物料抽出來再用。香港有機構按傢俬和物料種類回收。<br>5. <strong>改造再用</strong><br>把舊傢俬改成仍然用得上的東西。<br>6. <strong>傢俬交換</strong><br>用舊傢俬換其他物品，或換成購買新傢俬、二手傢俬的額度。<br>7. <strong>找清運公司</strong><br>壞到不能賣、不能捐的，可以找 <a href="/zh/首頁/">Speedy Move</a> 這類公司上門處理。他們可以搬走大件，並按情況妥善清走。</p>`,
+      "全屋交吉清場可以清走哪些物品？",
+      `<p>我們可按約定範圍清走單位內的傢俬、電器及雜物，例如梳化、床架、衣櫃及雪櫃。查詢時，請傳送各房間的全景相片，讓我們了解需要清走的物品。如涉及入牆櫃、間隔或地台等固定裝修，請一併說明，以便另行評估清拆範圍。</p>`,
     ],
     [
-      "梳化可以丟進垃圾箱嗎？",
-      "<p>梳化最好不要丟進垃圾箱，或放在垃圾箱旁邊。很多垃圾收集服務不收梳化。即使收，也通常要先拆開。</p>",
+      "收到報價後，可以增加要清走的傢俬嗎？",
+      `<p>可以。建議您在上門前透過 WhatsApp 傳送新增傢俬的相片，方便我們與您確認更新後的報價。</p><p>如在團隊到場後才提出，搬運人員會即場告知額外費用。若您同意收費，而當日時間亦許可，我們便可一併清走。</p>`,
     ],
     [
-      "棄置前怎樣拆梳化？",
-      "<p>可以按這些步驟拆：</p><ol><li>準備工具，例如螺絲批、六角匙、起釘器和界刀</li><li>拿走坐墊</li><li>把梳化反轉，拆下腳</li><li>用起釘器或螺絲批拆開布面</li><li>拆開木架</li><li>拆開之後，就可以分開處理各個部分</li></ol>",
+      "全屋清場時，如何說明哪些物品需要保留？",
+      `<p>您可以直接在相片上圈出要保留的物品，或在訊息中按房間列明，例如「主人房的床架保留，床褥清走」。搬運前，團隊會再與您核對清單。</p>`,
     ],
     [
-      "誰可以上門收舊傢俬？",
-      `<p>可以考慮這些做法：</p><ul><li>向所在地區查詢大型垃圾有沒有預約收取。各地安排不同。</li><li>賣出或送人，讓對方上門取。</li><li>捐給本地慈善團體。有些可以上門收，有些要自己送去。</li><li>自己運去垃圾站。如果沒有合適的車，會比較難安排。</li><li>找 <a href="/zh/清理垃圾/">垃圾清理</a> 公司，例如 <a href="/zh/首頁/">Speedy Move</a>，上門收走。</li></ul>`,
+      "傢俬太大，搬不出大門，需要先自行拆卸嗎？",
+      `<p>您可以安排由我們拆卸。請在查詢時說明哪件傢俬需要拆卸，以便一併報價。如不確定衣櫃或按摩椅能否整件搬出，可先拍下傢俬、大門及通道最窄的位置，讓我們評估。</p>`,
     ],
     [
-      "傢俬清運怎樣計費？",
-      `<p>收費按物品在貨車裡佔用的空間計算。大件或小件，都只計算實際佔用的位置。不同地區的棄置費不同，所以價錢會有分別。詳情可以看 <a href="/pricing/">收費</a>。</p>`,
+      "大廈沒有升降機，或搬運途中有幾級樓梯，可以安排清走嗎？",
+      `<p>可以。請告知單位所在樓層，以及需要上落的大約層數或梯級數目。即使升降機可直達單位，如大堂入口或上落貨區設有梯級，也請一併說明。搬運鋼琴、按摩椅等較重物品時，這些資料有助我們安排人手及報價。</p>`,
     ],
     [
-      "辦公室搬遷，舊辦公室傢俬可以怎樣處理？",
-      `<p>辦公室傢俬通常很多。搬之前先列出不用帶走的項目，分清要留和要清走的。<br>可以賣給或送給同事，也可以捐給慈善團體。也可以找 <a href="/zh/首頁/">Speedy Move</a> 上門清走。</p>`,
+      "只有一件傢俬要清走，可以安排上門嗎？收費大約是多少？",
+      `<p>可以。一張椅子或一個小櫃也可安排上門清走。單件傢俬同樣設有最低收費，詳見<a href="#furniture-quote">上門清走傢俬的收費及報價方式</a>。</p>`,
     ],
     [
-      "木傢俬可以回收嗎？",
-      "<p>視乎木材。未經處理的木可以回收，有時也可以堆肥。大部分傢俬是經過處理的木材，例如加壓、染色、油漆或上清漆。這類木材，連同刨花板和纖維板，因為油漆、清漆和膠水含有化學物，很難回收。處理過的舊木傢俬，最好是找方法再用。</p>",
+      "雪櫃、洗衣機等舊電器可以連同傢俬一併清走嗎？",
+      `<p>可以一併查詢。請把需要清走的電器也拍下來。如屬嵌入式電器，或仍接駁水喉，請在訊息中註明，方便我們確認可安排的拆卸及搬運範圍。詳情可參閱「<a href="/zh/棄置電器/">電器棄置服務</a>」。</p>`,
     ],
     [
-      "有沒有不收的垃圾？",
-      `<p>大部分舊傢俬我們都收。化學品、溶劑、油類和石棉這類有害物料不收。儲物桶和油桶要清空，並且拆走頂部和底部，否則不收。油缸和廢料儲存缸也不在處理範圍內。可收的物品見 <a href="/zh/清理垃圾/">垃圾清理</a>。</p>`,
+      "同時有傢俬、雜物及入牆櫃要清走，應查詢哪項服務？",
+      `<p>您可以一次過傳送相片，並列明需要處理的項目。梳化、床架等可搬動物品屬棄置傢俬服務。如主要清理家居雜物，可參閱「<a href="/zh/清理垃圾/">清理垃圾</a>」；如要拆除入牆櫃、間隔或地台，則可參閱「<a href="/zh/清拆服務/">清拆服務</a>」。我們會按您提供的相片確認服務範圍。</p>`,
     ],
     [
-      "舊傢俬可以送到哪裡？",
-      "<p>舊傢俬又大又重，搬出門外並不容易。<br>可以按狀況處理。<br><strong>仍可使用</strong><br>捐給慈善機構或非政府組織，或放上網出售。<br><br><strong>破損、不能再用</strong><br>送到垃圾站，或找清運公司回收和妥善清走。<br><br>Speedy Move 會按狀況處理。狀況良好的捐給慈善機構，破損到不能再用的送到回收設施。重的部分由我們搬運。</p>",
+      "如有交吉限期，應何時預約？可以即日上門嗎？",
+      `<p>建議在確定交吉日期後盡早查詢，並告知希望上門的時段及最遲需要完成清場的日期。如需即日清走，請透過 WhatsApp 傳送相片、上門地區及可配合的時段，我們會查看當日能否安排。</p>`,
     ],
   ];
   const details = items
     .map(([question, answer]) => `<details name="faq"><summary>${question}</summary><div class="faq-a">${answer}</div></details>`)
     .join("");
-  return `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${details}${cta(readSection("faq-zh"))}</section>`;
+  return `<section id="furniture-faq" class="home-copy faq-zh" data-shared="faq"><h2>棄置傢俬常見問題</h2>${details}</section>`;
 }
 
 const junkQuestions = [
@@ -305,6 +303,8 @@ export function layoutChineseJunk(html: string): string {
     .join("")
     .replace('class="page-hero"', 'class="page-hero hero-clear"');
   let index = lines.findIndex((line) => line.includes("how-it-works"));
+  const processSection = lines[index] ?? '<div data-shared="how-it-works-zh"></div>';
+  const afterHero = lines.slice(heroEnd + 1, index).join("");
   index = index < 0 ? 0 : index + 1;
 
   const featureIcons = [
@@ -319,6 +319,7 @@ export function layoutChineseJunk(html: string): string {
     index += 2;
   }
 
+  const commercialSection = lines[index] === '<div data-shared="commercial-furniture-zh"></div>' ? lines[index++] : "";
   const photo = lines[index]?.startsWith("<img") ? lines[index++] : "";
   const serviceTitle = lines[index]?.startsWith("<h2") ? lines[index++] : "";
   const services: string[] = [];
@@ -335,6 +336,7 @@ export function layoutChineseJunk(html: string): string {
   }
 
   const priceImage = lines[index]?.includes("Pricing") ? lines[index++] : "";
+  const furnitureQuote = lines[index] === '<div data-shared="furniture-quote-zh"></div>' ? lines[index] : "";
   const priceTitle = lines[index]?.startsWith("<h2") ? lines[index++] : "";
   const priceIntro = lines[index]?.startsWith("<p") && !lines[index].includes("<a") ? lines[index++] : "";
   const priceList = lines[index]?.startsWith("<ul") ? lines[index++] : "";
@@ -349,7 +351,7 @@ export function layoutChineseJunk(html: string): string {
   const faqItems = answers
     .map((answer, answerIndex) => `<details name="faq"><summary>${junkQuestions[answerIndex] ?? ""}</summary>${answer}</details>`)
     .join("");
-  const faq = html.includes("棄置傢俬服務包括")
+  const faq = furnitureQuote
     ? furnitureFaq()
     : `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`;
 
@@ -366,25 +368,38 @@ export function layoutChineseJunk(html: string): string {
 
   return [
     hero,
-    `<div data-shared="how-it-works-zh"></div>`,
-    `<div class="feature-row">${features.join("")}</div>`,
-    `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div></div>`,
-    `<div class="service-detail" data-section="haul">${haulTitle}<div class="haul-grid">${hauls.join("")}</div></div>`,
-    ...(html.includes("棄置傢俬服務包括")
+    afterHero,
+    processSection,
+    furnitureQuote,
+    features.length ? `<div class="feature-row">${features.join("")}</div>` : "",
+    commercialSection || `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div></div>`,
+    commercialSection ? readSection("hkct-award-zh") : "",
+    ...(haulTitle ? [`<div class="service-detail" data-section="haul">${haulTitle}<div class="haul-grid">${hauls.join("")}</div></div>`] : []),
+    furnitureQuote ? "" : `<div class="price-layout"><div class="split-photo">${priceImage}</div><div>${priceTitle}${priceIntro}${priceList}${priceLink}</div></div>`,
+    ...(furnitureQuote
       ? [
-          `<div class="home-donate" data-section="why"><div class="split-photo"><img src="https://speedy-move.com/wp-content/uploads/mattress-removal-scaled.webp" alt="棄置床褥"></div><div><h2>為什麼選擇 Speedy Move 處理舊傢俬</h2><p>Speedy Move 上門收取舊傢俬。你不用自己搬到路邊。重的傢俬我們從原位抬走，裝上車。可以回收的送去處理，其餘妥善清走。</p><p><a href="/locations/causeway-bay/">銅鑼灣</a>、<a href="/locations/north-point/">北角</a>和<a href="/locations/mid-levels/">半山</a>都有上門服務。想看其他地區，可以查看<a href="/locations/">服務地區</a>。</p></div></div>`,
-        ]
-      : []),
-    `<div class="price-layout"><div class="split-photo">${priceImage}</div><div>${priceTitle}${priceIntro}${priceList}${priceLink}</div></div>`,
-    ...(html.includes("棄置傢俬服務包括")
-      ? [
-          `<div class="home-donate" data-section="donate"><div class="split-photo"><img src="https://speedy-move.com/wp-content/uploads/furniture-donation-1024x683.png" alt="捐贈傢俬"></div><div><h2>回收及捐贈舊傢俬</h2><p>Speedy Move 處理舊傢俬時，會先考慮減廢、再用和回收。梳化、書櫃、書枱和床架送到合適的回收設施，就可以循環再造。可以回收的，我們會送去處理。</p><p>不能回收的，我們會聯絡本地慈善團體，看看是否需要捐贈。破損，或者不能回收、不能捐贈的，我們會妥善清走。</p><p class="cta"><a href="/zh/捐贈電器傢俬/">捐贈流程</a></p></div></div>`,
-          near,
+          `<section id="after-collection" data-section="donate">
+            <h2>清走後的舊傢俬會如何處理？</h2>
+            <div class="disposal-options">
+              <div><h3>捐贈及重用</h3><p>如傢俬仍可使用，可先問問親友是否用得着。如想捐贈，可透過 <a href="https://www.goodcity.hk/donate-guidelines.html">GoodCity</a> 向<a href="https://www.crossroads.org.hk/global-distribution/donate-goods/">國際十字路會</a>查詢。待機構確認接收後，如需搬運，可聯絡我們安排送貨。</p></div>
+              <div><h3>回收</h3><p>個別傢俬能否回收，我們未能預先確認。我們曾將清場時收走的雪櫃、冷氣機及電子設備送往回收中心。上門清運屬收費服務，我們不會向客戶支付回收款項。</p></div>
+              <div><h3>棄置</h3>
+                <p>未能捐贈或回收的傢俬，會按物品種類及數量運往合適的廢物處理設施。大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
+                <img class="refuse-point-photo" src="/furniture-disposal/refuse-collection-point.webp" width="1440" height="810" loading="lazy" alt="半開的捲閘後方放有多個大型垃圾桶">
+                <p>如打算自行搬走舊梳化或衣櫃，可先向管理處查詢屋苑的大型垃圾收集安排。如需自行送往食環署垃圾收集站，可按地區查閱地址及開放時間：<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=HK">港島</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=KLN">九龍</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=NTIs">新界及離島</a>。</p>
+              </div>
+            </div>
+          </section>`,
+          `<section id="service-areas" class="home-copy" data-shared="near-you"><div class="near-layout">
+            <h2>上門清走傢俬服務地區</h2>
+            <p>我們在港島、九龍及新界提供上門清走傢俬服務，從單件傢俬到全屋清場均可安排。</p>
+            <p class="cta"><a href="/locations/" hreflang="en">查看服務地區（英文）</a></p>
+          </div></section>`,
           faq,
         ]
       : [faq, near]),
-    layoutBlog(),
-    layoutKinds(),
+    layoutBlog(furnitureQuote ? "furniture-guides-zh" : "blog-teaser-zh"),
+    layoutKinds(Boolean(furnitureQuote)),
     layoutChineseContact(),
   ].join("\n");
 }

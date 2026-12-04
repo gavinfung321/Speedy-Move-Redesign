@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { HomeClearanceDialog } from "@/components/home-clearance-dialog";
 import { SharedSection } from "@/components/shared-sections";
 import { applyChineseShared } from "@/lib/home-layout";
 
@@ -27,6 +28,9 @@ export function ImportedBody({ html, variant }: { html: string; variant: "home" 
     }
     if (!parts[index].trim()) continue;
     nodes.push(<div key={index} className={className} dangerouslySetInnerHTML={{ __html: parts[index] }} />);
+    if (parts[index].includes('class="home-clearance-film"')) {
+      nodes.push(<HomeClearanceDialog key={"film" + index} />);
+    }
   }
 
   return <div className="imported-stack">{nodes}</div>;
