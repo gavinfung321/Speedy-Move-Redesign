@@ -20,12 +20,16 @@ function sectionHtml(name: string): string {
 }
 
 export function SharedSection({ name, className }: { name: string; className: string }) {
-  const html = sectionHtml(name);
+  const furnitureItems = name === "furniture-related-items";
+  const html = furnitureItems
+    ? sectionHtml("all-kinds").replace("<h2>We Take All Kinds of Junk</h2>", "<h2>What else can we collect with your furniture?</h2>")
+    : sectionHtml(name);
   if (!html) return null;
   return (
     <section
       className={className}
-      data-shared={name}
+      id={furnitureItems ? "furniture-items" : undefined}
+      data-shared={furnitureItems ? "all-kinds" : name}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

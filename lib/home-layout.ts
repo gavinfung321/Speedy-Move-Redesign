@@ -137,7 +137,7 @@ function layoutKinds(forFurniture = false): string {
       image = line;
     } else if (line.startsWith("<h2")) heading = line;
     else if (line.startsWith("<ul")) list = line;
-    else if (line.startsWith("<p") && heading) link = line;
+    else if (line.startsWith("<p><a ") && heading) link += line;
     else note = line;
   }
   flush();
@@ -260,8 +260,8 @@ function furnitureFaq(): string {
       `<p>可以。請告知單位所在樓層，以及需要上落的大約層數或梯級數目。即使升降機可直達單位，如大堂入口或上落貨區設有梯級，也請一併說明。搬運鋼琴、按摩椅等較重物品時，這些資料有助我們安排人手及報價。</p>`,
     ],
     [
-      "只有一件傢俬要清走，可以安排上門嗎？收費大約是多少？",
-      `<p>可以。一張椅子或一個小櫃也可安排上門清走。單件傢俬同樣設有最低收費，詳見<a href="#furniture-quote">上門清走傢俬的收費及報價方式</a>。</p>`,
+      "只有一件傢俬要清走，可以安排上門嗎？收費是多少？",
+      `<p>可以，一張椅子或一個小櫃也可安排上門清走。單件傢俬的最低收費為 <strong>HK$980</strong>。請傳送物品相片並註明上門地區，以便我們報價。詳見<a href="#furniture-quote">上門清走傢俬的收費及報價方式</a>。</p>`,
     ],
     [
       "雪櫃、洗衣機等舊電器可以連同傢俬一併清走嗎？",
@@ -381,12 +381,12 @@ export function layoutChineseJunk(html: string): string {
           `<section id="after-collection" data-section="donate">
             <h2>清走後的舊傢俬會如何處理？</h2>
             <div class="disposal-options">
-              <div><h3>捐贈及重用</h3><p>如傢俬仍可使用，可先問問親友是否用得着。如想捐贈，可透過 <a href="https://www.goodcity.hk/donate-guidelines.html">GoodCity</a> 向<a href="https://www.crossroads.org.hk/global-distribution/donate-goods/">國際十字路會</a>查詢。待機構確認接收後，如需搬運，可聯絡我們安排送貨。</p></div>
+              <div><h3>捐贈及重用</h3><p>如傢俬仍可使用，可先問問親友是否用得着。如想捐贈，可先<a href="https://www.goodcity.hk/donate-guidelines.html">查閱 GoodCity 捐贈指引</a>，再自行向<a href="https://www.crossroads.org.hk/global-distribution/donate-goods/">國際十字路會</a>查詢。待機構確認接收後，如需搬運，可聯絡我們安排送貨。</p></div>
               <div><h3>回收</h3><p>個別傢俬能否回收，我們未能預先確認。我們曾將清場時收走的雪櫃、冷氣機及電子設備送往回收中心。上門清運屬收費服務，我們不會向客戶支付回收款項。</p></div>
               <div><h3>棄置</h3>
                 <p>未能捐贈或回收的傢俬，會按物品種類及數量運往合適的廢物處理設施。大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
                 <img class="refuse-point-photo" src="/furniture-disposal/refuse-collection-point.webp" width="1440" height="810" loading="lazy" alt="半開的捲閘後方放有多個大型垃圾桶">
-                <p>如打算自行搬走舊梳化或衣櫃，可先向管理處查詢屋苑的大型垃圾收集安排。如需自行送往食環署垃圾收集站，可按地區查閱地址及開放時間：<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=HK">港島</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=KLN">九龍</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=NTIs">新界及離島</a>。</p>
+                <p>如打算自行搬走舊梳化或衣櫃，可先向管理處查詢屋苑的大型垃圾收集安排。如正更換床褥或梳化，可先向零售商查詢送貨時能否一併收走舊件。如需自行送往食環署垃圾收集站，可按地區查閱地址及開放時間：<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=HK">港島</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=KLN">九龍</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=NTIs">新界及離島</a>。</p>
               </div>
             </div>
           </section>`,

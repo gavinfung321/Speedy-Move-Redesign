@@ -443,6 +443,14 @@ export function SiteHeader() {
   }, [pathname]);
   const items = chinese ? chineseMenu : mainMenu;
   const linkClass = "text-white hover:text-[var(--orange)]";
+  const enquiryClass = `items-center gap-1.5 rounded-[var(--radius-button)] border border-white/60 px-3 py-2 font-semibold hover:border-white ${linkClass}`;
+  const enquiryLabel = chinese ? "透過 WhatsApp 查詢" : "Enquire on WhatsApp";
+  const enquiryContent = (
+    <>
+      <span aria-hidden="true" className="size-4 shrink-0 bg-current [mask:url('/whatsapp.svg')_center/contain_no-repeat]" />
+      {chinese ? "查詢" : "WhatsApp"}
+    </>
+  );
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState<"top" | "hidden" | "shown">("top");
   const menuOpen = useRef(false);
@@ -601,10 +609,10 @@ export function SiteHeader() {
           <LanguageSwitch pathname={pathname} chinese={chinese} />
           <a
             href={site.whatsapp}
-            className="site-button hidden rounded-[var(--radius-button)] bg-[var(--orange)] px-4 py-2 text-[length:var(--text-small)] font-bold text-[var(--ink)] lg:inline-flex"
-            aria-label="WhatsApp 9847-7838"
+            className={`hidden text-[length:var(--text-small)] lg:inline-flex ${enquiryClass}`}
+            aria-label={enquiryLabel}
           >
-            9847-7838
+            {enquiryContent}
           </a>
           <button
             type="button"
@@ -627,10 +635,10 @@ export function SiteHeader() {
             <MobileItems items={items} onNavigate={() => setOpen(false)} />
             <a
               href={site.whatsapp}
-              className="site-button mt-2 inline-flex w-fit rounded-[var(--radius-button)] bg-[var(--orange)] px-4 py-2 text-[var(--ink)]"
-              aria-label="WhatsApp 9847-7838"
+              className={`inline-flex w-fit ${enquiryClass}`}
+              aria-label={enquiryLabel}
             >
-              9847-7838
+              {enquiryContent}
             </a>
           </div>
         </nav>

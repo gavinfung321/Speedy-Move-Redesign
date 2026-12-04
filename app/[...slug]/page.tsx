@@ -81,6 +81,17 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   const body = await readBody(pagePath);
   const serviceBody = page.template === "item-service" ? layoutItemPage(body) : body;
   const hero = body.startsWith('<section class="page-hero"');
+  const isFurnitureDisposal = page.path === "/furniture-disposal/" || page.path === "/zh/棄置傢俬/";
+  const furnitureSchema = isFurnitureDisposal && (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.language === "zh" ? "棄置傢俬服務" : "Furniture Disposal in Hong Kong",
+      url: new URL(page.path, site.url).href,
+      areaServed: { "@type": "AdministrativeArea", name: "Hong Kong" },
+      provider: { "@type": "MovingCompany", name: site.name, url: site.url },
+    }).replace(/</g, "\\u003c") }} />
+  );
 
   const serviceTemplates = new Set(["core-service", "item-service", "moving", "demolition"]);
   if (page.language === "en" && page.path === "/locations/") {
@@ -177,7 +188,8 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   if (page.language === "en" && (serviceTemplates.has(page.template) || page.path === "/donation/")) {
     return (
       <article className="home-copy service-page">
-        <ImportedBody html={serviceBody} variant="home" />
+        {furnitureSchema}
+        <ImportedBody html={serviceBody} variant="home" language="en" />
         <CarouselControls />
       </article>
     );
@@ -211,6 +223,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   if (page.language === "zh" && (page.path === "/zh/清理垃圾/" || page.path === "/zh/棄置傢俬/")) {
     return (
       <article className="home-copy service-page">
+        {furnitureSchema}
         <ImportedBody html={layoutChineseJunk(body)} variant="home" />
         <CarouselControls />
       </article>

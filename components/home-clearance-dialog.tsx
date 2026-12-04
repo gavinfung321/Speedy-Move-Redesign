@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-export function HomeClearanceDialog() {
+export function HomeClearanceDialog({ language = "zh" }: { language?: "en" | "zh" }) {
+  const english = language === "en";
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -31,12 +32,12 @@ export function HomeClearanceDialog() {
   }, []);
 
   return (
-    <dialog ref={ref} className="clearance-dialog" aria-label="全屋清場後實況"
+    <dialog ref={ref} className="clearance-dialog" aria-label={english ? "Flat after clearance" : "全屋清場後實況"}
       onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div>
-        <form method="dialog"><button type="submit">關閉 ×</button></form>
+        <form method="dialog"><button type="submit">{english ? "Close ×" : "關閉 ×"}</button></form>
         <video controls muted playsInline preload="none" poster="/furniture-disposal/home-after.webp"
-          src="/furniture-disposal/home-after.mp4" aria-label="全屋清場後的單位實況" />
+          src="/furniture-disposal/home-after.mp4" aria-label={english ? "Walkthrough of the cleared flat" : "全屋清場後的單位實況"} />
       </div>
     </dialog>
   );

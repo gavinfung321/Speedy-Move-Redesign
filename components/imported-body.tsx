@@ -3,12 +3,13 @@ import { ContactForm } from "@/components/contact-form";
 import { HomeClearanceDialog } from "@/components/home-clearance-dialog";
 import { SharedSection } from "@/components/shared-sections";
 import { applyChineseShared } from "@/lib/home-layout";
+import { googleCardMark } from "@/lib/gbp-reviews";
 
 const MARKER = /<div data-shared="([\w-]+)"><\/div>/g;
 
-export function ImportedBody({ html, variant }: { html: string; variant: "home" | "page" }) {
+export function ImportedBody({ html, variant, language }: { html: string; variant: "home" | "page"; language?: "en" | "zh" }) {
   const className = variant === "home" ? "home-copy" : "imported-body";
-  const parts = applyChineseShared(html).replaceAll("\u00a0", " ").split(MARKER);
+  const parts = applyChineseShared(html).replaceAll("<!--google-g-->", googleCardMark).replaceAll("\u00a0", " ").split(MARKER);
   const nodes: ReactNode[] = [];
 
   for (let index = 0; index < parts.length; index += 1) {
@@ -29,7 +30,7 @@ export function ImportedBody({ html, variant }: { html: string; variant: "home" 
     if (!parts[index].trim()) continue;
     nodes.push(<div key={index} className={className} dangerouslySetInnerHTML={{ __html: parts[index] }} />);
     if (parts[index].includes('class="home-clearance-film"')) {
-      nodes.push(<HomeClearanceDialog key={"film" + index} />);
+      nodes.push(<HomeClearanceDialog key={"film" + index} language={language} />);
     }
   }
 
