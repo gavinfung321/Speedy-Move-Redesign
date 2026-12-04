@@ -6515,11 +6515,6 @@ article.service-page .page-hero .hero-price-link {
   object-fit: cover;
 }
 
-/* Clip viewport-width bands at the page edge, outside the centered article. */
-body:has(#collection-scope) {
-  overflow-x: clip;
-}
-
 article.service-page .home-award {
   margin-inline: auto;
   padding-inline: 0;

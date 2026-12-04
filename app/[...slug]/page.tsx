@@ -187,11 +187,13 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
 
   if (page.language === "en" && (serviceTemplates.has(page.template) || page.path === "/donation/")) {
     return (
-      <article className="home-copy service-page">
+      <>
         {furnitureSchema}
-        <ImportedBody html={serviceBody} variant="home" language="en" />
-        <CarouselControls />
-      </article>
+        <article className="home-copy service-page">
+          <ImportedBody html={serviceBody} variant="home" language="en" />
+          <CarouselControls />
+        </article>
+      </>
     );
   }
 
@@ -222,11 +224,13 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
 
   if (page.language === "zh" && (page.path === "/zh/清理垃圾/" || page.path === "/zh/棄置傢俬/")) {
     return (
-      <article className="home-copy service-page">
+      <>
         {furnitureSchema}
-        <ImportedBody html={layoutChineseJunk(body)} variant="home" />
-        <CarouselControls />
-      </article>
+        <article className="home-copy service-page">
+          <ImportedBody html={layoutChineseJunk(body)} variant="home" />
+          <CarouselControls />
+        </article>
+      </>
     );
   }
 
