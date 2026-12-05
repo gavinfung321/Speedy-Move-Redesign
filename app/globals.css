@@ -4036,21 +4036,21 @@ article.service-page .service-split p.chair-access-note {
   }
 }
 
-article:has(.massage-chair-photo) section[data-shared^="how-it-works"] {
+article:has(.furniture-item-intro-photo) section[data-shared^="how-it-works"] {
   --process-photo-align: center;
   margin-inline: 0;
   padding-inline: 0;
 }
 
 @media (min-width: 768px) {
-  article.service-page:has(.massage-chair-photo) :is(.service-split, section[data-shared^="how-it-works"], .home-donate, .price-layout) {
+  article.service-page:has(.furniture-item-intro-photo) :is(.service-split, section[data-shared^="how-it-works"], .home-donate, .price-layout) {
     width: 100%;
     max-width: 68rem;
     margin-inline: auto;
   }
 }
 
-article:has(.massage-chair-photo) :is(.how-photo, .home-donate > .split-photo) {
+article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo) {
   width: 100%;
   min-height: 0;
   aspect-ratio: 3 / 2;
@@ -4058,7 +4058,7 @@ article:has(.massage-chair-photo) :is(.how-photo, .home-donate > .split-photo) {
   margin: 0;
 }
 
-article:has(.massage-chair-photo) :is(section[data-shared] .how-photo, .home-donate > .split-photo) img {
+article:has(.furniture-item-intro-photo) :is(section[data-shared] .how-photo, .home-donate > .split-photo) img {
   display: block;
   width: 100%;
   height: 100%;
@@ -4068,7 +4068,7 @@ article:has(.massage-chair-photo) :is(section[data-shared] .how-photo, .home-don
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  article:has(.massage-chair-photo) section[data-shared^="how-it-works"] {
+  article:has(.furniture-item-intro-photo) section[data-shared^="how-it-works"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.5rem;
   }
@@ -4612,25 +4612,26 @@ article.service-page .price-label {
 }
 
 /* Keep the collection process, disposal and pricing on the same vertical rhythm. */
-article.service-page:has(.massage-chair-photo) {
+article.service-page:has(.furniture-item-intro-photo) {
   --section-gap: clamp(2rem, 4.5vw, 4rem);
 }
 
-article.service-page:has(.massage-chair-photo) .item-open {
+article.service-page:has(.furniture-item-intro-photo) .item-open {
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--section-gap);
 }
 
-article.service-page:has(.massage-chair-photo) :is(section[data-shared="how-it-works-furniture-zh"], #furniture-collection-process) {
+article.service-page:has(.furniture-item-intro-photo) :is(section[data-shared="how-it-works-furniture-zh"], #furniture-collection-process) {
   padding-block: var(--section-gap);
   margin-block: 0;
 }
 
-article.service-page:has(.massage-chair-photo) .home-donate {
+article.service-page:has(.furniture-item-intro-photo) .home-donate {
   margin-block: 0;
   padding-block: 0;
 }
 
-article.service-page:has(.massage-chair-photo) section[data-shared="all-kinds"] {
+article.service-page:has(.furniture-item-intro-photo) section[data-shared="all-kinds"] {
   padding-top: var(--section-gap);
 }
 
@@ -5874,18 +5875,22 @@ article.home-copy .feature .demo-icon svg {
     height: 12rem;
   }
 
-  .service-split img.massage-chair-photo {
+  .service-split img.furniture-item-intro-photo {
     height: auto;
     max-height: none;
     aspect-ratio: 16 / 9;
     object-position: center 65%;
   }
 
-  article:has(.massage-chair-photo) :is(.how-photo, .home-donate > .split-photo) {
+  article:has(.furniture-item-intro-photo) .price-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo) {
     aspect-ratio: 2 / 1;
   }
 
-  article:has(.massage-chair-photo) :is(.service-split > img:not(.massage-chair-photo), .price-layout > .split-photo img) {
+  article:has(.furniture-item-intro-photo) :is(.service-split > img:not(.furniture-item-intro-photo), .price-layout > .split-photo img) {
     display: block;
     width: 100%;
     height: auto;
