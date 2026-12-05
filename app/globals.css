@@ -4036,6 +4036,10 @@ article.service-page .service-split p.chair-access-note {
   }
 }
 
+article.service-page:has(.sofa-hero) :is(.sofa-hero, section[data-shared="near-you"]) {
+  margin-inline: calc(50% - 50vw + var(--scrollbar-half, 0px));
+}
+
 article:has(.furniture-item-intro-photo) section[data-shared^="how-it-works"] {
   --process-photo-align: center;
   margin-inline: 0;

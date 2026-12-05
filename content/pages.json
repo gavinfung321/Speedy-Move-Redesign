@@ -1758,8 +1758,10 @@
   },
   {
     "path": "/sofa-removal/",
+    "parentPath": "/furniture-disposal/",
+    "socialImage": "/wp-content/uploads/sofa-removal-scaled.webp",
     "title": "Sofa Removal",
-    "description": "Speedy Move offers sofa removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "We collect single sofas across Hong Kong. Leave yours indoors and send photos of the sofa and doorway on WhatsApp for a free quote, including any dismantling needed.",
     "seoTitle": "Sofa Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
@@ -2106,9 +2108,10 @@
   },
   {
     "path": "/zh/棄置梳化/",
+    "socialImage": "/wp-content/uploads/sofa-removal-scaled.webp",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置梳化",
-    "description": "Speedy Move 為香港住宅及辦公室清走梳化，狀況良好的可捐贈。WhatsApp 索取免費報價。",
+    "description": "香港上門棄置梳化，單件亦可安排，毋須自行搬到門外。如梳化太闊，可透過 WhatsApp 傳送梳化及通道相片，讓我們評估拆件需要並提供免費報價。",
     "seoTitle": "棄置梳化服務",
     "language": "zh",
     "template": "item-service",

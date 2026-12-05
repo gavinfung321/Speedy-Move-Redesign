@@ -237,7 +237,7 @@ export function layoutItemPage(html: string, hasBreadcrumb = false): string {
   while (cursor < nodes.length) {
     if (isTag(nodes[cursor], "section") || /^<div\s+data-shared=/i.test(nodes[cursor])) {
       out.push(nodes[cursor]);
-      if (hasBreadcrumb && cursor === 0 && nodes[cursor].startsWith('<section class="page-hero"')) {
+      if (hasBreadcrumb && cursor === 0 && /^<section\s[^>]*?\bclass="([^"]*)"/i.exec(nodes[cursor])?.[1].split(/\s+/).includes("page-hero")) {
         out.push('<div data-shared="service-breadcrumb"></div>');
       }
       cursor += 1;

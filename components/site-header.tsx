@@ -448,7 +448,7 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
   const enquiryContent = (
     <>
       <span aria-hidden="true" className="size-4 shrink-0 bg-current [mask:url('/whatsapp.svg')_center/contain_no-repeat]" />
-      {chinese ? "查詢" : "WhatsApp"}
+      WhatsApp
     </>
   );
   const [open, setOpen] = useState(false);

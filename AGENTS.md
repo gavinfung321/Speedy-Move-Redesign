@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Paired English and Traditional Chinese pages
+
+When editing either language, use `content/language-pairs.json` to find its counterpart and apply the equivalent change in the same task unless the user requests a language-specific edit. Keep service details, pricing, section order, layouts, calls to action and relevant metadata aligned. Adapt wording and line breaks to each language, and use the corresponding localised link destinations. For shared sections, check both rendered routes before duplicating an edit. Verify the affected content on both pages and check desktop and mobile for visible changes. If there is no counterpart, flag it.
+
 ## Service-page heroes
 
 Before recommending or applying hero copy, preview the exact wording on the relevant route at desktop and narrow mobile widths (include 320px and 390px). Check the rendered subtitle line count and that the heading, subtitle and quote button fit the hero. Start with one short sentence and move supporting details into the relevant section below. Report the widths and wraps actually checked.
