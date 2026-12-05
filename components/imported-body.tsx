@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ServiceBreadcrumb, type BreadcrumbTrail } from "@/components/service-breadcrumb";
 import { ContactForm } from "@/components/contact-form";
 import { HomeClearanceDialog } from "@/components/home-clearance-dialog";
 import { SharedSection } from "@/components/shared-sections";
@@ -7,7 +8,7 @@ import { googleCardMark } from "@/lib/gbp-reviews";
 
 const MARKER = /<div data-shared="([\w-]+)"><\/div>/g;
 
-export function ImportedBody({ html, variant, language }: { html: string; variant: "home" | "page"; language?: "en" | "zh" }) {
+export function ImportedBody({ html, variant, language, breadcrumb }: { html: string; variant: "home" | "page"; language?: "en" | "zh"; breadcrumb?: BreadcrumbTrail }) {
   const className = variant === "home" ? "home-copy" : "imported-body";
   const parts = applyChineseShared(html).replaceAll("<!--google-g-->", googleCardMark).replaceAll("\u00a0", " ").split(MARKER);
   const nodes: ReactNode[] = [];
@@ -15,6 +16,10 @@ export function ImportedBody({ html, variant, language }: { html: string; varian
   for (let index = 0; index < parts.length; index += 1) {
     if (index % 2 === 1) {
       const name = parts[index];
+      if (name === "service-breadcrumb" && breadcrumb) {
+        nodes.push(<ServiceBreadcrumb key={index} trail={breadcrumb} />);
+        continue;
+      }
       if (name === "fast-and-easy" || name === "fast-and-easy-zh") continue;
       if (name === "contact-form" || name === "contact-form-zh") {
         nodes.push(

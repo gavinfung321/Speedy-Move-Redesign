@@ -4,6 +4,8 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { chineseMenu } from "@/lib/menus";
+import { allPages } from "@/lib/pages";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -54,6 +56,14 @@ export const metadata: Metadata = {
   },
 };
 
+const chineseHeaderItems = chineseMenu.map((item) => {
+  if (item.href !== "/zh/棄置傢俬/") return item;
+  const children = allPages
+    .filter((page) => page.parentPath === item.href)
+    .map((page) => ({ label: page.title, href: page.path, children: [] }));
+  return { ...item, children };
+});
+
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const lang = (await headers()).get("x-speedy-lang") === "zh-HK" ? "zh-HK" : "en-HK";
   return (
@@ -62,7 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${inter.className} ${inter.variable} ${playfair.variable} antialiased`}>
-        <SiteHeader />
+        <SiteHeader chineseItems={chineseHeaderItems} />
         <main>{children}</main>
         <SiteFooter />
         <WhatsAppButton />

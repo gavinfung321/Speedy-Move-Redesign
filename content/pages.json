@@ -1630,8 +1630,10 @@
   },
   {
     "path": "/massage-chair-disposal/",
+    "parentPath": "/furniture-disposal/",
+    "socialImage": "/wp-content/uploads/Massage-Chair-Disposal.png",
     "title": "Massage Chair Disposal",
-    "description": "Speedy Move offers Massage Chair Disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Hong Kong massage chair collection from HK$980 for one chair. We dismantle it if needed. WhatsApp photos of the chair and access route with your district for a free quote.",
     "seoTitle": "Massage Chair Disposal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
@@ -1918,6 +1920,7 @@
   },
   {
     "path": "/zh/戶外傢俬棄置/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "戶外傢俬棄置",
     "description": "Speedy Move 為香港住宅及商戶清走戶外傢俬，包括庭園桌椅。WhatsApp 索取免費報價。",
     "seoTitle": "戶外傢俬棄置服務",
@@ -2008,6 +2011,7 @@
   },
   {
     "path": "/zh/棄置床架/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床架",
     "description": "Speedy Move 為香港住宅拆走床架並安排清運。WhatsApp 索取免費報價。",
     "seoTitle": "棄置床架服務",
@@ -2017,6 +2021,7 @@
   },
   {
     "path": "/zh/棄置床褥/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床褥",
     "description": "Speedy Move 為香港住宅清走床褥，並安排棄置或回收。WhatsApp 索取免費報價。",
     "seoTitle": "棄置床褥服務",
@@ -2062,9 +2067,11 @@
   },
   {
     "path": "/zh/棄置按摩椅/",
+    "socialImage": "/wp-content/uploads/Massage-Chair-Disposal.png",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置按摩椅",
-    "description": "Speedy Move 為香港住宅清走按摩椅，包括搬運及棄置。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置按摩椅服務",
+    "description": "香港上門清走舊按摩椅，單件最低收費 HK$980。傳送按摩椅及搬運通道相片，註明上門地區，即可透過 WhatsApp 查詢報價。",
+    "seoTitle": "香港棄置按摩椅服務｜上門清走及按需要拆件｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
@@ -2080,6 +2087,7 @@
   },
   {
     "path": "/zh/棄置桌子與書桌/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置桌子與書桌",
     "description": "Speedy Move 為香港住宅及辦公室清走桌子與書桌。WhatsApp 索取免費報價。",
     "seoTitle": "棄置桌子與書桌服務",
@@ -2098,6 +2106,7 @@
   },
   {
     "path": "/zh/棄置梳化/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置梳化",
     "description": "Speedy Move 為香港住宅及辦公室清走梳化，狀況良好的可捐贈。WhatsApp 索取免費報價。",
     "seoTitle": "棄置梳化服務",
@@ -2152,6 +2161,7 @@
   },
   {
     "path": "/zh/棄置衣櫃/",
+    "parentPath": "/zh/棄置傢俬/",
     "title": "棄置衣櫃",
     "description": "Speedy Move 為香港住宅拆走衣櫃並安排清運。WhatsApp 索取免費報價。",
     "seoTitle": "棄置衣櫃服務",

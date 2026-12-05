@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import languagePairs from "@/content/language-pairs.json";
-import { chineseMenu, mainMenu, type MenuItem } from "@/lib/menus";
+import { mainMenu, type MenuItem } from "@/lib/menus";
 import { site } from "@/lib/site";
 
 const pairs = languagePairs as Record<string, string>;
@@ -393,7 +393,7 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
   const pathname = usePathname();
   const chinese = pathname.startsWith("/zh/") || pathname === "/zh";
 
@@ -441,7 +441,7 @@ export function SiteHeader() {
       window.clearTimeout(stop);
     };
   }, [pathname]);
-  const items = chinese ? chineseMenu : mainMenu;
+  const items = chinese ? chineseItems : mainMenu;
   const linkClass = "text-white hover:text-[var(--orange)]";
   const enquiryClass = `items-center gap-1.5 rounded-[var(--radius-button)] border border-white/60 px-3 py-2 font-semibold hover:border-white ${linkClass}`;
   const enquiryLabel = chinese ? "透過 WhatsApp 查詢" : "Enquire on WhatsApp";

@@ -63,7 +63,7 @@ export function SiteFooter() {
                 {site.email}
               </a>
             </li>
-            <li>{chinese ? "香港觀塘觀塘道觀塘工業中心第二期9樓N室" : site.address}</li>
+            <li>{chinese ? "香港九龍觀塘道460號觀塘工業中心9樓N室" : site.address}</li>
           </ul>
         </div>
       </div>

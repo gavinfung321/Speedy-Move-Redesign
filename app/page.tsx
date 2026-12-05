@@ -72,7 +72,7 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <article className="home-copy">
+      <article className="home-copy home-page">
         <ImportedBody html={html} variant="home" />
         <GoogleCarousel />
       </article>

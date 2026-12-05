@@ -9,6 +9,8 @@ const covers = blogCovers as Record<string, string>;
 const defaultOgImage = "/how-our-service-works.jpg";
 
 export type PageRecord = {
+  socialImage?: string;
+  parentPath?: string;
   path: string;
   title: string;
   description: string;
@@ -49,13 +51,14 @@ export function seoTitle(page: PageRecord): string {
 }
 
 export function socialMetadata(input: {
+  socialImage?: string;
   title: string;
   description?: string;
   path: string;
   language?: string;
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const description = input.description || undefined;
-  const image = covers[input.path] || defaultOgImage;
+  const image = input.socialImage || covers[input.path] || defaultOgImage;
   const locale = input.language === "zh" ? "zh_HK" : "en_HK";
   return {
     openGraph: {

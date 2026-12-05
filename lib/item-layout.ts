@@ -145,14 +145,15 @@ function layoutMiddle(run: string[]): string {
 }
 
 function layoutOpening(run: string[]): string {
+  const isMedia = (node: string) => isTag(node, "img") || isTag(node, "figure");
   const parts: string[] = [];
   const splits: string[] = [];
   let cursor = 0;
 
   while (cursor < run.length) {
-    if (!isTag(run[cursor], "img")) {
+    if (!isMedia(run[cursor])) {
       const loose: string[] = [];
-      while (cursor < run.length && !isTag(run[cursor], "img")) {
+      while (cursor < run.length && !isMedia(run[cursor])) {
         loose.push(run[cursor]);
         cursor += 1;
       }
@@ -163,7 +164,7 @@ function layoutOpening(run: string[]): string {
     const img = run[cursor];
     cursor += 1;
     const copy: string[] = [];
-    while (cursor < run.length && !isTag(run[cursor], "img")) {
+    while (cursor < run.length && !isMedia(run[cursor])) {
       copy.push(run[cursor]);
       cursor += 1;
     }
@@ -228,7 +229,7 @@ function insertPriceLink(html: string, link: string): string {
   return `${html.slice(0, close)}${link}${html.slice(close)}`;
 }
 
-export function layoutItemPage(html: string): string {
+export function layoutItemPage(html: string, hasBreadcrumb = false): string {
   const nodes = topNodes(html);
   const out: string[] = [];
   let cursor = 0;
@@ -236,6 +237,9 @@ export function layoutItemPage(html: string): string {
   while (cursor < nodes.length) {
     if (isTag(nodes[cursor], "section") || /^<div\s+data-shared=/i.test(nodes[cursor])) {
       out.push(nodes[cursor]);
+      if (hasBreadcrumb && cursor === 0 && nodes[cursor].startsWith('<section class="page-hero"')) {
+        out.push('<div data-shared="service-breadcrumb"></div>');
+      }
       cursor += 1;
       continue;
     }

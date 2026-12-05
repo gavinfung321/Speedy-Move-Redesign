@@ -62,6 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
     description,
     alternates: { canonical: page.path, languages: languageAlternates(page.path) },
     ...socialMetadata({
+      socialImage: page.socialImage,
       title,
       description,
       path: page.path,
@@ -79,7 +80,8 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   const page = findPage(pagePath);
   if (!page) notFound();
   const body = await readBody(pagePath);
-  const serviceBody = page.template === "item-service" ? layoutItemPage(body) : body;
+  const parent = page.parentPath ? findPage(page.parentPath) : undefined;
+  const serviceBody = page.template === "item-service" ? layoutItemPage(body, Boolean(parent)) : body;
   const hero = body.startsWith('<section class="page-hero"');
   const isFurnitureDisposal = page.path === "/furniture-disposal/" || page.path === "/zh/棄置傢俬/";
   const furnitureSchema = isFurnitureDisposal && (
@@ -190,7 +192,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
       <>
         {furnitureSchema}
         <article className="home-copy service-page">
-          <ImportedBody html={serviceBody} variant="home" language="en" />
+          <ImportedBody html={serviceBody} variant="home" language="en" breadcrumb={parent && [parent, page]} />
           <CarouselControls />
         </article>
       </>
@@ -269,7 +271,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
       ? laidOut.replace("<h2>客人評分</h2>", `<h2>客人評分</h2>\n${googleReviewsHtml(reviews, "Google 評論", "在 Google 上查看")}`)
       : laidOut;
     return (
-      <article className="home-copy">
+      <article className="home-copy home-page">
         <ImportedBody html={html} variant="home" />
         <GoogleCarousel />
       </article>
@@ -279,7 +281,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   if (page.language === "zh" && page.template === "item-service") {
     return (
       <article className="home-copy service-page">
-        <ImportedBody html={serviceBody} variant="home" />
+        <ImportedBody html={serviceBody} variant="home" breadcrumb={parent && [parent, page]} />
         <CarouselControls />
       </article>
     );
