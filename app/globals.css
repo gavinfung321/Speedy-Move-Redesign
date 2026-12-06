@@ -728,7 +728,7 @@ article.service-page .page-hero h2 {
   }
 }
 
-.home-hero.home-hero-zh h1 {
+.home-hero:is(.home-hero-zh, .home-hero-en) h1 {
   max-width: none;
   margin-top: 0;
   font-family: var(--font-display), "Playfair Display", serif;
@@ -738,7 +738,8 @@ article.service-page .page-hero h2 {
   white-space: normal;
 }
 
-.home-hero.home-hero-zh > p:not(.cta) {
+.home-hero:is(.home-hero-zh, .home-hero-en) > p:not(.cta) {
+  text-wrap: balance;
   max-width: none;
   margin-top: 0.85rem;
   font-family: var(--font-body), Inter, sans-serif;
@@ -1930,6 +1931,19 @@ section.home-copy[data-shared="near-you"]::before,
 
 .near-layout p + p {
   margin-top: 0.85rem;
+}
+
+@media (min-width: 1024px) {
+  #service-areas .near-layout {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  :lang(en) #service-areas .near-layout > p:not(.cta) {
+    max-width: 50%;
+    margin-inline: 0;
+    text-align: left;
+  }
 }
 
 .near-layout .cta {
@@ -6627,6 +6641,7 @@ article.service-page a.post-similar-card {
   margin: 0;
 }
 #after-collection h2 {
+  text-wrap: balance;
   margin-bottom: clamp(2rem, 3vw, 2.5rem);
   text-align: center;
 }

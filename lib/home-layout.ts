@@ -387,12 +387,12 @@ export function layoutChineseJunk(html: string): string {
     ...(furnitureQuote
       ? [
           `<section id="after-collection" data-section="donate">
-            <h2>清走後的舊傢俬會如何處理？</h2>
+            <h2>清走後，<br class="sm:hidden">舊傢俬會送到哪裡？</h2>
             <div class="disposal-options">
+              <div><h3>回收</h3><p>我們一般會先把舊傢俬送往回收設施，由設施決定是否接收。如未能回收，我們會按物品種類及數量，安排送往合適的廢物收集或處理設施。</p><p>我們曾將清場時收走的雪櫃、冷氣機及電子設備送往回收中心。上門清運屬收費服務，我們不會向客戶支付回收款項。</p></div>
               <div><h3>捐贈及重用</h3><p>如傢俬仍可使用，可先問問親友是否用得着。如想捐贈，可先<a href="https://www.goodcity.hk/donate-guidelines.html">查閱 GoodCity 捐贈指引</a>，再自行向<a href="https://www.crossroads.org.hk/global-distribution/donate-goods/">國際十字路會</a>查詢。待機構確認接收後，如需搬運，可聯絡我們安排送貨。</p></div>
-              <div><h3>回收</h3><p>個別傢俬能否回收，我們未能預先確認。我們曾將清場時收走的雪櫃、冷氣機及電子設備送往回收中心。上門清運屬收費服務，我們不會向客戶支付回收款項。</p></div>
               <div><h3>棄置</h3>
-                <p>未能捐贈或回收的傢俬，會按物品種類及數量運往合適的廢物處理設施。大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
+                <p>大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
                 <img class="refuse-point-photo" src="/furniture-disposal/refuse-collection-point.webp" width="1440" height="810" loading="lazy" alt="半開的捲閘後方放有多個大型垃圾桶">
                 <p>如打算自行搬走舊梳化或衣櫃，可先向管理處查詢屋苑的大型垃圾收集安排。如正更換床褥或梳化，可先向零售商查詢送貨時能否一併收走舊件。如需自行送往食環署垃圾收集站，可按地區查閱地址及開放時間：<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=HK">港島</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=KLN">九龍</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=NTIs">新界及離島</a>。</p>
               </div>
