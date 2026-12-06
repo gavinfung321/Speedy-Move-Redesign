@@ -392,7 +392,7 @@ function layoutPricingPage(html: string): string {
     const image = images[imageIndex++] ?? "";
     const photo = image ? `<div class="split-photo">${image}</div>` : "";
     const flip = /Junk Removal Pricing/i.test(heading);
-    return `<div class="home-donate${flip ? " story-flip" : ""}">${photo}<div>${group.heading}${copy}</div></div>`;
+    return `<div class="home-donate pricing-band${flip ? " story-flip" : ""}">${photo}<div>${group.heading}${copy}</div></div>`;
   });
 
   return [...hero, ...bands, ...shared].join("\n");

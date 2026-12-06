@@ -6233,8 +6233,13 @@ article.home-copy .feature .demo-icon svg {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo),
-  #furniture-collection-process .how-photo,
+  article:has(.furniture-item-intro-photo) .how-photo,
+  #furniture-collection-process .how-photo {
+    min-height: 11rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  article:has(.furniture-item-intro-photo) .home-donate > .split-photo,
   .mattress-after-collection > .split-photo {
     aspect-ratio: 2 / 1;
   }
@@ -6390,11 +6395,7 @@ article.home-copy .feature .demo-icon svg {
     object-fit: cover;
   }
 
-  .blog-card img {
-    height: 8rem;
-  }
-
-  .home-page section[data-shared^="how-it-works"] .how-photo img {
+  section[data-shared^="how-it-works"] .how-photo img {
     width: 100%;
     height: auto;
     min-height: 11rem;
@@ -6402,13 +6403,16 @@ article.home-copy .feature .demo-icon svg {
     aspect-ratio: 16 / 9;
   }
 
-  .home-page :is(.homepage-pricing, .homepage-donation) .split-photo img {
+  .move-step .split-photo img,
+  .pricing-band .split-photo img,
+  .price-layout > .split-photo img,
+  .home-page .homepage-donation .split-photo img {
     height: auto;
     max-height: none;
     aspect-ratio: 3 / 2;
   }
 
-  .home-page .blog-card img {
+  .blog-card img {
     height: auto;
     aspect-ratio: 15 / 7;
   }
