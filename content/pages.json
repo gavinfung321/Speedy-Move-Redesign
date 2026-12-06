@@ -47,11 +47,12 @@
   {
     "path": "/",
     "title": "Home",
-    "description": "Speedy Move provides eco-friendly junk removal, furniture disposal & moving service for homes & businesses throughout Hong Kong. WhatsApp us for free quote now!",
-    "seoTitle": "Junk Removal | Furniture Disposal | Moving service in Hong Kong",
+    "description": "Junk removal, furniture disposal, moving, and demolition and reinstatement for homes and businesses across Hong Kong. Send photos on WhatsApp for a free quote.",
+    "seoTitle": "Junk Removal, Furniture Disposal & Moving in Hong Kong | Speedy Move",
     "language": "en",
     "template": "homepage",
-    "postType": "page"
+    "postType": "page",
+    "socialImage": "/wp-content/uploads/speedy-move-home-share.jpg"
   },
   {
     "path": "/air-conditioner-removal/",
@@ -2351,11 +2352,12 @@
   {
     "path": "/zh/首頁/",
     "title": "首頁",
-    "description": "我們提供上門清理垃圾、棄置傢俬和搬屋服務，包括二手傢俬、床褥、梳化、衣櫃、酒櫃、洗衣機、電視、電子產品和廢物回收處理。9847 7838 免費報價",
-    "seoTitle": "清理垃圾 | 棄置傢俬 | 搬屋服務",
+    "description": "提供上門清理垃圾、棄置傢俬、搬屋、寫字樓搬遷及清拆還原服務。透過 WhatsApp 傳送相片並註明地區，即可查詢免費報價。",
+    "seoTitle": "清理垃圾、棄置傢俬及搬屋服務｜Speedy Move",
     "language": "zh",
     "template": "homepage",
-    "postType": "page"
+    "postType": "page",
+    "socialImage": "/wp-content/uploads/speedy-move-home-share.jpg"
   },
   {
     "path": "/10-best-movers-in-hong-kong/",

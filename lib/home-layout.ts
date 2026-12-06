@@ -13,17 +13,6 @@ const blogGroups = new Map(
 
 const sections = path.join(process.cwd(), "content", "sections");
 
-const itemLinks: Record<string, string> = {
-  梳化: "/zh/棄置梳化/",
-  床架和床褥: "/zh/棄置床褥/",
-  衣櫃和櫥櫃: "/zh/棄置衣櫃/",
-  垃圾雜物: "/zh/清理垃圾/",
-  電器: "/zh/棄置電器/",
-  電視和電子產品: "/zh/棄置電視/",
-  家居垃圾: "/zh/家居垃圾處理/",
-  餐桌餐椅: "/zh/棄置桌子與書桌/",
-};
-
 const reviewers: Record<string, { photo: string; date: string }> = {
   "Justine SI": {
     photo: "https://speedy-move.com/wp-content/uploads/Justine-SI-150x150.png",
@@ -63,21 +52,7 @@ function layoutServices(lines: string[]): string {
     if (!image || !heading || !copy || !link) continue;
     cards.push(`<article class="service-card">${image}<div>${heading}${copy}${cta(link)}</div></article>`);
   }
-  return `<section class="home-services" data-section="services"><h2>服務包括</h2><div class="service-grid">${cards.join("")}</div></section>`;
-}
-
-function layoutItems(lines: string[], more: string): string {
-  const cards: string[] = [];
-  for (let index = 0; index < lines.length; index += 2) {
-    const image = lines[index];
-    const heading = lines[index + 1];
-    if (!image || !heading) continue;
-    const label = textOf(heading).replace(/\s/g, "");
-    const href = itemLinks[label];
-    const inner = `${image}<span>${label}</span>`;
-    cards.push(href ? `<a class="item-card" href="${href}">${inner}</a>` : `<div class="item-card">${inner}</div>`);
-  }
-  return `<section class="home-items" data-section="items"><h2>常見處理的物品包括</h2><div class="item-grid">${cards.join("")}</div>${cta(more)}</section>`;
+  return `<section class="home-services" data-section="services"><h2>服務項目</h2><div class="service-grid">${cards.join("")}</div></section>`;
 }
 
 function layoutReviews(quotes: string[]): string {
@@ -89,9 +64,9 @@ function layoutReviews(quotes: string[]): string {
     const who = person
       ? `<div class="google-person"><img src="${person.photo}" alt="" width="40" height="40"><span><strong>${name}</strong><time datetime="${person.date}"></time></span></div>`
       : `<div class="google-person"><span><strong>${name}</strong></span></div>`;
-    return `<blockquote><!--google-g-->${who}<p class="review-stars" role="img" aria-label="5 out of 5 stars"><span></span><span></span><span></span><span></span><span></span></p><p>${match[1].trim()}</p></blockquote>`;
+    return `<blockquote><!--google-g-->${who}<p class="review-stars" role="img" aria-label="5 星（滿分 5 星）"><span></span><span></span><span></span><span></span><span></span></p>${match[1].trim()}</blockquote>`;
   });
-  return `<section class="home-reviews" data-section="reviews"><h2>客人評分</h2><div class="review-grid">${cards.join("")}</div></section>`;
+  return `<section class="home-reviews" data-section="reviews"><h2>客戶評價</h2><!--recent-google-reviews--><div class="review-grid">${cards.join("")}</div></section>`;
 }
 
 function layoutNear(): string {
@@ -188,60 +163,35 @@ export function layoutChineseHome(html: string): string {
   const title = lines.find((line) => line.startsWith("<h1")) ?? "";
   const subtitle = lines.find((line) => line.startsWith("<p>") && !line.includes("<a")) ?? "";
   const button = lines.find((line) => line.startsWith("<p><a")) ?? "";
-  const serviceStart = lines.findIndex((line) => line.includes("服務包括"));
-  const itemStart = lines.findIndex((line) => line.includes("常見處理的物品包括"));
-  const reviewStart = lines.findIndex((line) => line.includes("客人評分"));
+  const serviceStart = lines.findIndex((line) => line.includes("服務項目"));
+  const itemStart = lines.findIndex((line) => line.startsWith('<section class="home-items"'));
+  const reviewStart = lines.findIndex((line) => line.includes("客戶評價"));
   const awardStart = lines.findIndex((line) => line.includes("香港商業時報"));
   const storyImage = lines.findIndex((line) => line.includes("Speedy-Truck"));
   const donateStart = lines.findIndex((line) => line.includes("回收並捐贈"));
-  const faqStart = lines.findIndex((line) => line === "<h2>常見問題</h2>");
 
   const services = layoutServices(lines.slice(serviceStart + 1, itemStart));
-  const moreItems = lines[reviewStart - 1];
-  const items = layoutItems(lines.slice(itemStart + 1, reviewStart - 1), moreItems);
+  const items = lines.slice(itemStart, reviewStart).join("\n");
   const reviews = layoutReviews(lines.slice(reviewStart + 1, awardStart));
   const story = lines.slice(storyImage + 1, donateStart);
-  const donateList = lines.find((line) => line.includes("家庭傢俬")) ?? "";
-  const donateLink = lines.find((line) => line.includes("更多有關捐贈")) ?? "";
-  const donateImage = lines.find((line) => line.includes("furniture-donation")) ?? "";
-  const pricePhoto = lines.find((line) => line.includes("Pricing-1")) ?? "";
-  const priceIntro = lines.find((line) => line.includes("以下因素")) ?? "";
-  const priceList = lines.find((line) => line.includes("垃圾數量")) ?? "";
-  const priceLink = lines.find((line) => line.includes("更多有關收費")) ?? "";
-  const answers = lines.slice(faqStart + 1).filter((line) => line.startsWith("<p"));
-  const questions = [
-    "到你達之前 我能得到確實報價嗎？",
-    "如何取消或更改預約？",
-    "你們為我所在的地區/地點提供服務嗎？",
-    "Speedy Move接受哪些付款方式？",
-    "Speedy Move 的營業時間是？",
-  ];
-
   const trust = `<section class="home-trust" data-section="story"><div class="trust-layout"><div class="trust-photo">${lines[storyImage]}</div><div>${story
     .map((line) => (line.startsWith("<p><a") ? cta(line) : line))
     .join("")}</div></div></section>`;
-  const donate = `<section class="home-donate" data-section="donate"><div class="split-photo">${donateImage}</div><div><h2>回收並捐贈舊傢俬</h2>${donateList}${cta(donateLink)}</div></section>`;
-  const pricing = `<div class="price-layout" data-section="pricing"><div class="split-photo">${pricePhoto}</div><div><h2>收費</h2>${priceIntro}${priceList}${cta(priceLink)}</div></div>`;
-  const faqItems = answers
-    .map((answer, index) => `<details name="faq"><summary>${questions[index] ?? ""}</summary>${answer}</details>`)
-    .join("");
-  const faq = `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`;
-
   return [
     `<section class="home-hero home-hero-zh">${title}${subtitle}${cta(button)}</section>`,
-    `<div data-shared="how-it-works-zh"></div>`,
+    `<div data-shared="how-it-works-home-zh"></div>`,
     services,
     items,
     reviews,
-    readSection("hkct-award-zh"),
+    readSection("homepage-award-zh"),
     trust,
-    layoutNear(),
-    pricing,
-    donate,
-    faq,
-    layoutKinds(),
-    layoutBlog(),
-    layoutChineseContact(),
+    '<div data-shared="homepage-areas-zh"></div>',
+    '<div data-shared="homepage-pricing-zh"></div>',
+    '<div data-shared="homepage-donation-zh"></div>',
+    '<div data-shared="homepage-faq-zh"></div>',
+    '<div data-shared="homepage-items-accordion-zh"></div>',
+    '<div data-shared="homepage-guides-zh"></div>',
+    '<div data-shared="homepage-contact-zh"></div>',
   ].join("\n");
 }
 
@@ -463,7 +413,7 @@ export function layoutChineseMoving(html: string): string {
   if (lines[index]?.includes("fast-and-easy")) index += 1;
 
   const reviewTitle = lines[index]?.startsWith("<h2") ? `<h2>${textOf(lines[index++])}</h2>` : "";
-  const stars = `<p class="review-stars" role="img" aria-label="5 out of 5 stars"><span></span><span></span><span></span><span></span><span></span></p>`;
+  const stars = `<p class="review-stars" role="img" aria-label="5 星（滿分 5 星）"><span></span><span></span><span></span><span></span><span></span></p>`;
   const reviews: string[] = [];
   while (lines[index]?.startsWith("<blockquote")) {
     const match = lines[index].match(/<blockquote>([\s\S]*?)<strong>([\s\S]*?)<\/strong>/i);
@@ -545,7 +495,7 @@ function moveReview(line: string): string {
   const name = textOf(match[2]);
   const portrait = Object.entries(movePortraits).find(([key]) => name.startsWith(key))?.[1] ?? "";
   const photo = portrait ? `<img src="${portrait}" alt="">` : "";
-  const stars = `<p class="review-stars" role="img" aria-label="5 out of 5 stars"><span></span><span></span><span></span><span></span><span></span></p>`;
+  const stars = `<p class="review-stars" role="img" aria-label="5 星（滿分 5 星）"><span></span><span></span><span></span><span></span><span></span></p>`;
   return `<blockquote>${stars}<p>${match[1].trim()}</p><div class="move-person">${photo}<span><strong>${name}</strong></span></div></blockquote>`;
 }
 

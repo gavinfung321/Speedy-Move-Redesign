@@ -326,7 +326,7 @@ export function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-[var(--moss)] text-white">
         <img
-          src="https://speedy-move.com/wp-content/uploads/Hong-Kong-Commercial-Times-Business-Awards-2024.webp"
+          src="/wp-content/uploads/Hong-Kong-Commercial-Times-Business-Awards-2024.webp"
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
@@ -343,7 +343,7 @@ export function HomePage() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2">
         <img
-          src="https://speedy-move.com/wp-content/uploads/Speedy-Truck-1-768x432.png"
+          src="/wp-content/uploads/Speedy-Truck-1-768x432.png"
           alt="Speedy Move Truck"
           className="w-full rounded-3xl object-cover"
         />

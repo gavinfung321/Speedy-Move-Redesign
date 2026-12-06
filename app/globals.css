@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --homepage-section-width: 68rem;
   color-scheme: light;
   --ink: #1e1912;
   --ink-soft: #2c2720;
@@ -1051,6 +1052,7 @@ article.home-copy .feature-row:not(.demo-points) {
   article.home-copy .home-choice,
   article.home-copy .home-items,
   article.home-copy .home-reviews,
+  article.home-copy .homepage-award,
   article.home-copy .home-award,
   article.home-copy .home-trust,
   article.home-copy[data-shared="near-you"] {
@@ -1066,6 +1068,7 @@ article.home-copy .feature-row:not(.demo-points) {
   article.home-copy .home-choice,
   article.home-copy .home-items,
   article.home-copy .home-reviews,
+  article.home-copy .homepage-award,
   article.home-copy .home-award,
   article.home-copy .home-trust,
   article.home-copy[data-shared="near-you"] {
@@ -1169,7 +1172,7 @@ article.home-copy .feature:not(:has(img, svg)) p {
 .service-grid {
   display: grid;
   gap: 1.25rem;
-  max-width: none;
+  max-width: var(--homepage-section-width);
   margin-top: 2rem;
   margin-right: auto;
   margin-left: auto;
@@ -1392,6 +1395,9 @@ h2:has(+ .item-grid) {
 }
 
 .home-reviews {
+  --review-arrow-width: 2.25rem;
+  --review-arrow-gap: 0.65rem;
+  --review-arrow-inset: calc(var(--review-arrow-width) + var(--review-arrow-gap));
   margin-top: 3.5rem;
   margin-right: calc(50% - 50vw);
   margin-left: calc(50% - 50vw);
@@ -1461,6 +1467,7 @@ h2:has(+ .item-grid) {
 }
 
 .review-grid blockquote > p:not(.review-stars) {
+  flex-grow: 1;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -1509,6 +1516,7 @@ h2:has(+ .item-grid) {
 }
 
 .google-view {
+  @apply transition-colors duration-150;
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
@@ -1524,19 +1532,13 @@ h2:has(+ .item-grid) {
   flex: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .google-score-arrow {
-    transition: transform 160ms var(--ease-out);
-  }
-
-  .home-copy a.google-score:hover .google-score-arrow {
-    transform: translateX(3px);
-  }
+.home-copy a.google-score:focus-visible .google-view {
+  color: var(--orange);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .google-score-arrow {
-    transition: none;
+@media (hover: hover) {
+  .home-copy a.google-score:hover .google-view {
+    color: var(--orange);
   }
 }
 
@@ -1643,15 +1645,15 @@ h2:has(+ .item-grid) {
 
 .google-carousel {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  grid-template-columns: var(--review-arrow-width) minmax(0, 1fr) var(--review-arrow-width);
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--review-arrow-gap);
   min-width: 0;
 }
 
 .google-arrow {
   display: grid;
-  width: 2.25rem;
+  width: var(--review-arrow-width);
   height: 2.25rem;
   place-items: center;
   border: 1px solid var(--line);
@@ -1678,8 +1680,23 @@ h2:has(+ .item-grid) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .google-arrow:hover:not(:disabled) {
-    background: var(--sand);
+  .home-reviews .google-arrow:enabled:hover {
+    color: #855600;
+    cursor: pointer;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-reviews .google-arrow svg {
+    transition: transform 150ms ease-out;
+  }
+
+  .home-reviews .google-arrow-prev:enabled:hover svg {
+    transform: translateX(-2px);
+  }
+
+  .home-reviews .google-arrow-next:enabled:hover svg {
+    transform: translateX(2px);
   }
 }
 
@@ -1769,6 +1786,74 @@ h2:has(+ .item-grid) {
   max-height: none;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.homepage-award {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(1rem, calc(50vw - 43rem));
+}
+
+@media (min-width: 1024px) {
+  .homepage-award figure,
+  .home-trust .trust-layout {
+    max-width: var(--homepage-section-width);
+  }
+
+  .homepage-award figure img {
+    height: 368px;
+    object-fit: cover;
+  }
+}
+
+.homepage-award figure {
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+}
+
+.homepage-award img {
+  display: block;
+  filter: brightness(0.83);
+  width: 100%;
+  height: auto;
+  object-position: center top;
+  border-radius: 1.25rem;
+}
+
+.homepage-award figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 0 0 1.25rem 1.25rem;
+  padding: 2rem 1rem 1.5rem;
+  color: white;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+  text-wrap: balance;
+}
+
+.homepage-award figcaption p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.homepage-award figcaption h2 {
+  margin: 0.25rem 0;
+  color: inherit;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+@media (max-width: 767px) {
+  .homepage-award img {
+    height: 22rem;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .homepage-award figcaption h2 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
 }
 
 .home-award {
@@ -1929,6 +2014,23 @@ section.home-copy[data-shared="near-you"]::before,
   margin-top: 1.5rem;
 }
 
+#service-areas .near-layout > * {
+  text-align: start;
+}
+
+@media (max-width: 767px) {
+  .home-page #service-areas .near-layout > :is(h2, .cta) {
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+  #service-areas .near-layout > * {
+    max-width: 50%;
+    margin-inline: 0;
+  }
+}
+
 .near-layout p + p {
   margin-top: 0.85rem;
 }
@@ -1939,11 +2041,6 @@ section.home-copy[data-shared="near-you"]::before,
     margin-inline: auto;
   }
 
-  :lang(en) #service-areas .near-layout > p:not(.cta) {
-    max-width: 50%;
-    margin-inline: 0;
-    text-align: left;
-  }
 }
 
 .near-layout .cta {
@@ -1987,6 +2084,48 @@ section.home-copy[data-shared="near-you"]::before,
 .price-layout h2 + ul,
 .home-donate h2 + ul {
   margin-top: 1.5rem;
+}
+
+.home-donate.homepage-donation {
+  max-width: var(--homepage-section-width);
+  margin-inline: auto;
+}
+
+.homepage-donation h2,
+.donate-flow h2 {
+  text-wrap: balance;
+}
+
+.homepage-donation p + p {
+  margin-top: 1rem;
+}
+
+.price-layout.homepage-pricing {
+  max-width: var(--homepage-section-width);
+  margin-inline: auto;
+}
+
+.homepage-pricing h2 {
+  text-wrap: balance;
+}
+
+.homepage-pricing .pricing-factors {
+  list-style: disc;
+  padding-inline-start: 1.2em;
+  text-align: start;
+}
+
+.homepage-pricing .pricing-factors li + li {
+  margin-top: 0.4rem;
+}
+
+.homepage-pricing .pricing-factors li::marker {
+  color: var(--orange);
+}
+
+.homepage-pricing .pricing-factors + p,
+.homepage-pricing p + p {
+  margin-top: 1rem;
 }
 
 .price-layout h3 {
@@ -2123,6 +2262,12 @@ section.home-copy[data-shared="all-kinds"] {
 }
 section.home-copy[data-shared="all-kinds"] .kind-grid {
   width: min(100%, 44rem);
+  margin-inline: auto;
+}
+.home-page section.home-copy[data-shared="all-kinds"] .kind-grid,
+.home-page section.home-copy[data-shared="faq"] > details {
+  width: 100%;
+  max-width: 48rem;
   margin-inline: auto;
 }
 section.home-copy[data-shared="all-kinds"] .kind-grid + p {
@@ -2328,6 +2473,44 @@ section.home-copy[data-shared="blog-teaser"] > .cta {
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
+
+.home-page [data-shared="blog-teaser"] .blog-grid {
+  max-width: var(--homepage-section-width);
+  margin-inline: auto;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home-page .home-hero > :is(h1, p:not(.cta)) {
+    animation: homepage-hero-text-in 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes homepage-hero-text-in {
+    from { opacity: 0.65; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .home-page .homepage-scroll-in {
+    animation: homepage-scroll-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes homepage-scroll-in {
+    from { opacity: 0.65; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media screen and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .home-page .homepage-scroll-ready {
+    opacity: 0.45;
+    translate: 0 24px;
+  }
+  .home-page .homepage-scroll-in {
+    animation: homepage-desktop-scroll-in 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes homepage-desktop-scroll-in {
+    from { opacity: 0.45; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
 .blog-grid:has(> :only-child) {
   grid-template-columns: minmax(0, 28rem);
   justify-content: center;
@@ -2426,6 +2609,12 @@ section.home-copy[data-shared="blog-teaser"] .blog-card a,
   transition: transform 160ms var(--ease-out);
 }
 
+.home-page .homepage-contact-intro {
+  margin: 0.75rem auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .contact-layout {
   display: grid;
   gap: 1.25rem;
@@ -2497,6 +2686,23 @@ section[data-shared="contact-info"] .contact-layout {
   border-radius: 0;
   object-fit: contain;
   filter: brightness(0);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--orange);
+}
+
+@media (max-width: 767px) {
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.home-page .contact-map {
+  justify-self: center;
 }
 
 [data-shared="contact-info"] .contact-map {
@@ -2675,19 +2881,112 @@ section[data-shared="contact-info"] .contact-layout {
   }
 }
 
-@media (min-width: 1024px) {
+@media (width < 880px) {
+  .home-reviews .google-carousel {
+    position: relative;
+    display: block;
+  }
+
+  .home-reviews .google-track > blockquote,
+  .home-reviews .review-grid > blockquote {
+    padding-inline: 2.875rem;
+  }
+
+  .home-reviews .google-arrow {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    translate: 0 -50%;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+  }
+
+  .home-reviews .google-arrow-prev {
+    left: 0;
+    right: auto;
+  }
+
+  .home-reviews .google-arrow svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .home-reviews .google-arrow svg path {
+    stroke-width: 2.6;
+  }
+
+  .home-reviews .google-arrow:focus-visible {
+    outline: 2px solid currentColor;
+  }
+
+  .home-reviews .review-grid blockquote { rotate: none; }
+}
+
+@media (min-width: 640px) and (width < 880px) {
+  .home-reviews > .google-live,
+  .home-reviews > .review-grid {
+    width: min(100%, 36rem);
+  }
+
+  .home-reviews > .review-grid {
+    row-gap: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (width < 1024px) {
+  article.home-copy .home-award figure {
+    max-width: 42rem;
+  }
+
+  article.home-copy .trust-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 880px) and (width < 1024px) {
+  .home-reviews > .review-grid {
+    margin-inline: var(--review-arrow-inset);
+  }
+}
+
+@media (min-width: 880px) {
   .review-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .google-live {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 1.75rem;
-  }
+  .home-reviews .review-grid blockquote { rotate: none; }
 
   .google-track > blockquote {
     flex-basis: calc((100% - 2.5rem) / 3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .google-live {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    column-gap: inherit;
+    margin-inline: 0;
+    align-items: center;
+  }
+
+  .home-reviews:has(> .google-live) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .home-reviews:has(> .google-live) > h2 { grid-column: 1 / -1; }
+
+  .home-reviews > .google-live + .review-grid {
+    grid-column: 2;
+    margin-inline: var(--review-arrow-inset);
   }
 
   .trust-layout {
@@ -2696,19 +2995,9 @@ section[data-shared="contact-info"] .contact-layout {
     align-items: center;
   }
 
-  .trust-photo {
-    position: relative;
-    min-height: 22rem;
-    aspect-ratio: 3 / 2;
-  }
-
-  .trust-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+  .home-trust .trust-layout h2,
+  .home-trust .trust-layout .cta {
+    text-align: start;
   }
 
   .near-layout {
@@ -6735,6 +7024,9 @@ article.service-page a.post-similar-card {
 .home-donate[data-section="donate"] p,
 .home-donate[data-section="donate"] .cta {
   text-align: left;
+}
+.home-donate.homepage-donation p.cta {
+  text-align: center;
 }
 @media (min-width: 900px) {
   #restaurant-clearance,

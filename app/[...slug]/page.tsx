@@ -5,19 +5,22 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CarouselControls } from "@/components/carousel-controls";
 import { GoogleCarousel } from "@/components/google-carousel";
+import { HomeReviewDialog } from "@/components/home-review-dialog";
+import { HomepageScroll } from "@/components/homepage-scroll";
+import { HomepageSchema } from "@/components/homepage-schema";
 import { ContactForm } from "@/components/contact-form";
 import { DemoServiceTabs } from "@/components/demo-service-tabs";
 import { ImportedBody } from "@/components/imported-body";
 import bodyIndex from "@/content/body-index.json";
 import { PostFooter } from "@/components/post-footer";
-import { layoutCategoryPage, layoutChineseBlog, layoutChineseDonation, layoutCompanyPage, layoutContactPage, layoutMovingProcess, layoutPostPage, postCategory, relatedPosts } from "@/lib/company-layout";
+import { layoutCategoryPage, layoutChineseBlog, layoutCompanyPage, layoutContactPage, layoutMovingProcess, layoutPostPage, postCategory, relatedPosts } from "@/lib/company-layout";
 import { layoutChineseDemolition } from "@/lib/demolition-layout";
 import { demolitionJsonLd } from "@/lib/demolition-schema";
 import { layoutChineseHome, layoutChineseJunk, layoutChineseMoving, layoutChineseProcess } from "@/lib/home-layout";
 import { layoutItemPage } from "@/lib/item-layout";
 import { layoutLocationsPage, layoutNeighbourhoodPage } from "@/lib/location-layout";
 import { allPages, findPage, languageAlternates, pageSlug, seoTitle, socialMetadata } from "@/lib/pages";
-import { googleCardMark, googleReviewsHtml, loadGoogleReviews, reviewDateLabel } from "@/lib/gbp-reviews";
+import { applyHomepageReviews, googleCardMark, loadGoogleReviews, reviewDateLabel } from "@/lib/gbp-reviews";
 import { site } from "@/lib/site";
 
 const bodies = bodyIndex as Record<string, { id: string }>;
@@ -244,7 +247,7 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   if (page.language === "zh" && page.path === "/zh/捐贈電器傢俬/") {
     return (
       <article className="home-copy service-page">
-        <ImportedBody html={layoutChineseDonation(body)} variant="home" />
+        <ImportedBody html={body} variant="home" />
         <CarouselControls />
       </article>
     );
@@ -268,18 +271,21 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
     const laidOut = layoutChineseHome(body)
       .replaceAll("<!--google-g-->", googleCardMark)
       .replaceAll(/<time datetime="([^"]+)"><\/time>/g, (_, iso: string) => {
-        const label = reviewDateLabel(iso);
+        const label = reviewDateLabel(iso, "zh");
         return `<time datetime="${iso}">${label}</time>`;
       });
     const reviews = await loadGoogleReviews();
-    const html = reviews
-      ? laidOut.replace("<h2>客人評分</h2>", `<h2>客人評分</h2>\n${googleReviewsHtml(reviews, "Google 評論", "在 Google 上查看")}`)
-      : laidOut;
+    const html = applyHomepageReviews(laidOut, reviews, "zh");
     return (
-      <article className="home-copy home-page">
-        <ImportedBody html={html} variant="home" />
-        <GoogleCarousel />
-      </article>
+      <>
+        <HomepageSchema image={page.socialImage} />
+        <article className="home-copy home-page">
+          <ImportedBody html={html} variant="home" />
+          <GoogleCarousel />
+          <HomeReviewDialog language="zh" />
+          <HomepageScroll />
+        </article>
+      </>
     );
   }
 

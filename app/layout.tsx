@@ -7,7 +7,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { chineseMenu } from "@/lib/menus";
 import { allPages } from "@/lib/pages";
 import { site } from "@/lib/site";
-import "./globals.css";
+import "./site.css";
 
 const inter = Inter({
   subsets: ["latin"],
