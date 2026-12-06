@@ -6394,6 +6394,25 @@ article.home-copy .feature .demo-icon svg {
     height: 8rem;
   }
 
+  .home-page section[data-shared^="how-it-works"] .how-photo img {
+    width: 100%;
+    height: auto;
+    min-height: 11rem;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-page :is(.homepage-pricing, .homepage-donation) .split-photo img {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+
+  .home-page .blog-card img {
+    height: auto;
+    aspect-ratio: 15 / 7;
+  }
+
   .contact-map {
     height: 9rem;
   }
