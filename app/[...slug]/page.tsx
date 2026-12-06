@@ -79,7 +79,12 @@ export default async function ChecklistPage({ params }: { params: Promise<RouteP
   }
   const page = findPage(pagePath);
   if (!page) notFound();
-  const body = await readBody(pagePath);
+  const source = await readBody(pagePath);
+  const collectionPage = page.template === "item-service" || page.template === "core-service";
+  const body = collectionPage
+    ? source.replaceAll('data-shared="how-it-works"', 'data-shared="how-it-works-furniture"')
+      .replaceAll('data-shared="how-it-works-zh"', 'data-shared="how-it-works-collection-zh"')
+    : source;
   const parent = page.parentPath ? findPage(page.parentPath) : undefined;
   const serviceBody = page.template === "item-service" ? layoutItemPage(body, Boolean(parent)) : body;
   const hero = body.startsWith('<section class="page-hero"');

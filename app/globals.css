@@ -1993,6 +1993,14 @@ section.home-copy[data-shared="near-you"]::before,
   margin-top: 0.85rem;
 }
 
+.price-layout ul + p.chair-quote-instructions {
+  margin-top: 1.25rem;
+}
+
+.price-layout .chair-quote-instructions + p {
+  margin-top: 0.75rem;
+}
+
 .home-donate p + h2,
 .home-donate ul + h2 {
   margin-top: 1.75rem;
@@ -3984,6 +3992,15 @@ article.service-page .home-donate.story-flip > div:not(.split-photo) {
   align-self: center;
 }
 
+.service-split p.cta:has(> a[href="/pricing/"]),
+article.service-page .service-split:has(> img[src$="Pricing-1-768x512.webp"]) > div > p.cta {
+  text-align: center;
+}
+
+article.service-page .service-split:has(> img[src$="Pricing-1-768x512.webp"]) > div > p.cta {
+  margin-top: 0.75rem;
+}
+
 .service-split h2 {
   margin: 0 0 1.35rem;
   text-align: center;
@@ -4004,6 +4021,14 @@ article.service-page .service-split p.chair-access-note {
 .chair-access-note strong {
   display: block;
   margin-bottom: 0.25rem;
+}
+
+article.service-page .service-split p.mattress-exclusion {
+  margin-top: 1rem;
+}
+
+#bedbug-collection {
+  scroll-margin-top: 6rem;
 }
 
 .service-split .chair-job-photos {
@@ -4040,21 +4065,25 @@ article.service-page:has(.sofa-hero) :is(.sofa-hero, section[data-shared="near-y
   margin-inline: calc(50% - 50vw + var(--scrollbar-half, 0px));
 }
 
-article:has(.furniture-item-intro-photo) section[data-shared^="how-it-works"] {
+#furniture-collection-process {
   --process-photo-align: center;
   margin-inline: 0;
   padding-inline: 0;
 }
 
 @media (min-width: 768px) {
-  article.service-page:has(.furniture-item-intro-photo) :is(.service-split, section[data-shared^="how-it-works"], .home-donate, .price-layout) {
+  article.service-page:has(.furniture-item-intro-photo) :is(.service-split, section[data-shared^="how-it-works"], .home-donate, .price-layout),
+  #furniture-collection-process,
+  article.service-page .mattress-after-collection {
     width: 100%;
     max-width: 68rem;
     margin-inline: auto;
   }
 }
 
-article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo) {
+article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo),
+#furniture-collection-process .how-photo,
+.mattress-after-collection > .split-photo {
   width: 100%;
   min-height: 0;
   aspect-ratio: 3 / 2;
@@ -4062,7 +4091,9 @@ article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-p
   margin: 0;
 }
 
-article:has(.furniture-item-intro-photo) :is(section[data-shared] .how-photo, .home-donate > .split-photo) img {
+article:has(.furniture-item-intro-photo) :is(section[data-shared] .how-photo, .home-donate > .split-photo) img,
+#furniture-collection-process .how-photo img,
+article.service-page .mattress-after-collection > .split-photo img {
   display: block;
   width: 100%;
   height: 100%;
@@ -4072,7 +4103,7 @@ article:has(.furniture-item-intro-photo) :is(section[data-shared] .how-photo, .h
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  article:has(.furniture-item-intro-photo) section[data-shared^="how-it-works"] {
+  #furniture-collection-process {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.5rem;
   }
@@ -4625,7 +4656,7 @@ article.service-page:has(.furniture-item-intro-photo) .item-open {
   gap: var(--section-gap);
 }
 
-article.service-page:has(.furniture-item-intro-photo) :is(section[data-shared="how-it-works-furniture-zh"], #furniture-collection-process) {
+#furniture-collection-process {
   padding-block: var(--section-gap);
   margin-block: 0;
 }
@@ -4633,6 +4664,15 @@ article.service-page:has(.furniture-item-intro-photo) :is(section[data-shared="h
 article.service-page:has(.furniture-item-intro-photo) .home-donate {
   margin-block: 0;
   padding-block: 0;
+}
+
+article.service-page:has(.furniture-item-intro-photo) .price-layout + .home-donate {
+  margin-block-start: var(--section-gap);
+}
+
+/* The collection process already supplies the gap above pricing. */
+article.service-page:has(.furniture-item-intro-photo) section.price-layout:has(+ .home-donate) {
+  margin-block-start: 0;
 }
 
 article.service-page:has(.furniture-item-intro-photo) section[data-shared="all-kinds"] {
@@ -5890,7 +5930,9 @@ article.home-copy .feature .demo-icon svg {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo) {
+  article:has(.furniture-item-intro-photo) :is(.how-photo, .home-donate > .split-photo),
+  #furniture-collection-process .how-photo,
+  .mattress-after-collection > .split-photo {
     aspect-ratio: 2 / 1;
   }
 

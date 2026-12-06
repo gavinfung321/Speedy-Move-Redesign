@@ -643,7 +643,7 @@ export function applyChineseShared(html: string): string {
     if (name === "blog-teaser-zh") return layoutBlog();
     if (name === "all-kinds-zh") return layoutKinds();
     if (name === "near-you-zh") return layoutNear();
-    if (name === "furniture-service-areas-zh") return readSection(name);
+    if (name === "furniture-service-areas" || name === "furniture-service-areas-zh") return readSection(name);
     if (name === "contact-info-zh") return layoutChineseContact();
     if (name === "faq-zh" || name === "pricing-zh") return readSection(name);
     return marker;

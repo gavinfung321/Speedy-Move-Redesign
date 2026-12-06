@@ -11,6 +11,8 @@ const pairs = languagePairs as Record<string, string>;
 
 const SECTION_KEY = "speedy-lang-section";
 const SECTION_MARK = "speedy-lang-mark";
+const SECTION_PATH = "speedy-lang-path";
+const SECTION_HEADING = "speedy-lang-heading";
 
 const LANDMARKS =
   "main .page-hero, main .home-hero, main .post-banner, main .post-article, main [data-section], main [data-shared], main .blog-index, main .service-faq, main .feature-row, main .home-donate, main .price-layout, main .service-detail, main .near-band, main .demo-approved, main .move-steps, main .why-move-block, main .service-split.why-move, main .donate-talk";
@@ -20,7 +22,11 @@ const SECTION_ALIASES: Record<string, string> = {
   "contact-info": "contact",
   "fast-and-easy": "features",
   "how-it-works": "how",
+  "how-it-works-furniture": "how",
+  "how-it-works-collection": "how",
   "all-kinds": "kinds",
+  "furniture-related-items": "kinds",
+  "furniture-service-areas": "near",
   "near-you": "near",
   "blog-teaser": "blog",
   pricing: "pricing",
@@ -29,9 +35,9 @@ const SECTION_ALIASES: Record<string, string> = {
 const SECTION_TARGETS: Record<string, string[]> = {
   faq: ["main .service-faq", "main [data-shared='faq']", "main [data-shared='faq-zh']"],
   contact: ["main [data-section='talk']", "main [data-shared='contact-info']", "main [data-shared='contact-info-zh']"],
-  how: ["main [data-shared='how-it-works']", "main [data-shared='how-it-works-zh']", "main [data-shared='how-it-works-furniture-zh']"],
-  kinds: ["main [data-shared='all-kinds']", "main [data-shared='all-kinds-zh']"],
-  near: ["main [data-section='near']", "main [data-shared='near-you']", "main [data-shared='near-you-zh']", "main .near-band", "main .service-faq", "main [data-shared='faq']", "main [data-shared='faq-zh']"],
+  how: ["#furniture-collection-process", "main [data-shared='how-it-works']", "main [data-shared='how-it-works-zh']", "main [data-shared='how-it-works-furniture-zh']"],
+  kinds: ["main [data-shared='all-kinds']", "main [data-shared='all-kinds-zh']", "main [data-shared='furniture-related-items']"],
+  near: ["main [data-section='near']", "main [data-shared='near-you']", "main [data-shared='near-you-zh']", "main [data-shared='furniture-service-areas-zh']", "main .near-band"],
   blog: ["main [data-shared='blog-teaser']", "main [data-shared='blog-teaser-zh']"],
   pricing: ["main [data-section='pricing']", "main [data-shared='pricing']", "main [data-shared='pricing-zh']", "main .price-layout"],
   talk: ["main [data-section='talk']", "main [data-shared='contact-info']", "main [data-shared='contact-info-zh']"],
@@ -58,6 +64,7 @@ function sectionKey(node: Element): string {
   if (named) return named;
   const shared = (node.getAttribute("data-shared") ?? "").replace(/-zh$/, "");
   if (SECTION_ALIASES[shared]) return SECTION_ALIASES[shared];
+  if (shared) return `shared:${shared}`;
   if (node.classList.contains("service-faq")) return "faq";
   if (node.classList.contains("feature-row")) return "features";
   if (node.classList.contains("price-layout")) return "pricing";
@@ -82,7 +89,7 @@ function sectionKey(node: Element): string {
   }
   if (node.matches(".page-hero, .home-hero, .post-banner")) return "top";
   const type = ["blog-index", "home-donate", "service-detail"].find((name) => node.classList.contains(name));
-  if (!type) return "top";
+  if (!type) return "unmapped";
   const index = [...document.querySelectorAll(`main .${type}`)].indexOf(node);
   return `${type}:${index}`;
 }
@@ -98,19 +105,34 @@ function pageMark(): string {
   return `${h1}::${h2}`;
 }
 
-function currentSectionKey(): string {
+function readingLine(): number {
   const header = document.querySelector("header.site-nav")?.getBoundingClientRect().height ?? 76;
-  const line = header + Math.min(220, (window.innerHeight - header) * 0.34);
+  return header + Math.min(220, (window.innerHeight - header) * 0.34);
+}
+
+function pageHeadings() {
+  return [...document.querySelectorAll("main h2")].filter(visibleLandmark);
+}
+
+function currentSectionKey(line: number): string {
+  const footer = document.querySelector("footer");
+  if (footer && footer.getBoundingClientRect().top <= line) return "footer";
   let current: Element | null = null;
   for (const node of document.querySelectorAll(LANDMARKS)) {
     if (!visibleLandmark(node) || node.matches(".page-hero, .home-hero, .post-banner")) continue;
     if (node.getBoundingClientRect().top <= line) current = node;
   }
-  return current ? sectionKey(current) : "top";
+  if (current) return sectionKey(current);
+  return pageHeadings().some(heading => heading.getBoundingClientRect().top <= line) ? "unmapped" : "top";
 }
 
 function sectionTarget(key: string): Element | null {
   if (key === "top") return null;
+  if (key === "footer") return document.querySelector("footer");
+  if (key.startsWith("shared:")) {
+    const shared = CSS.escape(key.slice(7));
+    return document.querySelector(`main [data-shared="${shared}"], main [data-shared="${shared}-zh"]`);
+  }
   const heading = /^heading:(\d+)$/.exec(key);
   if (heading) {
     return (
@@ -129,14 +151,13 @@ function sectionTarget(key: string): Element | null {
   return document.querySelectorAll(`main .${match[1]}`)[Number(match[2])] ?? null;
 }
 
-function scrollToStoredSection(key: string) {
+function scrollToStoredSection(key: string, target: Element | null) {
   const root = document.documentElement;
   const previous = root.style.scrollBehavior;
   root.style.scrollBehavior = "auto";
   if (key === "top") {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   } else {
-    const target = sectionTarget(key);
     if (target) {
       const header = document.querySelector("header.site-nav")?.getBoundingClientRect().height ?? 76;
       const top = target.getBoundingClientRect().top + window.scrollY - header - 12;
@@ -200,13 +221,29 @@ function LanguageSwitch({ pathname, chinese }: { pathname: string; chinese: bool
       scroll={false}
       aria-label={chinese ? "English" : "中文"}
       className="inline-flex items-center text-[length:var(--text-small)] font-semibold tracking-wide text-white lg:overflow-hidden lg:rounded-[2px] lg:ring-1 lg:ring-black/20"
-      onClick={() => {
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const next = languageHref(pathname);
         const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
         if (next === here) return;
         document.documentElement.style.scrollBehavior = "auto";
-        sessionStorage.setItem(SECTION_KEY, currentSectionKey());
+        const line = readingLine();
+        const headings = pageHeadings();
+        let index = -1;
+        headings.forEach((heading, i) => {
+          if (heading.getBoundingClientRect().top <= line) index = i;
+        });
+        let key = currentSectionKey(line);
+        const heading = headings[index];
+        if (key !== "footer" && heading) {
+          const target = sectionTarget(key);
+          if (!target || (!target.contains(heading) && heading.getBoundingClientRect().top > target.getBoundingClientRect().top) ||
+              (target.contains(heading) && target.querySelector("h2") !== heading && target !== heading)) key = "unmapped";
+        }
+        sessionStorage.setItem(SECTION_KEY, key);
+        sessionStorage.setItem(SECTION_HEADING, String(index));
         sessionStorage.setItem(SECTION_MARK, pageMark());
+        sessionStorage.setItem(SECTION_PATH, new URL(next, location.href).pathname.replace(/\/$/, ""));
       }}
     >
       <span className="lg:hidden">{chinese ? "EN" : "繁"}</span>
@@ -404,21 +441,27 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
   useLayoutEffect(() => {
     const key = sessionStorage.getItem(SECTION_KEY);
     const previous = sessionStorage.getItem(SECTION_MARK);
-    if (!key || !previous) return;
+    const destination = new URL(pathname, location.href).pathname.replace(/\/$/, "");
+    if (!key || !previous || sessionStorage.getItem(SECTION_PATH) !== destination) return;
     let alive = true;
     let landed = false;
-    const finish = (next: string) => {
-      scrollToStoredSection(next);
+    const fallbackHeading = Number(sessionStorage.getItem(SECTION_HEADING) ?? -1);
+    const finish = () => {
+      const headings = pageHeadings();
+      const target = sectionTarget(key) ?? headings[Math.min(fallbackHeading, headings.length - 1)];
+      scrollToStoredSection(key, target ?? null);
       landed = true;
       sessionStorage.removeItem(SECTION_KEY);
       sessionStorage.removeItem(SECTION_MARK);
+      sessionStorage.removeItem(SECTION_PATH);
+      sessionStorage.removeItem(SECTION_HEADING);
       document.documentElement.style.scrollBehavior = "";
     };
     const run = () => {
       if (!alive || landed || pageMark() === previous) return;
-      const target = key === "top" ? null : sectionTarget(key);
+      const target = key === "top" ? null : sectionTarget(key) ?? pageHeadings()[fallbackHeading];
       if (key !== "top" && !target) return;
-      finish(key);
+      finish();
     };
     run();
     const main = document.querySelector("main");
@@ -426,10 +469,10 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
     observer?.observe(main as Node, { childList: true, subtree: true });
     const followUp = window.setTimeout(() => {
       if (!alive || landed || pageMark() === previous) return;
-      finish(sectionTarget(key) ? key : "top");
+      finish();
     }, 250);
     const stop = window.setTimeout(() => {
-      if (alive && !landed && pageMark() !== previous) finish(sectionTarget(key) ? key : "top");
+      if (alive && !landed) finish();
       alive = false;
       observer?.disconnect();
       document.documentElement.style.scrollBehavior = "";

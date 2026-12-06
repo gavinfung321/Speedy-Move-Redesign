@@ -1642,7 +1642,8 @@
   {
     "path": "/mattress-disposal/",
     "title": "Mattress Removal",
-    "description": "Speedy Move offers mattress disposal and other furniture disposal services for homes and businesses throughout Hong Kong. Contact us for a FREE quote now!",
+    "description": "Arrange mattress removal in Hong Kong. We can dismantle your bed frame and collect other furniture on the same visit. Send photos on WhatsApp for a quote.",
+    "socialImage": "/wp-content/uploads/mattress-removal-scaled.webp",
     "seoTitle": "Mattress Disposal Service in Hong Kong",
     "language": "en",
     "template": "item-service",
@@ -2025,8 +2026,9 @@
     "path": "/zh/棄置床褥/",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床褥",
-    "description": "Speedy Move 為香港住宅清走床褥，並安排棄置或回收。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置床褥服務",
+    "description": "Speedy Move 提供香港上門清走床褥服務，可按需要拆走床架，一併清走其他傢俬。透過 WhatsApp 傳送相片並告知上門地區，即可查詢報價。",
+    "socialImage": "/wp-content/uploads/mattress-removal-scaled.webp",
+    "seoTitle": "香港棄置床褥服務｜可連床架一併清走",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
