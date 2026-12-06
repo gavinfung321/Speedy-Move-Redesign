@@ -82,9 +82,11 @@
   },
   {
     "path": "/bed-removal/",
-    "title": "Bed Removal",
-    "description": "Speedy Move offers bed removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Bed Removal Service in Hong Kong - Speedy Move",
+    "parentPath": "/furniture-disposal/",
+    "title": "Bed Frame Removal",
+    "description": "We dismantle and collect bed frames across Hong Kong, including storage beds and bunk beds. Send photos on WhatsApp for a quote, with or without mattress removal.",
+    "seoTitle": "Bed Frame Removal in Hong Kong | Speedy Move",
+    "socialImage": "/wp-content/uploads/bed-removal-scaled.webp",
     "language": "en",
     "template": "item-service",
     "postType": "page"
@@ -1980,7 +1982,7 @@
     "path": "/zh/棄置傢俬/",
     "title": "棄置傢俬",
     "description": "Speedy Move 提供香港上門棄置傢俬服務，可安排單件或多件舊傢俬清走、全屋及寫字樓清場。透過 WhatsApp 傳送物品相片、上門地點及搬運通道資料，即可查詢報價。",
-    "seoTitle": "香港棄置傢俬服務｜上門清走舊傢俬及全屋清場｜Speedy Move",
+    "seoTitle": "棄置傢俬服務｜上門清走舊傢俬及全屋清場｜Speedy Move",
     "language": "zh",
     "template": "core-service",
     "postType": "page"
@@ -2016,8 +2018,9 @@
     "path": "/zh/棄置床架/",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床架",
-    "description": "Speedy Move 為香港住宅拆走床架並安排清運。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置床架服務",
+    "description": "上門拆卸及清走單人床架、雙人床架、油壓床及碌架床，可一併搬走床褥和其他傢俬。透過 WhatsApp 傳送床架相片及上門地區，即可查詢報價。",
+    "seoTitle": "棄置床架服務｜上門拆卸及清走",
+    "socialImage": "/wp-content/uploads/bed-removal-scaled.webp",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
@@ -2028,7 +2031,7 @@
     "title": "棄置床褥",
     "description": "Speedy Move 提供香港上門清走床褥服務，可按需要拆走床架，一併清走其他傢俬。透過 WhatsApp 傳送相片並告知上門地區，即可查詢報價。",
     "socialImage": "/wp-content/uploads/mattress-removal-scaled.webp",
-    "seoTitle": "香港棄置床褥服務｜可連床架一併清走",
+    "seoTitle": "棄置床褥服務｜可連床架一併清走",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
@@ -2075,7 +2078,7 @@
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置按摩椅",
     "description": "香港上門清走舊按摩椅，單件最低收費 HK$980。傳送按摩椅及搬運通道相片，註明上門地區，即可透過 WhatsApp 查詢報價。",
-    "seoTitle": "香港棄置按摩椅服務｜上門清走及按需要拆件｜Speedy Move",
+    "seoTitle": "棄置按摩椅服務｜上門清走及按需要拆件｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"

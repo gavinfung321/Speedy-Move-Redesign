@@ -1,0 +1,14 @@
+---
+description: Load Emil design-engineering skill for visible UI / service-page layout updates
+globs: app/globals.css,components/**/*.{tsx,ts,css},content/bodies/**/*.html,content/sections/**/*.html
+alwaysApply: false
+---
+
+# Emil UI polish
+
+Before changing layout, spacing, section structure, components, or interaction states on service pages, read and follow `.agents/skills/emil-design-eng/SKILL.md`. For critique, audit, or polish passes, use `/impeccable` (skill at `.agents/skills/impeccable/SKILL.md`).
+
+- Prefer furniture-page patterns already on the site
+- Use `stacked-options` for short lists beside photos
+- Review press/hover, motion, and spacing with Emil’s Before/After/Why table when polishing UI
+- Do not skip this for “small” CSS or section markup changes that affect what users see

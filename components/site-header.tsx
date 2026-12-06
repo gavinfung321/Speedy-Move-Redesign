@@ -451,6 +451,7 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
       const target = sectionTarget(key) ?? headings[Math.min(fallbackHeading, headings.length - 1)];
       scrollToStoredSection(key, target ?? null);
       landed = true;
+      setBar(window.scrollY > 8 ? "shown" : "top");
       sessionStorage.removeItem(SECTION_KEY);
       sessionStorage.removeItem(SECTION_MARK);
       sessionStorage.removeItem(SECTION_PATH);
@@ -502,7 +503,8 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
 
   useEffect(() => {
     setOpen(false);
-    setBar("top");
+    // Keep solid nav when language switch restores a mid-page scroll position.
+    setBar(window.scrollY > 8 ? "shown" : "top");
     document.querySelectorAll("header.site-nav .group").forEach((node) => {
       node.classList.add("menu-shut");
     });
