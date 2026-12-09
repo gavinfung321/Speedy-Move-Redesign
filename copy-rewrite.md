@@ -4,6 +4,11 @@ The site is live. This file is the writing plan. One batch at a time. English an
 
 Pages with no language pair stay in the language they already have. This plan does not add Chinese to the 146 neighbourhood pages, the English-only posts, or the other unpaired pages.
 
+## Next two updates
+
+1. [ ] Update the junk removal service pages together: `/junk-removal/` and `/zh/清理垃圾/`. Use the examples in [the junk removal planning notes](junk-removal-implementation-plan.md).
+2. [ ] Refresh the existing furniture disposal guide: `/7-best-ways-to-dispose-old-furniture-in-hong-kong/` and `/zh/香港最佳處理舊傢俬的7種方法/`. Keep the guide focused on disposal options. The earlier Search Console record for the English article showed 1 click, 215 impressions and an average position of 11.26 (previous period 17.32). Check its current queries before editing.
+
 ## Rules for every page
 
 - The title and meta description describe this page, not a sibling page.

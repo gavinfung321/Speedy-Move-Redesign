@@ -3179,6 +3179,39 @@ section[data-shared="contact-info"] .contact-layout {
   }
 }
 
+/* Homepage process: fluid type and a photo centred beside the steps. */
+@media (min-width: 1024px) {
+  article.home-page section.home-copy[data-shared^="how-it-works"] {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+}
+
+article.home-page section.home-copy[data-shared^="how-it-works"] h2 {
+  font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+article.home-page section.home-copy[data-shared^="how-it-works"] li {
+  font-size: clamp(1rem, 0.9375rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+article.home-page section.home-copy[data-shared^="how-it-works"] li::before {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+}
+
+article.home-page section.home-copy[data-shared^="how-it-works"] .how-photo {
+  align-self: center;
+  margin: 0;
+}
+
+article.home-page section.home-copy[data-shared^="how-it-works"] .how-photo img {
+  display: block;
+  margin: 0;
+}
+
 @media (min-width: 768px) {
   section.home-copy[data-shared^="how-it-works"],
   section.imported-body[data-shared^="how-it-works"] {
@@ -3218,6 +3251,19 @@ section[data-shared="contact-info"] .contact-layout {
 
   :is(#furniture-collection-process, section[data-shared="how-it-works-furniture-zh"]) {
     grid-template-rows: auto auto;
+  }
+
+  article.home-page section.home-copy[data-shared^="how-it-works"] h2 {
+    grid-column: 1 / -1;
+  }
+
+  article.home-page section.home-copy[data-shared^="how-it-works"] .how-photo {
+    grid-row: 2;
+  }
+
+  article.home-page section.home-copy[data-shared^="how-it-works"] ol {
+    align-self: center;
+    margin-block: 0;
   }
 
   :is(#furniture-collection-process, section[data-shared="how-it-works-furniture-zh"]) h2 {
@@ -4775,6 +4821,22 @@ article.service-page .service-split h2 ~ h2 {
   width: min(88vw, 42dvh, 26rem);
   aspect-ratio: 480 / 860;
 }
+.clearance-scale .clearance-items {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  margin: 0.25rem 1.25rem 1.25rem;
+  line-height: 1.55;
+}
+
+.clearance-items dt {
+  font-weight: 700;
+}
+
+.clearance-items dd {
+  margin: 0.15rem 0 0;
+}
+
 .clearance-scale article {
   min-width: 0;
   display: flex;
@@ -4815,7 +4877,7 @@ article.service-page .service-split h2 ~ h2 {
   text-align: left;
 }
 
-#collection-scope .clearance-scale p:last-child {
+#collection-scope .clearance-scale p:last-child:not(h3 + p) {
   margin-top: auto;
   padding-top: 0.8rem;
   border-top: 1px solid rgb(30 25 18 / 15%);
@@ -4836,7 +4898,7 @@ article.service-page .service-split h2 ~ h2 {
     grid-row: span 4;
   }
 
-  #collection-scope .clearance-scale p:last-child {
+  #collection-scope .clearance-scale p:last-child:not(h3 + p) {
     margin-top: 0;
   }
 }
@@ -7051,6 +7113,21 @@ article.service-page a.post-similar-card {
 .home-donate.homepage-donation p.cta {
   text-align: center;
 }
+
+.home-page .homepage-donation + section[data-shared="faq"] {
+  padding-top: 2.5rem;
+}
+@media (min-width: 768px) {
+  .home-page .homepage-donation + section[data-shared="faq"] {
+    padding-top: 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .home-page .homepage-donation + section[data-shared="faq"] {
+    padding-top: 4rem;
+  }
+}
+
 @media (min-width: 900px) {
   #restaurant-clearance,
   #commercial-furniture {

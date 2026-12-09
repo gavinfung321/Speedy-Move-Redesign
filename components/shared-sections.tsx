@@ -54,7 +54,13 @@ export function SharedSection({ name, className }: { name: string; className: st
           </div>
           <div>
             <h2>{zh ? "上門清走雜物如何收費？" : "How much does junk removal cost?"}</h2>
-            <p>{zh ? "報價按清走物品和搬運所需的人手及時間釐定。" : "We base your quote on the items and the crew and time needed to remove them."}</p>
+            <p>
+              {zh ? (
+                <>報價按清走物品和搬運所需的人手及時間釐定。如需清走舊傢俬，可查閱<a href="/zh/棄置傢俬/#furniture-quote">棄置傢俬的最低收費及報價詳情</a>。</>
+              ) : (
+                <>We base your quote on the items and the crew and time needed to remove them. For furniture, see our <a href="/furniture-disposal/#furniture-quote">minimum collection charge and how we calculate your quote</a>.</>
+              )}
+            </p>
             <ul className="pricing-factors">
               <li><strong>{zh ? "物品" : "Items"}</strong>{zh ? "：需要清走多少件？物品有多大、多重？" : " — How many items are there, and how large or heavy are they?"}</li>
               <li><strong>{zh ? "拆卸" : "Dismantling"}</strong>{zh ? "：衣櫃等大型傢俬是否需要拆件才能搬出？" : " — Does a wardrobe or other large piece need to come apart to fit through the door?"}</li>
