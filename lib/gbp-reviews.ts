@@ -250,7 +250,7 @@ async function fetchGoogleSummary(): Promise<HomepageReviews> {
   return { averageRating, totalReviewCount, reviews: picked };
 }
 
-const cachedGoogleSummary = unstable_cache(fetchGoogleSummary, ["google-review-carousel"], {
+const cachedGoogleSummary = unstable_cache(fetchGoogleSummary, ["google-review-carousel", "2026-12-10"], {
   revalidate: REVIEW_CACHE_SECONDS,
 });
 

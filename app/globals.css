@@ -7243,4 +7243,38 @@ article.service-page .home-award {
   margin-inline: auto;
   padding-inline: 0;
 }
+/* Junk-removal pricing: separate the quote checklist and following FAQs. */
+article.service-page section[data-shared^="junk-pricing"] .price-layout > div > h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+}
+article.service-page section[data-shared^="junk-pricing"] .price-layout li + li {
+  margin-top: 0.875rem;
+}
+article.service-page section[data-shared^="junk-pricing"] .split-photo {
+  align-self: center;
+  margin-block: 0;
+}
+article.service-page section[data-shared^="junk-pricing"] .split-photo img {
+  display: block;
+  margin-block: 0;
+}
+article.service-page section[data-shared^="junk-pricing"] .price-layout {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+article.service-page section[data-shared^="junk-pricing"] {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+article.service-page section[data-shared^="junk-pricing"] + section[data-shared="faq"] {
+  margin-top: 0;
+  padding-top: 4.5rem;
+}
 
+@media (min-width: 900px) {
+  #after-collection .disposal-options .refuse-point-photo {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

@@ -98,8 +98,8 @@ export function SharedSection({ name, className }: { name: string; className: st
   return (
     <section
       className={className}
-      id={collectionProcess ? "furniture-collection-process" : furnitureItems ? "furniture-items" : undefined}
-      data-shared={name.startsWith("homepage-guides") ? "blog-teaser" : furnitureItems || name.startsWith("homepage-items-accordion") ? "all-kinds" : name === "how-it-works-furniture" ? "how-it-works" : name.replace(/^how-it-works-home/, "how-it-works")}
+      id={name === "junk-service-areas" ? "service-areas" : collectionProcess ? "furniture-collection-process" : furnitureItems ? "furniture-items" : undefined}
+      data-shared={name === "junk-service-areas" ? "near-you" : name.startsWith("junk-faq") ? "faq" : (name === "junk-guides" || name.startsWith("homepage-guides")) ? "blog-teaser" : furnitureItems || name.startsWith("homepage-items-accordion") ? "all-kinds" : name === "how-it-works-furniture" ? "how-it-works" : name.replace(/^how-it-works-home/, "how-it-works")}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

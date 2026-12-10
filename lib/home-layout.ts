@@ -277,9 +277,15 @@ export function layoutChineseJunk(html: string): string {
     index += 2;
   }
 
+  const junkItems = lines[index] === '<div data-shared="junk-items-zh"></div>' ? readSection("junk-items-zh") : "";
+  if (junkItems) index += 1;
   const commercialSection = lines[index] === '<div data-shared="commercial-furniture-zh"></div>' ? lines[index++] : "";
   const photo = lines[index]?.startsWith("<img") ? lines[index++] : "";
-  const serviceTitle = lines[index]?.startsWith("<h2") ? lines[index++] : "";
+  const startsHaulGrid = lines[index]?.startsWith("<h2")
+    && lines[index + 1]?.startsWith("<img")
+    && lines[index + 2]?.startsWith("<h3")
+    && lines[index + 3]?.startsWith("<ul");
+  const serviceTitle = !startsHaulGrid && lines[index]?.startsWith("<h2") ? lines[index++] : "";
   const services: string[] = [];
   while (lines[index]?.startsWith("<h3") && lines[index + 1]?.startsWith("<p")) {
     services.push(`<article>${lines[index].replace(/<\/?strong>/g, "")}${lines[index + 1]}</article>`);
@@ -293,6 +299,7 @@ export function layoutChineseJunk(html: string): string {
     index += 3;
   }
 
+  const junkQuote = lines[index] === '<div data-shared="junk-pricing-zh"></div>' ? lines[index++] : "";
   const priceImage = lines[index]?.includes("Pricing") ? lines[index++] : "";
   const furnitureQuote = lines[index] === '<div data-shared="furniture-quote-zh"></div>' ? lines[index] : "";
   const priceTitle = lines[index]?.startsWith("<h2") ? lines[index++] : "";
@@ -309,9 +316,10 @@ export function layoutChineseJunk(html: string): string {
   const faqItems = answers
     .map((answer, answerIndex) => `<details name="faq"><summary>${junkQuestions[answerIndex] ?? ""}</summary>${answer}</details>`)
     .join("");
-  const faq = furnitureQuote
+  const junkFaq = lines.find((line) => line === '<div data-shared="junk-faq-zh"></div>');
+  const faq = junkFaq || (furnitureQuote
     ? furnitureFaq()
-    : `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`;
+    : `<section class="home-copy faq-zh" data-shared="faq"><h2>常見問題</h2>${faqItems}${cta(readSection("faq-zh"))}</section>`);
 
   const nearStart = lines.findIndex((line) => line.includes("附近的"));
   const nearTitle = lines[nearStart] ?? "";
@@ -322,18 +330,19 @@ export function layoutChineseJunk(html: string): string {
     places.push(`<div><h3>${textOf(lines[cursor])}</h3>${lines[cursor + 1]}</div>`);
     cursor += 1;
   }
-  const near = `<section class="home-copy" data-shared="near-you"><div class="near-layout"><div>${nearTitle}${nearIntro}<div class="near-places">${places.join("")}</div></div></div></section>`;
+  const near = lines.includes('<div data-shared="junk-service-areas-zh"></div>') ? readSection("junk-service-areas-zh") : `<section class="home-copy" data-shared="near-you"><div class="near-layout"><div>${nearTitle}${nearIntro}<div class="near-places">${places.join("")}</div></div></div></section>`;
 
   return [
     hero,
     afterHero,
+    junkItems,
     processSection,
     furnitureQuote,
     features.length ? `<div class="feature-row">${features.join("")}</div>` : "",
-    commercialSection || `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div></div>`,
+    commercialSection || (photo || serviceTitle || services.length ? `<div class="service-detail"><div class="service-split">${photo}<div class="service-types">${serviceTitle}${services.join("")}</div></div></div>` : ""),
     commercialSection ? readSection("hkct-award-zh") : "",
     ...(haulTitle ? [`<div class="service-detail" data-section="haul">${haulTitle}<div class="haul-grid">${hauls.join("")}</div></div>`] : []),
-    furnitureQuote ? "" : `<div class="price-layout"><div class="split-photo">${priceImage}</div><div>${priceTitle}${priceIntro}${priceList}${priceLink}</div></div>`,
+    junkQuote || (furnitureQuote ? "" : `<div class="price-layout"><div class="split-photo">${priceImage}</div><div>${priceTitle}${priceIntro}${priceList}${priceLink}</div></div>`),
     ...(furnitureQuote
       ? [
           `<section id="after-collection" data-section="donate">
@@ -342,7 +351,7 @@ export function layoutChineseJunk(html: string): string {
               <div><h3>回收</h3><p>我們一般會先把舊傢俬送往回收設施，由設施決定是否接收。如未能回收，我們會按物品種類及數量，安排送往合適的廢物收集或處理設施。</p><p>我們曾將清場時收走的雪櫃、冷氣機及電子設備送往回收中心。上門清運屬收費服務，我們不會向客戶支付回收款項。</p></div>
               <div><h3>捐贈及重用</h3><p>如傢俬仍可使用，可先問問親友是否用得着。如想捐贈，可先<a href="https://www.goodcity.hk/donate-guidelines.html">查閱 GoodCity 捐贈指引</a>，再自行向<a href="https://www.crossroads.org.hk/global-distribution/donate-goods/">國際十字路會</a>查詢。待機構確認接收後，如需搬運，可聯絡我們安排送貨。</p></div>
               <div><h3>棄置</h3>
-                <p>大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
+                <p>未能重用或獲回收設施接收的傢俬，會送往合適的廢物收集或處理設施。大型清場如符合堆填區的接收要求，我們會安排直接運送。</p>
                 <img class="refuse-point-photo" src="/furniture-disposal/refuse-collection-point.webp" width="1440" height="810" loading="lazy" alt="半開的捲閘後方放有多個大型垃圾桶">
                 <p>如打算自行搬走舊梳化或衣櫃，可先向管理處查詢屋苑的大型垃圾收集安排。如正更換床褥或梳化，可先向零售商查詢送貨時能否一併收走舊件。如需自行送往食環署垃圾收集站，可按地區查閱地址及開放時間：<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=HK">港島</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=KLN">九龍</a>、<a href="https://www.fehd.gov.hk/tc_chi/pleasant_environment/cleansing/list_of_refuse_collection_point.html?district=NTIs">新界及離島</a>。</p>
               </div>
@@ -351,8 +360,8 @@ export function layoutChineseJunk(html: string): string {
           readSection("furniture-service-areas-zh"),
           faq,
         ]
-      : [faq, near]),
-    layoutBlog(furnitureQuote ? "furniture-guides-zh" : "blog-teaser-zh"),
+      : [...(lines.includes('<div data-shared="junk-after-collection-zh"></div>') ? [readSection("junk-after-collection-zh")] : []), near, faq]),
+    lines.includes('<div data-shared="junk-guides-zh"></div>') ? readSection("junk-guides-zh") : layoutBlog(furnitureQuote ? "furniture-guides-zh" : "blog-teaser-zh"),
     layoutKinds(Boolean(furnitureQuote)),
     layoutChineseContact(),
   ].join("\n");
