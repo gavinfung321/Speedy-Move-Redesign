@@ -1,0 +1,175 @@
+{
+  "/public-housing-demolition/": {
+    "services": [
+      "Furniture removal only",
+      "Full flat clearance",
+      "Demolition and reinstatement"
+    ],
+    "links": [
+      "/furniture-disposal/",
+      "/junk-removal/",
+      "/demolition-and-restoration/"
+    ],
+    "steps": [
+      [
+        "checklist",
+        "preliminary assessment"
+      ],
+      [
+        "permission",
+        "free",
+        "in writing"
+      ],
+      [
+        "approval",
+        "repairs",
+        "waste"
+      ],
+      [
+        "with you",
+        "completion",
+        "records"
+      ]
+    ],
+    "scope": [
+      [
+        "Fitted cabinets and shelving",
+        "fixing holes",
+        "original fittings"
+      ],
+      [
+        "Furniture and appliance clearance",
+        "mattresses",
+        "wardrobes"
+      ],
+      [
+        "Construction waste removal",
+        "recyclables",
+        "disposal records"
+      ],
+      [
+        "Kitchen and bathroom removal",
+        "sanitary fittings",
+        "pipe capping"
+      ],
+      [
+        "Partitions and flooring",
+        "non-structural",
+        "raised floors"
+      ],
+      [
+        "Ceiling and wall repairs",
+        "false ceilings",
+        "wiring",
+        "patch"
+      ]
+    ],
+    "conditions": [
+      "separately",
+      "repainting",
+      "missing fixtures",
+      "floor and wall tiles",
+      "availability",
+      "original finish",
+      "access and safety",
+      "air conditioner",
+      "openings",
+      "Qualified trades",
+      "plumbing, electrical and gas",
+      "in advance",
+      "Waterproofing",
+      "structural",
+      "scaffolding",
+      "glass",
+      "asbestos",
+      "specialist assessment"
+    ]
+  },
+  "/zh/公屋清拆/": {
+    "services": [
+      "單純清走傢俬",
+      "公屋全屋清場",
+      "公屋清拆及還原"
+    ],
+    "links": [
+      "/zh/棄置傢俬/",
+      "/zh/清理垃圾/",
+      "/zh/清拆服務/"
+    ],
+    "steps": [
+      [
+        "清單",
+        "初步評估"
+      ],
+      [
+        "同意",
+        "免費",
+        "書面"
+      ],
+      [
+        "確認",
+        "修補",
+        "廢料"
+      ],
+      [
+        "與您",
+        "完工",
+        "記錄"
+      ]
+    ],
+    "scope": [
+      [
+        "入牆櫃及固定層架",
+        "螺絲孔",
+        "還原"
+      ],
+      [
+        "傢俬及電器清走",
+        "床褥",
+        "衣櫃"
+      ],
+      [
+        "工程廢料清運",
+        "回收",
+        "處理記錄"
+      ],
+      [
+        "廚房及浴室清拆",
+        "潔具",
+        "喉管封口"
+      ],
+      [
+        "間隔牆及地台清拆",
+        "非結構",
+        "架高地台"
+      ],
+      [
+        "天花及牆身修復",
+        "假天花",
+        "電線",
+        "修補"
+      ]
+    ],
+    "conditions": [
+      "另行報價",
+      "翻髹",
+      "缺失",
+      "牆磚",
+      "地磚",
+      "物料供應",
+      "原有飾面",
+      "安全",
+      "冷氣機",
+      "機洞",
+      "資格",
+      "水喉、電力及氣體",
+      "事先確認",
+      "防水",
+      "結構",
+      "搭棚",
+      "玻璃",
+      "石棉",
+      "專業人士評估"
+    ]
+  }
+}
