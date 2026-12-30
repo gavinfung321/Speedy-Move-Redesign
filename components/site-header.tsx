@@ -1,10 +1,12 @@
 "use client";
 
+import { servicePhotos } from "@/lib/menu-thumbnails";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import languagePairs from "@/content/language-pairs.json";
-import { mainMenu, type MenuItem } from "@/lib/menus";
+import type { MenuItem } from "@/lib/menus";
 import { site } from "@/lib/site";
 
 const pairs = languagePairs as Record<string, string>;
@@ -214,12 +216,16 @@ function UkFlag() {
   );
 }
 
-function LanguageSwitch({ pathname, chinese }: { pathname: string; chinese: boolean }) {
+function LanguageSwitch({ pathname: rawPath, chinese }: { pathname: string; chinese: boolean }) {
+  // ISR can render the root under its internal /index path.
+  const pathname = /^\/index\/?$/.test(rawPath) ? "/" : rawPath;
+  const home = pathname === "/" || /^\/zh\/(?:首頁|%E9%A6%96%E9%A0%81)\/?$/i.test(pathname);
+  const label = home ? (chinese ? "EN — English" : "繁體中文") : (chinese ? "English" : "中文");
   return (
     <Link
       href={languageHref(pathname)}
       scroll={false}
-      aria-label={chinese ? "English" : "中文"}
+      aria-label={label}
       className="inline-flex items-center text-[length:var(--text-small)] font-semibold tracking-wide text-white lg:overflow-hidden lg:rounded-[2px] lg:ring-1 lg:ring-black/20"
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -268,22 +274,45 @@ function SubmenuCaret({ className = "ml-3 h-2.5 w-2 shrink-0" }: { className?: s
   );
 }
 
-function DesktopItems({ items, linkClass, dark }: { items: MenuItem[]; linkClass: string; dark: boolean }) {
+function DesktopItems({ items, linkClass, chinese }: { items: MenuItem[]; linkClass: string; chinese: boolean }) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const group = useRef<HTMLDivElement>(null);
+  const hoverOnly = useRef(false);
+  const pathname = usePathname();
+  useEffect(() => setExpanded(null), [pathname]);
+  useEffect(() => {
+    if (!expanded) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !group.current?.contains(event.target)) setExpanded(null);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (group.current?.contains(document.activeElement)) group.current.querySelector("button")?.focus();
+      setExpanded(null);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [expanded]);
   return items.map((item) =>
     item.children.length > 0 ? (
       <div
         key={item.label}
-        className="group relative"
-        onPointerEnter={(event) => event.currentTarget.classList.remove("menu-shut")}
-        onPointerLeave={(event) => {
-          event.currentTarget.classList.add("menu-shut");
-          const active = document.activeElement;
-          if (active instanceof HTMLElement && event.currentTarget.contains(active)) active.blur();
+        ref={expanded === item.label ? group : null}
+        className="desktop-services"
+        onPointerEnter={event => {
+          if (event.pointerType === "mouse" && !expanded) {
+            hoverOnly.current = true;
+            setExpanded(item.label);
+          }
         }}
-        onFocus={() => {
-          const node = document.activeElement?.closest("header.site-nav .group");
-          node?.classList.remove("menu-shut");
+        onPointerLeave={event => {
+          if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setExpanded(null);
         }}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(null); }}
       >
         {item.href ? (
           <Link href={item.href} className={`${linkClass} inline-flex items-center`}>
@@ -291,12 +320,21 @@ function DesktopItems({ items, linkClass, dark }: { items: MenuItem[]; linkClass
             <MenuCaret />
           </Link>
         ) : (
-          <span className="inline-flex cursor-default items-center">
+          <button type="button" className={linkClass + " inline-flex items-center"} aria-controls="desktop-service-links" aria-expanded={expanded === item.label}
+            onClick={event => {
+              const close = expanded === item.label && !(event.detail && hoverOnly.current);
+              hoverOnly.current = false;
+              setExpanded(close ? null : item.label);
+            }}>
             {item.label}
             <MenuCaret />
-          </span>
+          </button>
         )}
-        <Flyout items={item.children} depth={0} dark={dark} />
+        <div id="desktop-service-links" hidden={expanded !== item.label} onClick={event => {
+          if (event.target instanceof Element && event.target.closest("a")) setExpanded(null);
+        }}>
+          <ServiceMegaMenu open={expanded === item.label} key={expanded ?? "closed"} items={item.children} chinese={chinese} />
+        </div>
       </div>
     ) : (
       <Link key={item.href} href={item.href ?? "/"} className={linkClass}>
@@ -306,116 +344,172 @@ function DesktopItems({ items, linkClass, dark }: { items: MenuItem[]; linkClass
   );
 }
 
-function flyoutPanelClass(depth: number): string {
-  // Each nested panel must listen only to its immediate named group.
-  // Using group-hover/sub on depth-2 panels made Public Housing open whenever Demolition was hovered.
-  if (depth === 0) {
-    return "menu-flyout invisible absolute left-0 top-full z-50 min-w-56 pt-2 opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100";
-  }
-  if (depth === 1) {
-    return "invisible absolute left-full top-0 z-50 min-w-52 pl-2 opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100";
-  }
-  return "invisible absolute left-full top-0 z-50 min-w-52 pl-2 opacity-0 group-hover/deep:visible group-hover/deep:opacity-100 group-focus-within/deep:visible group-focus-within/deep:opacity-100";
+function menuPhoto(href: string) {
+  return servicePhotos[href] ?? servicePhotos[pairs[href]];
 }
 
-function flyoutItemGroupClass(depth: number): string {
-  if (depth === 0) return "group/sub relative";
-  if (depth === 1) return "group/deep relative";
-  return "relative";
+// Use exactly the same hashed static URL for warming and rendering.
+function useMenuPhotos(open: boolean, services: MenuItem[], desktop = false) {
+  useEffect(() => {
+    if (!open && (!desktop || !window.matchMedia("(min-width: 64rem)").matches)) return;
+    const network = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (network?.saveData || network?.effectiveType?.includes("2g")) return;
+
+    const paths = ["/trash-removal/", "/bicycle-removal/", "/carpet-removal/"];
+    if (open) {
+      for (const item of menuCards(services)) {
+        if (item.href) paths.push(item.href);
+      }
+    }
+    const queue = [...new Set(paths.map(menuPhoto).filter(Boolean))];
+    let stopped = false;
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const next = () => {
+      if (stopped || document.hidden) return;
+      const src = queue.shift();
+      if (!src) return;
+      const image = new window.Image();
+      image.fetchPriority = "low";
+      image.onload = image.onerror = next;
+      image.src = src;
+    };
+    const start = () => { next(); next(); };
+    const afterLoad = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idle = window.requestIdleCallback(start);
+      } else {
+        timer = window.setTimeout(start, 300);
+      }
+    };
+    if (open) start();
+    else if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+    return () => {
+      stopped = true;
+      window.removeEventListener("load", afterLoad);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
+  }, [open, services, desktop]);
 }
 
-function Flyout({ items, depth, dark }: { items: MenuItem[]; depth: number; dark: boolean }) {
+function menuCards(items: MenuItem[]): MenuItem[] {
+  return items.flatMap(item => [item, ...menuCards(item.children)]);
+}
+
+function ServiceMegaMenu({ items, chinese, open }: { items: MenuItem[]; chinese: boolean; open: boolean }) {
+  useMenuPhotos(open, items, true);
+  const junk = chinese ? pairs["/junk-removal/"] : "/junk-removal/";
+  const [active, setActive] = useState(junk);
+  const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const cancel = () => clearTimeout(pending.current);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
   return (
-    <div className={flyoutPanelClass(depth)}>
-      <div
-        className={
-          dark
-            ? "rounded-xl border border-white/10 bg-[var(--ink)] py-2 text-white shadow"
-            : "rounded-xl border border-[var(--line)] bg-[var(--paper)] py-2 text-[var(--ink)] shadow"
-        }
-      >
-        {items.map((item) => (
-          <div
-            key={`${item.label}-${item.href ?? "group"}`}
-            className={flyoutItemGroupClass(depth)}
-          >
-            {item.href ? (
-              <Link
-                href={item.href}
-                className={
-                  item.children.length > 0
-                    ? dark
-                      ? "flex items-center justify-between px-4 py-2 hover:text-[var(--orange)]"
-                      : "flex items-center justify-between px-4 py-2 hover:bg-[var(--sand)]"
-                    : dark
-                      ? "block px-4 py-2 hover:text-[var(--orange)]"
-                      : "block px-4 py-2 hover:bg-[var(--sand)]"
-                }
-              >
-                {item.label}
-                {item.children.length > 0 ? <SubmenuCaret /> : null}
-              </Link>
-            ) : (
-              <span className={item.children.length > 0 ? "flex items-center justify-between px-4 py-2" : "block px-4 py-2"}>
-                {item.label}
-                {item.children.length > 0 ? <SubmenuCaret /> : null}
-              </span>
-            )}
-            {item.children.length > 0 ? <Flyout items={item.children} depth={depth + 1} dark={dark} /> : null}
+    <div className="service-mega" onPointerLeave={cancel}>
+      {items.map(service => {
+        const selected = open && active === service.href;
+        return (
+          <div key={service.href} className="service-group">
+            <Link href={service.href!} className="service-heading" data-active={selected}
+              onFocus={() => { cancel(); setActive(service.href!); }}
+              onPointerEnter={event => {
+                if (event.pointerType !== "mouse") return;
+                cancel();
+                pending.current = setTimeout(() => setActive(service.href!), 140);
+              }}
+              onPointerLeave={cancel}>
+              {service.label}<SubmenuCaret />
+            </Link>
+            <div className="service-panel" hidden={!selected}>
+              <ServiceCards service={service} chinese={chinese} selected={selected} />
+            </div>
           </div>
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }
 
-function MobileItems({ items, onNavigate }: { items: MenuItem[]; onNavigate: () => void }) {
-  const [openKey, setOpenKey] = useState<string | null>(null);
-  return items.map((item) => {
-    const key = `${item.label}-${item.href ?? "group"}`;
-    const expanded = openKey === key;
-    const hasChildren = item.children.length > 0;
-    const toggle = () => setOpenKey(expanded ? null : key);
-    return (
-      <div key={key} className="flex flex-col gap-3">
-        {hasChildren ? (
-          <div className="flex items-center justify-between gap-3">
-            {expanded && item.href ? (
-              <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
-                {item.label}
-              </Link>
-            ) : (
-              <button type="button" className="min-w-0 flex-1 text-left" aria-expanded={expanded} onClick={toggle}>
-                {item.label}
-              </button>
-            )}
-            <button
-              type="button"
-              className="grid h-8 w-8 shrink-0 place-items-center"
-              aria-expanded={expanded}
-              aria-label={expanded ? `Hide ${item.label}` : `Show ${item.label}`}
-              onClick={toggle}
-            >
-              <span className={`grid place-items-center ${expanded ? "rotate-90" : ""}`} aria-hidden="true">
-                <SubmenuCaret className="h-2.5 w-2 shrink-0" />
-              </span>
-            </button>
-          </div>
-        ) : item.href ? (
-          <Link href={item.href} onClick={onNavigate} className="min-w-0 flex-1">
-            {item.label}
+function ServiceCards({ service, chinese, selected }: { service: MenuItem; chinese: boolean; selected: boolean }) {
+  const cards = menuCards(service.children);
+  return (
+    <>
+      <div className="service-cards" data-count={cards.length}>
+        {cards.map(card => {
+          const href = card.href!;
+          const photo = menuPhoto(href);
+          return (
+            <Link href={href} key={href} prefetch={false}>
+              {selected && photo && <Image unoptimized loading="eager" src={photo} width={384} height={256} alt="" />}
+              {card.label}
+            </Link>
+          );
+        })}
+        {!cards.length && (
+          <Link href={service.href!}>
+            {selected && <Image unoptimized loading="eager" src={servicePhotos["/donation/"]} width={384} height={256} alt="" />}
+            {service.label}<span aria-hidden="true"> →</span>
           </Link>
-        ) : (
-          <span className="block">{item.label}</span>
         )}
-        {hasChildren && expanded ? (
-          <div className="flex flex-col gap-3 border-l border-white/25 pl-3">
-            <MobileItems items={item.children} onNavigate={onNavigate} />
-          </div>
-        ) : null}
       </div>
-    );
-  });
+      {cards.length > 0 && (
+        <Link className="service-all" href={service.href!}>
+          {chinese ? "查看所有" + service.label.replace(/服務$/, "") + "服務" : "View all " + service.label.toLowerCase() + " services"}
+          <span aria-hidden="true"> →</span>
+        </Link>
+      )}
+    </>
+  );
+}
+
+function TouchServices({ services, chinese }: { services: MenuItem[]; chinese: boolean }) {
+  useMenuPhotos(true, services);
+  const [tablet, setTablet] = useState(() => window.matchMedia("(min-width: 48rem)").matches);
+  const [choice, setChoice] = useState<number | null>(null);
+  const active = choice ?? (tablet ? 0 : null);
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 48rem)");
+    const resize = () => {
+      setTablet(query.matches);
+      setChoice(null);
+    };
+    query.addEventListener("change", resize);
+    return () => query.removeEventListener("change", resize);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (choice === null) return;
+    const group = list.current?.children[choice];
+    const nav = group?.closest("nav");
+    if (!group || !nav) return;
+    const target = tablet ? list.current : group;
+    if (target) nav.scrollTop += target.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+  }, [choice, tablet]);
+
+  return (
+    <div className="touch-services" ref={list}>
+      {services.map((service, index) => {
+        const selected = index === active;
+        return (
+          <div key={service.href} className="touch-group">
+            <button type="button" aria-expanded={selected} aria-controls={"touch-service-" + index}
+              onClick={() => setChoice(selected && !tablet ? null : index)}>
+              {service.label}<SubmenuCaret />
+            </button>
+            <div id={"touch-service-" + index} className="touch-panel" hidden={!selected}>
+              {selected && <ServiceCards service={service} chinese={chinese} selected />}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -430,7 +524,7 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
+export function SiteHeader({ englishItems, chineseItems }: { englishItems: MenuItem[]; chineseItems: MenuItem[] }) {
   const pathname = usePathname();
   const chinese = pathname.startsWith("/zh/") || pathname === "/zh";
 
@@ -485,7 +579,7 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
       window.clearTimeout(stop);
     };
   }, [pathname]);
-  const items = chinese ? chineseItems : mainMenu;
+  const items = chinese ? chineseItems : englishItems;
   const linkClass = "text-white hover:text-[var(--orange)]";
   const enquiryClass = `items-center gap-1.5 rounded-[var(--radius-button)] border border-white/60 px-3 py-2 font-semibold hover:border-white ${linkClass}`;
   const enquiryLabel = chinese ? "透過 WhatsApp 查詢" : "Enquire on WhatsApp";
@@ -497,6 +591,7 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
   );
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState<"top" | "hidden" | "shown">("top");
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const menuOpen = useRef(false);
   menuOpen.current = open;
   const [overPhoto, setOverPhoto] = useState(true);
@@ -505,36 +600,24 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
     setOpen(false);
     // Keep solid nav when language switch restores a mid-page scroll position.
     setBar(window.scrollY > 8 ? "shown" : "top");
-    document.querySelectorAll("header.site-nav .group").forEach((node) => {
-      node.classList.add("menu-shut");
-    });
-    const active = document.activeElement;
-    if (active instanceof HTMLElement && active.closest("header.site-nav .group")) active.blur();
   }, [pathname]);
 
   useEffect(() => {
-    const shut = (target: EventTarget | null) => {
-      const nodeTarget = target instanceof Node ? target : null;
-      document.querySelectorAll("header.site-nav .group").forEach((node) => {
-        if (nodeTarget && node.contains(nodeTarget)) return;
-        node.classList.add("menu-shut");
-      });
-      const active = document.activeElement;
-      if (!(active instanceof HTMLElement)) return;
-      const group = active.closest("header.site-nav .group");
-      if (group && !(nodeTarget && group.contains(nodeTarget))) active.blur();
-    };
-    const onPointerDown = (event: PointerEvent) => shut(event.target);
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setOpen(false);
+    desktop.addEventListener("change", close);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") shut(null);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuTrigger.current?.focus();
     };
-    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     const sync = () => {
@@ -647,8 +730,8 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
           />
         </Link>
         <div className="header-tools contents lg:flex">
-        <nav className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-[length:var(--text-small)] font-semibold lg:flex" aria-label="Primary">
-          <DesktopItems items={items} linkClass={linkClass} dark />
+        <nav className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-[length:var(--text-small)] font-semibold lg:flex" aria-label={chinese ? "主選單" : "Primary"}>
+          <DesktopItems items={items} linkClass={linkClass} chinese={chinese} />
         </nav>
         <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitch pathname={pathname} chinese={chinese} />
@@ -661,9 +744,10 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
           </a>
           <button
             type="button"
-            className="text-white lg:hidden"
+            className="-my-2 grid size-11 place-items-center text-white lg:hidden"
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
+            ref={menuTrigger}
+            aria-label={chinese ? (open ? "關閉選單" : "開啟選單") : open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
           >
             <MenuIcon open={open} />
@@ -673,14 +757,19 @@ export function SiteHeader({ chineseItems }: { chineseItems: MenuItem[] }) {
       </div>
       {open ? (
         <nav
-          className="absolute inset-x-0 top-full z-[60] max-h-[calc(100dvh-4.5rem)] overflow-auto overscroll-contain bg-[var(--ink)] px-6 pt-6 pb-6 text-base font-semibold text-white lg:hidden"
-          aria-label="Mobile"
+          className="touch-menu absolute inset-x-0 top-full z-[60] overflow-auto overscroll-contain text-white lg:hidden"
+          onClick={event => { if (event.target instanceof Element && event.target.closest("a")) setOpen(false); }}
+          aria-label={chinese ? "手機選單" : "Mobile"}
         >
-          <div className="flex flex-col gap-4">
-            <MobileItems items={items} onNavigate={() => setOpen(false)} />
+          <div className="touch-links">
+            {items.map(item => item.children.length ? (
+              <TouchServices key={item.label} services={item.children} chinese={chinese} />
+            ) : (
+              <Link key={item.href} href={item.href!}>{item.label}</Link>
+            ))}
             <a
               href={site.whatsapp}
-              className={`inline-flex w-fit ${enquiryClass}`}
+              className="touch-quote"
               aria-label={enquiryLabel}
             >
               {enquiryContent}

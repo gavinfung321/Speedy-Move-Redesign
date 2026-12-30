@@ -7,7 +7,7 @@ function absolute(path: string): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return allPages.map((page) => {
+  return allPages.filter((page) => page.template !== "category").map((page) => {
     const languages = languageAlternates(page.path);
     return {
       url: absolute(page.path),

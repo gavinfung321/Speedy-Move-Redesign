@@ -13,7 +13,7 @@ export function HomeReviewDialog({ language }: { language: "en" | "zh" }) {
     if (!dialog || !content) return;
 
     const cleanups: (() => void)[] = [];
-    for (const card of document.querySelectorAll(".home-reviews .review-grid blockquote")) {
+    for (const card of document.querySelectorAll(".home-reviews .review-grid blockquote, .furniture-reviews .google-track blockquote, .home-page .google-track blockquote:has(.review-more)")) {
       const details = card.querySelector("details");
       const label = details?.querySelector(".review-more")?.textContent;
       const person = card.querySelector(".google-person");

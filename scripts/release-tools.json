@@ -1,0 +1,20 @@
+{
+  "package.json": "edda2819250ffd30ae35569bb7631d4b2e6ddbab1fe3099680b2d88283f9155b",
+  "scripts/check-build.cjs": "e98822ddf87816536bc86efb1316614f95fc02a8b3c487bbd0edda9819fc1939",
+  "scripts/check-release-assets.cjs": "00cd983cadcc5d85a826367e1e8d2588ec6baddf4d33791ef1e335a45bc66344",
+  "scripts/check-release-origin.cjs": "169d0c8e6e77ee263e2efe58549209bb2934aa11481331cb595b39f061f3a629",
+  "scripts/check-demolition-images.cjs": "8160a0c1ff269efabb25eec66a59f97e730f2d5c038ccd8f44383d474c47f50d",
+  "scripts/check-consistency.cjs": "6ce82f4e509717845eb888cff89b602a2ee643641a32250142c356a4cd125860",
+  "scripts/check-inventories.cjs": "b041d857408011897a0fa6008b70b570043a54663c17fc9e949bc16cef272616",
+  "scripts/prepare-isolated-release.cjs": "1611003fe3ae98af1d2dbe6f7dd5c23c0b00f9cdf33de86290294351a7c7e918",
+  "scripts/release-flow.cjs": "ad25d94d47514c52aaac2c1813898ed1bd63a452ec27e83f52638220e1b0b203",
+  "scripts/release-pages.cjs": "68d10d9ea4e7a78549dda34909aa6af20c8f18e8a68d0fabc3cc17ba94a41401",
+  "scripts/release-assets.test.cjs": "56dd034d0563055b8bfc1dad7d79c66c6d377595ba97e31272af8862c4cd2b20",
+  "scripts/release-flow.test.cjs": "b583a1b5a28fdc4596a6a93a8669db9a43ba598781b39ddde63c8c5d85b65ccb",
+  "scripts/release-assets.json": "8c217dfcc78c188e0e67ab4e85fce6f9f7be46a6b7b67b2fab8d9af3c661d917",
+  "scripts/indexnow.mjs": "3980bb608fb8a5295e02f496c0ffe3b38eaf064d8a40c2145779df41492395b6",
+  "scripts/release-source.json": "10d59081144573dad8e332b65b51030e182add26f5e940fc8bd5b830736e7c9e",
+  "scripts/indexnow-legacy.json": "2b54f921c32cadc55c7767476f25f68ff3391dfa54d12c5a1b76a20d251fccb0",
+  "scripts/indexnow.test.mjs": "0e2b3b0c0163f45ccb400da95719afae6ad75c530794b25350961711895a613d",
+  "scripts/release-scope.cjs": "2639b5cba2e1fb1227db7ba6c25833d42f3d749e90fb3d2b17e1b5c211c50733"
+}

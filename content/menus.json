@@ -78,6 +78,94 @@
   },
   {
     "menu": "main-menu",
+    "id": "130001",
+    "order": 2,
+    "parent": "5340",
+    "title": "Sofa Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8395",
+    "url": "/sofa-removal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130002",
+    "order": 3,
+    "parent": "5340",
+    "title": "Mattress Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8042",
+    "url": "/mattress-disposal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130003",
+    "order": 4,
+    "parent": "5340",
+    "title": "Bed Frame Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8515",
+    "url": "/bed-removal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130004",
+    "order": 6,
+    "parent": "5340",
+    "title": "Wardrobe Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8570",
+    "url": "/wardrobe-removal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130005",
+    "order": 5,
+    "parent": "5340",
+    "title": "Table & Desk Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8718",
+    "url": "/table-desk-removal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130006",
+    "order": 1,
+    "parent": "5340",
+    "title": "Massage Chair Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "10766",
+    "url": "/massage-chair-disposal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130007",
+    "order": 7,
+    "parent": "5340",
+    "title": "Outdoor Furniture Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8702",
+    "url": "/outdoor-furniture-removal/"
+  },
+  {
+    "menu": "main-menu",
+    "id": "130008",
+    "order": 8,
+    "parent": "5340",
+    "title": "Piano Disposal",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "8638",
+    "url": "/piano-removal/"
+  },
+  {
+    "menu": "main-menu",
     "id": "5433",
     "order": 5,
     "parent": "5639",
@@ -539,17 +627,6 @@
   },
   {
     "menu": "menu-hk",
-    "id": "10454",
-    "order": 9,
-    "parent": "6795",
-    "title": "搬屋流程",
-    "type": "post_type",
-    "object": "page",
-    "objectId": "10447",
-    "url": "/zh/搬屋流程/"
-  },
-  {
-    "menu": "menu-hk",
     "id": "10471",
     "order": 5,
     "parent": "6795",
@@ -586,11 +663,22 @@
     "id": "10510",
     "order": 8,
     "parent": "6795",
-    "title": "搬別墅村屋",
+    "title": "村屋及別墅搬屋",
     "type": "post_type",
     "object": "page",
     "objectId": "10503",
     "url": "/zh/搬別墅村屋/"
+  },
+  {
+    "menu": "menu-hk",
+    "id": "zh-pricing",
+    "order": 18,
+    "parent": "0",
+    "title": "收費",
+    "type": "post_type",
+    "object": "page",
+    "objectId": "zh-pricing",
+    "url": "/zh/收費/"
   },
   {
     "menu": "menu-hk",

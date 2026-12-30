@@ -21,6 +21,8 @@ export function DemoServiceTabs() {
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.replace(/^#/, ""));
       if (id && activateTab(id)) return;
+      // Jumping to pricing or returning to Services must preserve the selected trade.
+      if (root.querySelector("#parent-services") && root.querySelector(".demo-service.is-active")) return;
       const first = root.querySelector(".demo-service");
       if (first?.id) activateTab(first.id);
     };

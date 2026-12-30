@@ -16,7 +16,6 @@ CATEGORIES = {
 }
 KEEP = {
     "/how-to-dispose-of-an-old-mattress-in-hong-kong-a-comprehensive-guide/": "furniture-disposal",
-    "/10-eco-friendly-ways-to-junk-removal-in-hong-kong/": "junk-removal",
     "/what-is-the-meaning-of-junk-removal-in-hong-kong/": "junk-removal",
     "/how-do-i-get-rid-of-a-lot-of-junk-in-hong-kong/": "junk-removal",
     "/top-10-eco-friendly-ways-for-disposing-furniture-in-hong-kong/": "furniture-disposal",

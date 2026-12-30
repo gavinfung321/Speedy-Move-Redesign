@@ -1,3 +1,6 @@
+import { HomepageContact } from "./homepage-contact";
+import { CollectionCategories } from "./collection-categories";
+import { groupCollectionEndings } from "@/lib/collection-endings";
 import type { ReactNode } from "react";
 import { ServiceBreadcrumb, type BreadcrumbTrail } from "@/components/service-breadcrumb";
 import { ContactForm } from "@/components/contact-form";
@@ -8,19 +11,27 @@ import { googleCardMark } from "@/lib/gbp-reviews";
 
 const MARKER = /<div data-shared="([\w-]+)"><\/div>/g;
 
-export function ImportedBody({ html, variant, language, breadcrumb }: { html: string; variant: "home" | "page"; language?: "en" | "zh"; breadcrumb?: BreadcrumbTrail }) {
+export function ImportedBody({ route, html, variant, language, breadcrumb, collection = false }: { route?: string; collection?: boolean; html: string; variant: "home" | "page"; language?: "en" | "zh"; breadcrumb?: BreadcrumbTrail }) {
   const className = variant === "home" ? "home-copy" : "imported-body";
-  const parts = applyChineseShared(html).replaceAll("<!--google-g-->", googleCardMark).replaceAll("\u00a0", " ").split(MARKER);
+  const content = route ? html.replace(/<div data-shared="(?:all-kinds(?:-zh)?|furniture-related-items(?:-main)?|discovery-items|(?:appliance|specialist|washer|ac)-items-zh|yard-items|bath-items(?:-zh)?)"><\/div>/g, '<div data-shared="collection-categories"></div>') : html;
+  const parts = applyChineseShared(content).replaceAll("<!--google-g-->", googleCardMark).replaceAll("\u00a0", " ").split(MARKER);
   const nodes: ReactNode[] = [];
 
   for (let index = 0; index < parts.length; index += 1) {
     if (index % 2 === 1) {
       const name = parts[index];
+      if (name === "appliance-contact" || name === "clearance-contact" || name === "junk-contact") {
+        nodes.push(<HomepageContact appliance={name === "appliance-contact"} key={name} zh={language !== "en"} junk={name === "junk-contact"} clearance />);
+        continue;
+      }
+      if (route && name === "collection-categories") {
+        nodes.push(<CollectionCategories key={index} route={route} />);
+        continue;
+      }
       if (name === "service-breadcrumb" && breadcrumb) {
         nodes.push(<ServiceBreadcrumb key={index} trail={breadcrumb} />);
         continue;
       }
-      if (name === "fast-and-easy" || name === "fast-and-easy-zh") continue;
       if (name === "contact-form" || name === "contact-form-zh") {
         nodes.push(
           <div key={name + index} className={className}>
@@ -33,9 +44,9 @@ export function ImportedBody({ html, variant, language, breadcrumb }: { html: st
       continue;
     }
     if (!parts[index].trim()) continue;
-    nodes.push(<div key={index} className={className} dangerouslySetInnerHTML={{ __html: parts[index] }} />);
+    nodes.push(<div key={index} className={className} dangerouslySetInnerHTML={{ __html: collection ? groupCollectionEndings(parts[index]) : parts[index] }} />);
     if (parts[index].includes('class="home-clearance-film"')) {
-      nodes.push(<HomeClearanceDialog key={"film" + index} language={language} />);
+      nodes.push(<HomeClearanceDialog key={"film" + index} language={language} storage={parts[index].includes('/junk-removal/storage-before.mp4')} />);
     }
   }
 

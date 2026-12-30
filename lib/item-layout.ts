@@ -211,6 +211,25 @@ function layoutRun(run: string[]): string {
   return layoutMiddle(run);
 }
 
+// Run after the individual service layouts have grouped their content. Move
+// the complete block so its media, links and steps stay together in DOM order.
+export function processFirst(html: string): string {
+  // The bilingual demolition hub leads with service selection and pricing.
+  if (html.includes('id="parent-services"')) return html;
+  const nodes = topNodes(html);
+  if (!nodes[0]?.includes("page-hero")) return html;
+  const target = sharedName(nodes[1] ?? "") === "service-breadcrumb" ? 2 : 1;
+  const index = nodes.findIndex((node) =>
+    /^<[^>]+(?:data-shared="how-it-works[\w-]*"|data-section="process")/.test(node) ||
+    /^<[^>]+>\s*<h2[^>]*>(?:Moving Process|搬屋流程|How demolition works|清拆工程流程|How the service works)<\/h2>/i.test(node)
+  );
+  if (index <= target) return html;
+  const block = nodes[index];
+  const start = html.indexOf(nodes[target], html.indexOf(nodes[0]) + nodes[0].length);
+  const from = html.indexOf(block, start);
+  return html.slice(0, start) + block + "\n" + html.slice(start, from) + html.slice(from + block.length);
+}
+
 function sharedName(node: string): string {
   return /^<div\s+data-shared="([\w-]+)"/i.exec(node.trim())?.[1] ?? "";
 }

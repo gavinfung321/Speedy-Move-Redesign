@@ -10,3 +10,4 @@ __pycache__/
 *.pyc
 content/raw-home-*.html
 content/home-paragraphs.json
+/Project-Archive/

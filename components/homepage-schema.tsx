@@ -1,31 +1,25 @@
-import { site } from "@/lib/site";
+import { site, businessSchema, websiteId } from "@/lib/site";
 
-export function HomepageSchema({ image, includeWebsite = false }: { image?: string; includeWebsite?: boolean }) {
+export function HomepageSchema({ includeWebsite = false }: { includeWebsite?: boolean }) {
   const url = new URL("/", site.url).href;
   const business = {
-    "@type": "MovingCompany",
-    "@id": url + "#business",
-    name: site.name,
-    url,
-    image: image && new URL(image, url).href,
-    telephone: site.phoneTel,
-    email: site.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Room N, 9/F, Kwun Tong Industrial Centre, 460 Kwun Tong Road",
-      addressLocality: "Kowloon",
-      addressRegion: "Hong Kong",
-      addressCountry: "HK",
-    },
-    areaServed: "Hong Kong",
+    ...businessSchema,
+    "@type": ["LocalBusiness", "Organization"],
+    description: includeWebsite
+      ? "Speedy Move provides furniture disposal, junk removal and moving services throughout Hong Kong. We also coordinate residential and commercial demolition and reinstatement projects."
+      : "Speedy Move 提供全港棄置傢俬、清理垃圾及搬屋服務，並協調住宅及商業物業的清拆及還原工程。",
   };
   const website = {
     "@type": "WebSite",
-    "@id": url + "#website",
+    "@id": websiteId,
     name: site.name,
     url,
     publisher: { "@id": business["@id"] },
   };
-  const schema = { "@context": "https://schema.org", "@graph": includeWebsite ? [business, website] : [business] };
+  const schema = { "@context": "https://schema.org", "@graph": [business, {
+    "@type": "WebPage", url: includeWebsite ? url : new URL("/zh/首頁/", url).href,
+    inLanguage: includeWebsite ? "en-HK" : "zh-HK", isPartOf: { "@id": websiteId },
+    about: { "@id": business["@id"] },
+  }, ...(includeWebsite ? [website] : [])] };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />;
 }

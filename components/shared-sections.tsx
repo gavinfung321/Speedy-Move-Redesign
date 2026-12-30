@@ -1,3 +1,4 @@
+import { homeQuote, junkQuote } from "@/lib/home-quote";
 import { HomepageContact } from "./homepage-contact";
 import { HomepageFaq } from "./homepage-faq";
 import { existsSync, readFileSync } from "node:fs";
@@ -9,6 +10,35 @@ const FALLBACKS: Record<string, string> = {
   "how-it-works-furniture-zh": "how-it-works-zh",
 };
 
+const SECTION_FILES: Record<string, string> = {
+  "how-it-works-appliance": "appliance-steps",
+  "how-it-works-appliance-zh": "appliance-steps-zh",
+  "moving-contact": "contact-info",
+  "discovery-items": "all-kinds",
+  "discovery-contact": "contact-info",
+  "furniture-related-items": "all-kinds",
+  "furniture-related-items-main": "all-kinds",
+  "how-it-works-collection-zh": "how-it-works-furniture-zh",
+};
+
+const COLLECTION_PROCESS = new Set([
+  "how-it-works-furniture-main",
+  "how-it-works-furniture-main-zh",
+  "clearance-steps",
+  "clearance-steps-zh",
+  "appliance-steps",
+  "appliance-steps-zh",
+  "how-it-works-appliance",
+  "how-it-works-appliance-zh",
+  "how-it-works-standard",
+  "how-it-works-standard-zh",
+  "how-it-works-junk",
+  "how-it-works-junk-zh",
+  "how-it-works-furniture",
+  "how-it-works-furniture-zh",
+  "how-it-works-collection-zh",
+]);
+
 function sectionHtml(name: string): string {
   const primary = path.join(directory, `${name}.html`);
   const fallbackName = FALLBACKS[name];
@@ -19,6 +49,44 @@ function sectionHtml(name: string): string {
     return "";
   }
   return readFileSync(file, "utf8").replaceAll("\u00a0", " ");
+}
+
+function layoutName(name: string): string {
+  const stripped = name
+    .replace(/^district-copy-(?:\d+-)?/, "")
+    .replace(/^(?:tuen-mun|sha-tin|kwun-tong|wong-tai-sin|sai-kung|yuen-long|sham-shui-po|tsuen-wan|tai-po)-/, "");
+  if (
+    stripped === "how-it-works-furniture-main" ||
+    stripped === "clearance-steps" ||
+    stripped === "appliance-steps" ||
+    stripped === "how-it-works-appliance"
+  ) {
+    return "how-it-works-furniture";
+  }
+  if (
+    stripped === "how-it-works-furniture-main-zh" ||
+    stripped === "clearance-steps-zh" ||
+    stripped === "appliance-steps-zh" ||
+    stripped === "how-it-works-appliance-zh"
+  ) {
+    return "how-it-works-furniture-zh";
+  }
+  if (stripped === "how-it-works-standard") return "how-it-works";
+  if (stripped === "how-it-works-standard-zh") return "how-it-works-collection-zh";
+  if (stripped === "moving-contact" || stripped === "discovery-contact") return "contact-info";
+  if (stripped === "discovery-items") return "all-kinds";
+  if (stripped === "furniture-related-items-main") return "furniture-related-items";
+  return stripped;
+}
+
+function sharedAttr(name: string, furnitureItems: boolean): string {
+  if (name.startsWith("clearance-steps")) return name.replace("clearance-steps", "how-it-works-furniture-main");
+  if (name === "junk-service-areas") return "near-you";
+  if (name.startsWith("junk-faq")) return "faq";
+  if (name === "junk-guides" || name.startsWith("homepage-guides")) return "blog-teaser";
+  if (furnitureItems || name.startsWith("homepage-items-accordion")) return "all-kinds";
+  if (name === "how-it-works-furniture" || name === "how-it-works-junk") return "how-it-works";
+  return name.replace(/^how-it-works-home/, "how-it-works");
 }
 
 export function SharedSection({ name, className }: { name: string; className: string }) {
@@ -36,10 +104,11 @@ export function SharedSection({ name, className }: { name: string; className: st
           <img src="/wp-content/uploads/furniture-donation-1536x1024.png" width="1536" height="1024" loading="lazy" alt="" />
         </div>
         <div>
-          <h2>{zh ? "舊傢俬還能用，可以捐贈嗎？" : "Can I donate furniture that’s still usable?"}</h2>
-          <p>{zh ? "如想捐出仍可使用的傢俬，可先拍下全貌和磨損位置，量度尺寸，再向慈善機構查詢是否接收。待對方確認收件地點和時間後，如需搬運，我們可提供報價。" : "Send the charity a photo of the whole piece, close-ups of any wear and its dimensions. Once the charity confirms where and when it can receive the furniture, we can quote for transport."}</p>
-          <p>{zh ? "如機構未能接收，您也可以查詢上門清走服務。搬運及清走均屬收費服務。" : "If the charity can’t take it, you can ask us for a removal quote instead. We charge for both delivery and removal."}</p>
-          <p className="cta"><a href="https://wa.me/85298477838">{zh ? "查詢搬運" : "Ask about transport"}</a></p>
+          <h2>{zh ? "舊傢俬捐贈安排" : "Furniture Donation Options"}</h2>
+          <p>{zh ? <>可自行聯絡慈善機構或捐贈平台，提供傢俬相片、尺寸及<span className="whitespace-nowrap">損壞情況。</span></> : "Contact a charity or donation platform with photos, dimensions and details of any damage."}</p>
+          <p>{zh ? <>待機構確認接收及送貨安排後，我們可提供搬運報價。不適合捐贈的傢俬亦可<span className="whitespace-nowrap">安排清走。</span></> : "Once the recipient confirms acceptance and delivery arrangements, we can provide a quote for transport. We also collect unsuitable furniture for disposal."}</p>
+          <p>{zh ? "兩項服務均須收費。" : "Both services are chargeable."}</p>
+          <p><a href={zh ? "/zh/捐贈電器傢俬/" : "/donation/"}>{zh ? "了解傢俬捐贈及搬運服務 →" : "Furniture donation and transport →"}</a></p>
         </div>
       </section>
     );
@@ -47,28 +116,39 @@ export function SharedSection({ name, className }: { name: string; className: st
   if (name === "homepage-pricing" || name === "homepage-pricing-zh") {
     const zh = name.endsWith("-zh");
     return (
-      <section className={className} data-section="pricing">
-        <div className="price-layout homepage-pricing">
+      <section className={className + " collection-pricing"} data-section="pricing">
+        <h2>{zh ? "服務收費" : "Service Fees"}</h2>
+        <div className="homepage-pricing collection-price-row quote-overview">
+          <div className="quote-intro">
+            {zh ? (
+              <p><strong className="home-minimum">每次上門清走 HK$980 起</strong>只清走一張梳化或床褥也有最低收費。收費視乎物品數量、大小、重量、拆卸及搬運通道。一次清走多件通常更划算。</p>
+            ) : (
+              <p><strong className="home-minimum">From HK$980 per collection</strong>Our minimum charge applies even to one sofa or mattress. Prices depend on quantity, size, weight, dismantling and access. Clearing multiple items together usually costs less.</p>
+            )}
+          </div>
           <div className="split-photo">
             <img src="/wp-content/uploads/Pricing-1-1024x683.webp" width="1024" height="683" loading="lazy" alt="" />
           </div>
           <div>
-            <h2>{zh ? "上門清走雜物如何收費？" : "How much does junk removal cost?"}</h2>
-            <p>
-              {zh ? (
-                <>報價按清走物品和搬運所需的人手及時間釐定。如需清走舊傢俬，可查閱<a href="/zh/棄置傢俬/#furniture-quote">棄置傢俬的最低收費及報價詳情</a>。</>
-              ) : (
-                <>We base your quote on the items and the crew and time needed to remove them. For furniture, see our <a href="/furniture-disposal/#furniture-quote">minimum collection charge and how we calculate your quote</a>.</>
-              )}
-            </p>
+            <h3>{zh ? "收費包括" : "Included in Your Quote"}</h3>
             <ul className="pricing-factors">
-              <li><strong>{zh ? "物品" : "Items"}</strong>{zh ? "：需要清走多少件？物品有多大、多重？" : " — How many items are there, and how large or heavy are they?"}</li>
-              <li><strong>{zh ? "拆卸" : "Dismantling"}</strong>{zh ? "：衣櫃等大型傢俬是否需要拆件才能搬出？" : " — Does a wardrobe or other large piece need to come apart to fit through the door?"}</li>
-              <li><strong>{zh ? "搬運路線" : "Access"}</strong>{zh ? "：途中有沒有樓梯？上落貨位置離大廈入口有多遠？" : " — Are there stairs, and how far is the loading area from the building entrance?"}</li>
+              <li>{zh ? "到屋內或寫字樓搬走物品" : "Collection from inside your property"}</li>
+              <li>{zh ? "一般傢俬拆件及裝車" : "Standard furniture dismantling and loading"}</li>
+              <li>{zh ? "搬運人手、上落樓梯及額外搬運距離" : "Labour, stairs and extra carrying distance"}</li>
+
+              <li>{zh ? "運輸及一般棄置費用" : "Transport and standard disposal fees"}</li>
+
             </ul>
-            <p>{zh ? "如想免費報價，請透過 WhatsApp 傳送物品相片，註明上門地區及樓梯情況。收到報價後，您可再決定是否預約。" : "For a free quote, WhatsApp us photos of the items, your district and any details about stairs. You can decide whether to book once you have the price."}</p>
-            <p className="cta"><a href="/pricing/" hrefLang="en">{zh ? "查看收費詳情（英文）" : "View pricing details"}</a></p>
           </div>
+          <div className="quote-terms">
+            <p>{zh ? <>開工前先跟你確認收費。只有泊車費及愉景灣車輛入閘費另計，按收據<span className="whitespace-nowrap">實報實銷。</span></> : "We confirm your price before starting. Only parking and Discovery Bay vehicle entry fees are extra, charged at cost with receipts."}</p>
+          </div>
+        </div>
+        <div className="quote-actions">
+          <p className="collection-links">
+            <a href={zh ? "/zh/收費/#pricing-inclusions" : "/pricing/#pricing-inclusions"}>{zh ? "棄置傢俬收費" : "Furniture Disposal Fees"}</a>
+          </p>
+          <p className="cta"><a href={homeQuote(zh).url}>{zh ? "免費報價" : "Get a Free Quote"}</a></p>
         </div>
       </section>
     );
@@ -78,28 +158,41 @@ export function SharedSection({ name, className }: { name: string; className: st
     return (
       <section className={className} id="service-areas" data-shared="near-you" data-section="near">
         <div className="near-layout">
-          <h2>{zh ? "上門清走服務地區" : "Where we collect"}</h2>
-          <p>{zh ? "我們在港島、九龍及新界為住宅和商戶清走傢俬及雜物。您可按地區查閱服務範圍。" : "We collect furniture and unwanted items from homes and businesses across Hong Kong Island, Kowloon and the New Territories. Use our directory to look up your neighbourhood."}</p>
+          <h2>{zh ? "香港服務地區" : "Service Areas"}</h2>
+          <p>{zh ? <>服務遍及全港 18 區，包括港島、九龍、新界<span className="collection-ending">及離島。</span></> : "We cover all 18 districts, including Hong Kong Island, Kowloon, the New Territories and outlying islands."}</p>
 
-          <p>{zh ? "如想確認屋苑或村屋的上門安排，請告訴我們屋苑或鄉村名稱，以及附近的街道。" : "If you’re unsure whether we can reach your building or village, send us its name and the nearest street so we can confirm access."}</p>
-          <p className="cta"><a href="/locations/" hrefLang="en">{zh ? "查看服務地區（英文）" : "View service areas"}</a></p>
+          <p>{zh ? <>如住在村屋或貨車未能直達樓下，請提供屋苑或村名，以及附近可供貨車駛入<span className="collection-ending">的道路。</span></> : "For village houses or limited vehicle access, tell us your building or village name and the nearest road our truck can reach."}</p>
+          <p className="cta"><a href={zh ? "/zh/服務地區/" : "/locations/"}>{zh ? "查看服務地區" : "View Service Areas"} <span className="home-link-arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
     );
   }
-  const furnitureItems = name === "furniture-related-items";
-  const collectionProcess = name.startsWith("how-it-works-furniture") || name === "how-it-works-collection-zh";
-  const html = name === "how-it-works-collection-zh"
+
+  const fileName = SECTION_FILES[name] ?? name;
+  const furnitureItems = name === "furniture-related-items" || name === "furniture-related-items-main";
+  const mainItems = name === "furniture-related-items-main";
+  const discoveryHeading = name === "discovery-items" ? "Other Items We Collect"
+    : name === "discovery-contact" ? "Contact Speedy Move" : null;
+  const collectionProcess = COLLECTION_PROCESS.has(name);
+  let html = name === "how-it-works-collection-zh"
     ? sectionHtml("how-it-works-furniture-zh").replace("上門清走傢俬的流程", "上門清走物品的流程")
     : furnitureItems
-    ? sectionHtml("all-kinds").replace("<h2>We Take All Kinds of Junk</h2>", "<h2>What else can we collect with your furniture?</h2>")
-    : sectionHtml(name);
+    ? sectionHtml("all-kinds").replace("<h2>We Take All Kinds of Junk</h2>", mainItems ? "<h2>Other Items We Collect</h2>" : "<h2>Other items we collect with furniture</h2>")
+    : sectionHtml(fileName);
+  if (name.startsWith("junk-pricing")) {
+    html = html.replace("https://wa.me/85298477838", () => junkQuote(name.endsWith("-zh")));
+  }
+  if (discoveryHeading) html = html.replace(/<h2>[^<]+<\/h2>/, `<h2>${discoveryHeading}</h2>`);
+  if (mainItems) {
+    html = html.replace(/<p>[^\n]*<\/p>\s*$/, "");
+  }
   if (!html) return null;
+  const renderedName = layoutName(name);
   return (
     <section
       className={className}
-      id={name === "junk-service-areas" ? "service-areas" : collectionProcess ? "furniture-collection-process" : furnitureItems ? "furniture-items" : undefined}
-      data-shared={name === "junk-service-areas" ? "near-you" : name.startsWith("junk-faq") ? "faq" : (name === "junk-guides" || name.startsWith("homepage-guides")) ? "blog-teaser" : furnitureItems || name.startsWith("homepage-items-accordion") ? "all-kinds" : name === "how-it-works-furniture" ? "how-it-works" : name.replace(/^how-it-works-home/, "how-it-works")}
+      id={renderedName.startsWith("junk-pricing") ? "junk-pricing" : renderedName === "junk-service-areas" ? "service-areas" : collectionProcess ? "furniture-collection-process" : furnitureItems ? "furniture-items" : undefined}
+      data-shared={sharedAttr(renderedName, furnitureItems)}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

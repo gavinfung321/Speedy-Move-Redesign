@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { CarouselControls } from "./carousel-controls";
 
 export function HomepageScroll() {
   useEffect(() => {
@@ -46,5 +47,5 @@ export function HomepageScroll() {
     };
   }, []);
 
-  return null;
+  return <CarouselControls />;
 }

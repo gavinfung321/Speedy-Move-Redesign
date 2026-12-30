@@ -4,7 +4,7 @@ const { createHash } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const required = ['consistency-baseline.json', 'preservation-reference.json',
-  'public-housing-4a.json', 'public-housing-8.json', 'public-housing-9.json', 'public-housing-10.json', 'public-housing-11.json'];
+  'public-housing-4a.json', 'public-housing-8.json', 'public-housing-9.json', 'public-housing-10.json', 'public-housing-11.json', 'shop-pre-14c4-12002.json', 'shop-pre-14c4-9138.json'];
 
 function checkInventories(dir, backup = false) {
   const lockName = 'inventory-lock.json';

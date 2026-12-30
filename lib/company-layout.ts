@@ -199,9 +199,14 @@ function renderFaq(group: Group): string {
     return `<div class="service-detail">${group.heading}${withCta(group.body.map(markNotes))}</div>`;
   }
 
-  const details: string[] = [];
+  const details = faqEntries(group.body).map(({question,answer}) =>
+    `<details><summary>${question}</summary><div class="faq-a">${answer.join("")}</div></details>`);
+  return `<section class="service-faq">${group.heading}${details.join("")}</section>`;
+}
+
+function faqEntries(nodes: string[]) {
+  const entries: {question:string; answer:string[]}[] = [];
   let cursor = 0;
-  const nodes = group.body;
 
   while (cursor < nodes.length && !isTag(nodes[cursor], "h3")) cursor += 1;
 
@@ -213,10 +218,18 @@ function renderFaq(group: Group): string {
       answer.push(nodes[cursor]);
       cursor += 1;
     }
-    details.push(`<details><summary>${question}</summary><div class="faq-a">${answer.join("")}</div></details>`);
+    entries.push({question,answer});
   }
 
-  return `<section class="service-faq">${group.heading}${details.join("")}</section>`;
+  return entries;
+}
+
+export function generalFaqQuestions(html: string) {
+  const nodes = topNodes(html).filter(node => !isTag(node, "section") && !isShared(node));
+  return groupByH2(nodes).flatMap(group => faqEntries(group.body)).map(({question,answer}) => ({
+    "@type": "Question", name: decodeText(question),
+    acceptedAnswer: {"@type": "Answer", text: decodeText(answer.join(" "))},
+  }));
 }
 
 function layoutRun(nodes: string[], faq: boolean): string {
@@ -232,21 +245,6 @@ function layoutTermsPage(html: string): string {
   const content = nodes.filter((node) => !isTag(node, "section") && !isShared(node));
   return [...hero, `<div class="service-detail terms-copy">${content.join("")}</div>`, ...shared].join("\n");
 }
-
-const MOVE_STARS =
-  '<p class="review-stars" role="img" aria-label="5 out of 5 stars"><span></span><span></span><span></span><span></span><span></span></p>';
-
-const MOVE_REVIEWS = [
-  ["The movers finished the whole house in just two hours, even the glass display cabinet arrived without a scratch! The final charge matched the quote—honest and reliable.", "https://speedy-move.com/wp-content/uploads/黃先生-住宅搬運-150x150.png", "Mr. Wong", "Residential Move", "Taikoo Shing → Ma On Shan"],
-  ["They moved 20 executive chairs and a conference table in half a day, even reassembled everything without disrupting our business.", "https://speedy-move.com/wp-content/uploads/李小姐-辦公室搬遷-150x150.png", "Ms. Lee", "Office Relocation", "Kwun Tong → Tsim Sha Tsui"],
-  ["Three flights of stairs, but the team moved the large cabinet without a single bump—even helped dispose of the old furniture!", "https://speedy-move.com/wp-content/uploads/黃太-村屋搬運-150x150.png", "Mrs. Wong", "Village House Move", "Tai Po Village House"],
-  ["They dismantled and reassembled the entire warehouse shelving—not a single missing part—and finished faster than we expected!", "https://speedy-move.com/wp-content/uploads/王經理-倉庫搬運-150x150.png", "Manager Wang", "Warehouse Move + Shelving Assembly", "Logistics Company"],
-  ["Stored all our furniture and appliances for six months—the crew wrapped them in dust-proof film, and they came out looking brand new!", "https://speedy-move.com/wp-content/uploads/梁生-迷你倉儲服務-150x150.png", "Mr. Leung", "Storage Service", "Lai Chi Kok → Mini Storage"],
-  ["Worked overnight to crate everything and delivered it just in time for the last cargo flight! Our German client praised the professional packaging.", "https://speedy-move.com/wp-content/uploads/歐陽太太-機場物流支援-150x150.png", "Mrs. Au-Yeung", "Airport Logistics Support", "Trading Company"],
-].map(
-  ([quote, photo, name, role, place]) =>
-    `<blockquote>${MOVE_STARS}<p>${quote}</p><div class="move-person"><img src="${photo}" alt=""><span><strong>${name}</strong><span>${role}</span><span>${place}</span></span></div></blockquote>`,
-);
 
 function plainHeading(node: string): string {
   return node.replace(/<\/?strong>/gi, "");
@@ -330,7 +328,7 @@ export function layoutMovingProcess(html: string): string {
     }
     if (/^Moving Process$/i.test(heading)) out.push(renderMoveSteps(group));
     else if (/Customer Reviews/i.test(heading)) {
-      out.push(`<div class="service-detail">${group.heading}<div class="move-reviews">${MOVE_REVIEWS.join("")}</div></div>`);
+      out.push(`<div class="service-detail">${group.heading}<div class="move-reviews">${group.body.join("")}</div></div>`);
     } else if (/Our Partners/i.test(heading)) out.push(`<div class="service-detail">${group.heading}${group.body.join("")}</div>`);
     else if (/Why Choose/i.test(heading)) out.push(renderMoveReasons(group));
     else out.push(`<div class="service-detail">${group.heading}${withCta(group.body)}</div>`);
@@ -358,44 +356,15 @@ function layoutStoryPage(html: string): string {
 
   const bands = chapters.map((group, index) => {
     const copy = withCta(group.body.filter((node) => !isTag(node, "img")).map(markNotes));
-    if (/Talk to Us/i.test(textOf(group.heading))) {
+    if (/Contact us|聯絡我們/i.test(textOf(group.heading))) {
       return `<div class="service-detail">${group.heading}${copy}</div>`;
     }
     const photo = images[index] ? `<div class="split-photo">${images[index]}</div>` : "";
-    const flipped = /Empowering Our Family/i.test(textOf(group.heading));
+    const flipped = /Working with local drivers|與本地司機一起成長/i.test(textOf(group.heading));
     return `<div class="home-donate${flipped ? " story-flip" : ""}">${photo}<div>${group.heading}${copy}</div></div>`;
   });
 
   return [hero, ...bands, ...shared].join("\n");
-}
-
-function layoutPricingPage(html: string): string {
-  const nodes = topNodes(html);
-  const hero: string[] = [];
-  const shared: string[] = [];
-  const content: string[] = [];
-
-  for (const node of nodes) {
-    if (isTag(node, "section")) hero.push(lineHero(node));
-    else if (isShared(node)) shared.push(node);
-    else content.push(node);
-  }
-
-  const images = content.filter((node) => isTag(node, "img"));
-  let imageIndex = 0;
-  const bands = groupByH2(content).map((group, index) => {
-    const copy = withCta(group.body.filter((node) => !isTag(node, "img")).map(markNotes));
-    const heading = textOf(group.heading);
-    if (index === 0 || /Talk to Us/i.test(heading)) {
-      return `<div class="service-detail">${group.heading}${copy}</div>`;
-    }
-    const image = images[imageIndex++] ?? "";
-    const photo = image ? `<div class="split-photo">${image}</div>` : "";
-    const flip = /Junk Removal Pricing/i.test(heading);
-    return `<div class="home-donate pricing-band${flip ? " story-flip" : ""}">${photo}<div>${group.heading}${copy}</div></div>`;
-  });
-
-  return [...hero, ...bands, ...shared].join("\n");
 }
 
 function escapeHtml(value: string): string {
@@ -420,7 +389,8 @@ function decodeText(value: string): string {
 function blogCard(href: string, title: string, category: string, more = "Read more"): string {
   const path = href.endsWith("/") ? href : `${href}/`;
   const cover = blogCovers[path];
-  const description = allPages.find((page) => page.path === path)?.description ?? "";
+  const entry = allPages.find((page) => page.path === path);
+  const description = entry?.excerpt ?? entry?.description ?? "";
   const safeTitle = escapeHtml(decodeText(title));
   const image = cover ? `<img src="${escapeHtml(cover)}" alt="${safeTitle}">` : "";
   const excerpt = description ? `<p class="blog-excerpt">${escapeHtml(description)}</p>` : "";
@@ -439,19 +409,10 @@ const blogSectionIds: Record<string, string> = {
   回收: "recycling",
 };
 
-const englishCategoryPaths = new Set([
-  "/category/junk-removal/",
-  "/category/furniture-disposal/",
-  "/category/home-moving/",
-  "/category/office-moving/",
-  "/category/recycling/",
-]);
-
-function categoryPath(name: string): string | null {
+function categoryPath(name: string, chinese = false): string | null {
   const slug = blogSectionIds[name];
   if (!slug || slug === "talk") return null;
-  const path = `/category/${slug}/`;
-  return englishCategoryPaths.has(path) ? path : null;
+  return `${chinese ? "/zh/網誌/" : "/blog/"}#${slug}`;
 }
 
 function blogSectionAttr(name: string): string {
@@ -459,18 +420,36 @@ function blogSectionAttr(name: string): string {
   return id ? ` id="${id}" data-section="${id}"` : "";
 }
 
+function blogPriority(category: string): number {
+  const id = blogSectionIds[category];
+  return id === "furniture-disposal" ? 0 : id === "junk-removal" ? 1 : 2;
+}
+
+function chineseBlogLabel(category: string): string {
+  if (category === "傢俬棄置") return "棄置傢俬";
+  if (category === "垃圾棄置") return "清理垃圾";
+  return category;
+}
+
 function categoryHeading(category: string, fallback: string): string {
   const href = categoryPath(category);
   return href ? `<h2><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></h2>` : fallback;
 }
 
+function blogHero(content: string): string {
+  return `<section class="page-hero blog-hero" style="--hero:url(&quot;/wp-content/uploads/moving-1-scaled.webp&quot;)">${content}</section>`;
+}
+
 function layoutBlogPage(html: string): string {
   const nodes = topNodes(html);
   const content = nodes.filter((node) => !isTag(node, "section") && !isShared(node));
-  const groups = groupByH2(content).map((group) => {
+  const ordered = groupByH2(content).sort((a, b) =>
+    blogPriority(decodeText(a.heading)) - blogPriority(decodeText(b.heading)),
+  );
+  const groups = ordered.map((group) => {
     const list = group.body.find((node) => isTag(node, "ul"));
     const category = decodeText(group.heading);
-    const heading = categoryHeading(category, group.heading);
+    const heading = (category === "Furniture Disposal" ? '<span id="recycling"></span>' : "") + categoryHeading(category, group.heading);
     if (!list) return `<div class="service-detail"${blogSectionAttr(category)}>${heading}${withCta(group.body.map(markNotes))}</div>`;
     const cards = [...list.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gi)].map((match) =>
       blogCard(match[1], match[2], category),
@@ -478,7 +457,8 @@ function layoutBlogPage(html: string): string {
     return `<section class="blog-index"${blogSectionAttr(category)}>${heading}<div class="blog-grid">${cards.join("")}</div></section>`;
   });
 
-  return [...nodes.filter((node) => isTag(node, "section")), ...groups, ...nodes.filter(isShared)].join("\n");
+  const hero = nodes.find((node) => isTag(node, "section")) ?? "";
+  return [blogHero(hero.replace(/^<section[^>]*>|<\/section>$/gi, "")), ...groups, ...nodes.filter(isShared)].join("\n");
 }
 
 export function layoutChineseBlog(html: string): string {
@@ -492,11 +472,12 @@ export function layoutChineseBlog(html: string): string {
       group = { name, cards: [] };
       groups.push(group);
     }
-    group.cards.push(blogCard(path, match[2], name, "更多"));
+    group.cards.push(blogCard(path, match[2], chineseBlogLabel(name), "更多"));
   }
-  const hero = `<section class="page-hero" style="--hero:url(&quot;https://speedy-move.com/wp-content/uploads/moving-box-scaled.webp&quot;)"><h1>網誌</h1></section>`;
+  const hero = blogHero("<h1>網誌</h1><p>棄置傢俬、清理垃圾及回收指南</p>");
   const sections = groups
-    .map((group) => `<section class="blog-index"${blogSectionAttr(group.name)}><h2>${escapeHtml(group.name)}</h2><div class="blog-grid">${group.cards.join("")}</div></section>`)
+    .sort((a, b) => blogPriority(a.name) - blogPriority(b.name))
+    .map((group) => `<section class="blog-index"${blogSectionAttr(group.name)}>${group.name === "傢俬棄置" ? '<span id="recycling"></span>' : ""}<h2>${escapeHtml(chineseBlogLabel(group.name))}</h2><div class="blog-grid">${group.cards.join("")}</div></section>`)
     .join("\n");
   return `${hero}\n${sections}\n${layoutChineseContact()}`;
 }
@@ -522,7 +503,7 @@ export function layoutPostPage(pagePath: string, title: string, category: string
   const banner = cover
     ? `<div class="post-banner" style="--hero:url(&quot;${escapeHtml(cover)}&quot;)"></div>`
     : "";
-  const href = categoryPath(category);
+  const href = categoryPath(category, pagePath.startsWith("/zh/"));
   const kicker = category
     ? href
       ? `<p class="blog-kicker"><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></p>`
@@ -532,14 +513,14 @@ export function layoutPostPage(pagePath: string, title: string, category: string
 }
 
 export function layoutCompanyPage(pagePath: string, html: string): string {
-  if (pagePath === "/our-story/") return layoutStoryPage(html);
+  if (pagePath === "/our-story/" || pagePath === "/zh/關於我們/") return layoutStoryPage(html);
   if (pagePath === "/terms-conditions/") return layoutTermsPage(html);
-  if (pagePath === "/pricing/") return layoutPricingPage(html);
+  if (pagePath === "/pricing/" || pagePath === "/zh/收費/") return html;
   if (pagePath === "/blog/") return layoutBlogPage(html);
   const nodes = topNodes(html);
   const out: string[] = [];
   let cursor = 0;
-  const faq = pagePath === "/faq/";
+  const faq = pagePath === "/faq/" || pagePath === "/zh/常見問題/";
 
   while (cursor < nodes.length) {
     if (isTag(nodes[cursor], "section")) {
@@ -588,7 +569,7 @@ export function layoutContactPage(html: string, language: "en" | "zh" = "en"): {
   });
 
   return {
-    hero: `<section class="page-hero contact-hero" style="--hero:url(&quot;https://speedy-move.com/wp-content/uploads/moving-box-scaled.webp&quot;)"><h1>${title}</h1>${subtitle}${button}</section>`,
+    hero: `<section class="page-hero contact-hero" style="--hero:url(&quot;/wp-content/uploads/speedy-move-contact-hero.webp&quot;)"><h1>${title}</h1>${subtitle}${button}</section>`,
     facts: facts.join(""),
     close: headings[1] ?? "",
   };

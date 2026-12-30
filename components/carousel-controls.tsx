@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const tracks = [
   { selector: ".move-reviews", label: "review" },
-  { selector: "article.service-page .blog-grid", label: "post" },
+  { selector: "article.service-page .blog-grid, article.home-page [data-shared=blog-teaser] .blog-grid", label: "post" },
 ];
 
 function arrow(direction: "left" | "right") {
@@ -32,8 +32,9 @@ export function CarouselControls() {
         const next = document.createElement("button");
         previous.type = "button";
         next.type = "button";
-        previous.setAttribute("aria-label", `Previous ${label}`);
-        next.setAttribute("aria-label", `Next ${label}`);
+        const zhPost = label === "post" && document.documentElement.lang.startsWith("zh");
+        previous.setAttribute("aria-label", track.dataset.previous ?? (zhPost ? "上一篇文章" : `Previous ${label}`));
+        next.setAttribute("aria-label", track.dataset.next ?? (zhPost ? "下一篇文章" : `Next ${label}`));
         previous.innerHTML = arrow("left");
         next.innerHTML = arrow("right");
         nav.append(previous, next);
@@ -53,16 +54,19 @@ export function CarouselControls() {
           next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
         };
         const go = (sign: number) => () => {
-          track.scrollBy({ left: sign * distance(), behavior: "smooth" });
+          track.scrollBy({ left: sign * distance(), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         };
         const back = go(-1);
         const forward = go(1);
         previous.addEventListener("click", back);
         next.addEventListener("click", forward);
         track.addEventListener("scroll", update, { passive: true });
+        const resize = new ResizeObserver(update);
+        resize.observe(track);
         update();
 
         cleanups.push(() => {
+          resize.disconnect();
           previous.removeEventListener("click", back);
           next.removeEventListener("click", forward);
           track.removeEventListener("scroll", update);

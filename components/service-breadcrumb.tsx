@@ -11,7 +11,7 @@ export function ServiceBreadcrumb({ trail }: { trail: BreadcrumbTrail }) {
     itemListElement: trail.map((page, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: page.title,
+      name: page.title.replaceAll("&amp;", "&"),
       item: site.url + page.path,
     })),
   };

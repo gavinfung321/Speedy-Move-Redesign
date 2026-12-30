@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-export function HomeClearanceDialog({ language = "zh" }: { language?: "en" | "zh" }) {
+export function HomeClearanceDialog({ language = "zh", storage = false }: { language?: "en" | "zh"; storage?: boolean }) {
   const english = language === "en";
+  const title = storage ? (english ? "Storage space before clearance" : "儲物倉清場前實況") : (english ? "Flat after clearance" : "全屋清場後實況");
+  const media = storage ? "/junk-removal/storage-before" : "/furniture-disposal/home-after";
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -32,12 +34,12 @@ export function HomeClearanceDialog({ language = "zh" }: { language?: "en" | "zh
   }, []);
 
   return (
-    <dialog ref={ref} className="clearance-dialog" aria-label={english ? "Flat after clearance" : "全屋清場後實況"}
+    <dialog ref={ref} className="clearance-dialog" aria-label={title}
       onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div>
         <form method="dialog"><button type="submit">{english ? "Close ×" : "關閉 ×"}</button></form>
-        <video controls muted playsInline preload="none" poster="/furniture-disposal/home-after.webp"
-          src="/furniture-disposal/home-after.mp4" aria-label={english ? "Walkthrough of the cleared flat" : "全屋清場後的單位實況"} />
+        <video controls muted playsInline preload="none" poster={`${media}.webp`}
+          src={`${media}.mp4`} aria-label={title} />
       </div>
     </dialog>
   );

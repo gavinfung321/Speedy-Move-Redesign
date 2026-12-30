@@ -1,5 +1,24 @@
 [
   {
+    "path": "/zh/常見問題/",
+    "socialImage": "/wp-content/uploads/speedy-move-faq-share.jpg",
+    "title": "常見問題",
+    "description": "了解香港搬屋及清運服務的報價方法、最低收費、付款方式、改期及取消安排，以及可清走的物品和服務地區。",
+    "seoTitle": "搬屋及清運常見問題 | Speedy Move",
+    "language": "zh",
+    "template": "company",
+    "postType": "page"
+  },
+  {
+    "path": "/zh/關於我們/",
+    "title": "關於我們",
+    "description": "Speedy Move 是香港的家族企業，從一輛貨車起步，為本地家庭和商戶提供搬屋、傢俬清運及清場服務。",
+    "seoTitle": "關於我們 | Speedy Move",
+    "language": "zh",
+    "template": "company",
+    "postType": "page"
+  },
+  {
     "path": "/category/furniture-disposal/",
     "title": "Furniture Disposal",
     "description": "Guides on disposing of, recycling, and donating used furniture in Hong Kong.",
@@ -47,8 +66,8 @@
   {
     "path": "/",
     "title": "Home",
-    "description": "Junk removal, furniture disposal, moving, and demolition and reinstatement for homes and businesses across Hong Kong. Send photos on WhatsApp for a free quote.",
-    "seoTitle": "Junk Removal, Furniture Disposal & Moving in Hong Kong | Speedy Move",
+    "description": "Junk removal and furniture disposal across Hong Kong, from one item to a full flat or office clearance. Get a free WhatsApp quote and ask about same-day collection.",
+    "seoTitle": "Same-Day Junk Removal & Furniture Disposal HK | Speedy Move",
     "language": "en",
     "template": "homepage",
     "postType": "page",
@@ -56,53 +75,61 @@
   },
   {
     "path": "/air-conditioner-removal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-air-conditioner-removal-share.jpg",
     "title": "Air Conditioner Removal",
-    "description": "Speedy Move offers air conditioner removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Air Conditioner Removal Service in Hong Kong - Speedy Move",
+    "description": "Air conditioner removal in Hong Kong from HK$980. Window unit dismantling costs extra. Arrange split system dismantling separately. Get a free WhatsApp quote.",
+    "seoTitle": "Air Conditioner Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/appliance-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-appliance-removal-share.jpg",
     "title": "Appliance Removal",
-    "description": "Speedy Move offers appliance removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Appliance Removal Service in Hong Kong - Speedy Move",
+    "description": "We collect old fridges, washing machines, ovens and other appliances across Hong Kong. Same-day collection available. From HK$980. Get a free WhatsApp quote.",
+    "seoTitle": "Appliance Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/bbq-grill-disposal/",
-    "title": "BBQ Grill Disposal",
-    "description": "Speedy Move offers BBQ Grill Disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "BBQ Grill Disposal Service in Hong Kong - Speedy Move",
+    "socialImage": "/wp-content/uploads/speedy-move-bbq-grill-disposal-share.jpg",
+    "title": "BBQ Grill Removal",
+    "description": "BBQ grill removal in Hong Kong from HK$980. We collect portable, gas and charcoal grills. Send photos for a free quote before booking.",
+    "seoTitle": "BBQ Grill Disposal & Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/bed-removal/",
     "parentPath": "/furniture-disposal/",
     "title": "Bed Frame Removal",
-    "description": "We dismantle and collect bed frames across Hong Kong, including storage beds and bunk beds. Send photos on WhatsApp for a quote, with or without mattress removal.",
-    "seoTitle": "Bed Frame Removal in Hong Kong | Speedy Move",
-    "socialImage": "/wp-content/uploads/bed-removal-scaled.webp",
+    "description": "We dismantle and remove old bed frames in Hong Kong, including storage beds and bunk beds. Keep your mattress or have it collected too. Free quotations.",
+    "seoTitle": "Bed Frame Removal & Dismantling in Hong Kong",
+    "socialImage": "/moving/bed-frame-removal-social.jpg",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/bicycle-removal/",
+    "socialImage": "/bicycle-removal/share.jpg",
     "title": "Bicycle Removal",
-    "description": "Speedy Move offers Bicycle Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Bicycle Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to dispose of an old bicycle? We collect unwanted bikes, broken bicycles and frames across Hong Kong. Paid collection with a free WhatsApp quote.",
+    "seoTitle": "Bicycle Removal & Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/blog/",
+    "socialImage": "/wp-content/uploads/speedy-move-blog-share.jpg",
     "title": "Blog",
     "description": "Speedy Move articles on junk removal, furniture disposal, moving, and recycling in Hong Kong.",
     "seoTitle": "%title% %sitename%",
@@ -112,24 +139,29 @@
   },
   {
     "path": "/carpet-removal/",
+    "socialImage": "/carpet-removal/share.jpg",
     "title": "Carpet Removal",
-    "description": "Speedy Move offers Carpet Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Carpet Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to remove an old carpet? We collect rugs and lift fitted carpets from homes and offices across Hong Kong. Get a free WhatsApp quote.",
+    "seoTitle": "Carpet Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/computer-recycling/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/computer-recycling/share.jpg",
     "title": "Computer recycling",
-    "description": "Speedy Move offers Computer Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Computer Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to dispose of an old laptop, desktop or monitor? Compare free recycling options with paid pickup from Hong Kong homes, offices and schools.",
+    "seoTitle": "Computer Recycling & Disposal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/contact/",
+    "socialImage": "/wp-content/uploads/speedy-move-contact-share.jpg",
     "title": "Contact",
     "description": "Here is our email, address and phone number. You can use our contact form and we will get back to you asap. Book your junk removal now!",
     "seoTitle": "Contact Us",
@@ -140,8 +172,8 @@
   {
     "path": "/demolition-and-restoration/",
     "title": "Demolition &amp; Restoration",
-    "description": "Buildings Department Registered Minor Works Contractor (MWC 80/2010), 20 years’ demolition experience. Home, shop, restaurant, office and factory demolition & reinstatement; unauthorized structure removal and waste clearance. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Demolition & Restoration Service in Hong Kong",
+    "description": "Residential and commercial demolition and reinstatement in Hong Kong. Compare prices, project timelines and completed work. Request a free site assessment and quote.",
+    "seoTitle": "Demolition & Reinstatement Contractor in Hong Kong | Speedy Move",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -149,8 +181,8 @@
   {
     "path": "/home-demolition/",
     "title": "Home Demolition",
-    "description": "Home demolition & reinstatement for aged buildings, tenement houses and private flats: walls, floors, kitchen/bathroom and partitions, plus waste clearance. MWC 80/2010; HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Home Demolition in Hong Kong | Reinstatement & Waste Clearance",
+    "description": "Compare home demolition prices and timelines in Hong Kong. Full and partial flat strip-outs, kitchen and bathroom removal, waste clearance and free site assessments.",
+    "seoTitle": "Home Demolition Hong Kong | Flat Strip-Out Costs & Services",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -158,8 +190,8 @@
   {
     "path": "/shop-demolition/",
     "title": "Shop Demolition",
-    "description": "Shop demolition and reinstatement for retail, mall and street shops: shelving, signboards, floors and waste clearance. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Shop Demolition in Hong Kong | Reinstatement & Handover",
+    "description": "Compare shop demolition and reinstatement prices in Hong Kong. Strip-outs for shopping malls, street-level and upstairs shops. Free site assessment and written quotes.",
+    "seoTitle": "Shop Demolition & Reinstatement Hong Kong | Prices & Timing",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -167,8 +199,8 @@
   {
     "path": "/restaurant-demolition/",
     "title": "Restaurant Demolition",
-    "description": "Restaurant demolition and reinstatement for cha chaan teng, Chinese restaurants and food shops: kitchen equipment, exhaust, grease traps and waste clearance. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Restaurant Demolition in Hong Kong | Exhaust & Handover",
+    "description": "Standard restaurant strip-outs in Hong Kong cost about HK$40–50 per sq ft. Compare demolition prices, kitchen equipment removal and reinstatement requirements.",
+    "seoTitle": "Restaurant Demolition & Reinstatement in Hong Kong | Prices",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -176,8 +208,8 @@
   {
     "path": "/office-demolition/",
     "title": "Office Demolition",
-    "description": "Office demolition and reinstatement for office units, full floors and industrial-building offices: partitions, ceilings, floors, cabling and waste clearance. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Office Demolition in Hong Kong | Reinstatement & Handover",
+    "description": "Standard office strip-outs in Hong Kong cost about HK$30–40 per sq ft. Compare demolition costs, timelines and landlord requirements for office reinstatement.",
+    "seoTitle": "Office Demolition & Reinstatement in Hong Kong | Prices",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -185,17 +217,18 @@
   {
     "path": "/unauthorized-structure-demolition/",
     "title": "Unauthorized Structure Demolition",
-    "description": "Unauthorized structure demolition for rooftop huts, canopies and illegal partitions under a demolition order or written scope, plus waste clearance. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Unauthorized Structure Demolition in Hong Kong | Orders & Clearance",
+    "description": "Compare Hong Kong removal prices for rooftop structures, canopies and other unauthorised building works. Get help with repairs and Buildings Department orders.",
+    "seoTitle": "Unauthorised Building Works Removal Hong Kong | UBW Prices",
     "language": "en",
     "template": "demolition",
     "postType": "page"
   },
   {
     "path": "/demolition-prices/",
+    "socialImage": "/demolition/pricing-site-visit-share.jpg",
     "title": "Demolition Prices",
-    "description": "Hong Kong demolition price guides by type for homes, shops, restaurants, offices and unauthorized structures, plus what to ask before comparing quotes. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Demolition Prices in Hong Kong | Guides by Type",
+    "description": "Full flat demolition starts at HK$19,000 for 300 sq ft. Compare home and commercial strip-out prices, reinstatement costs, quotation examples and extra charges.",
+    "seoTitle": "Demolition Prices in Hong Kong | Strip-Out & Reinstatement Costs",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -212,8 +245,8 @@
   {
     "path": "/public-housing-demolition/",
     "title": "Public Housing Demolition",
-    "description": "Public housing demolition and move-out clearance for HA / public rental flats: strip added fit-out, clear furniture and waste to the estate return list. MWC 80/2010. HK$10M third-party cover. WhatsApp photos for a preliminary quote.",
-    "seoTitle": "Public Housing Demolition Hong Kong | Move-out Clearance",
+    "description": "Compare public housing reinstatement costs in Hong Kong. Arrange flat clearance, demolition and repairs to meet estate handover requirements. Free site assessment.",
+    "seoTitle": "Public Housing Reinstatement Hong Kong | Costs & Clearance",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -229,62 +262,72 @@
   },
   {
     "path": "/dishwasher-removal/",
+    "socialImage": "/dishwasher-removal/share.jpg",
     "title": "Dishwasher Removal",
-    "description": "Speedy Move offers Dishwasher removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Dishwasher Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to remove an old dishwasher? We collect built-in, freestanding and countertop dishwashers across Hong Kong. WhatsApp us for a free quote.",
+    "seoTitle": "Dishwasher Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/appliance-removal/"
   },
   {
     "path": "/donation/",
+    "socialImage": "/donation/share.jpg",
     "title": "Donation",
-    "description": "We believe in the power of giving back. When you choose our furniture disposal services, you're making a positive impact on the lives of others in Hong Kong.",
-    "seoTitle": "Furniture Donation in Hong Kong: Speedy Move",
+    "description": "Donate furniture and appliances in Hong Kong. We collect and deliver to charities and families after acceptance. WhatsApp for a free quote. From HK$980.",
+    "seoTitle": "Furniture Donation Hong Kong | Collection & Delivery",
     "language": "en",
     "template": "company",
     "postType": "page"
   },
   {
     "path": "/electronic-waste-disposal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/electronic-waste-disposal/share.jpg",
     "title": "Electronic waste disposal",
-    "description": "Speedy Move offers Electronic Waste Disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Electronic Waste Disposal Service in Hong Kong - Speedy Move",
+    "description": "Find out where to recycle or donate old electronics in Hong Kong. Book paid e-waste collection for homes and offices or get a free WhatsApp quote.",
+    "seoTitle": "E-Waste Disposal & Electronics Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/exercise-equipment-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-exercise-equipment-removal-share.jpg",
     "title": "Exercise Equipment Removal",
-    "description": "Speedy Move offers Exercise Equipment removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Book exercise equipment removal in Hong Kong. We collect individual machines and clear entire gyms. Collection from HK$980. Send photos for a free quote.",
     "seoTitle": "Exercise Equipment Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/faq/",
+    "socialImage": "/wp-content/uploads/speedy-move-faq-share.jpg",
     "title": "FAQ",
-    "description": "We pride ourselves on commitment to customer satisfaction. Customers have experienced excellence of our furniture disposal services and shared their feedback.",
-    "seoTitle": "%title% %sitename%",
+    "description": "Find answers about Hong Kong moving and removal quotes, minimum charges, payment, booking changes, collection times and what Speedy Move can take.",
+    "seoTitle": "Moving and Removal FAQ | Speedy Move",
     "language": "en",
     "template": "company",
     "postType": "page"
   },
   {
     "path": "/furniture-disposal/",
+    "socialImage": "/wp-content/uploads/speedy-move-furniture-disposal-share.jpg",
     "title": "Furniture Disposal",
-    "description": "Arrange furniture disposal in Hong Kong for one item, a full flat or an office clearance. Send photos and access details on WhatsApp for a collection quote.",
-    "seoTitle": "Furniture Disposal in Hong Kong | Flat & Office Clearance | Speedy Move",
+    "description": "Furniture disposal in Hong Kong for flats, offices, shops and warehouses. We dismantle and collect furniture. WhatsApp photos for a free quote.",
+    "seoTitle": "Furniture Disposal Service in Hong Kong | Speedy Move",
     "language": "en",
     "template": "core-service",
     "postType": "page"
   },
   {
     "path": "/glass-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-glass-removal-share.jpg",
     "title": "Glass Removal",
-    "description": "Speedy Move offers Glass Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Hong Kong glass removal from HK$980. Send photos of broken glass, mirrors, doors or shower screens for an access assessment and free WhatsApp quote.",
     "seoTitle": "Glass Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
@@ -292,18 +335,21 @@
   },
   {
     "path": "/hot-tub-removal/",
-    "title": "Hot Tub Removal",
-    "description": "Speedy Move offers Hot Tub removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Hot Tub Removal Service in Hong Kong - Speedy Move",
+    "socialImage": "/wp-content/uploads/speedy-move-hot-tub-removal-share.jpg",
+    "title": "Bathtub and Hot Tub Removal",
+    "parentPath": "/",
+    "description": "We remove built-in bathtubs, hot tubs and outdoor spas across Hong Kong. Plumbing, waterproofing and tiling can be arranged. Free quotes from photos or videos.",
+    "seoTitle": "Bathtub & Hot Tub Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/junk-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-junk-removal-share.jpg",
     "title": "Junk Removal",
-    "description": "We offer comprehensive junk removal and hauling services for homes, offices, retail, and construction sites. Free quote now! 9847 7838",
-    "seoTitle": "Junk Removal Service - Speedy Move Hong Kong",
+    "description": "Junk removal in Hong Kong from HK$980. We collect furniture, appliances and household rubbish, clear homes and offices, and offer free quotes from photos or videos.",
+    "seoTitle": "Junk Removal in Hong Kong | Home & Office Clearance | Speedy Move",
     "language": "en",
     "template": "core-service",
     "postType": "page"
@@ -311,1322 +357,19 @@
   {
     "path": "/locations/",
     "title": "Locations",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk removal near me - Speedy Move Hong Kong",
+    "description": "Find junk removal and furniture disposal services across Hong Kong Island, Kowloon and the New Territories. Explore all 18 districts and get a free quote.",
+    "seoTitle": "Junk Removal Service Areas in Hong Kong | Speedy Move",
     "language": "en",
     "template": "company",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/aberdeen/",
-    "title": "Aberdeen",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Aberdeen - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/admiralty/",
-    "title": "Admiralty",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Admiralty - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ap-lei-chau/",
-    "title": "Ap Lei Chau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ap Lei Chau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/beacon-hill/",
-    "title": "Beacon Hill",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Beacon Hill - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/braemar-hill/",
-    "title": "Braemar Hill",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Braemar Hill - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/causeway-bay/",
-    "title": "Causeway Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Causeway Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/central-and-western-district/",
-    "title": "Central and Western District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Central and Western District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/central/",
-    "title": "Central",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Central - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/chai-wan/",
-    "title": "Chai Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Chai Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/cheung-chau/",
-    "title": "Cheung Chau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Cheung Chau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/cheung-muk-tau/",
-    "title": "Cheung Muk Tau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Cheung Muk Tau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/cheung-sha-wan/",
-    "title": "Cheung Sha Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Cheung Sha Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/chung-hom-kok/",
-    "title": "Chung Hom Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Chung Hom Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/clear-water-bay/",
-    "title": "Clear Water Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Clear Water Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/diamond-hill/",
-    "title": "Diamond Hill",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Diamond Hill - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
+    "postType": "page",
+    "socialImage": "/locations/share.jpg"
   },
   {
     "path": "/locations/discovery-bay/",
     "title": "Discovery Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Discovery Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/eastern-district/",
-    "title": "Eastern District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Eastern District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/fanling/",
-    "title": "Fanling",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Fanling - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/fo-tan/",
-    "title": "Fo Tan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Fo Tan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ha-tsuen/",
-    "title": "Ha Tsuen",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ha Tsuen - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/hang-hau/",
-    "title": "Hang Hau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Hang Hau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/happy-valley/",
-    "title": "Happy Valley",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Happy Valley - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ho-man-tin/",
-    "title": "Ho Man Tin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ho Man Tin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/hung-hom/",
-    "title": "Hung Hom",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Hung Hom - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/hung-shui-kiu/",
-    "title": "Hung Shui Kiu",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Hung Shui Kiu - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/islands-district/",
-    "title": "Islands District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Islands District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/jardines-lookout/",
-    "title": "Jardine's Lookout",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Jardine's Lookout - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/jordan-valley/",
-    "title": "Jordan Valley",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Jordan Valley - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kai-tak/",
-    "title": "Kai Tak",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kai Tak - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kam-tin/",
-    "title": "Kam Tin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kam Tin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kei-ling-ha/",
-    "title": "Kei Ling Ha",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kei Ling Ha - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kennedy-town/",
-    "title": "Kennedy Town",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kennedy Town - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kings-park/",
-    "title": "King's Park",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near King's Park - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kowloon-bay/",
-    "title": "Kowloon Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kowloon Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kowloon-city-district/",
-    "title": "Kowloon City District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kowloon City District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kowloon-city/",
-    "title": "Kowloon City",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kowloon City - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kowloon-tong/",
-    "title": "Kowloon Tong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kowloon Tong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kwai-chung/",
-    "title": "Kwai Chung",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kwai Chung - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kwai-tsing-district/",
-    "title": "Kwai Tsing District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kwai Tsing District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kwun-tong-district/",
-    "title": "Kwun Tong District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kwun Tong District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/kwun-tong/",
-    "title": "Kwun Tong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Kwun Tong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lai-chi-kok/",
-    "title": "Lai Chi Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lai Chi Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lam-tei/",
-    "title": "Lam Tei",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lam Tei - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lam-tin/",
-    "title": "Lam Tin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lam Tin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lamma-island/",
-    "title": "Lamma Island",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lamma Island - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lantau-island/",
-    "title": "Lantau Island",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lantau Island - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lau-fau-shan/",
-    "title": "Lau Fau Shan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lau Fau Shan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lei-muk-shue/",
-    "title": "Lei Muk Shue",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lei Muk Shue - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lei-yue-mun/",
-    "title": "Lei Yue Mun",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lei Yue Mun - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lok-fu/",
-    "title": "Lok Fu",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lok Fu - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/lok-ma-chau/",
-    "title": "Lok Ma Chau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Lok Ma Chau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/luen-wo-hui/",
-    "title": "Luen Wo Hui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Luen Wo Hui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/luk-keng/",
-    "title": "Luk Keng",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Luk Keng - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-liu-shui/",
-    "title": "Ma Liu Shui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma Liu Shui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-on-shan/",
-    "title": "Ma On Shan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma On Shan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-tau-kok/",
-    "title": "Ma Tau Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma Tau Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-tau-wai/",
-    "title": "Ma Tau Wai",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma Tau Wai - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-wan/",
-    "title": "Ma Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ma-yau-tong/",
-    "title": "Ma Yau Tong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ma Yau Tong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/mei-foo/",
-    "title": "Mei Foo",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Mei Foo - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/mid-levels/",
-    "title": "Mid-levels",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Mid-levels - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/mong-kok/",
-    "title": "Mong Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Mong Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ngau-chi-wan/",
-    "title": "Ngau Chi Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ngau Chi Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ngau-tau-kok/",
-    "title": "Ngau Tau Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ngau Tau Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/north-district/",
-    "title": "North District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near North District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/north-point/",
-    "title": "North Point",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near North Point - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/pat-heung/",
-    "title": "Pat Heung",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Pat Heung - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/peak/",
-    "title": "Peak",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Peak - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/peng-chau/",
-    "title": "Peng Chau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Peng Chau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ping-shek/",
-    "title": "Ping Shek",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ping Shek - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/pok-fu-lam/",
-    "title": "Pok Fu Lam",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Pok Fu Lam - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/quarry-bay/",
-    "title": "Quarry Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Quarry Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/repulse-bay/",
-    "title": "Repulse Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Repulse Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sai-kung-district/",
-    "title": "Sai Kung District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sai Kung District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sai-kung/",
-    "title": "Sai Kung",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sai Kung - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sai-wan-ho/",
-    "title": "Sai Wan Ho",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sai Wan Ho - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sai-ying-pun/",
-    "title": "Sai Ying Pun",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sai Ying Pun - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/san-po-kong/",
-    "title": "San Po Kong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near San Po Kong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/san-tin/",
-    "title": "San Tin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near San Tin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sau-mau-ping/",
-    "title": "Sau Mau Ping",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sau Mau Ping - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sha-tau-kok/",
-    "title": "Sha Tau Kok",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sha Tau Kok - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sha-tin-district/",
-    "title": "Sha Tin District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sha Tin District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sha-tin/",
-    "title": "Sha Tin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sha Tin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sham-shui-po-district/",
-    "title": "Sham Shui Po District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sham Shui Po District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sham-shui-po/",
-    "title": "Sham Shui Po",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sham Shui Po - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sham-tseng/",
-    "title": "Sham Tseng",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sham Tseng - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shau-kei-wan/",
-    "title": "Shau Kei Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shau Kei Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shek-kip-mei/",
-    "title": "Shek Kip Mei",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shek Kip Mei - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shek-kong/",
-    "title": "Shek Kong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shek Kong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shek-o/",
-    "title": "Shek O",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shek O - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shek-tong-tsui/",
-    "title": "Shek Tong Tsui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shek Tong Tsui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shek-wu-hui/",
-    "title": "Shek Wu Hui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shek Wu Hui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sheung-shui/",
-    "title": "Sheung Shui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sheung Shui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sheung-wan/",
-    "title": "Sheung Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sheung Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shouson-hill/",
-    "title": "Shouson Hill",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shouson Hill - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/shuen-wan/",
-    "title": "Shuen Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Shuen Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/siu-sai-wan/",
-    "title": "Siu Sai Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Siu Sai Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/so-kon-po/",
-    "title": "So Kon Po",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near So Kon Po - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/so-kwun-wat/",
-    "title": "So Kwun Wat",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near So Kwun Wat - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/southern-district/",
-    "title": "Southern District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Southern District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/stanley/",
-    "title": "Stanley",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Stanley - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/stonecutters-island/",
-    "title": "Stonecutters Island",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Stonecutters Island - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/sunny-bay/",
-    "title": "Sunny Bay",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Sunny Bay - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-hang/",
-    "title": "Tai Hang",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Hang - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-kok-tsui/",
-    "title": "Tai Kok Tsui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Kok Tsui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-lam-chung/",
-    "title": "Tai Lam Chung",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Lam Chung - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-mei-tuk/",
-    "title": "Tai Mei Tuk",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Mei Tuk - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-mong-tsai/",
-    "title": "Tai Mong Tsai",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Mong Tsai- Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-po-district/",
-    "title": "Tai Po District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Po District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-po-kau/",
-    "title": "Tai Po Kau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Po Kau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-po-market/",
-    "title": "Tai Po Market",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Po Market - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-po/",
-    "title": "Tai Po",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Po - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-tam/",
-    "title": "Tai Tam",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Tam - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-wai/",
-    "title": "Tai Wai",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Wai - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tai-wo-ping/",
-    "title": "Tai Wo Ping",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tai Wo Ping - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tin-hau/",
-    "title": "Tin Hau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tin Hau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tin-shui-wai/",
-    "title": "Tin Shui Wai",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tin Shui Wai - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/ting-kau/",
-    "title": "Ting Kau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Ting Kau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tiu-keng-leng/",
-    "title": "Tiu Keng Leng",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tiu Keng Leng - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/to-kwa-wan/",
-    "title": "To Kwa Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near To Kwa Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tseung-kwan-o/",
-    "title": "Tseung Kwan O",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tseung Kwan O - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsim-sha-tsui/",
-    "title": "Tsim Sha Tsui",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsim Sha Tsui - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsing-lung-tau/",
-    "title": "Tsing Lung Tau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsing Lung Tau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsing-yi/",
-    "title": "Tsing Yi",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsing Yi - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsuen-wan-district/",
-    "title": "Tsuen Wan District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsuen Wan District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsuen-wan/",
-    "title": "Tsuen Wan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsuen Wan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tsz-wan-shan/",
-    "title": "Tsz Wan Shan",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tsz Wan Shan - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tuen-mun-district/",
-    "title": "Tuen Mun District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tuen Mun District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tuen-mun/",
-    "title": "Tuen Mun",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tuen Mun - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tung-chung/",
-    "title": "Tung Chung",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tung Chung - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/tung-tau/",
-    "title": "Tung Tau",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Tung Tau - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wan-chai-district/",
-    "title": "Wan Chai District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wan Chai District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wan-chai/",
-    "title": "Wan Chai",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wan Chai - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wang-tau-hom/",
-    "title": "Wang Tau Hom",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wang Tau Hom - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/west-kowloon-reclamation/",
-    "title": "West Kowloon Reclamation",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near West Kowloon Reclamation - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wong-chuk-hang/",
-    "title": "Wong Chuk Hang",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wong Chuk Hang - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wong-tai-sin-district/",
-    "title": "Wong Tai Sin District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wong Tai Sin District - Speedy Move",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wong-tai-sin/",
-    "title": "Wong Tai Sin",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wong Tai Sin - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wu-kai-sha/",
-    "title": "Wu Kai Sha",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wu Kai Sha - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/wu-kau-tang/",
-    "title": "Wu Kau Tang",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Wu Kau Tang - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yau-ma-tei/",
-    "title": "Yau Ma Tei",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yau Ma Tei - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yau-tong/",
-    "title": "Yau Tong",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yau Tong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yau-tsim-mong/",
-    "title": "Yau Tsim Mong District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yau Tsim Mong - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yau-yat-tsuen/",
-    "title": "Yau Yat Tsuen",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yau Yat Tsuen - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yuen-long-district/",
-    "title": "Yuen Long District",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yuen Long District - Speedy Move Hong Kong",
-    "language": "en",
-    "template": "location",
-    "postType": "page"
-  },
-  {
-    "path": "/locations/yuen-long/",
-    "title": "Yuen Long",
-    "description": "We offer same day junk removal, furniture disposal and moving service for homes, offices, retail, and construction sites. 9847 7838 Free quote now!",
-    "seoTitle": "Junk Removal Near Yuen Long - Speedy Move Hong Kong",
+    "description": "Arrange junk removal and furniture disposal in Discovery Bay. We collect furniture, appliances and packing materials from your property. Get a free quote.",
+    "seoTitle": "Junk Removal & Furniture Disposal in Discovery Bay | Speedy Move",
+    "socialImage": "/locations/discovery-bay/share.jpg",
     "language": "en",
     "template": "location",
     "postType": "page"
@@ -1634,47 +377,88 @@
   {
     "path": "/massage-chair-disposal/",
     "parentPath": "/furniture-disposal/",
-    "socialImage": "/wp-content/uploads/Massage-Chair-Disposal.png",
+    "socialImage": "/furniture-disposal/massage-chair-inspection-share.jpg",
     "title": "Massage Chair Disposal",
-    "description": "Hong Kong massage chair collection from HK$980 for one chair. We dismantle it if needed. WhatsApp photos of the chair and access route with your district for a free quote.",
-    "seoTitle": "Massage Chair Disposal Service in Hong Kong - Speedy Move",
+    "description": "Massage chair removal in Hong Kong from HK$980. We collect working or broken chairs, dismantle them when needed and handle disposal. Get a free quote.",
+    "seoTitle": "Massage Chair Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/mattress-disposal/",
+    "parentPath": "/furniture-disposal/",
     "title": "Mattress Removal",
-    "description": "Arrange mattress removal in Hong Kong. We can dismantle your bed frame and collect other furniture on the same visit. Send photos on WhatsApp for a quote.",
-    "socialImage": "/wp-content/uploads/mattress-removal-scaled.webp",
-    "seoTitle": "Mattress Disposal Service in Hong Kong",
+    "description": "Need to dispose of an old mattress in Hong Kong? We collect from your home and can remove the bed frame too. Minimum charge HK$980. Get a free quote.",
+    "socialImage": "/moving/mattress-disposal-social.jpg",
+    "seoTitle": "Mattress Disposal Hong Kong | Old Mattress Removal",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "socialTitle": "Mattress Disposal in Hong Kong | Speedy Move",
+    "socialDescription": "We collect old mattresses directly from your home, with or without the bed frame. Same-day collection is available subject to availability."
   },
   {
     "path": "/microwave-disposal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/microwave-disposal/pickup-share.jpg",
     "title": "Microwave Disposal",
-    "description": "Speedy Move offers Microwave Disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Microwave Disposal Service in Hong Kong - Speedy Move",
+    "description": "Need to dispose of an old microwave in Hong Kong? We collect countertop and built-in microwaves from homes and businesses. Collection from HK$980.",
+    "seoTitle": "Microwave Disposal & Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
-    "path": "/moving-process/",
-    "title": "Moving Process",
-    "description": "Home, office & warehouse moving in HK. Furniture disassembly, wrapping & disposal. Same-day service with $2000 insurance. WhatsApp 9847 7838 for free quote.",
-    "seoTitle": "Moving Process | Stress-Free Relocation with Speedy Move",
+    "path": "/moving/office-relocation/",
+    "parentPath": "/moving/",
+    "title": "Office Relocation",
+    "socialImage": "/moving/office-guide-share.jpg",
+    "description": "Office moving in Hong Kong from HK$3,000 per package. Move workstations and IT equipment, arrange clearance and reinstatement, and request a free quote.",
+    "seoTitle": "Office Relocation Hong Kong | Office Movers & Prices | Speedy Move",
+    "language": "en",
+    "template": "moving",
+    "postType": "page"
+  },
+  {
+    "path": "/moving/warehouse-moving/",
+    "parentPath": "/moving/",
+    "title": "Warehouse Moving",
+    "socialImage": "/wp-content/uploads/speedy-move-warehouse-moving-share.jpg",
+    "description": "Warehouse moves in Hong Kong from HK$4,000 per package. Compare prices for stock, shelving and equipment moves. Large warehouses can request a free site inspection.",
+    "seoTitle": "Warehouse Moving Hong Kong | Prices and Logistics | Speedy Move",
+    "language": "en",
+    "template": "moving",
+    "postType": "page"
+  },
+  {
+    "path": "/moving/village-house-moving/",
+    "parentPath": "/moving/",
+    "title": "Village House Moving",
+    "socialImage": "/wp-content/uploads/speedy-move-villa-moving-share.jpg",
+    "description": "Moving to a Hong Kong village house or villa? Check truck access, stairs, furniture dismantling and household packages from HK$2,000. Small moves start at HK$980.",
+    "seoTitle": "Village House and Villa Moving Hong Kong | Speedy Move",
+    "language": "en",
+    "template": "moving",
+    "postType": "page"
+  },
+  {
+    "path": "/moving/residential-moving/",
+    "parentPath": "/moving/",
+    "title": "Residential Moving",
+    "socialImage": "/wp-content/uploads/speedy-move-residential-moving-share.jpg",
+    "description": "Home moving packages in Hong Kong start at HK$2,000. Small moves from HK$980. Compare household packages, packing options and furniture dismantling.",
+    "seoTitle": "Residential Moving Hong Kong | Home Moving Prices | Speedy Move",
     "language": "en",
     "template": "moving",
     "postType": "page"
   },
   {
     "path": "/moving/",
+    "socialImage": "/moving/moving-hero-share.jpg",
     "title": "Moving",
-    "description": "Home, office & warehouse moving in HK. Furniture disassembly, wrapping & disposal. Same-day service with $2000 insurance. WhatsApp 9847 7838 for free quote.",
-    "seoTitle": "Moving Service | Stress-Free Relocation with Speedy Move",
+    "description": "Moving services across Hong Kong for homes and offices. Small moves from HK$980. Combine moving and furniture disposal. WhatsApp photos for a free quote.",
+    "seoTitle": "Moving Company Hong Kong | Home & Office Movers | Speedy Move",
     "language": "en",
     "template": "moving",
     "postType": "page"
@@ -1682,70 +466,92 @@
   {
     "path": "/our-story/",
     "title": "Our Story",
-    "description": "Speedy Move, a quintessential Hong Kong family business, started small with just a single truck to serve local residents and small businesses.",
-    "seoTitle": "%title% %sitename%",
+    "description": "Learn how Speedy Move grew from one truck into a family business helping Hong Kong households and businesses move, clear properties and dispose of furniture.",
+    "seoTitle": "About Us | Speedy Move Hong Kong",
     "language": "en",
     "template": "company",
     "postType": "page"
   },
   {
     "path": "/outdoor-furniture-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-outdoor-furniture-removal-share.jpg",
+    "parentPath": "/furniture-disposal/",
     "title": "Outdoor Furniture Removal",
-    "description": "Speedy Move offers Outdoor Furniture removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Outdoor Furniture Removal Service in Hong Kong - Speedy Move",
+    "description": "We remove garden furniture, patio sets, outdoor sofas and loungers from balconies, rooftops and gardens across Hong Kong. Get a free WhatsApp quote.",
+    "seoTitle": "Outdoor Furniture Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/piano-removal/",
+    "parentPath": "/furniture-disposal/",
+    "socialImage": "/piano-removal/preparation-share.jpg",
     "title": "Piano Removal",
-    "description": "Speedy Move offers Piano Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Piano Removal Service in Hong Kong - Speedy Move",
+    "description": "Piano disposal in Hong Kong from HK$980. We collect upright, grand and digital pianos, including broken instruments. Get a free quote on WhatsApp.",
+    "seoTitle": "Piano Removal & Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/pool-table-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-pool-table-removal-share.jpg",
     "title": "Pool Table Removal",
-    "description": "Speedy Move offers Pool Table removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Hong Kong pool and snooker table dismantling and disposal from HK$980. Send photos of the table and access for a free quote. Disposal only.",
     "seoTitle": "Pool Table Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
+    "postType": "page",
+    "parentPath": "/furniture-disposal/"
+  },
+  {
+    "path": "/zh/收費/",
+    "socialImage": "/wp-content/uploads/speedy-move-pricing-share.jpg",
+    "title": "收費",
+    "description": "查看 Speedy Move 各項服務收費。棄置傢俬、清理垃圾及家居垃圾收集最低收費 HK$980，住宅搬屋 HK$2,000 起。搬屋及清垃圾可合併報價，另提供清拆及還原工程收費參考。",
+    "seoTitle": "搬屋、清理垃圾、棄置傢俬及清拆收費｜Speedy Move",
+    "language": "zh",
+    "template": "company",
     "postType": "page"
   },
   {
     "path": "/pricing/",
+    "socialImage": "/wp-content/uploads/speedy-move-pricing-share.jpg",
     "title": "Pricing",
-    "description": "We believe in providing transparent and competitive pricing for all our services. Our goal is to offer quality solutions without hidden fees.",
-    "seoTitle": "%title% %sitename%",
+    "description": "Furniture disposal and junk removal from HK$980. Home moving from HK$2,000. Compare household rubbish collection, moving and demolition costs in Hong Kong.",
+    "seoTitle": "Moving, Junk Removal & Furniture Disposal Pricing | Speedy Move",
     "language": "en",
     "template": "company",
     "postType": "page"
   },
   {
     "path": "/printer-recycling/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-printer-recycling-share.jpg",
     "title": "Printer Recycling",
-    "description": "Speedy Move offers Printer Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Printer Removal Service in Hong Kong - Speedy Move",
+    "description": "Hong Kong printer, scanner and copier collection from HK$980. Send photos of your equipment and access for a free WhatsApp quote.",
+    "seoTitle": "Printer Removal & Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/refrigerator-removal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/refrigerator-removal/share.jpg",
     "title": "Refrigerator Removal",
-    "description": "Speedy Move offers Refrigerator Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Refrigerator Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to remove an old fridge in Hong Kong? We collect household and commercial refrigerators, freezers and built-in fridges. Paid removal from HK$980.",
+    "seoTitle": "Fridge Removal & Refrigerator Disposal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/renovation-waste-disposal/",
+    "socialImage": "/wp-content/uploads/speedy-move-renovation-waste-disposal-share.jpg",
     "title": "Renovation waste disposal",
-    "description": "Speedy Move offers Renovation Waste Disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Get a separate quote for renovation waste disposal in Hong Kong. Send photos of loose or bagged debris, tiles and rubble, plus details of site access.",
     "seoTitle": "Renovation Waste Disposal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
@@ -1753,9 +559,10 @@
   },
   {
     "path": "/scrap-metal-disposal/",
+    "socialImage": "/wp-content/uploads/speedy-move-scrap-metal-disposal-share.jpg",
     "title": "Scrap Metal Disposal",
-    "description": "Speedy Move offers Scrap Metal disposal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Scrap Metal Disposal Service in Hong Kong - Speedy Move",
+    "description": "Need scrap metal collected in Hong Kong? We remove unwanted metal furniture, shelving, frames and other scrap from homes and businesses. Get a free WhatsApp quote.",
+    "seoTitle": "Scrap Metal Removal & Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
@@ -1763,28 +570,32 @@
   {
     "path": "/sofa-removal/",
     "parentPath": "/furniture-disposal/",
-    "socialImage": "/wp-content/uploads/sofa-removal-scaled.webp",
+    "socialImage": "/moving/sofa-removal-social.jpg",
     "title": "Sofa Removal",
-    "description": "We collect single sofas across Hong Kong. Leave yours indoors and send photos of the sofa and doorway on WhatsApp for a free quote, including any dismantling needed.",
-    "seoTitle": "Sofa Removal Service in Hong Kong - Speedy Move",
+    "description": "Need to dispose of an old sofa in Hong Kong? We collect sofas, sofa beds and recliners from your home, including dismantling where needed. Minimum charge HK$980.",
+    "seoTitle": "Sofa Removal & Disposal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/table-desk-removal/",
+    "socialImage": "/table-desk/dining-collection-share.jpg",
+    "parentPath": "/furniture-disposal/",
     "title": "Table and Desk Removal",
-    "description": "Speedy Move offers table & desk removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Table & Desk Removal Service in Hong Kong - Speedy Move",
+    "description": "We dismantle and remove dining tables, office desks, glass and marble tables across Hong Kong. Book a single item or a full office clearance. Get a free quote.",
+    "seoTitle": "Table & Desk Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/television-removal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-television-removal-share.jpg",
     "title": "Television Removal",
-    "description": "Speedy Move offers Television Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Television Removal Service in Hong Kong - Speedy Move",
+    "description": "We collect old and broken TVs in Hong Kong from HK$980. Send photos of your wall-mounted TV and bracket for a free WhatsApp quote.",
+    "seoTitle": "TV Removal & Television Recycling Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
@@ -1800,72 +611,87 @@
   },
   {
     "path": "/tire-recycling/",
+    "socialImage": "/wp-content/uploads/speedy-move-tire-recycling-share.jpg",
     "title": "Tire Recycling",
-    "description": "Speedy Move offers Tire Recycling and Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Tire Recycling and Removal Service in Hong Kong - Speedy Move",
+    "description": "Paid tyre collection in Hong Kong from HK$980. Tyres must be off the rims. Garage and car park collections require permission and suitable access.",
+    "seoTitle": "Tyre Recycling and Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/trampoline-playset-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-trampoline-playset-removal-share.jpg",
     "title": "Trampoline &amp; Playset Removal",
-    "description": "Speedy Move offers Trampoline & Playset Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Trampoline & Playset Removal Service in Hong Kong - Speedy Move",
+    "description": "Book trampoline and playset removal in Hong Kong. We dismantle and collect outdoor play equipment. Collection from HK$980. Send photos for a free quote.",
+    "seoTitle": "Trampoline & Playset Removal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/trash-removal/",
-    "title": "Trash Removal",
-    "description": "Speedy Move offers trash removal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Trash Removal Service in Hong Kong - Speedy Move",
+    "socialImage": "/wp-content/uploads/speedy-move-trash-removal-share.jpg",
+    "title": "Household Junk",
+    "description": "One-off household rubbish collection in Hong Kong from HK$980. We collect bagged household items, clothing, books and packaging. Free quotes on WhatsApp.",
+    "seoTitle": "Household Rubbish & Trash Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/treadmill-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-treadmill-removal-share.jpg",
     "title": "Treadmill Removal",
-    "description": "Speedy Move offers Treadmill Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
+    "description": "Book treadmill removal in Hong Kong. We collect broken and non-folding treadmills too. Collection from HK$980. Send photos for a free quote.",
     "seoTitle": "Treadmill Removal Service in Hong Kong - Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/wardrobe-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-wardrobe-removal-share.jpg",
+    "parentPath": "/furniture-disposal/",
     "title": "Wardrobe Removal",
-    "description": "Speedy Move offers Wardrobe removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Wardrobe Removal Service in Hong Kong - Speedy Move",
+    "description": "Book wardrobe removal in Hong Kong, including dismantling for disposal or a move with reassembly. We handle IKEA PAX and built-in wardrobes. Get a free quote.",
+    "seoTitle": "Wardrobe Removal & Dismantling in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/washer-dryer-removal/",
+    "parentPath": "/appliance-removal/",
+    "socialImage": "/wp-content/uploads/speedy-move-washer-dryer-removal-share.jpg",
     "title": "Washer Dryer Removal",
-    "description": "Speedy Move offers Washer and Dryer removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Washer and Dryer Removal Service in Hong Kong - Speedy Move",
+    "description": "Washing machine and dryer removal across Hong Kong. We collect individual machines, stacked sets and washer-dryers from HK$980. Get a free WhatsApp quote.",
+    "seoTitle": "Washing Machine & Dryer Removal Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/yard-waste-removal/",
-    "title": "Yard Waste Removal",
-    "description": "Speedy Move offers Yard Waste Removal and other furniture disposal services for homes and businesses. Contact us for a FREE quote and schedule a pick up now!",
-    "seoTitle": "Yard Waste Removal Service in Hong Kong - Speedy Move",
+    "socialImage": "/yard-waste/garden-clearance-share.jpg",
+    "title": "Garden Waste Removal",
+    "description": "Garden waste removal in Hong Kong from HK$980. We collect branches, leaves, potted plants, soil and Christmas trees. Free WhatsApp quotes.",
+    "seoTitle": "Garden & Yard Waste Removal in Hong Kong | Speedy Move",
     "language": "en",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/junk-removal/"
   },
   {
     "path": "/zh/住宅搬屋/",
+    "parentPath": "/zh/搬屋/",
+    "socialImage": "/wp-content/uploads/speedy-move-residential-moving-share.jpg",
     "title": "住宅搬屋",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "住宅搬屋 | 全程無憂 解決搬屋煩惱！",
+    "description": "香港住宅搬屋套餐由HK$2,000起，單件傢俬搬運最低HK$980。可預約代客執箱、傢俬拆裝及舊居清場。WhatsApp 傳相免費報價。",
+    "seoTitle": "住宅搬屋服務及收費｜家居搬運、傢俬拆裝｜Speedy Move",
     "language": "zh",
     "template": "moving",
     "postType": "page"
@@ -1873,17 +699,19 @@
   {
     "path": "/zh/住宅清拆/",
     "title": "住宅清拆",
-    "description": "住宅清拆還原：牆身、地台、廚廁及間隔拆除，廢料清走。20年經驗，工程投保$1,000萬。可先傳相片初步報價。",
-    "seoTitle": "住宅清拆｜清拆還原｜廢料清走｜免費評估",
+    "description": "香港住宅清拆及裝修前打拆工程，包括全屋清拆、局部清拆、廚廁拆卸、地台及間隔牆拆除。查看住宅清拆價錢、預計工期及實際案例，預約免費上門評估。",
+    "seoTitle": "香港住宅清拆｜全屋及局部清拆・裝修清拆價錢｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
   },
   {
     "path": "/zh/倉庫搬運/",
+    "parentPath": "/zh/搬屋/",
+    "socialImage": "/wp-content/uploads/speedy-move-warehouse-moving-share.jpg",
     "title": "倉庫搬運",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "倉庫搬運 | 全程無憂 解決搬屋煩惱！",
+    "description": "香港倉庫搬運套餐由HK$4,000起，可安排存貨運送、貨架拆裝及本地機場貨運。大型倉庫可預約免費上門視察。",
+    "seoTitle": "香港倉庫搬運及物流服務｜貨架拆裝及搬倉收費",
     "language": "zh",
     "template": "moving",
     "postType": "page"
@@ -1891,8 +719,8 @@
   {
     "path": "/zh/公屋清拆/",
     "title": "公屋清拆",
-    "description": "公屋遷出清拆還原：拆除加建、清空傢俬、廢料清走，按房署還原要求交吉。20年經驗，工程投保$1,000萬。可先傳相片初步報價。",
-    "seoTitle": "公屋清拆｜遷出交吉｜還原清場｜免費評估",
+    "description": "香港公屋還原及清拆服務，包括傢俬清走、全屋清場、拆除入牆櫃及間隔牆、牆身修補。查看公屋還原收費、房署自費修葺價目表及交吉要求，免費上門評估，按屋邨辦事處清單逐項報價。",
+    "seoTitle": "公屋還原收費及價目表｜公屋清拆服務｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -1900,20 +728,22 @@
   {
     "path": "/zh/商舖清拆/",
     "title": "商舖清拆",
-    "description": "商舖清拆還原：店舖、商場地舖拆除，招牌／油煙處理，廢料清走，按交場清單交吉。20年經驗，工程投保$1,000萬。可先傳相片初步報價。",
-    "seoTitle": "商舖清拆還原｜店舖商場清拆｜招牌門面拆除｜免費評估",
+    "description": "提供香港商舖清拆及退租還原工程，適用於商場店舖、地舖及樓上舖。拆除貨架、招牌、櫥窗及地台，按租約及交吉要求施工。查看清拆價錢及工期，免費上門評估。",
+    "seoTitle": "香港商舖清拆還原｜商場、地舖及樓上舖清拆價錢",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
   },
   {
     "path": "/zh/家居垃圾處理/",
+    "socialImage": "/wp-content/uploads/speedy-move-trash-removal-share.jpg",
     "title": "家居垃圾處理",
-    "description": "Speedy Move 為香港住宅及辦公室清理家居垃圾，並安排清運。WhatsApp 索取免費報價。",
-    "seoTitle": "家居垃圾處理",
+    "description": "提供一次性上門家居垃圾處理服務，最低收費 HK$980。可清走袋裝家居雜物、舊衣物、書籍及包裝物料，毋須自行搬到樓下。服務全港18區，WhatsApp 免費報價，可查詢即日安排。",
+    "seoTitle": "家居垃圾處理｜上門收垃圾及棄置家居廢物",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/工程案例/",
@@ -1926,102 +756,107 @@
   },
   {
     "path": "/zh/戶外傢俬棄置/",
+    "socialImage": "/wp-content/uploads/speedy-move-outdoor-furniture-removal-share.jpg",
     "parentPath": "/zh/棄置傢俬/",
     "title": "戶外傢俬棄置",
-    "description": "Speedy Move 為香港住宅及商戶清走戶外傢俬，包括庭園桌椅。WhatsApp 索取免費報價。",
-    "seoTitle": "戶外傢俬棄置服務",
+    "description": "全港18區上門清走戶外傢俬，包括花園枱椅、戶外梳化、太陽椅及吊床。大型傢俬可按需要拆件搬走。WhatsApp 免費報價。",
+    "seoTitle": "戶外傢俬棄置｜花園、露台及天台傢俬清走｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/捐贈電器傢俬/",
+    "socialImage": "/donation/share.jpg",
     "title": "捐贈",
-    "description": "我們相信回饋的力量。當您選擇我們的電器傢俬棄置服務時，還可以捐贈二手電器傢俬給有需要的人, 對香港人的生活有正面的影響。9847 7838 立即聯絡我們 了解更多",
-    "seoTitle": "捐贈二手電器傢俬: Speedy Move",
+    "description": "想捐贈二手傢俬或電器？接收方確認後，我們可上門搬運，送往慈善機構或有需要的家庭，亦可同時清走其他舊傢俬。最低收費 HK$980，WhatsApp 傳相免費報價。",
+    "seoTitle": "香港傢俬捐贈｜二手傢俬及電器上門搬運｜Speedy Move",
     "language": "zh",
     "template": "company",
     "postType": "page"
   },
   {
     "path": "/zh/搬別墅村屋/",
+    "parentPath": "/zh/搬屋/",
+    "socialImage": "/wp-content/uploads/speedy-move-villa-moving-share.jpg",
     "title": "搬別墅村屋",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "搬別墅村屋 | 全程無憂 解決搬屋煩惱！",
+    "description": "香港村屋及別墅搬運，按村路、樓梯、泊車位置及搬運距離評估報價。小型搬運最低HK$980，可安排傢俬拆裝及清走舊物。",
+    "seoTitle": "香港村屋及別墅搬屋服務｜樓梯搬運及收費",
     "language": "zh",
     "template": "moving",
     "postType": "page"
   },
   {
     "path": "/zh/搬屋/",
+    "socialImage": "/moving/moving-hero-share.jpg",
     "title": "搬屋",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "搬屋服務 | 全程無憂 解決搬屋煩惱！",
-    "language": "zh",
-    "template": "moving",
-    "postType": "page"
-  },
-  {
-    "path": "/zh/搬屋流程/",
-    "title": "搬屋流程",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "搬屋服務 | 全程無憂 解決搬屋煩惱！",
+    "description": "香港搬屋公司，提供住宅搬屋、辦公室搬遷及倉庫搬運服務。小型搬運最低收費 HK$980，可一併安排傢俬拆裝及棄置。WhatsApp 傳相免費報價。",
+    "seoTitle": "香港搬屋公司｜住宅搬屋、辦公室搬遷及棄置傢俬｜Speedy Move",
     "language": "zh",
     "template": "moving",
     "postType": "page"
   },
   {
     "path": "/zh/棄置健身器材/",
+    "socialImage": "/wp-content/uploads/speedy-move-exercise-equipment-removal-share.jpg",
     "title": "棄置健身器材",
-    "description": "Speedy Move 為香港住宅及健身房清走健身器材，並安排搬運。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置健身器材服務",
+    "description": "香港健身器材回收及搬運服務。單件器材或整間健身室均可安排清運，清運最低收費 HK$980。傳送器材及搬運通道相片，免費查詢報價。",
+    "seoTitle": "健身器材回收及搬運｜香港上門清走服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置傢俬/",
+    "socialImage": "/wp-content/uploads/speedy-move-furniture-disposal-share.jpg",
     "title": "棄置傢俬",
-    "description": "Speedy Move 提供香港上門棄置傢俬服務，可安排單件或多件舊傢俬清走、全屋及寫字樓清場。透過 WhatsApp 傳送物品相片、上門地點及搬運通道資料，即可查詢報價。",
-    "seoTitle": "棄置傢俬服務｜上門清走舊傢俬及全屋清場｜Speedy Move",
+    "description": "Speedy Move 提供全港上門棄置傢俬服務，包括全屋清場、寫字樓清場、商舖及倉庫清場。可安排大型傢俬拆卸及多件傢俬清走。WhatsApp 傳相免費報價，最快即日上門。",
+    "seoTitle": "棄置傢俬服務｜上門清走、傢俬拆卸及全屋清場｜Speedy Move",
     "language": "zh",
     "template": "core-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置冷氣機/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/wp-content/uploads/speedy-move-air-conditioner-removal-share.jpg",
     "title": "棄置冷氣機",
-    "description": "Speedy Move 為香港住宅及商戶拆除並清走冷氣機。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置冷氣機",
+    "description": "香港上門清走冷氣機，最低收費 HK$980。窗口機拆卸另行收費，分體機須先自行安排拆卸。WhatsApp 傳送相片免費報價。",
+    "seoTitle": "棄置冷氣機｜香港冷氣機拆除及清運服務 | Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置單車/",
+    "socialImage": "/bicycle-removal/share.jpg",
     "title": "棄置單車",
-    "description": "Speedy Move 為香港住宅清走單車，狀況良好的可回收。WhatsApp 索取免費報價。",
+    "description": "Speedy Move 提供香港單車回收及棄置服務，上門清走舊單車、損壞單車及單車車架，一部或多部均可安排。提供收費搬運及免費 WhatsApp 報價。",
     "seoTitle": "棄置單車服務",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置地毯/",
+    "socialImage": "/carpet-removal/share.jpg",
     "title": "棄置地毯",
-    "description": "Speedy Move 為香港住宅及辦公室清走舊地毯。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置地毯",
+    "description": "提供上門地毯回收、拆卸及棄置服務，包括家居地氈、全鋪地毯、寫字樓方塊地毯及大型地墊。可一併清走舊傢俬，服務遍及香港18區。歡迎 WhatsApp 查詢報價。",
+    "seoTitle": "地毯回收及棄置｜寫字樓地毯拆卸服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置床架/",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床架",
-    "description": "上門拆卸及清走單人床架、雙人床架、油壓床及碌架床，可一併搬走床褥和其他傢俬。透過 WhatsApp 傳送床架相片及上門地區，即可查詢報價。",
-    "seoTitle": "棄置床架服務｜上門拆卸及清走",
-    "socialImage": "/wp-content/uploads/bed-removal-scaled.webp",
+    "description": "提供上門拆床及棄置床架服務，可拆走木床架、鐵床架、油壓床及碌架床，亦可連床褥一併清走。最低收費 HK$980，免費評估及報價。",
+    "seoTitle": "棄置床架｜上門拆床服務、床架回收及收費",
+    "socialImage": "/moving/bed-frame-removal-social.jpg",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
@@ -2030,222 +865,249 @@
     "path": "/zh/棄置床褥/",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置床褥",
-    "description": "Speedy Move 提供香港上門清走床褥服務，可按需要拆走床架，一併清走其他傢俬。透過 WhatsApp 傳送相片並告知上門地區，即可查詢報價。",
-    "socialImage": "/wp-content/uploads/mattress-removal-scaled.webp",
-    "seoTitle": "棄置床褥服務｜可連床架一併清走",
+    "description": "需要上門清走舊床褥？Speedy Move 提供床褥棄置服務，可單獨清走床褥或連床架一併拆走。最低收費 HK$980，提供免費報價，並介紹床褥回收及捐贈方法。",
+    "socialImage": "/moving/mattress-disposal-social.jpg",
+    "seoTitle": "棄置床褥｜床褥回收、上門清走及收費",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "socialTitle": "上門棄置床褥服務｜Speedy Move",
+    "socialDescription": "可直接從睡房搬走舊床褥，亦可一併拆走床架。了解床褥回收、清走收費及預約安排。"
   },
   {
     "path": "/zh/棄置廢金屬/",
+    "socialImage": "/wp-content/uploads/speedy-move-scrap-metal-disposal-share.jpg",
     "title": "棄置廢金屬",
-    "description": "Speedy Move 為香港住宅、辦公室及工場清走廢金屬。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置廢金屬服務",
+    "description": "Speedy Move 提供香港上門回收廢鐵及廢金屬清走服務，包括鐵架、鋼櫃、金屬傢俬及各類五金。住宅、寫字樓及工場均可預約，按物品及搬運情況收費。WhatsApp 免費報價。",
+    "seoTitle": "香港上門回收廢鐵及鐵架回收｜收費清運廢金屬｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置彈床及兒童遊樂設施服務/",
+    "socialImage": "/wp-content/uploads/speedy-move-trampoline-playset-removal-share.jpg",
     "title": "棄置彈床及兒童遊樂設施",
-    "description": "Speedy Move 為香港住宅拆走彈床及兒童遊樂設施。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置彈床及兒童遊樂設施",
+    "description": "香港上門拆卸及清走彈床、鞦韆、滑梯及遊戲屋，最低收費 HK$980。學校及商用遊樂場可先提供固定位置相片，免費查詢報價。",
+    "seoTitle": "彈床及兒童遊樂設施拆卸清運｜香港｜Speedy Move",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置微波爐/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/microwave-disposal/pickup-share.jpg",
     "title": "棄置微波爐",
-    "description": "Speedy Move 為香港住宅及辦公室清走微波爐。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置微波爐",
+    "description": "舊微波爐如何處理？Speedy Move 提供全港18區上門微波爐回收及棄置服務，包括座檯式、嵌入式及商用微波爐。最低收費 HK$980，可一併清走其他電器及傢俬。",
+    "seoTitle": "微波爐回收及棄置｜上門清走舊微波爐｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置打印機/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/wp-content/uploads/speedy-move-printer-recycling-share.jpg",
     "title": "棄置打印機",
-    "description": "Speedy Move 為香港辦公室及住宅清走打印機。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置打印機服務",
+    "description": "香港上門清走家用及商用打印機、掃描器和影印機，最低收費 HK$980。WhatsApp 傳送相片免費報價。",
+    "seoTitle": "打印機及影印機回收｜香港上門清走服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置按摩椅/",
-    "socialImage": "/wp-content/uploads/Massage-Chair-Disposal.png",
+    "socialImage": "/furniture-disposal/massage-chair-inspection-share.jpg",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置按摩椅",
-    "description": "香港上門清走舊按摩椅，單件最低收費 HK$980。傳送按摩椅及搬運通道相片，註明上門地區，即可透過 WhatsApp 查詢報價。",
-    "seoTitle": "棄置按摩椅服務｜上門清走及按需要拆件｜Speedy Move",
+    "description": "香港按摩椅回收及棄置服務，上門清走舊按摩椅、大型電動按摩椅及已損壞的按摩椅，按需要即場拆件搬走。單件最低收費 HK$980，免費報價。",
+    "seoTitle": "按摩椅回收及棄置服務｜香港上門清走按摩椅｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置按摩浴缸/",
-    "title": "棄置按摩浴缸",
-    "description": "Speedy Move 為香港住宅拆走按摩浴缸並安排清運。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置按摩浴缸服務",
+    "socialImage": "/wp-content/uploads/speedy-move-hot-tub-removal-share.jpg",
+    "title": "浴缸及按摩浴缸清拆",
+    "parentPath": "/zh/首頁/",
+    "description": "Speedy Move 提供全港18區浴缸清拆及清運服務，包括入牆式浴缸、按摩浴缸及戶外熱水浴缸。可單獨拆走浴缸，亦可安排水電拆除、防水、鋪磚及浴室還原工程。根據相片或影片免費報價。",
+    "seoTitle": "香港浴缸清拆及棄置服務｜入牆式浴缸及按摩浴缸｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置桌子與書桌/",
+    "socialImage": "/table-desk/dining-collection-share.jpg",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置桌子與書桌",
-    "description": "Speedy Move 為香港住宅及辦公室清走桌子與書桌。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置桌子與書桌服務",
+    "description": "提供桌子與書桌棄置及回收處理服務，上門拆卸及清走餐枱、書枱、辦公枱、玻璃枱及雲石餐枱。單件或全屋、寫字樓清場均可安排，WhatsApp 免費報價。",
+    "seoTitle": "桌子及書桌回收與棄置｜餐枱、書枱清走｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置桌球枱/",
+    "socialImage": "/wp-content/uploads/speedy-move-pool-table-removal-share.jpg",
     "title": "棄置桌球枱",
-    "description": "Speedy Move 為香港住宅及商戶拆走桌球枱。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置桌球枱服務",
+    "description": "香港桌球枱拆卸及棄置服務，最低收費 HK$980。美式桌球枱、英式士碌架枱及厚石板款式均可查詢。不提供搬遷或重裝。",
+    "seoTitle": "桌球枱棄置及拆卸｜香港上門清走服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/棄置傢俬/"
   },
   {
     "path": "/zh/棄置梳化/",
-    "socialImage": "/wp-content/uploads/sofa-removal-scaled.webp",
+    "socialImage": "/moving/sofa-removal-social.jpg",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置梳化",
-    "description": "香港上門棄置梳化，單件亦可安排，毋須自行搬到門外。如梳化太闊，可透過 WhatsApp 傳送梳化及通道相片，讓我們評估拆件需要並提供免費報價。",
-    "seoTitle": "棄置梳化服務",
+    "description": "Speedy Move 提供上門棄置梳化服務，可清走雙座、三座、L形梳化、梳化床及電動梳化，按需要拆件搬走。舊梳化一般先送往回收場，最低收費 HK$980，免費報價。",
+    "seoTitle": "棄置梳化｜上門清走舊梳化、回收及收費",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置洗碗機/",
+    "socialImage": "/dishwasher-removal/share.jpg",
     "title": "棄置洗碗機",
-    "description": "Speedy Move 為香港住宅及餐廳清走洗碗機。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置洗碗機",
+    "description": "提供上門洗碗機回收及棄置服務，包括嵌入式洗碗機拆卸、座枱式及獨立式洗碗碟機清走。可一併處理其他廚房電器，服務遍及香港18區。歡迎 WhatsApp 查詢報價。",
+    "seoTitle": "洗碗機回收及棄置｜嵌入式洗碗機拆卸服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/棄置電器/"
   },
   {
     "path": "/zh/棄置洗衣機及乾衣機/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/wp-content/uploads/speedy-move-washer-dryer-removal-share.jpg",
     "title": "棄置洗衣機及乾衣機",
-    "description": "Speedy Move 為香港住宅清走洗衣機及乾衣機。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置洗衣機及乾衣機",
-    "language": "zh",
-    "template": "item-service",
-    "postType": "page"
-  },
-  {
-    "path": "/zh/棄置熱水浴缸/",
-    "title": "棄置熱水浴缸",
-    "description": "Speedy Move 為香港住宅拆走熱水浴缸並安排清運。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置熱水浴缸",
+    "description": "全港上門清走洗衣機、乾衣機及洗衣乾衣機，包括上下疊放的機組。最低收費 HK$980，WhatsApp 傳送相片即可免費查詢報價。",
+    "seoTitle": "棄置洗衣機及乾衣機｜香港上門清運服務 | Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置燒烤爐/",
+    "socialImage": "/wp-content/uploads/speedy-move-bbq-grill-disposal-share.jpg",
     "title": "棄置燒烤爐",
-    "description": "Speedy Move 為香港住宅清走燒烤爐。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置燒烤爐",
+    "description": "香港上門清走舊燒烤爐，包括便攜式、燃氣及炭火燒烤爐。最低收費 HK$980，透過 WhatsApp 傳送相片即可免費報價。",
+    "seoTitle": "棄置燒烤爐｜上門清走舊燒烤爐服務",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置玻璃/",
+    "socialImage": "/wp-content/uploads/speedy-move-glass-removal-share.jpg",
     "title": "棄置玻璃",
-    "description": "Speedy Move 為香港住宅及商戶清走玻璃，並妥善處理。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置玻璃服務",
+    "description": "香港上門清走玻璃，最低收費 HK$980。碎玻璃、固定鏡、玻璃門及浴屏可先傳相片，經 WhatsApp 免費評估報價。",
+    "seoTitle": "香港棄置玻璃服務｜碎玻璃、玻璃門及浴屏清拆｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置衣櫃/",
+    "socialImage": "/wp-content/uploads/speedy-move-wardrobe-removal-share.jpg",
     "parentPath": "/zh/棄置傢俬/",
     "title": "棄置衣櫃",
-    "description": "Speedy Move 為香港住宅拆走衣櫃並安排清運。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置衣櫃服務",
+    "description": "上門拆卸及清走舊衣櫃，包括 IKEA PAX、趟門及入牆衣櫃。可安排搬屋重裝或局部清拆及修補。服務覆蓋全港18區，WhatsApp 免費報價。",
+    "seoTitle": "棄置衣櫃及拆衣櫃服務｜入牆衣櫃清拆 | Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置跑步機/",
+    "socialImage": "/wp-content/uploads/speedy-move-treadmill-removal-share.jpg",
     "title": "棄置跑步機",
-    "description": "透過 Speedy Move 的專業服務，輕鬆告別您的舊跑步機。我們從安全拆卸、搬運到妥善棄置，全部一手包辦，讓您無需動手。我們可靠的團隊會配合您的時間表，確保整個過程順暢無憂。",
+    "description": "香港上門清走跑步機，最低收費 HK$980。不能摺合或無法開機的跑步機也可清走。透過 WhatsApp 傳送相片，免費查詢跑步機回收價格。",
     "seoTitle": "棄置跑步機服務",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/棄置車胎/",
+    "socialImage": "/wp-content/uploads/speedy-move-tire-recycling-share.jpg",
     "title": "棄置車胎",
-    "description": "Speedy Move 為香港住宅及車房清走車胎，並安排回收。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置車胎服務",
+    "description": "香港上門清走車胎，最低收費 HK$980。車胎須預先拆離輪圈。車房及停車場須先確認許可及通道，重型車胎另作評估。",
+    "seoTitle": "香港棄置車胎服務｜舊輪胎回收及收費清運｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置鋼琴/",
+    "parentPath": "/zh/棄置傢俬/",
+    "socialImage": "/piano-removal/preparation-share.jpg",
     "title": "棄置鋼琴",
-    "description": "Speedy Move 為香港住宅搬走鋼琴，包括搬運及棄置。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置鋼琴服務",
+    "description": "上門清走直身鋼琴、三角鋼琴、電子琴及損壞的舊鋼琴，最低收費 HK$980。了解樓梯搬運、鋼琴回收及捐贈安排，透過 WhatsApp 免費報價。",
+    "seoTitle": "鋼琴棄置服務及收費｜香港上門清走及回收鋼琴｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置雪櫃/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/refrigerator-removal/share.jpg",
     "title": "棄置雪櫃",
-    "description": "Speedy Move 為香港住宅及商戶清走雪櫃。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置雪櫃服務",
+    "description": "提供全港18區上門雪櫃回收及棄置服務，包括嵌入式雪櫃拆卸、商用雪櫃、雙門雪櫃及冷凍櫃清走。最低收費 HK$980，歡迎 WhatsApp 查詢報價。",
+    "seoTitle": "雪櫃回收及棄置｜嵌入式雪櫃拆除、商用雪櫃回收｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置電器/",
+    "socialImage": "/wp-content/uploads/speedy-move-appliance-removal-share.jpg",
     "title": "棄置電器",
-    "description": "Speedy Move 為香港住宅及商戶清走各類電器。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置電器",
+    "description": "全港上門清走雪櫃、洗衣機、冷氣機、焗爐及其他舊電器。最快即日上門，最低收費 HK$980。WhatsApp 傳送相片，免費報價。",
+    "seoTitle": "上門清走電器｜舊電器回收及棄置服務｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置電子廢物/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/electronic-waste-disposal/share.jpg",
     "title": "棄置電子廢物",
-    "description": "Speedy Move 為香港住宅及辦公室清走電子廢物。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置電子廢物服務",
+    "description": "了解香港電子廢物回收、舊機捐贈及電子垃圾處理方法。Speedy Move 提供住宅及寫字樓收費上門清走服務，可一併搬走電腦、顯示器、打印機及舊傢俬。WhatsApp 免費報價。",
+    "seoTitle": "電子廢物回收及棄置｜香港上門清走舊電子產品｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置電腦/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/computer-recycling/share.jpg",
     "title": "棄置電腦",
-    "description": "Speedy Move 為香港辦公室及住宅清走電腦。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置電腦服務",
+    "description": "舊電腦點處理？了解免費回收途徑及收費上門清走服務。Speedy Move 可從住宅、寫字樓及學校搬走手提電腦、主機及顯示器，亦可一併清走辦公傢俬。",
+    "seoTitle": "電腦回收及棄置服務｜上門清走舊電腦及螢幕｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/棄置電視/",
+    "parentPath": "/zh/棄置電器/",
+    "socialImage": "/wp-content/uploads/speedy-move-television-removal-share.jpg",
     "title": "棄置電視",
-    "description": "Speedy Move 為香港住宅清走電視。WhatsApp 索取免費報價。",
-    "seoTitle": "棄置電視服務",
+    "description": "香港上門清走新舊及損壞電視，最低收費 HK$980。掛牆電視及支架可經評估後拆走。WhatsApp 傳送相片免費報價。",
+    "seoTitle": "電視回收及棄置｜香港上門拆卸掛牆電視｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
@@ -2253,17 +1115,18 @@
   {
     "path": "/zh/清拆僭建物/",
     "title": "清拆僭建物",
-    "description": "清拆僭建物：天台屋、簷篷、非法間隔等拆除及廢料清走。屋宇署註冊小型工程承建商（MWC 80/2010）；可先傳清拆令或相片初步報價。",
-    "seoTitle": "清拆僭建物｜天台屋簷篷清拆｜清拆令處理｜免費評估",
+    "description": "香港僭建物清拆，住宅僭建物每平方呎約HK$30–40，天台屋約HK$50–70。提供簷篷、鐵皮屋及平台清拆，安排防水修復、廢料清運及屋宇署清拆令跟進。",
+    "seoTitle": "香港僭建物清拆｜天台屋清拆價錢及屋宇署清拆令處理",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
   },
   {
     "path": "/zh/清拆價錢/",
+    "socialImage": "/demolition/pricing-site-visit-share.jpg",
     "title": "清拆價錢",
-    "description": "清拆價錢參考：住宅、商舖、餐廳、辦公室及僭建呎價；說明報價要問清的項目及影響價錢因素。可先傳相片初步報價。",
-    "seoTitle": "清拆價錢｜住宅商舖餐廳辦公室價目表｜香港",
+    "description": "全屋清拆價錢由HK$19,000起（300平方呎），寫字樓清拆每平方呎HK$30–40。查看住宅、廚廁、商舖及餐廳清拆還原收費、報價例子、工程時間及附加費。免費上門評估。",
+    "seoTitle": "清拆工程價目表｜全屋清拆、打拆及還原價錢｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -2280,41 +1143,46 @@
   {
     "path": "/zh/清拆服務/",
     "title": "清拆服務",
-    "description": "屋宇署註冊小型工程承建商（MWC 80/2010），20年清拆經驗。住宅、商舖、餐廳、辦公室及廠房清拆還原，僭建物拆除及廢料清走。可先傳相片初步報價。",
-    "seoTitle": "清拆服務｜清拆還原｜住宅商舖餐廳辦公室｜免費報價",
+    "description": "Speedy Move 提供香港住宅及商業清拆還原工程，包括全屋清拆、公屋還原、寫字樓、商舖及餐廳清拆。查看參考收費、工期及工程案例，預約免費上門評估及索取書面報價。",
+    "seoTitle": "香港清拆公司｜住宅及商業清拆還原工程｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
   },
   {
     "path": "/zh/清理園藝廢物/",
+    "socialImage": "/yard-waste/garden-clearance-share.jpg",
     "title": "清理園藝廢物",
-    "description": "Speedy Move 為香港住宅清理園藝廢物，包括剪枝及枯葉。WhatsApp 索取免費報價。",
-    "seoTitle": "清理園藝廢物",
+    "description": "上門清理園藝廢物，最低收費HK$980。清走大型盆栽、泥土、樹枝、落葉及聖誕樹，亦可安排鋸樹及颱風後清理。WhatsApp免費報價。",
+    "seoTitle": "清理園藝廢物｜上門清走盆栽、樹枝及花園垃圾",
     "language": "zh",
     "template": "item-service",
-    "postType": "page"
+    "postType": "page",
+    "parentPath": "/zh/清理垃圾/"
   },
   {
     "path": "/zh/清理垃圾/",
+    "socialImage": "/wp-content/uploads/speedy-move-junk-removal-share.jpg",
     "title": "清理垃圾",
-    "description": "我們為家居、辦公室、零售和裝修提供全面的清理垃圾同回收服務。 9847 7838 免費報價！",
-    "seoTitle": "清理垃圾服務 - Speedy Move",
+    "description": "上門清理垃圾，最低收費 HK$980。可清走家居雜物、舊傢俬及電器，亦提供全屋、寫字樓及貨倉清場。搬屋及清垃圾可按檔期、車輛容量及出入安排同日進行。憑相片或影片免費報價，服務全港18區。",
+    "seoTitle": "清理垃圾｜上門清垃圾、全屋清場及收費 | Speedy Move",
     "language": "zh",
     "template": "core-service",
     "postType": "page"
   },
   {
     "path": "/zh/清理裝修廢料/",
+    "socialImage": "/wp-content/uploads/speedy-move-renovation-waste-disposal-share.jpg",
     "title": "清理裝修廢料",
-    "description": "Speedy Move 為香港住宅及商戶清走裝修廢料。WhatsApp 索取免費報價。",
-    "seoTitle": "清理裝修廢料服務",
+    "description": "香港裝修廢料清理按物料、重量、數量、搬運通道及棄置費用獨立報價。散裝或袋裝廢料、碎磚及瓷磚可先傳相片評估。",
+    "seoTitle": "香港裝修廢料清理｜碎磚、瓷磚及建築廢料清運｜Speedy Move",
     "language": "zh",
     "template": "item-service",
     "postType": "page"
   },
   {
     "path": "/zh/聯絡我們/",
+    "socialImage": "/wp-content/uploads/speedy-move-contact-share.jpg",
     "title": "聯絡我們",
     "description": "這是我們的電子郵件、地址和電話號碼。您可以使用我們的聯絡表格，我們會盡快回覆您。立即預約清除垃圾！",
     "seoTitle": "聯絡我們",
@@ -2324,9 +1192,11 @@
   },
   {
     "path": "/zh/辦公室搬遷/",
+    "parentPath": "/zh/搬屋/",
+    "socialImage": "/moving/office-guide-share.jpg",
     "title": "辦公室搬遷",
-    "description": "Speedy Move 香港專業搬屋公司，全屋搬運$1000起。提供家居、辦公室、工廠搬遷服務，包括傢俬拆裝、包膠防護、棄置傢俬電器。經驗豐富團隊，即日服務，$2000搬屋保險。免費報價 WhatsApp: 9847 7838。全程無憂，解決搬屋煩惱！",
-    "seoTitle": "辦公室搬遷 | 全程無憂 解決搬屋煩惱！",
+    "description": "辦公室搬遷套餐由HK$3,000起，包括基本包裝及搬運紙箱。可安排工作枱拆裝、電腦設備搬運及舊址清場。大型辦公室可預約免費上門視察。",
+    "seoTitle": "辦公室搬遷公司｜香港搬Office服務及收費｜Speedy Move",
     "language": "zh",
     "template": "moving",
     "postType": "page"
@@ -2334,8 +1204,8 @@
   {
     "path": "/zh/辦公室清拆/",
     "title": "辦公室清拆",
-    "description": "辦公室清拆還原：間隔／天花／地台拆除，電力數據及廢料清走，按交場清單交吉。約$30–40／呎參考；可先傳相片初步報價。",
-    "seoTitle": "辦公室清拆還原｜寫字樓清拆｜間隔天花拆除｜免費評估",
+    "description": "香港辦公室清拆及寫字樓還原工程，一般清拆每平方呎約HK$30–40。了解間隔、假天花、地台及線路拆除收費、施工時間、管理處申請及退租交吉安排。",
+    "seoTitle": "香港辦公室清拆還原｜寫字樓還原工程價錢及工期",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -2343,8 +1213,8 @@
   {
     "path": "/zh/餐廳清拆/",
     "title": "餐廳清拆",
-    "description": "餐廳清拆還原：茶餐廳、酒樓、食肆拆除，廚房設備／油煙／隔油池處理，廢料清走，按交場清單交吉。20年經驗，工程投保$1,000萬。可先傳相片初步報價。",
-    "seoTitle": "餐廳清拆還原｜茶餐廳酒樓清拆｜廚房油煙拆除｜免費評估",
+    "description": "香港餐廳、茶餐廳及酒樓清拆還原工程，一般清拆每平方呎約HK$40–50。了解廚房設備、油煙管道及隔油池拆除安排、工期與退租交吉要求。",
+    "seoTitle": "香港餐廳清拆還原｜食肆及酒樓清拆價錢與工期",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -2352,368 +1222,56 @@
   {
     "path": "/zh/首頁/",
     "title": "首頁",
-    "description": "提供上門清理垃圾、棄置傢俬、搬屋、寫字樓搬遷及清拆還原服務。透過 WhatsApp 傳送相片並註明地區，即可查詢免費報價。",
-    "seoTitle": "清理垃圾、棄置傢俬及搬屋服務｜Speedy Move",
+    "description": "Speedy Move 提供全港上門清理垃圾、棄置傢俬、清屋、搬屋及寫字樓搬遷服務。WhatsApp 傳相免費報價，可安排即日上門清走。",
+    "seoTitle": "清理垃圾及棄置傢俬｜即日上門｜Speedy Move",
     "language": "zh",
     "template": "homepage",
     "postType": "page",
     "socialImage": "/wp-content/uploads/speedy-move-home-share.jpg"
   },
   {
-    "path": "/10-best-movers-in-hong-kong/",
-    "title": "10 Best Movers in Hong Kong",
-    "description": "What to compare when choosing a mover in Hong Kong, from the crew and access to the quote for your home or office.",
+    "path": "/sell-donate-recycle-furniture-hong-kong/",
+    "socialImage": "/furniture-disposal/guide-sofa-share.jpg",
+    "title": "A Guide to Selling, Donating and Recycling Furniture in Hong Kong",
+    "description": "Compare resale platforms, donation options and recycling routes in Hong Kong. Check what to photograph, who pays for transport and how to plan pickup.",
     "seoTitle": "%title%",
     "language": "en",
     "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-eco-friendly-ways-to-junk-removal-in-hong-kong/",
-    "title": "10 Eco-Friendly Ways to Junk Removal in Hong Kong",
-    "description": "Ten practical ways to clear junk in Hong Kong while donating or recycling what can still be used.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-largest-disposal-places-in-hong-kong/",
-    "title": "10 Largest Disposal Places in Hong Kong",
-    "description": "A guide to Hong Kong's main waste facilities, and how a household can arrange a junk pickup instead.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-responsible-junk-removal-options-in-hong-kong/",
-    "title": "10 Responsible Junk Removal Options in Hong Kong",
-    "description": "Ways to dispose of junk in Hong Kong, including donation, recycling, and a booked pickup.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-things-you-need-to-know-about-furniture-disposal-in-hong-kong/",
-    "title": "10 Things You Need to Know about Furniture Disposal in Hong Kong",
-    "description": "What to know before disposing of furniture in Hong Kong, from building access and volume to donation.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-tips-for-local-moving-in-hong-kong/",
-    "title": "10 Tips for Local Moving in Hong Kong",
-    "description": "Practical tips for a local move in Hong Kong, including packing, building access, and booking the crew.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-tips-on-budgeting-for-your-move-in-hong-kong/",
-    "title": "10 Tips on Budgeting for Your Move in Hong Kong",
-    "description": "How to budget a move in Hong Kong, including labour, building access, packing, and disposal.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-tips-on-how-to-choose-your-next-office-location-in-hong-kong/",
-    "title": "10 Tips on how to Choose Your Next Office Location in Hong Kong",
-    "description": "Points to weigh when choosing a new office in Hong Kong, from the building and lease to the move.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-tips-on-setting-up-utilities-in-your-new-hong-kong-home/",
-    "title": "10 Tips on Setting Up Utilities in Your New Hong Kong Home",
-    "description": "What to arrange for electricity, water, and gas when you move into a home in Hong Kong.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/10-ways-to-donate-your-junk-in-hong-kong/",
-    "title": "10 Ways to Donate your Junk in Hong Kong",
-    "description": "How to donate usable items in Hong Kong, and when a pickup is the simpler way to clear the rest.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/5-best-ways-to-recycle-old-furniture-in-hong-kong/",
-    "title": "5 Best Ways to Recycle Old Furniture in Hong Kong",
-    "description": "Five ways to recycle old furniture in Hong Kong, from donation and resale to a collection.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/5-recycling-myths-in-hong-kong/",
-    "title": "5 Recycling Myths in Hong Kong",
-    "description": "Five common recycling myths in Hong Kong, and what households can actually send for recycling.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/5-ways-to-reduce-furniture-waste-in-hong-kong/",
-    "title": "5 Ways to Reduce Furniture Waste in Hong Kong",
-    "description": "Five ways Hong Kong homes can keep furniture out of the landfill, including repair, donation, and recycling.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/6-key-points-on-municipal-solid-waste-charging-msw-charging-implementation-in-hong-kong/",
-    "title": "6 Key Points on Municipal Solid Waste Charging (MSW Charging) Implementation in Hong Kong",
-    "description": "Key points on Hong Kong municipal solid waste charging, and what it means for household rubbish.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/7-best-ways-to-dispose-old-furniture-in-hong-kong/",
-    "title": "7 Best Ways to Dispose Old Furniture in Hong Kong",
-    "description": "Disposing of old furniture can be a challenging task, especially in Hong Kong. This blog will give you 7 best ways to dispose old furniture in Hong Kong.",
-    "seoTitle": "%title% - %Sitename%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/9-places-to-donate-furnitures-in-hong-kong/",
-    "title": "9 Places to Donate Furnitures In Hong Kong",
-    "description": "Places in Hong Kong that accept donated furniture, and how to arrange a pickup for the rest.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/a-complete-guide-to-hong-kongs-new-recycling-stores-green-community/",
-    "title": "A Complete Guide to Hong Kong's New Recycling Stores: Green @ Community",
-    "description": "How Green@Community recycling stores work in Hong Kong, and what you can take there.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/a-comprehensive-guide-on-your-office-move-in-hong-kong/",
-    "title": "A Comprehensive Guide on Your Office Move in Hong Kong",
-    "description": "How to plan an office move in Hong Kong, from the schedule and packing to moving day.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/a-comprehensive-overview-of-office-relocation-regulations-in-hong-kong/",
-    "title": "A Comprehensive Overview of Office Relocation Regulations in Hong Kong",
-    "description": "Rules that affect an office relocation in Hong Kong, including building access and the move itself.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/a-guide-to-protecting-your-belongings-during-a-move-in-hong-kong/",
-    "title": "A Guide to Protecting Your Belongings During a Move in Hong Kong",
-    "description": "How to protect furniture and belongings during a move in Hong Kong, including wrapping and access.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/best-guide-for-furniture-disposal-pricing-in-hong-kong/",
-    "title": "Best Guide for Furniture Disposal Pricing in Hong Kong",
-    "description": "What changes a furniture disposal quote in Hong Kong, including volume, access, and the items.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/best-guide-to-recycle-furniture-in-hong-kong/",
-    "title": "Best Guide to Recycle Furniture in Hong Kong",
-    "description": "How to recycle furniture in Hong Kong, and when donation or a pickup is the better route.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/best-local-moving-guide-in-hong-kong/",
-    "title": "Best Local Moving Guide in Hong Kong",
-    "description": "A practical guide to a local move in Hong Kong, from packing and building rules to moving day.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/decoding-feasibility-studies-for-office-relocation-in-hong-kong/",
-    "title": "Decoding Feasibility Studies for Office Relocation in Hong Kong",
-    "description": "What to check before an office relocation in Hong Kong, including cost, timing, and the building.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
+    "postType": "post",
+    "socialDescription": "Compare resale platforms, donation options and recycling routes in Hong Kong. Check what to photograph, who pays for transport and how to plan pickup.",
+    "socialTitle": "A Guide to Selling, Donating and Recycling Furniture in Hong Kong"
   },
   {
     "path": "/essential-relocation-checklist-in-hong-kong/",
-    "title": "Essential Relocation Checklist in Hong Kong",
-    "description": "A checklist for relocating in Hong Kong, from utilities and packing to booking the move.",
-    "seoTitle": "%title%",
+    "title": "Moving House Checklist in Hong Kong",
+    "description": "Planning a move in Hong Kong? Follow our moving house checklist for booking movers, packing, arranging goods lifts, updating utilities and handing back your flat.",
+    "seoTitle": "Moving House Checklist Hong Kong | Before & After Moving",
     "language": "en",
     "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/guide-to-cost-estimates-of-junk-removal-in-hong-kong/",
-    "title": "Guide to Cost Estimates of Junk Removal in Hong Kong",
-    "description": "What changes a junk removal quote in Hong Kong, including volume, weight, access, and location.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/guide-to-prepare-for-junk-removal-in-hong-kong/",
-    "title": "Guide to Prepare for Junk Removal in Hong Kong",
-    "description": "How to prepare a Hong Kong home or office for a junk pickup, including access and what to set aside.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/guide-to-scheduling-junk-removal-in-hong-kong/",
-    "title": "Guide to Scheduling Junk Removal in Hong Kong",
-    "description": "How to book a junk removal in Hong Kong, and what to tell the crew before the pickup.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/hong-kongs-relocation-regulation/",
-    "title": "Hong Kong's Relocation Regulation",
-    "description": "What to check in Hong Kong before a home or office relocation, including building access.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
+    "postType": "post",
+    "socialImage": "/moving/moving-checklist-share.jpg",
+    "socialTitle": "Moving House Checklist in Hong Kong",
+    "socialDescription": "What to prepare before moving, what to check on moving day and how to hand back your old flat. A practical checklist for Hong Kong households."
   },
   {
     "path": "/how-do-i-get-rid-of-a-lot-of-junk-in-hong-kong/",
-    "title": "How Do I Get Rid of a Lot of Junk in Hong Kong?",
-    "description": "Discover the importance of junk removal in Hong Kong, from understanding what qualifies as junk to the benefits of professional services. Learn about eco-friendly practices, proper disposal methods, and how to choose the right junk removal service in a densely populated urban environment.",
-    "seoTitle": "%title%",
+    "title": "How to Clear a Flat Full of Junk in Hong Kong",
+    "description": "Plan a flat clearance in Hong Kong. Decide what to keep, arrange donations, compare quotes and book collection around your building’s lift hours and handover date.",
+    "seoTitle": "How to Clear a Flat Full of Junk in Hong Kong",
     "language": "en",
     "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/how-long-does-an-office-move-take-in-hong-kong/",
-    "title": "How Long Does an Office Move Take in Hong Kong?",
-    "description": "What affects how long an office move takes in Hong Kong, from the floor area to the building rules.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/how-to-dispose-of-an-old-mattress-in-hong-kong-a-comprehensive-guide/",
-    "title": "How to Dispose of an Old Mattress in Hong Kong: A Comprehensive Guide",
-    "description": "Discover how to responsibly dispose of an old mattress in Hong Kong with our comprehensive guide. Learn about recycling options, donation opportunities, and professional services to ensure eco-friendly disposal, while also exploring the importance of community cleanliness and waste management efforts.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/junk-removal-regulations-and-guidelines-in-hong-kong/",
-    "title": "Junk Removal Regulations and Guidelines in Hong Kong",
-    "description": "Guidelines for junk removal in Hong Kong, and how household and office waste should be taken away.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/strategies-for-relocation-in-hong-kong/",
-    "title": "Strategies for Relocation in Hong Kong",
-    "description": "Ways to plan a relocation in Hong Kong, including timing, packing, and booking the crew.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
+    "postType": "post",
+    "socialType": "article",
+    "socialTitle": "How to Clear a Flat Full of Junk in Hong Kong",
+    "socialImage": "/junk-removal/guide-move-out.webp",
+    "excerpt": "Sort a flat room by room, compare quotes and arrange collection before handing back the keys."
   },
   {
     "path": "/the-top-10-office-movers-in-hong-kong/",
     "title": "The Top 10 Office Movers in Hong Kong",
+    "socialImage": "/moving/office-movers-share.jpg",
     "description": "What to compare when shortlisting office movers in Hong Kong, from building access and timing to the quote.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-benefits-of-junk-removal-in-hong-kong/",
-    "title": "Top 10 Benefits of Junk Removal in Hong Kong",
-    "description": "Why a booked junk removal helps a Hong Kong home or office clear space and handle the waste.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-benefits-of-office-relocation/",
-    "title": "Top 10 Benefits of Office Relocation",
-    "description": "Reasons a business moves office, and what to plan before relocation day in Hong Kong.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-eco-friendly-ways-for-disposing-furniture-in-hong-kong/",
-    "title": "Top 10 Eco-Friendly Ways for Disposing Furniture in Hong Kong",
-    "description": "Ways to dispose of furniture in Hong Kong with less waste, including donation, recycling, and pickup.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-furniture-disposal-services-in-hong-kong/",
-    "title": "Top 10 Furniture Disposal Services in Hong Kong",
-    "description": "What to compare in a Hong Kong furniture disposal service, from the quote to how items are handled.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-furniture-recycling-services-in-hong-kong/",
-    "title": "Top 10 Furniture Recycling Services in Hong Kong",
-    "description": "How furniture recycling works in Hong Kong, and which pieces can be donated or collected.",
+    "excerpt": "Compare office movers in Hong Kong and find out what to check before arranging an office relocation.",
     "seoTitle": "%title%",
     "language": "en",
     "template": "article",
@@ -2722,181 +1280,89 @@
   {
     "path": "/top-10-international-movers-in-hong-kong/",
     "title": "Top 10 International Movers in Hong Kong",
-    "description": "What to compare when choosing an international mover in Hong Kong, including packing and the quote.",
+    "socialImage": "/moving/international-movers-share.jpg",
+    "description": "Compare 10 international movers in Hong Kong, including overseas shipping, packing and storage services. Find out what to check before accepting a quotation.",
+    "excerpt": "Compare international moving companies in Hong Kong and learn how to prepare your belongings for an overseas move.",
     "seoTitle": "%title%",
     "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-junk-removal-services-in-hong-kong/",
-    "title": "Top 10 Junk Removal Services in Hong Kong",
-    "description": "What to compare in a Hong Kong junk removal service, including the quote, access, and disposal.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-key-benefits-of-office-relocation/",
-    "title": "Top 10 Key Benefits of Office Relocation",
-    "description": "What a business gains from moving office, and what to settle before the relocation.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-10-tips-for-a-relocating-office-in-hong-kong/",
-    "title": "Top 10 Tips for a Relocating Office in Hong Kong",
-    "description": "Tips for moving an office in Hong Kong, from the schedule and labelling to building access.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-5-places-to-donate-furniture-in-hong-kong/",
-    "title": "Top 5 Places to Donate Furniture in Hong Kong",
-    "description": "Places that accept donated furniture in Hong Kong, and when to book a pickup for the rest.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/top-5-ways-to-sell-used-furniture-in-hong-kong/",
-    "title": "Top 5 Ways to Sell Used Furniture in Hong Kong",
-    "description": "Ways to sell used furniture in Hong Kong, and what to do with pieces that do not sell.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/ultimate-guide-for-household-furniture-removal-in-hong-kong/",
-    "title": "Ultimate Guide for Household Furniture Removal in Hong Kong",
-    "description": "How household furniture removal works in Hong Kong, from disassembly and access to the pickup.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/ultimate-moving-guide-for-expats-in-hong-kong/",
-    "title": "Ultimate Moving Guide for Expats in Hong Kong",
-    "description": "A moving guide for expats in Hong Kong, covering packing, building access, and booking a crew.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/what-can-be-recycled-in-hong-kong-a-comprehensive-guide-by-speedy-move/",
-    "title": "What can be Recycled in Hong Kong? A Comprehensive Guide by Speedy Move",
-    "description": "What households in Hong Kong can recycle, and which items need a separate pickup.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/what-is-furniture-recycling/",
-    "title": "What is Furniture Recycling?",
-    "description": "What furniture recycling means, and which pieces can be repaired, donated, or collected in Hong Kong.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/what-is-the-meaning-of-junk-removal-in-hong-kong/",
-    "title": "What is the Meaning of Junk Removal in Hong Kong?",
-    "description": "Discover the importance of junk removal in Hong Kong, from understanding what qualifies as junk to the benefits of professional services. Learn about eco-friendly practices, proper disposal methods, and how to choose the right junk removal service in a densely populated urban environment.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/when-to-plan-for-your-office-relocation/",
-    "title": "When to Plan for Your Office Relocation?",
-    "description": "When to start planning an office relocation, from the lease date to booking the crew.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/where-can-i-recycle-furniture-in-hk/",
-    "title": "Where Can I Recycle Furniture in HK?",
-    "description": "Where to recycle furniture in Hong Kong, and how to arrange a collection for larger pieces.",
-    "seoTitle": "%title%",
-    "language": "en",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/zh/五大香港舊傢俬回收的最佳方法/",
-    "title": "五大香港舊傢俬回收的最佳方法",
-    "description": "介紹五種在香港回收舊傢俬的方法，包括捐贈、回收店及上門清運。",
-    "seoTitle": "%title%",
-    "language": "zh",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/zh/香港十大傢俬回收服務/",
-    "title": "香港十大傢俬回收服務",
-    "description": "整理香港回收舊傢俬的途徑，方便你決定捐贈、回收或上門清運。",
-    "seoTitle": "%title%",
-    "language": "zh",
-    "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/zh/香港十大傢俬棄置公司/",
-    "title": "香港十大傢俬棄置公司",
-    "description": "說明選擇香港傢俬棄置公司時要比較的服務範圍、報價及處理方式。",
-    "seoTitle": "%title%",
-    "language": "zh",
     "template": "article",
     "postType": "post"
   },
   {
     "path": "/zh/香港十大最大垃圾處理場/",
-    "title": "香港十大最大垃圾處理場",
-    "description": "介紹香港主要的垃圾處理設施，以及家居垃圾可以怎樣安排清運。",
-    "seoTitle": "%title%",
+    "title": "香港大型垃圾可以掉去邊？",
+    "description": "舊梳化、床褥和電器可以送去哪裏？查閱香港各區食環署垃圾收集站的地址及開放時間，了解大型垃圾棄置、電器回收及上門清運的安排。",
+    "seoTitle": "香港垃圾收集站、回收站及堆填區指南",
     "language": "zh",
     "template": "article",
-    "postType": "post"
+    "postType": "post",
+    "excerpt": "屋企有大型垃圾要掉，附近哪裏有垃圾收集站？了解舊傢俬、床褥、電器及裝修廢料的處理方法，以及自行搬運前要注意的事項。",
+    "socialTitle": "香港大型垃圾可以掉去邊？垃圾收集站及回收指南",
+    "socialDescription": "查找附近的垃圾收集站，了解哪些物品可以回收，以及甚麼情況需要安排專人上門清走。",
+    "socialImage": "/furniture-disposal/facilities-social.jpg"
   },
   {
-    "path": "/zh/香港最佳傢俬棄置收費指南/",
-    "title": "香港最佳傢俬棄置收費指南",
-    "description": "說明香港傢俬棄置報價會受物件體積、樓層及地點影響，以及如何先取得報價。",
+    "path": "/zh/二手傢俬轉售捐贈回收/",
+    "socialImage": "/furniture-disposal/guide-sofa-share.jpg",
+    "title": "香港二手傢俬轉售、捐贈及回收指南",
+    "description": "比較香港二手傢俬轉售平台、捐贈機構及物料回收途徑，了解如何影相、量度尺寸、安排交收及確認運費。",
     "seoTitle": "%title%",
     "language": "zh",
     "template": "article",
-    "postType": "post"
-  },
-  {
-    "path": "/zh/香港最佳處理舊傢俬的7種方法/",
-    "title": "香港最佳處理舊傢俬的7種方法",
-    "description": "介紹七種處理舊傢俬的方法，包括捐贈、轉售、回收及上門清運。",
-    "seoTitle": "%title%",
-    "language": "zh",
-    "template": "article",
-    "postType": "post"
+    "postType": "post",
+    "socialTitle": "香港二手傢俬轉售、捐贈及回收指南",
+    "socialDescription": "比較香港二手傢俬轉售平台、捐贈機構及物料回收途徑，了解如何影相、量度尺寸、安排交收及確認運費。"
   },
   {
     "path": "/zh/網誌/",
+    "socialImage": "/wp-content/uploads/speedy-move-blog-share.jpg",
     "title": "網誌",
     "description": "Speedy Move 網誌涵蓋香港垃圾清理、傢俬棄置、搬屋及回收，方便你先了解再預約。",
     "seoTitle": "%title% %sitename%",
     "language": "zh",
     "template": "company",
+    "postType": "page"
+  },
+  {
+    "path": "/oven-removal/",
+    "parentPath": "/appliance-removal/",
+    "title": "Oven Removal",
+    "seoTitle": "Oven Removal & Built-in Oven Disposal Hong Kong | Speedy Move",
+    "description": "Need to dispose of an old oven? We collect countertop ovens, steam ovens and built-in ovens across Hong Kong. Send photos on WhatsApp for a quote.",
+    "language": "en",
+    "template": "item-service",
+    "postType": "page",
+    "socialImage": "/oven-removal/share.jpg"
+  },
+  {
+    "path": "/zh/棄置焗爐/",
+    "parentPath": "/zh/棄置電器/",
+    "title": "焗爐回收及棄置",
+    "seoTitle": "焗爐及蒸焗爐回收｜嵌入式焗爐拆卸及棄置｜Speedy Move",
+    "description": "提供焗爐及蒸焗爐上門回收服務，包括嵌入式焗爐拆卸及棄置。可一併清走雪櫃、微波爐及洗碗機，服務遍及香港18區。歡迎 WhatsApp 查詢報價。",
+    "language": "zh",
+    "template": "item-service",
+    "postType": "page",
+    "socialImage": "/oven-removal/share.jpg"
+  },
+  {
+    "path": "/zh/服務地區/",
+    "title": "服務地區",
+    "description": "查看港島、九龍及新界十八區的傢俬及雜物清運安排，了解屋苑、唐樓、村屋和離島的搬運須知、收費及預約流程。",
+    "seoTitle": "全港十八區上門清運服務地區 | Speedy Move",
+    "language": "zh",
+    "template": "company",
+    "postType": "page",
+    "socialImage": "/locations/share.jpg"
+  },
+  {
+    "path": "/zh/服務地區/愉景灣/",
+    "title": "愉景灣",
+    "description": "Speedy Move 提供愉景灣清理垃圾、棄置傢俬及全屋清場服務，上門清走電器及包裝物料。了解貨車入閘、升降機預約及收費安排，透過 WhatsApp 免費查詢報價。",
+    "seoTitle": "愉景灣清理垃圾及棄置傢俬服務 | Speedy Move",
+    "socialImage": "/locations/discovery-bay/share.jpg",
+    "language": "zh",
+    "template": "location",
     "postType": "page"
   }
 ]
