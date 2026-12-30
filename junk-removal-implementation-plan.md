@@ -21,6 +21,7 @@ Build later, not as part of the current junk-removal page update. Keep this chec
 - [ ] **Treadmill removal:** retain the existing `/treadmill-removal/` and `/zh/棄置跑步機/` pages; preserve the item-card links when revising the section.
 - [ ] **Carpet disposal:** retain `/carpet-removal/` and `/zh/棄置地毯/`; add corresponding links where carpets are mentioned.
 - [ ] **Restore explicit item coverage:** include fish tanks and safes in the appropriate junk-removal cards and link to their new pages once available. Include loose packaging timber on the packaging card. Keep the six-card layout rather than adding a card for every item.
+- [ ] **Factory demolition / 廠房清拆** — Create English and Traditional Chinese pages covering factory reinstatement, machinery dismantling and industrial equipment removal. Replace the main demolition pages’ factory enquiry links with localised service links once published. Source a verified factory photo.
 - [ ] **Wooden flooring:** place removal of installed wooden flooring under the relevant demolition pages in both languages. Already-removed flooring debris belongs under renovation-waste disposal, not packaging collection.
 - [ ] **Bilingual integration:** choose final URLs, register each new page and its counterpart in `content/language-pairs.json`, add localised links, and verify both rendered routes. Do not link to unfinished routes.
 

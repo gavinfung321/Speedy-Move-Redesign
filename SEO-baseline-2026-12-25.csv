@@ -1,0 +1,100 @@
+﻿Scope,Query,Device,URL,Clicks,Impressions,CTR,Average position,Start PT,End PT,Country,Search
+Property,,MOBILE,,962,27438,0.035060864494496684,9.567424739412493,2026-11-26,2026-12-23,HK,Web
+Property,,DESKTOP,,257,23241,0.011058043974011444,33.401101501656555,2026-11-26,2026-12-23,HK,Web
+Property,,TABLET,,16,2346,0.0068201193520886615,18.367860187553283,2026-11-26,2026-12-23,HK,Web
+Property,清理垃圾,MOBILE,,5,81,0.06172839506172839,4.827160493827161,2026-11-26,2026-12-23,HK,Web
+Property,棄置傢俬,MOBILE,,4,131,0.030534351145038167,11.664122137404581,2026-11-26,2026-12-23,HK,Web
+Property,棄置梳化,MOBILE,,4,25,0.16,2.16,2026-11-26,2026-12-23,HK,Web
+Property,清理垃圾,DESKTOP,,3,23,0.13043478260869565,3.3043478260869565,2026-11-26,2026-12-23,HK,Web
+Property,furniture disposal,MOBILE,,1,42,0.023809523809523808,11.476190476190476,2026-11-26,2026-12-23,HK,Web
+Property,棄置傢俬,DESKTOP,,1,328,0.003048780487804878,56.6859756097561,2026-11-26,2026-12-23,HK,Web
+Property,棄置床褥,MOBILE,,1,32,0.03125,6.53125,2026-11-26,2026-12-23,HK,Web
+Property,棄置梳化,DESKTOP,,1,4,0.25,2.25,2026-11-26,2026-12-23,HK,Web
+Property,appliance removal,DESKTOP,,0,1,0,10,2026-11-26,2026-12-23,HK,Web
+Property,furniture disposal,DESKTOP,,0,2,0,3.5,2026-11-26,2026-12-23,HK,Web
+Property,junk removal,DESKTOP,,0,4,0,5,2026-11-26,2026-12-23,HK,Web
+Property,junk removal,MOBILE,,0,21,0,1.5714285714285714,2026-11-26,2026-12-23,HK,Web
+Property,mattress disposal,MOBILE,,0,4,0,7.75,2026-11-26,2026-12-23,HK,Web
+Property,sofa removal,MOBILE,,0,1,0,3,2026-11-26,2026-12-23,HK,Web
+Property,棄置傢俬,TABLET,,0,10,0,20,2026-11-26,2026-12-23,HK,Web
+Property,棄置床褥,DESKTOP,,0,21,0,5.857142857142857,2026-11-26,2026-12-23,HK,Web
+Property,棄置電器,DESKTOP,,0,4,0,43.5,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,MOBILE,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,4,25,0.16,2.16,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,MOBILE,https://speedy-move.com/zh/%E6%B8%85%E7%90%86%E5%9E%83%E5%9C%BE/,4,75,0.05333333333333334,4.666666666666666,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%82%A2%E4%BF%AC/,3,39,0.07692307692307693,38.30769230769231,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,DESKTOP,https://speedy-move.com/zh/%E6%B8%85%E7%90%86%E5%9E%83%E5%9C%BE/,3,20,0.15,1.9,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/,1,37,0.02702702702702703,17.18918918918919,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,1,95,0.010526315789473684,30.45263157894737,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,1,67,0.014925373134328358,15.865671641791044,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,MOBILE,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%BA%8A%E8%A4%A5/,1,32,0.03125,6.53125,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,1,4,0.25,2.25,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,MOBILE,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,1,23,0.043478260869565216,10.304347826086957,2026-11-26,2026-12-23,HK,Web
+Page,appliance removal,DESKTOP,https://speedy-move.com/appliance-removal/,0,1,0,10,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,DESKTOP,https://speedy-move.com/,0,2,0,3.5,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/7-best-ways-to-dispose-old-furniture-in-hong-kong/,0,20,0,20.95,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/best-guide-for-furniture-disposal-pricing-in-hong-kong/,0,3,0,51.333333333333336,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/furniture-disposal/,0,11,0,46.18181818181818,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/junk-removal/,0,1,0,36,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/top-10-furniture-disposal-services-in-hong-kong/,0,17,0,18.058823529411764,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/trash-removal/,0,1,0,35,2026-11-26,2026-12-23,HK,Web
+Page,furniture disposal,MOBILE,https://speedy-move.com/ultimate-guide-for-household-furniture-removal-in-hong-kong/,0,1,0,42,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,DESKTOP,https://speedy-move.com/,0,4,0,5,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/,0,21,0,1.5714285714285714,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/guide-to-cost-estimates-of-junk-removal-in-hong-kong/,0,5,0,10.6,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/junk-removal/,0,2,0,17,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/locations/kwun-tong-district/,0,1,0,8,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/locations/kwun-tong/,0,1,0,10,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/locations/mong-kok/,0,1,0,21,2026-11-26,2026-12-23,HK,Web
+Page,junk removal,MOBILE,https://speedy-move.com/what-is-the-meaning-of-junk-removal-in-hong-kong/,0,3,0,15.333333333333334,2026-11-26,2026-12-23,HK,Web
+Page,mattress disposal,MOBILE,https://speedy-move.com/how-to-dispose-of-an-old-mattress-in-hong-kong-a-comprehensive-guide/,0,3,0,8,2026-11-26,2026-12-23,HK,Web
+Page,mattress disposal,MOBILE,https://speedy-move.com/mattress-disposal/,0,1,0,7,2026-11-26,2026-12-23,HK,Web
+Page,sofa removal,MOBILE,https://speedy-move.com/,0,1,0,3,2026-11-26,2026-12-23,HK,Web
+Page,sofa removal,MOBILE,https://speedy-move.com/sofa-removal/,0,1,0,10,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/,0,2,0,1,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E4%BA%94%E5%A4%A7%E9%A6%99%E6%B8%AF%E8%88%8A%E5%82%A2%E4%BF%AC%E5%9B%9E%E6%94%B6%E7%9A%84%E6%9C%80%E4%BD%B3%E6%96%B9%E6%B3%95/,0,9,0,76.66666666666667,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E5%AE%B6%E5%B1%85%E5%9E%83%E5%9C%BE%E8%99%95%E7%90%86/,0,1,0,41,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E6%88%B6%E5%A4%96%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE/,0,4,0,17,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%82%A2%E4%BF%AC/,0,122,0,56.18852459016394,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,0,41,0,93.14634146341463,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E8%A1%A3%E6%AB%83/,0,1,0,34,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E7%B6%B2%E8%AA%8C/,0,4,0,74.75,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E5%8D%81%E5%A4%A7%E5%82%A2%E4%BF%AC%E5%9B%9E%E6%94%B6%E6%9C%8D%E5%8B%99/,0,7,0,57.714285714285715,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E5%8D%81%E5%A4%A7%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE%E5%85%AC%E5%8F%B8/,0,26,0,94.76923076923077,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E6%9C%80%E4%BD%B3%E8%99%95%E7%90%86%E8%88%8A%E5%82%A2%E4%BF%AC%E7%9A%847%E7%A8%AE%E6%96%B9%E6%B3%95/,0,63,0,76.85714285714286,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/category/%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE/,0,38,0,86.84210526315789,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,DESKTOP,https://speedy-move.com/zh/category/%E5%9B%9E%E6%94%B6/,0,7,0,11.142857142857142,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/,0,78,0,8.294871794871796,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,0,9,0,92.33333333333333,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E7%B6%B2%E8%AA%8C/,0,3,0,99.33333333333333,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E5%8D%81%E5%A4%A7%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE%E5%85%AC%E5%8F%B8/,0,8,0,94.875,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E6%9C%80%E4%BD%B3%E8%99%95%E7%90%86%E8%88%8A%E5%82%A2%E4%BF%AC%E7%9A%847%E7%A8%AE%E6%96%B9%E6%B3%95/,0,18,0,76.83333333333333,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,MOBILE,https://speedy-move.com/zh/category/%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE/,0,9,0,96.33333333333333,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/,0,1,0,9,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E4%BA%94%E5%A4%A7%E9%A6%99%E6%B8%AF%E8%88%8A%E5%82%A2%E4%BF%AC%E5%9B%9E%E6%94%B6%E7%9A%84%E6%9C%80%E4%BD%B3%E6%96%B9%E6%B3%95/,0,1,0,93,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%82%A2%E4%BF%AC/,0,8,0,45.625,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,0,3,0,94.33333333333333,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E7%B6%B2%E8%AA%8C/,0,1,0,44,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,0,10,0,26.8,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E5%8D%81%E5%A4%A7%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE%E5%85%AC%E5%8F%B8/,0,5,0,96.8,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E6%9C%80%E4%BD%B3%E8%99%95%E7%90%86%E8%88%8A%E5%82%A2%E4%BF%AC%E7%9A%847%E7%A8%AE%E6%96%B9%E6%B3%95/,0,6,0,77.5,2026-11-26,2026-12-23,HK,Web
+Page,棄置傢俬,TABLET,https://speedy-move.com/zh/category/%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE/,0,5,0,93.4,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/,0,1,0,1,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%82%A2%E4%BF%AC/,0,1,0,65,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%BA%8A%E6%9E%B6/,0,3,0,28.333333333333332,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%BA%8A%E8%A4%A5/,0,21,0,5.857142857142857,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E6%A2%B3%E5%8C%96/,0,1,0,82,2026-11-26,2026-12-23,HK,Web
+Page,棄置床褥,DESKTOP,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,0,1,0,76,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E5%82%A2%E4%BF%AC/,0,1,0,65,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,DESKTOP,https://speedy-move.com/zh/%E6%B8%85%E7%90%86%E5%9E%83%E5%9C%BE/,0,1,0,94,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,DESKTOP,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,0,1,0,41,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,DESKTOP,https://speedy-move.com/zh/%E9%A6%99%E6%B8%AF%E6%9C%80%E4%BD%B3%E8%99%95%E7%90%86%E8%88%8A%E5%82%A2%E4%BF%AC%E7%9A%847%E7%A8%AE%E6%96%B9%E6%B3%95/,0,1,0,88,2026-11-26,2026-12-23,HK,Web
+Page,棄置梳化,MOBILE,https://speedy-move.com/,0,2,0,9,2026-11-26,2026-12-23,HK,Web
+Page,棄置電器,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%9B%BB%E5%99%A8/,0,3,0,24.666666666666668,2026-11-26,2026-12-23,HK,Web
+Page,棄置電器,DESKTOP,https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%9B%BB%E5%AD%90%E5%BB%A2%E7%89%A9/,0,1,0,100,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,DESKTOP,https://speedy-move.com/zh/%E5%AE%B6%E5%B1%85%E5%9E%83%E5%9C%BE%E8%99%95%E7%90%86/,0,1,0,70,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,DESKTOP,https://speedy-move.com/zh/%E9%A6%96%E9%A0%81/,0,4,0,12,2026-11-26,2026-12-23,HK,Web
+Page,清理垃圾,DESKTOP,https://speedy-move.com/zh/category/%E5%82%A2%E4%BF%AC%E6%A3%84%E7%BD%AE/,0,1,0,98,2026-11-26,2026-12-23,HK,Web
+Property,appliance removal,MOBILE,,,,,,2026-11-26,2026-12-23,HK,Web
+Property,mattress disposal,DESKTOP,,,,,,2026-11-26,2026-12-23,HK,Web
+Property,sofa removal,DESKTOP,,,,,,2026-11-26,2026-12-23,HK,Web
+Property,棄置電器,MOBILE,,,,,,2026-11-26,2026-12-23,HK,Web
