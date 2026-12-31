@@ -687,6 +687,27 @@ export function furnitureReviewsHtml(data: HomepageReviews | null, language: Rev
   return `<section${anchor} class="home-reviews furniture-reviews"><h2>${title}</h2>${googleReviewsHtml(data, language, selected, service === "tyres")}</section>`;
 }
 
+// Original Google comments. Keep translated versions labelled.
+const pricingSources = [
+  translatedSources.bath[0],
+  {
+    name: "KY Chia", when: "2024-09-24T14:45:38.872737Z", stars: 5, photo: "",
+    en: "Extremely helpful - quote received quickly within the hour, excellent customer service, and a very professional removal team. Prices are very reasonable, too\n\nSpeedy Move helped remove a lot of our renovation and furniture debris in less than 8 hours between initial quote and removal. Will definitely use them again!",
+    zh: "非常幫得上忙，一小時內就收到報價，客戶服務出色，清運團隊也很專業，價錢亦很合理。\n\n由初步報價到清走大量裝修及傢俬廢料，Speedy Move 用了不到八小時。一定會再光顧！（英文評價中譯）",
+  },
+  {
+    name: "Madhu Motwani", when: "2025-01-17T08:14:01.268044Z", stars: 5, photo: "",
+    en: "Very quick and efficient! Removed a built in tv cabinet. In and out in 17mins. And very pleasant to deal with. Highly recommend",
+    zh: "非常快捷有效率！拆走了一個入牆電視櫃，由到達至離開只用了17分鐘。溝通也很愉快。非常推薦。（英文評價中譯）",
+  },
+];
+
+export function companyReviewsHtml(data: HomepageReviews | null, language: ReviewLanguage, housing = false, pricing = false, residential = false, directory = false) {
+  const title = (directory || pricing || residential ? "" : "Speedy Move ") + (language === "zh" ? "客戶評價" : "Customer Reviews");
+  return '<section' + (directory ? ' id="parent-reviews"' : residential ? ' id="residential-testimonials"' : '') + ' class="home-reviews furniture-reviews"><h2>' + title + '</h2>' +
+    googleReviewsHtml(data, language, directory ? serviceReviews(language, [translatedSources.bath[0], applianceSources[1], pricingSources[1]]) : residential ? serviceReviews(language, [pricingSources[0], pricingSources[2], pricingSources[1]]) : pricing ? serviceReviews(language, pricingSources) : housing ? serviceReviews(language, [applianceSources[1], translatedSources.bath[0], translatedSources.bath[1]]) : data?.reviews.slice(0, 3) ?? furnitureReviews[language]) + '</section>';
+}
+
 function googleReviewsHtml(data: HomepageReviews | null, language: ReviewLanguage, selected?: HomepageReviews["reviews"], tyreReviews = false, pinned = "") {
   const chinese = language === "zh";
   const starsLabel = (stars: number | string) => chinese ? `${stars} 星（滿分 5 星）` : `${stars} out of 5 stars`;

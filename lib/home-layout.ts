@@ -82,6 +82,7 @@ const furnitureItems: Record<string, [heading: string, items: string, chinese: s
 function furnitureArea(key: string, zh: boolean) {
   const [heading, items, chinese] = furnitureItems[key];
   const mattress = key === "/mattress-disposal/";
+  const compact = mattress || key === "/sofa-removal/" || key === "/bed-removal/";
   const districts = mattress
     ? '<a href="/locations/#wan-chai-district">Causeway Bay</a>, <a href="/locations/#eastern-district">North Point</a>, Mid-Levels and '
     : "";
@@ -100,7 +101,7 @@ function furnitureArea(key: string, zh: boolean) {
     : "For village houses, remote locations or restricted vehicle access, send the estate or village name and nearest accessible road.";
   const link = zh ? '<a href="/zh/服務地區/">查看服務地區</a>' : '<a href="/locations/">Find your service area</a>';
   return `<section id="service-areas" class="home-copy" data-shared="near-you"><div class="near-layout">
-    <h2>${zh ? "上門清走" + chinese + "服務地區" : heading}</h2>
+    <h2>${compact ? (zh ? "香港服務地區" : "Service Areas") : zh ? "上門清走" + chinese + "服務地區" : heading}</h2>
     <p>${coverage}${detail}</p><p>${access}</p><p class="cta">${link}</p>
   </div></section>`;
 }

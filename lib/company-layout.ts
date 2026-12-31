@@ -415,8 +415,12 @@ function categoryPath(name: string, chinese = false): string | null {
   return `${chinese ? "/zh/網誌/" : "/blog/"}#${slug}`;
 }
 
+function blogIndexId(name: string): string {
+  return name === "Demolition" || name === "清拆工程" ? "demolition" : blogSectionIds[name];
+}
+
 function blogSectionAttr(name: string): string {
-  const id = blogSectionIds[name];
+  const id = blogIndexId(name);
   return id ? ` id="${id}" data-section="${id}"` : "";
 }
 
@@ -432,12 +436,24 @@ function chineseBlogLabel(category: string): string {
 }
 
 function categoryHeading(category: string, fallback: string): string {
-  const href = categoryPath(category);
+  const id = blogIndexId(category);
+  const href = id && id !== "talk" ? `/blog/#${id}` : null;
   return href ? `<h2><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></h2>` : fallback;
 }
 
 function blogHero(content: string): string {
   return `<section class="page-hero blog-hero" style="--hero:url(&quot;/wp-content/uploads/moving-1-scaled.webp&quot;)">${content}</section>`;
+}
+
+export function selectedBlogCards(body: string, index: string, chinese: boolean): string {
+  const titles = new Map([...index.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gi)]
+    .map(([, path, title]) => [path, title] as const));
+  return body.replace(/<div data-blog-post="([^"]+)"><\/div>/g, (_, path: string) => {
+    const title = titles.get(path);
+    const group = postCategory(path);
+    if (!title || !group) throw new Error(`Missing blog card for ${path}`);
+    return blogCard(path, title, chinese ? chineseBlogLabel(group) : group, chinese ? "更多" : "Read more");
+  });
 }
 
 function layoutBlogPage(html: string): string {
@@ -474,7 +490,7 @@ export function layoutChineseBlog(html: string): string {
     }
     group.cards.push(blogCard(path, match[2], chineseBlogLabel(name), "更多"));
   }
-  const hero = blogHero("<h1>網誌</h1><p>棄置傢俬、清理垃圾及回收指南</p>");
+  const hero = blogHero("<h1>網誌</h1><p>棄置傢俬、清理垃圾、清拆工程及回收指南</p>");
   const sections = groups
     .sort((a, b) => blogPriority(a.name) - blogPriority(b.name))
     .map((group) => `<section class="blog-index"${blogSectionAttr(group.name)}>${group.name === "傢俬棄置" ? '<span id="recycling"></span>' : ""}<h2>${escapeHtml(chineseBlogLabel(group.name))}</h2><div class="blog-grid">${group.cards.join("")}</div></section>`)
@@ -509,12 +525,13 @@ export function layoutPostPage(pagePath: string, title: string, category: string
       ? `<p class="blog-kicker"><a href="${escapeHtml(href)}">${escapeHtml(category)}</a></p>`
       : `<p class="blog-kicker">${escapeHtml(category)}</p>`
     : "";
-  return `${banner}<div class="post-article">${kicker}<h1>${escapeHtml(title)}</h1>${html}</div>`;
+  const contents = html.match(/^<nav class="order-contents"[^>]*>.*?<\/nav>/)?.[0] ?? "";
+  return `${contents}${banner}<div class="post-article">${kicker}<h1>${escapeHtml(title)}</h1>${html.slice(contents.length)}</div>`;
 }
 
 export function layoutCompanyPage(pagePath: string, html: string): string {
   if (pagePath === "/our-story/" || pagePath === "/zh/關於我們/") return layoutStoryPage(html);
-  if (pagePath === "/terms-conditions/") return layoutTermsPage(html);
+  if (pagePath === "/terms-conditions/" || pagePath === "/zh/條款及細則/") return layoutTermsPage(html);
   if (pagePath === "/pricing/" || pagePath === "/zh/收費/") return html;
   if (pagePath === "/blog/") return layoutBlogPage(html);
   const nodes = topNodes(html);

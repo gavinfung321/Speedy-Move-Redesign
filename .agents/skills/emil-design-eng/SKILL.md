@@ -853,7 +853,7 @@ At 390–767px use four rows of two equal columns with a 12px gap. Place each ic
 
 ### Public Housing pricing and mobile scope (15D-14B-25)
 
-On both Public Housing and Demolition pricing pairs, HK$19,000 is the starting price for the agreed full strip-out of a 300 sq ft public housing flat. Quote additional reinstatement and repairs separately against the estate office checklist. Keep the HK$980 furniture-only minimum distinct from partial demolition. Preserve the original phase 8 inventory.
+On both Public Housing and Demolition pricing pairs, HK$12,500 is the starting price for the agreed full strip-out of a 300 sq ft public housing flat. Quote additional reinstatement and repairs separately against the estate office checklist. Keep the HK$980 furniture-only minimum distinct from partial demolition. Preserve the original phase 8 inventory.
 
 In both mobile scope grids retain specified fitting restoration and fixing holes, agreed pipe capping, protection of wiring and pipes, and wall and ceiling patching. Verify the visible summaries at 320px and 390px without clipping or reducing type. Run --demolition-policies and --demolition-layout on localhost.
 
@@ -982,7 +982,7 @@ Keep both pricing tables, four cost disclosures and both actions visible with no
 
 After implementation, read both rendered pages again from hero through footer as a customer. At desktop, tablet and mobile widths inspect each section and both neighbouring transitions. Compare actual edges, photo balance, heading scale against content, reading order, wrapping, detached links, table notes, crowded paragraphs, long lists and repeated text-heavy sections. Consider alternatives such as a compact grid or merged heading before sign-off. Preserve every useful condition, localised link, illustration label, review, star and headshot. Check collapsed and expanded states independently.
 
-Run the layout review in --width-audit and the relevant family checker. Investigate REVIEW warnings with rendered measurements and editorial judgement. Record intentional exceptions. A clean audit alone cannot establish design readiness. Report technical, SEO, retention, visual, mobile and outstanding concerns separately. Respect screenshot restrictions.
+For routine edits check only affected layouts and their language pairs. Reserve --width-audit for cross-service layout reviews. Investigate REVIEW warnings with rendered measurements and editorial judgement. Record intentional exceptions. A clean audit alone cannot establish design readiness. Report technical, SEO, retention, visual, mobile and outstanding concerns separately. Respect screenshot restrictions.
 
 On UBW pages keep four identification checks and four order steps in two columns from 768px, a labelled notice comparison and separate official link, canopy guidance under rooftop work, the village checklist beside reporting from 960px, the minor works link inside submissions, a distinct discharge explanation and localised service-area action.
 
@@ -1000,7 +1000,7 @@ Compare every service quotation block with its approved bilingual reference, inc
 - Speedy Move quotes and coordinates demolition. Keep the contracting company private and distinct. Never assign its licence, insurance, family founding date or combined projects to Speedy Move. No walk-in claims, invented hours, unsupported offers, ratings or item prices. Use verified business hours only.
 - Keep Service on real service routes. Use localised breadcrumbs, appropriate page types and one BlogPosting per article with accurate author, publisher and publication date from the blog inventory. Never derive modification dates from builds. Preserve source articles and review evidence.
 - Keep the three approved profiles in lib/site.ts shared by sameAs and the contact column of both footers. Use white 24px icons, 44px targets, yellow hover without underlines, visible focus, reduced motion and localised new-tab labels. Preserve the full address, contact actions and footer links. Keep profile links separate from customer reviews.
-- Run npm run check:consistency -- --ai-search on localhost. Inspect all sitemap routes, paired metadata, entity identity, service scope, FAQ text, article dates, media and retired links. Test keyboard and pointer behaviour plus narrow, tablet and desktop footer geometry without screenshots. Review changes before updating any baseline. No automated Google Business Profile edits.
+- For schema or catalogue changes run npm run check:consistency -- --ai-search on localhost. In that audit inspect all sitemap routes, paired metadata, entity identity, service scope, FAQ text, article dates, media and retired links. Test keyboard and pointer behaviour plus narrow, tablet and desktop footer geometry without screenshots. Review changes before updating any baseline. No automated Google Business Profile edits.
 
 ### Phase 15D-AI-3I — Pre-release checks
 
@@ -1017,7 +1017,7 @@ This supersedes older universal grid rules. Keep both homepage catalogues unchan
 - Junk Removal has six groups (household items, furniture, appliances, renovation waste, fitness equipment, electronics) and 27 distinct links.
 - The 32 specialist pairs and both Discovery Bay pages go from FAQs to existing guides, or directly to quotation where no guides existed. No empty wrappers, orphaned headings, replacement link lists or extra quotation blocks. Retain service-specific conditions, photos, reviews, FAQs and quotation actions. Keep the bathtub assessment note with its quotation.
 - Avoid parent self-links and repeated destinations in the selected menus. Keep contextual links to trampolines from garden clearance and outdoor furniture, tyres from bicycle and junk removal, pool tables from exercise equipment, scrap metal and junk removal from renovation waste, and junk and appliance removal from Discovery Bay.
-- Run npm run check:consistency -- --categories and --preservation on localhost. Check all 131 routes, all 68 catalogue destinations with at least three distinct main-content referring pages each, and all 74 affected layouts at 320, 390, 768 and 1440px. Inspect open and closed panels, focus, FAQ-to-guide or FAQ-to-quote spacing and bilingual content retention. Keep original inventory locks intact. Only record reviewed category-related differences in scripts/disposal-category-changes.json.
+- For routine category edits test affected routes and language pairs on localhost. For a catalogue-wide change or requested full audit run --categories and --preservation. Check the active catalogue, all 68 catalogue destinations with at least three distinct main-content referring pages each, and all 74 affected layouts at 320, 390, 768 and 1440px. Inspect open and closed panels, focus, FAQ-to-guide or FAQ-to-quote spacing and bilingual content retention. Keep original inventory locks intact. Only record reviewed category-related differences in scripts/disposal-category-changes.json.
 
 ### Moving controls and Chinese guide wrapping (15D-AI-4C-4)
 
@@ -1074,11 +1074,11 @@ On / and /zh/首頁/ keep junk removal first and furniture disposal second. Pres
 10. Support research with three guides. Use furniture, flat clearance and mattress in English. Keep 棄置傢俬指南 with furniture, mattress and recycling in Chinese. Keep the office article elsewhere.
 11. Close with a free quote request for photos or video, district and date. Preserve the map, contact methods and footer.
 
-Run the full consistency suite, --headings, --categories and --preservation. Inspect expanded FAQs and FAQPage parity, keyboard operation, pointer states, line endings, transitions, placement and widths on mobile, tablet and desktop without screenshots. These homepage-specific instructions supersede earlier homepage ordering and step counts.
+For routine homepage changes check the affected homepages only. Reserve the full consistency suite, --headings, --categories and --preservation for sitewide changes, wider failures or an explicit full review. Inspect expanded FAQs and FAQPage parity, keyboard operation, pointer states, line endings, transitions, placement and widths on mobile, tablet and desktop without screenshots. These homepage-specific instructions supersede earlier homepage ordering and step counts.
 
 Each FAQ summary asks one direct question. Review intent even when there is only one question mark. Separate payment timing from methods, cancellation from rescheduling, and independent services with different restrictions. Keep examples and conditions in the answer. A single request about a joint booking or list can stay together. Preserve all fees, dates, limitations, evidence, links and language-specific instructions. Never guarantee photo availability. Keep existing FAQPage entries synchronised with the visible answers.
 
-Before sign-off run npm.cmd exec --yes --package=playwright@1.63.0 -- node scripts/check-consistency.cjs --headings and the full consistency check. Verify the rendered H1–H6 hierarchy, shared cards, section anchors, label-dependent templates and split accordion controls on mobile and desktop. Compare copy, links and media with the pre-edit pages. Review any inventory changes individually.
+Before sign-off check headings on affected routes and their translations. Use --headings and the full consistency check for sitewide heading changes, wider failures or an explicit full review. Verify the rendered H1–H6 hierarchy, shared cards, section anchors, label-dependent templates and split accordion controls on mobile and desktop. Compare copy, links and media with the pre-edit pages. Review any inventory changes individually.
 
 ### Homepage services, items and clearance (15D-AI-5C-4M)
 

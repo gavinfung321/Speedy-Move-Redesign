@@ -1,4 +1,6 @@
 {
+  "/zh/條款及細則/": "/terms-conditions/",
+  "/terms-conditions/": "/zh/條款及細則/",
   "/zh/常見問題/": "/faq/",
   "/faq/": "/zh/常見問題/",
   "/zh/關於我們/": "/our-story/",
@@ -118,5 +120,7 @@
   "/zh/服務地區/": "/locations/",
   "/locations/": "/zh/服務地區/",
   "/locations/discovery-bay/": "/zh/服務地區/愉景灣/",
-  "/zh/服務地區/愉景灣/": "/locations/discovery-bay/"
+  "/zh/服務地區/愉景灣/": "/locations/discovery-bay/",
+  "/buildings-department-removal-order-guide/": "/zh/屋宇署清拆令指南/",
+  "/zh/屋宇署清拆令指南/": "/buildings-department-removal-order-guide/"
 }

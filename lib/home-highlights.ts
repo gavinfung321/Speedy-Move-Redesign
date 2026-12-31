@@ -36,9 +36,14 @@ const benefits = [
   ["English &amp; Chinese", "中英文服務", "M21 11a9 8 0 0 1-12 7.5L3 21l1.5-5.5A9 8 0 1 1 21 11z M8 10h8 M8 14h5"],
 ];
 
-export function highlights(language: "zh" | "en", clearance = false, appliance = false) {
+export function highlights(language: "zh" | "en", clearance = false, appliance = false, removal = false, housing = false, pricing = false, directory = false) {
   const zh = language === "zh";
-  const items = appliance ? [benefits[0], ["From HK$980", "最低收費 HK$980", "M3 3h9l9 9-9 9-9-9z M8 8h.01"], benefits[1], benefits[2]] : clearance ? [
+  const items = removal ? [
+    ["40+ Years’ Experience", "逾40年清拆經驗", benefits[0][2]],
+    [directory ? "Free Site Assessment" : "Free Site Visits", directory ? "免費上門評估" : "免費上門視察", "M3 10l9-7 9 7v11H3z M9 21v-8h6v8"],
+    [directory ? "Written Quotations" : "Written Quotes", "書面報價", benefits[1][2]],
+    [directory ? "Costs Agreed Upfront" : pricing ? "Costs Confirmed Upfront" : housing ? "Post-Inspection Support" : "Removal Order Support", pricing ? "收費事先確認" : housing ? "驗樓後跟進" : "清拆令跟進", benefits[3][2]],
+  ] : appliance ? [benefits[0], ["From HK$980", "最低收費 HK$980", "M3 3h9l9 9-9 9-9-9z M8 8h.01"], benefits[1], benefits[2]] : clearance ? [
     benefits[0],
     ["Standard Dismantling Included", "包括一般傢俬拆卸", "M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8z"],
     benefits[1],
@@ -47,10 +52,11 @@ export function highlights(language: "zh" | "en", clearance = false, appliance =
   const features = items.map(([en, cn, d]) =>
     `<div role="listitem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><span>${zh ? cn : en}</span></div>`
   ).join("");
+  if (housing || pricing) return `<div class="home-highlights"><div role="list" class="home-benefits">${features}</div></div>`;
   const logos = venues.map(([slug, en, cn, zoom, x, y]) =>
     `<span class="venue-logo"><img src="/demolition/logo-${slug}.webp" alt="${zh ? cn : en}" style="transform:scale(${zoom}) translate(${x}%, ${y}%)"></span>`
   ).join("");
-  const strip = `<div class="home-highlights">
+  return `<div class="home-highlights">
     <div role="list" class="home-benefits">${features}</div>
     <div class="home-venues">
       <strong>${zh ? "客戶信賴" : "Trusted by"}</strong>
@@ -58,7 +64,6 @@ export function highlights(language: "zh" | "en", clearance = false, appliance =
       <div class="venue-window"><div class="venue-track"><div>${logos}</div><div aria-hidden="true">${logos}</div></div></div>
     </div>
   </div>`;
-  return strip;
 }
 
 export function addHomeHighlights(html: string, language: "zh" | "en") {

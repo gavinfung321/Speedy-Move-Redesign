@@ -1,10 +1,8 @@
 // Read only. Count referring pages, not duplicate links or shared navigation.
 const menus = {
-  '/':14, '/furniture-disposal/':4, '/appliance-removal/':4, '/junk-removal/':6
+  '/':14, '/furniture-disposal/':0, '/appliance-removal/':0, '/junk-removal/':6
 };
 const groups = {
-  '/furniture-disposal/':['Appliances|電器','Fitness equipment|健身器材','Household items|家居雜物','Electronics|電子產品'],
-  '/appliance-removal/':['Furniture|傢俬','Mattresses|床褥','Household Junk|家居雜物','Fitness Equipment|健身器材'],
   '/junk-removal/':['Household items|家居雜物','Furniture|傢俬','Appliances|電器','Renovation waste|裝修廢料','Fitness equipment|健身器材','Electronics|電子產品']
 };
 const additions = {
@@ -25,7 +23,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
     return r.text();
   }
   const queue=parse(await get('/sitemap.xml')).querySelectorAll('loc').map(x=>decodeURI(new URL(x.text).pathname));
-  check(new Set(queue).size===126,'Sitemap count');
+  require('./release-scope.cjs').verifySitemapPaths(queue,require('../content/pages.json'));
   const family=['/',pairs['/'],...Object.keys(inventory),'/locations/discovery-bay/',pairs['/locations/discovery-bay/']];
   check(new Set(family).size===74,'Disposal family');
   const local=(a,p)=>{
@@ -61,7 +59,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
       }else if(n){
         const labels=details.map(d=>d.querySelector('summary h3')?.text);
         check(labels.every((label,i)=>label===groups[en][i]?.split('|')[+zh]),p+' categories');
-        check(new Set(destinations).size===(en==='/furniture-disposal/'?14:n===4?13:27)&&new Set(destinations).size===destinations.length&&
+        check(new Set(destinations).size===27&&new Set(destinations).size===destinations.length&&
           destinations.every(x=>x!==p&&x.startsWith('/zh/')===zh),p+' duplicate, missing or wrong language');
       }
       if(family.includes(p)&&n!==14){
@@ -74,7 +72,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
       }
     }
   }));
-  check(total===211&&targets.size===68,'Catalogue totals '+total);
+  check(total===157&&targets.size===68,'Catalogue totals '+total);
   for(const p of targets)check(refs.get(p)?.size>=3&&targets.has(pairs[p]),p+' insufficient contextual links or missing pair');
   for(const href of links){
     const [p,id]=href.split('#');

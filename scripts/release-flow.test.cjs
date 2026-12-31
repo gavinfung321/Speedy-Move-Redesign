@@ -2,6 +2,178 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {gate,record}=require('./release-flow.cjs');
+test('renovation selection needs both bodies and the exact reviewed parent and layout files',()=>{
+  const {renovationSelection}=require('./prepare-isolated-release.cjs');
+  const id='c444f8e96d01a2c03c6ea24f7e9c96b5816839c267756de337af0f35daaf3cbb';
+  const files=['app/globals.css','content/bodies/8615.html','app/[...slug]/page.tsx','content/bodies/10707.html','components/imported-body.tsx'];
+  assert(renovationSelection(id,files));
+  assert(!renovationSelection('different',files));
+  for(const f of files)assert(!renovationSelection(id,files.filter(n=>n!==f)));
+  for(const f of ['content/pages.json','scripts/release-assets.json',files[0]])assert(!renovationSelection(id,[...files,f]));
+});
+test('renovation isolation preserves unrelated production changes and rejects duplicate source blocks',t=>{
+  const {renovationOverlay}=require('./prepare-isolated-release.cjs');
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'rw-test-'));
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const base=path.join(tmp,'base'),stage=path.join(tmp,'draft');
+  const page='app/[...slug]/page.tsx',css='app/globals.css',manifest='scripts/release-assets.json';
+  const layout='  const isRenovationWaste = route;\n  const useItemLayout = prior || isRenovationWaste;';
+  const rules='article.service-page:has(.renovation-types) {\n  color: inherit;\n}';
+  const item='  "collection-photos/renovation-examples.webp": [1,"example"],';
+  for(const d of [base,stage])for(const folder of ['app/[...slug]','scripts'])fs.mkdirSync(path.join(d,folder),{recursive:true});
+  const put=(d,n,s)=>fs.writeFileSync(path.join(d,n),s);
+  put(base,page,'live\n  const useItemLayout = prior;');
+  put(base,css,'original');
+  put(base,manifest,'  "collection-photos/renovation-loading.webp": [2,"existing"]');
+  const entries=[[css,rules],[page,layout.replace('prior ||','unpublished || prior ||')],[manifest,item]];
+  for(const [file,data] of entries)put(stage,file,'unpublished\n'+data+'\nother');
+  const result=renovationOverlay(base,stage);
+  assert.equal(result[page],'live\n'+layout);
+  assert.equal(result[css],'original\n'+rules+'\n');
+  assert.equal(result[manifest],item+'\n  "collection-photos/renovation-loading.webp": [2,"existing"]');
+  for(const [file,data] of entries){
+    put(stage,file,data+'\n'+data);
+    assert.throws(()=>renovationOverlay(base,stage),/Ambiguous renovation/);
+    put(stage,file,data);
+  }
+});
+test('localized footer includes all active consumers and paired owners or refuses uncertain scope',()=>{
+  const {localizedConsumers}=require('./release-scope.cjs');
+  const pages=['/','/legal/','/zh/條款/','/zh/首頁/'].map(path=>({path,language:path.startsWith('/zh/')?'zh':'en'}));
+  assert.deepEqual(localizedConsumers(pages,['/legal/','/zh/條款/'],'zh'),['/legal/','/zh/條款/','/zh/首頁/']);
+  assert.equal(localizedConsumers(pages,null,'zh'),null);
+  assert.equal(localizedConsumers(pages,['/bad/'],'zh'),null);
+  assert.equal(localizedConsumers(pages,['/','/legal/'],'zh'),null);
+  assert.equal(localizedConsumers([...pages,{path:'/zh/wrong/',language:'en'}],['/'],'zh'),null);
+});
+test('isolated inventory rejects unreviewed manifests',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'inventory-check-'));
+  try{
+    fs.mkdirSync(path.join(dir,'scripts'));
+    fs.writeFileSync(path.join(dir,'scripts/release-assets.json'),'{}');
+    assert.throws(()=>require('./check-release-assets.cjs').inventoryFor(dir),/Unapproved/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+test('treadmill selection requires the reviewed parent and exact bilingual input set',()=>{
+  const {treadmillSelection}=require('./prepare-isolated-release.cjs');
+  const parent='7d6636a6028bb33e6cb6a0de01f50f7cddc87d1edd5324bd72cd1f607160f4c8';
+  const files=['content/bodies/8669.html','content/bodies/10730.html','components/imported-body.tsx',
+    'components/homepage-contact.tsx','app/globals.css','app/[...slug]/page.tsx'];
+  assert(treadmillSelection(parent,files));
+  assert(!treadmillSelection('other',files));
+  for(const f of files)assert(!treadmillSelection(parent,files.filter(n=>n!==f)));
+  for(const extra of ['content/pages.json',files[0],'scripts/release-assets.json'])
+    assert(!treadmillSelection(parent,[...files,extra]));
+});
+test('treadmill isolation keeps production dispatch and excludes unrelated draft styles',t=>{
+  const {treadmillOverlay}=require('./prepare-isolated-release.cjs');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'treadmill-test-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const page='app/[...slug]/page.tsx',css='app/globals.css';
+  const base=path.join(dir,'before'),stage=path.join(dir,'after');
+  for(const d of [base,stage])fs.mkdirSync(path.join(d,'app/[...slug]'),{recursive:true});
+  fs.writeFileSync(path.join(base,page),'production\n  const serviceClass = isSofa || isMattress || isBed\n    if (isSofa || isMattress || isBed) {');
+  fs.writeFileSync(path.join(base,css),'prior');
+  fs.writeFileSync(path.join(stage,page),'unrelated\n  const isTreadmill = match;\n  const useItemLayout = other || isBed || isTreadmill;\n    if (useItemLayout) {');
+  const block='article.service-page:has(.treadmill-types) {\n  color: inherit;\n}';
+  const write=s=>fs.writeFileSync(path.join(stage,css),s);
+  write('body {}\n'+block+'\n.extra {}');
+  const result=treadmillOverlay(base,stage);
+  assert.equal(result[css],'prior\n'+block+'\n');
+  assert.equal(result[page],'production\n  const isTreadmill = match;\n  const useItemLayout = isSofa || isMattress || isBed || isTreadmill;\n  const serviceClass = useItemLayout\n    if (useItemLayout) {');
+  for(const s of ['',block+'\n'+block]){
+    write(s);
+    assert.throws(()=>treadmillOverlay(base,stage),/layout drift/);
+  }
+});
+test('authenticated identity reads are fresh, read-only, pinned to Vercel and fail closed',async()=>{
+  const {api}=require('./release-flow.cjs'),prior=process.env.VERCEL_TOKEN;
+  process.env.VERCEL_TOKEN='test-only';
+  try{
+    const url='/v13/deployments/speedy-move.com';
+    let calls=0;
+    const get=async(endpoint,opts)=>{
+      calls++;
+      assert.equal(new URL(endpoint).origin,'https://api.vercel.com');
+      assert.equal(new URL(endpoint).pathname,url);
+      assert.equal(opts.method,'GET');
+      assert.equal(opts.redirect,'error');
+      assert.equal(opts.cache,'no-store');
+      assert.equal(opts.headers.Authorization,'Bearer test-only');
+      return Response.json({id:'dpl_'+calls});
+    };
+    await assert.rejects(api('/v13/deployments/other.example',get));
+    await assert.rejects(api(url,async()=>new Response('',{status:403})),/403/);
+    assert.equal((await api(url,get)).id,'dpl_1');
+    assert.equal((await api(url,get)).id,'dpl_2');
+  }finally{if(prior===undefined)delete process.env.VERCEL_TOKEN;else process.env.VERCEL_TOKEN=prior;}
+});
+test('build-time comparison verifies rollback and only reads inferred routes',async t=>{
+  const folder=temporary(t),stage=temporary(t);
+  for(const dir of [folder,stage]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    for(const file of ['body-index.json','language-pairs.json','pages.json'])
+      fs.copyFileSync(path.join(root,'content',file),path.join(dir,'content',file));
+    fs.writeFileSync(path.join(dir,'content/bodies/5195.html'),dir);
+  }
+  const {prepareComparison}=require('./release-flow.cjs');
+  const previous={folder,sha256:require('./prepare-isolated-release.cjs').sourceHash(folder)};
+  const read=async(origin,routes)=>{assert.equal(origin,prod);return Object.fromEntries(routes.map(p=>[p,{}]));};
+  const result=await prepareComparison(stage,previous,read);
+  assert.deepEqual(result.routes,['/furniture-disposal/','/zh/棄置傢俬/']);
+  await assert.rejects(prepareComparison(stage,previous,async()=>({})),/Incomplete/);
+  fs.writeFileSync(path.join(stage,'new.css'),'');
+  await assert.rejects(prepareComparison(stage,previous,()=>assert.fail('unexpected read')),/No proven affected pages/);
+  fs.writeFileSync(path.join(folder,'new.css'),'');
+  await assert.rejects(prepareComparison(stage,previous,read),/Rollback source drift/);
+});
+test('browser reuse requires a separate explicit review digest, ID and plan',async()=>{
+  const {session}=require('./release-session.cjs'),calls=[],run=async args=>calls.push(args);
+  const id='dpl_example',digest='a'.repeat(64),plan=path.resolve('plan.json');
+  await session(id,run,async()=>'');
+  for(const input of [{id,digest},{id:'dpl_other',digest,plan},{id,digest:'',plan}])
+    await assert.rejects(session(id,run,async()=>JSON.stringify(input)));
+  assert(calls.every(args=>args[0]==='review'));
+  await session(id,run,async()=>JSON.stringify({id,digest,plan}));
+  assert.deepEqual(calls.at(-1),['promote',id,digest,plan]);
+});
+test('predeclared approval plan rejects drift and unexpected fields',t=>{
+  const {expectedPlan}=require('./release-flow.cjs'),{digest}=require('./release-pages.cjs');
+  const file=path.join(temporary(t),'expected.json'),plan={'/':['copy']};
+  fs.writeFileSync(file,JSON.stringify(plan));
+  const changes=[{route:'/',field:'copy'}];
+  assert.deepEqual(expectedPlan(file,digest(plan),changes),plan);
+  assert.throws(()=>expectedPlan(file,digest(plan),[...changes,{route:'/',field:'media'}]),/approved routes/);
+  fs.writeFileSync(file,'{}');
+  assert.throws(()=>expectedPlan(file,digest(plan),[]),/plan changed/);
+});
+test('each identity checkpoint reads the current domain or ID directly',async()=>{
+  const {inspect}=require('./release-flow.cjs'),calls=[];
+  const get=async endpoint=>{calls.push(endpoint);return {id:'dpl_'+calls.length};};
+  assert.equal((await inspect(prod,get)).id,'dpl_1');
+  assert.equal((await inspect(prod,get)).id,'dpl_2');
+  await inspect('dpl_new',get);
+  await assert.rejects(inspect('https://unrelated.example',get));
+  assert.deepEqual(calls,['/v13/deployments/speedy-move.com','/v13/deployments/speedy-move.com','/v13/deployments/dpl_new']);
+  await assert.rejects(inspect(prod,async()=>({})),/deployment ID/);
+});
+test('independent reads overlap and both finish before returning a failure',async()=>{
+  const {parallel}=require('./release-flow.cjs');
+  const order=[];
+  await assert.rejects(parallel(async()=>{order.push(1);await Promise.resolve();order.push(3);throw Error('stop');},
+    async()=>{order.push(2);await new Promise(resolve=>setImmediate(resolve));order.push(4);}),/stop/);
+  assert.deepEqual(order,[1,2,3,4]);
+});
+test('timing records are separate from approval and report failure without exposing exceptions',async t=>{
+  const {report,timed}=require('./release-timing.cjs'),dir=temporary(t);
+  assert.equal(await report('review',()=>timed('read',async()=>'dpl_example'),dir),'dpl_example');
+  await assert.rejects(report('promote',()=>timed('gate',()=>{throw Error('private');}),dir),/private/);
+  const logs=fs.readdirSync(dir).map(file=>JSON.parse(fs.readFileSync(path.join(dir,file))));
+  assert.deepEqual(logs.map(x=>x.outcome).sort(),['failed','passed']);
+  assert.equal(logs.find(x=>x.action==='review').deployment,'dpl_example');
+  assert(logs.every(x=>x.elapsedMs>=0&&x.steps[0].ms>=0));
+  assert(!JSON.stringify(logs).includes('private'));
+});
 test('accept both Vercel JSON formats and reject invalid upload receipts',()=>{
   const {uploaded}=require('./release-flow.cjs');
   const deployment={id:'dpl_new',url:'https://speedy-move-new.vercel.app',readyState:'READY',target:'production'};
@@ -34,6 +206,175 @@ function temporary(t) {
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   return dir;
 }
+test('combined session waits for staging, requires a separate exact approval and stops on failures',async()=>{
+  const {workflow}=require('./release-session.cjs');
+  const id='dpl_example',digest='2'.repeat(64),plan=path.resolve('plan.json');
+  for(const fault of ['stage','review','approval','blank','ok']){
+    const calls=[];
+    const go=()=>workflow(async()=>{
+      if(fault==='stage')throw Error('stage');
+      return id;
+    },work=>work('browser'),async(args,endpoint)=>{
+      assert.equal(endpoint,'browser');
+      calls.push(args);
+      if(fault==='review')throw Error('review');
+    },async()=>fault==='blank'?'':JSON.stringify({id:fault==='approval'?'dpl_other':id,digest,plan}));
+    if(['blank','ok'].includes(fault))await go();else await assert.rejects(go());
+    assert.deepEqual(calls,fault==='stage'?[]:fault==='ok'?[['review',id],['promote',id,digest,plan]]:[['review',id]]);
+  }
+});
+test('bounded live retries accept only whole pages from the previous baseline and require a fresh alias',async()=>{
+  const {verifyPublished}=require('./release-flow.cjs');
+  const before={en:{copy:'a',links:'old'},zh:{copy:'b'}},after={en:{copy:'A',links:'new'},zh:{copy:'B'}};
+  const mixed={en:before.en,zh:after.zh};
+  for(const fault of ['recover','persist','partial','unknown','alias','full','audit','hybrid']){
+    let attempts=0,aliases=0;
+    const run=()=>verifyPublished(fault==='full'?null:['en','zh'],before,after,async()=>{
+      aliases++;
+      if(fault==='alias')throw Error('alias drift');
+    },async()=>{
+      attempts++;
+      if(fault==='audit')throw Error('invalid canonical');
+      if(fault==='partial')return {en:before.en};
+      if(fault==='unknown')return {...mixed,zh:{copy:'unapproved'}};
+      if(fault==='hybrid')return {...mixed,en:{copy:'a',links:'new'}};
+      return fault==='recover'&&attempts===2?after:mixed;
+    },async()=>{});
+    if(fault==='recover')assert.deepEqual(await run(),after);else await assert.rejects(run());
+    assert.equal(attempts,fault==='recover'?2:fault==='persist'?3:1);
+    assert.equal(aliases,fault==='persist'?2:['alias','recover'].includes(fault)?1:0);
+  }
+});
+test('localised service descriptions combine with body edits but no other catalogue fields',t=>{
+  const rollbackFolder=temporary(t),stage=temporary(t);
+  for(const dir of [rollbackFolder,stage]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    for(const name of ['pages','language-pairs','body-index'])
+      fs.copyFileSync(path.join(root,'content',name+'.json'),path.join(dir,'content',name+'.json'));
+    fs.writeFileSync(path.join(dir,'content/bodies/4994.html'),dir);
+  }
+  const pages=JSON.parse(fs.readFileSync(path.join(stage,'content/pages.json')));
+  const page=pages.find(p=>p.path==='/furniture-disposal/');
+  const run=()=>{
+    fs.writeFileSync(path.join(stage,'content/pages.json'),JSON.stringify(pages));
+    return scope({stage,rollbackFolder});
+  };
+  page.description='New description';
+  assert.deepEqual(run(),['/furniture-disposal/','/zh/棄置傢俬/','/junk-removal/','/zh/清理垃圾/'].sort());
+  page.title+=' changed';
+  assert.equal(run(),null);
+});
+test('routine links use source-specific baselines, retain fingerprints and skip unchanged requests',()=>{
+  const {planLinks}=require('./check-release-origin.cjs');
+  const paths=new Set(['/en/','/zh/','/a/','/b/']);
+  const page=(hrefs,label='old')=>snapshot('<html><title>Test</title><body><main>'+
+    hrefs.map(h=>'<a href="'+h+'">'+label+'</a>').join('')+'</main></body></html>');
+  const old=['/a/','/b/#part','/a/?q=1'];
+  const baseline={'/en/':page(old),'/zh/':page(['/a/'])};
+  const plan=(en,zh=['/a/'],prior=baseline)=>planLinks(prod,new Map([['/en/',en],['/zh/',zh]]),prior,paths,new Map());
+  assert.deepEqual([...plan(old).requests],[]);
+  assert.deepEqual([...plan(old).requests],[]); // fresh counts on retry
+  assert.deepEqual([...plan(['/a/']).requests],[]); // removal
+  assert.notEqual(baseline['/en/'].links,page(['/a/']).links);
+  assert.notEqual(baseline['/en/'].links,page(old,'new label').links);
+  assert.deepEqual([...plan([...old,'/a/','/a/']).requests],['/a/']);
+  assert.deepEqual([...plan(old,['/b/#part']).requests],['/b/']);
+  const changed=plan(['/a/','/b/#new','/b/#more','/a/?q=2']);
+  assert.deepEqual([...changed.requests],['/b/','/a/?q=2']);
+  assert.deepEqual([...changed.targets.get('/b/')],['new','more']);
+  for(const fallback of [null,JSON.parse(JSON.stringify(baseline))])
+    assert.deepEqual([...plan(old,['/a/'],fallback).requests],['/a/','/b/','/a/?q=1']);
+  assert.throws(()=>plan(['/unknown/']),/unknown internal URL/);
+  assert.throws(()=>plan(['/a/#%ZZ']),URIError);
+});
+test('unchanged links still check local anchors and catalogue membership',()=>{
+  const {planLinks}=require('./check-release-origin.cjs');
+  const baseline={'/':snapshot('<html><title>T</title><body><main><a href="/target/#old">Go</a></main></body></html>')};
+  const links=new Map([['/',['/target/#old']]]),paths=new Set(['/target/']);
+  const ids=new Map([['/target/',new Set(['old'])]]);
+  assert.equal(planLinks(prod,links,baseline,paths,ids).requests.size,0);
+  ids.get('/target/').clear();
+  assert.throws(()=>planLinks(prod,links,baseline,paths,ids),/missing target/);
+  assert.throws(()=>planLinks(prod,links,baseline,new Set(),ids),/unknown internal URL/);
+});
+test('review and live use the pre-promotion baseline only when its build digest matches',async t=>{
+  const {digest}=require('./release-pages.cjs');
+  for(const drift of [false,true]){
+    const {ops}=simulation(t);
+    const pair=['/','/zh/'];
+    const prior={'/':{links:'a',copy:'old'},'/zh/':{links:'b'}};
+    const next={'/':{links:'a',copy:'new'},'/zh/':{links:'b'}};
+    const r={...receipt,comparison:{routes:pair,baseline:drift?'changed':digest(prior)}};
+    ops.scope=()=>pair;
+    ops.baseline=async()=>prior;
+    ops.pages=async()=>next;
+    const calls=[];
+    ops.audit=async(origin,stage,routes,rollback,baseline)=>{
+      calls.push(origin);
+      assert.equal(await baseline(),drift?null:prior);
+      return next;
+    };
+    const {token}=await gate(r,undefined,ops);
+    await gate(r,token,ops,{'/':['copy']});
+    assert.deepEqual(calls,[r.url,prod]);
+  }
+});
+test('text eligibility rejects changes to tags, attributes, comments and executable data',()=>{
+  const {textOnlySource}=require('./release-scope.cjs');
+  assert(textOnlySource('<h2>Old</h2>','<h2>New longer heading</h2>'));
+  assert(textOnlySource('<p>文字</p>','<p>新文字</p>'));
+  for(const [a,b] of [
+    ['<p>A</p>','<h2>B</h2>'],['<a href="a">A</a>','<a href="b">B</a>'],
+    ['<div title="a>b">A</div>','<div title="a>c">B</div>'],
+    ['<p>A</p>','<p> </p>'],['<!--a-->','<!--b-->'],
+    ['<script>A</script>','<script>B</script>'],['<style>A</style>','<style>B</style>']
+  ])assert.equal(textOnlySource(a,b),false);
+});
+test('reuse requires the exact approved live HTML including scripts and style bundles',()=>{
+  const {layoutProof}=require('./release-pages.cjs');
+  const {matchesLayout}=require('./check-release-origin.cjs');
+  const pair=['/a/','/b/'];
+  const page=(css,js)=>snapshot('<html><title>T</title><link rel="stylesheet" href="'+css+'"><body><main>Test</main><script>'+js+'</script></body></html>');
+  const data={'/a/':page('a','one'),'/b/':page('b','two')};
+  const proof=layoutProof(pair,data);
+  assert(matchesLayout(prod,proof,pair,data));
+  assert(!matchesLayout(receipt.url,proof,pair,data));
+  assert(!matchesLayout(prod,undefined,pair,data));
+  for(const other of [page('c','two'),page('b','three'),undefined,{...data['/b/']}]){
+    assert(!matchesLayout(prod,proof,pair,{...data,'/b/':other}));
+  }
+});
+test('only verified text-only releases bind successful candidate checks to live verification',async t=>{
+  const {digest,layoutProof}=require('./release-pages.cjs');
+  const {scope}=require('./release-scope.cjs');
+  const stage=temporary(t),rollbackFolder=temporary(t);
+  for(const d of [stage,rollbackFolder]){
+    fs.mkdirSync(path.join(d,'content/bodies'),{recursive:true});
+    for(const f of ['pages','language-pairs','body-index'])
+      fs.copyFileSync(path.join(root,'content',f+'.json'),path.join(d,'content',f+'.json'));
+    fs.writeFileSync(path.join(d,'content/bodies/4994.html'),d===stage?'<p>New</p>':'<p>Old</p>');
+  }
+  const page=text=>snapshot('<html><title>T</title><body><main>'+text+'</main></body></html>');
+  const route='/junk-removal/',other='/zh/清理垃圾/';
+  const before={[route]:page('Old'),[other]:page('same')};
+  const r={...receipt,stage,rollbackFolder,comparison:{baseline:digest(before),routes:[route,other]}};
+  const {ops}=simulation(t);
+  ops.scope=scope;
+  ops.baseline=async()=>before;
+  let after={...before,[route]:page('<a href="/">New</a>')};
+  const proofs=[];
+  ops.audit=async(origin,stage,routes,rollback,baseline,proof)=>{proofs.push(proof);return after;};
+  ops.pages=async()=>after;
+  assert.equal((await gate(r,undefined,ops)).report.textLayout,undefined);
+  after={...before,[route]:page('New')};
+  const {token,report}=await gate(r,undefined,ops);
+  assert.equal(report.textLayout,layoutProof(report.routes,after));
+  await gate(r,token,ops,{[route]:['copy','markup']});
+  assert.deepEqual(proofs,[undefined,undefined,report.textLayout]);
+  fs.writeFileSync(path.join(stage,'content/bodies/4994.html'),'<p class="new">New</p>');
+  scope(r);
+  assert(!require('./release-scope.cjs').isTextReceipt(r));
+});
 const receipt={id:'dpl_new',previous:'dpl_old',url:'https://speedy-move-new.vercel.app',projectId:'project',
   stage:'new',rollbackFolder:'old',assetHash:'assets',sha256:'source',changes:['content/test.html']};
 function simulation(t) {
@@ -47,13 +388,49 @@ function simulation(t) {
       return {name:'speedy-move',id:old?'dpl_old':'dpl_new',target:'production',projectId:'project',
         readyState:'READY',url:old?'speedy-move-old.vercel.app':'speedy-move-new.vercel.app'};
     },
-    stage:()=>{},audit:()=>{},
+    stage:()=>{},scope:()=>['/','/zh/'],audit:()=>{},
     pages:origin=>({'/':{copy:origin===prod&&!state.live?'old':'approved'},'/zh/':{links:'original'}}),
     promote(){state.calls++;state.live=true;},
     record:(...args)=>record(dir,...args)
   };
   return {ops,state,dir};
 }
+test('local classification cannot start discovery on identity failure',async t=>{
+  const {ops}=simulation(t);
+  let classified=false,discovered=false;
+  ops.localScope=()=>{classified=true;return ()=>{discovered=true;};};
+  ops.inspect=()=>{throw Error('bad identity');};
+  await assert.rejects(gate(receipt,undefined,ops),/bad identity/);
+  assert(classified && !discovered);
+});
+test('final checks overlap and late changes block recording',async t=>{
+  const {ops,state,dir}=simulation(t);
+  const {token}=await gate(receipt,undefined,ops);
+  let started=false,complete=false;
+  ops.treeStamp=()=>complete?'changed':'original';
+  ops.stage=()=>{if(state.live)started=true;};
+  ops.audit=async origin=>{
+    if(state.live){
+      await new Promise(resolve=>setImmediate(resolve));
+      assert(started);
+      complete=true;
+    }
+    return ops.pages(origin);
+  };
+  await assert.rejects(gate(receipt,token,ops,{'/':['copy']}),/tree changed/);
+  assert.equal(current(dir).deployment,'dpl_old');
+});
+test('missing or ambiguous ownership never starts a deployment audit',async t=>{
+  const {ops,state}=simulation(t);
+  let reads=0;
+  ops.pages=ops.audit=()=>{reads++;return {};};
+  for(const value of [null,[],['/','/'],{owners:['/']},()=>['/']]){
+    ops.scope=()=>value;
+    await assert.rejects(gate(receipt,undefined,ops),/No proven affected pages/);
+  }
+  assert.equal(reads,0);
+  assert.equal(state.calls,0);
+});
 test('review has no side effects, verified promotion records the rollback source',async t=>{
   const {ops,state,dir}=simulation(t);
   const {token,report}=await gate(receipt,undefined,ops);
@@ -75,6 +452,13 @@ for(const fault of ['wrong project','preview','failed build','alias moved','bad 
   'promotion failure','live alias','live checks','live content']) {
   test(fault+' cannot advance the trusted record',async t=>{
     const {ops,state,dir}=simulation(t);
+    if(fault==='candidate audit'){
+      ops.audit=()=>{throw Error(fault)};
+      await assert.rejects(gate(receipt,undefined,ops),/candidate audit/);
+      assert.equal(state.calls,0);
+      assert.equal(current(dir).deployment,'dpl_old');
+      return;
+    }
     let {token}=await gate(receipt,undefined,ops);
     const inspect=ops.inspect,pages=ops.pages;
     if(fault==='wrong approval') token='0'.repeat(64);
@@ -92,10 +476,11 @@ for(const fault of ['wrong project','preview','failed build','alias moved','bad 
     if(fault==='inventory drift') ops.assetHash=()=>'other';
     if(fault==='promotion failure') ops.promote=()=>{throw Error(fault);};
     ops.audit=origin=>{
-      if(fault==='candidate audit'||(origin===prod&&fault==='live checks')) throw Error(fault);
-      if(fault==='late production change') ops.inspect=()=>({...inspect(prod),id:'dpl_other'});
+      if(origin===prod&&fault==='live checks')throw Error(fault);
+
     };
     ops.pages=origin=>{
+      if(origin!==prod && fault==='late production change')ops.inspect=()=>({...inspect(prod),id:'dpl_other'});
       const data=pages(origin);
       if((origin!==prod&&fault==='unexpected homepage')||(state.live&&fault==='live content')) data['/'].copy='other';
       if(origin!==prod&&fault==='unexpected Chinese link') data['/zh/'].links='changed';
@@ -144,8 +529,213 @@ test('a failed record write retains the last verified deployment',async t=>{
 });
 
 const {classify,scope,verifyHome,verifyPage}=require('./release-scope.cjs');
+test('representative navigation and controls preserve bilingual owners and reject behavior changes',t=>{
+  const stage=temporary(t),rollbackFolder=temporary(t);
+  const header='components/site-header.tsx',float='components/whatsapp-button.tsx',menu='content/menus.json';
+  for(const dir of [stage,rollbackFolder]){
+    for(const sub of ['components','content/bodies','app'])fs.mkdirSync(path.join(dir,sub),{recursive:true});
+    for(const file of [header,float,menu,'content/body-index.json','content/pages.json','content/language-pairs.json'])
+      fs.copyFileSync(path.join(root,file),path.join(dir,file));
+    fs.writeFileSync(path.join(dir,'content/bodies/8767.html'),'terms');
+    fs.writeFileSync(path.join(dir,'app/globals.css'),'.furniture-tiles .item-card span { line-height: 1.25; }');
+  }
+  const source=file=>fs.readFileSync(path.join(rollbackFolder,file),'utf8');
+  const run=(file,next)=>{
+    fs.writeFileSync(path.join(stage,file),next);
+    return scope({stage,rollbackFolder});
+  };
+  const expected=['/','/zh/首頁/','/furniture-disposal/','/zh/棄置傢俬/'].sort();
+  assert.deepEqual(run(header,source(header).replace('const enquiryLabel = chinese ? "','const enquiryLabel = chinese ? "測試')),expected);
+  assert.equal(run(header,source(header).replace('const enquiryLabel =','const enquiryLabel = false ||')),null);
+  run(header,source(header));
+  const rows=JSON.parse(source(menu)),contact=rows.find(x=>x.menu==='main-menu'&&x.url==='/contact/');
+  contact.title+=' Test';
+  assert.deepEqual(run(menu,JSON.stringify(rows)),expected);
+  contact.url='https://example.org/';
+  assert.equal(run(menu,JSON.stringify(rows)),null);
+  run(menu,source(menu));
+  assert.deepEqual(run(float,source(float).replace('aria-label="','aria-label="Contact ')),expected);
+  assert.equal(run(float,source(float).replace('site.whatsapp','site.phoneTel')),null);
+  run(float,source(float));
+  assert.deepEqual(run('app/globals.css',source('app/globals.css').replace('1.25','1.3')),expected);
+  assert.deepEqual(run('content/bodies/8767.html','edited'),[...expected,'/terms-conditions/','/zh/條款及細則/'].sort());
+  assert.equal(run('app/globals.css','body { color: red }'),null);
+});
+test('footer link edits check four representatives plus directly edited owners, never unrelated code',t=>{
+  const stage=temporary(t),rollbackFolder=temporary(t);
+  const file='components/site-footer.tsx',body='content/bodies/8767.html';
+  const old=fs.readFileSync(path.join(root,file),'utf8');
+  const {links}=require('./release-scope.cjs').footerLinks(old);
+  assert.equal(links.length,3);
+  const label=links[2].zhText;
+  const change=old.replace('>'+label+'</Link>', '>'+label+'測試</Link>');
+  assert.notEqual(old,change);
+  for(const dir of [stage,rollbackFolder]){
+    for(const sub of ['components','content/bodies'])fs.mkdirSync(path.join(dir,sub),{recursive:true});
+    for(const name of ['pages.json','body-index.json','language-pairs.json'])
+      fs.copyFileSync(path.join(root,'content',name),path.join(dir,'content',name));
+    fs.writeFileSync(path.join(dir,file),old);
+    fs.writeFileSync(path.join(dir,body),'terms');
+    fs.writeFileSync(path.join(dir,'content/bodies/zh-terms.html'),'條款');
+  }
+  const run=source=>{
+    fs.writeFileSync(path.join(stage,file),source);
+    return scope({stage,rollbackFolder});
+  };
+  const sample=['/','/zh/首頁/','/furniture-disposal/','/zh/棄置傢俬/'];
+  assert.deepEqual(run(change),sample.sort());
+  assert.equal(run(change.replace(links[2].zh,'/zh/不存在的測試頁面/')),null);
+  assert.equal(run(change+'\n// unrelated'),null);
+  assert.equal(run(change.replace('const chinese =','const chinese = true ||')),null);
+  fs.writeFileSync(path.join(stage,body),'new terms');
+  fs.writeFileSync(path.join(stage,'content/bodies/zh-terms.html'),'新條款');
+  assert.deepEqual(run(change),[...sample,'/terms-conditions/','/zh/條款及細則/'].sort());
+});
+
+test('mixed service changes always retain their affected routes and translations',async t=>{
+  const {releaseScope}=require('./release-scope.cjs');
+  const rollbackFolder=temporary(t),stage=temporary(t),receipt={rollbackFolder,stage};
+  const index=require('../content/body-index.json');
+  const body=p=>'content/bodies/'+(p==='/'?'4993':index[p].id)+'.html';
+  const services=['/','/furniture-disposal/','/junk-removal/','/appliance-removal/'];
+  const demolition=['/zh/清拆常見問題/','/zh/工程案例/','/home-demolition/','/zh/清拆僭建物/'];
+  for(const dir of [stage,rollbackFolder]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    fs.mkdirSync(path.join(dir,'scripts'));
+    for(const f of ['content/pages.json','content/body-index.json','content/language-pairs.json','scripts/release-assets.json'])
+      fs.copyFileSync(path.join(root,f),path.join(dir,f));
+    for(const p of [...services,...demolition])fs.writeFileSync(path.join(dir,body(p)),'<p>Original</p>');
+  }
+  const pairs=require('../content/language-pairs.json');
+  for(const p of services)
+    fs.writeFileSync(path.join(stage,body(p)),'<a href="https://wa.me/85298477838">Quote</a>');
+  const expected=services.flatMap(p=>[p,pairs[p]]);
+  assert.deepEqual(await releaseScope(receipt),expected.sort());
+  for(const p of demolition){
+    const file=path.join(stage,body(p));
+    fs.writeFileSync(file,'<p>Changed</p>');
+    assert.deepEqual(await releaseScope(receipt),[...expected,p,pairs[p]].sort());
+    fs.copyFileSync(path.join(rollbackFolder,body(p)),file);
+  }
+  fs.writeFileSync(path.join(stage,'shared.css'),'body{}');
+  assert.equal(await releaseScope(receipt),null);
+});
+test('sitemap membership follows the isolated catalogue without fetching pages',()=>{
+  const verify=require('./release-scope.cjs').verifySitemapPaths;
+  const list=[{path:'/'},{path:'/zh/'},{path:'/old/',template:'category'}];
+  verify(['/zh/','/'],list);
+  verify(['/','/zh/','/new/'],[...list,{path:'/new/'}]);
+  for(const paths of [[],['/'],['/','/other/'],['/','/zh/','/zh/'],['/','/zh/','/old/']])
+    assert.throws(()=>verify(paths,list));
+  assert.throws(()=>verify(['/','/zh/'],[...list,list[0]]));
+});
+test('service styles prove both owners before upload and fail closed on mixed or escaped scope',t=>{
+  const rollbackFolder=temporary(t),stage=temporary(t);
+  const prefix='article.service-page:has(.sofa-types)';
+  const old='body{color:black}'+prefix+'{.card{padding:1rem}}';
+  const next=old+'@media (width < 800px){'+prefix+' .card { display:grid; > div { gap:1rem } }}';
+  for(const dir of [rollbackFolder,stage]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    fs.mkdirSync(path.join(dir,'app'));
+    for(const name of ['pages','language-pairs','body-index'])
+      fs.copyFileSync(path.join(root,'content',name+'.json'),path.join(dir,'content',name+'.json'));
+    for(const id of [8395,10683])fs.writeFileSync(path.join(dir,'content/bodies/'+id+'.html'),'<div class="sofa-types">'+dir+'</div>');
+    fs.writeFileSync(path.join(dir,'app/globals.css'),old);
+  }
+  const run=css=>{
+    fs.writeFileSync(path.join(stage,'app/globals.css'),css);
+    const receipt={stage,rollbackFolder};
+    const routes=scope(receipt);
+    assert(!require('./release-scope.cjs').isTextReceipt(receipt));
+    return routes;
+  };
+  assert.deepEqual(run(next),['/sofa-removal/','/zh/棄置梳化/']);
+  const receipt={stage,rollbackFolder},review=require('./release-scope.cjs').styleReview;
+  scope(receipt);
+  assert.equal(review(receipt),undefined);
+  for(const id of [8395,10683])fs.copyFileSync(path.join(rollbackFolder,'content/bodies/'+id+'.html'),path.join(stage,'content/bodies/'+id+'.html'));
+  assert.deepEqual(scope(receipt),['/sofa-removal/','/zh/棄置梳化/']);
+  assert.deepEqual(review(receipt),{file:'app/globals.css',firstLine:1,removed:[old],added:[next]});
+  fs.writeFileSync(path.join(stage,'app/globals.css'),old);
+  scope(receipt);
+  assert.equal(review(receipt),undefined);
+  for(const id of [8395,10683])fs.writeFileSync(path.join(stage,'content/bodies/'+id+'.html'),'<div class="sofa-types">'+stage+'</div>');
+  for(const css of [next+'body{color:red}',next.replace('black','red'),next.replace(' .card {',', body {'),
+    next.replace(' .card {',' + div {'),next.replace('display:grid','background:url(/asset)'),
+    next.replace('display:grid','@font-face {font-family:example}'),next+'{'])
+    assert.equal(run(css),null);
+  fs.writeFileSync(path.join(stage,'content/bodies/5195.html'),'<div class="sofa-types"></div>');
+  fs.writeFileSync(path.join(rollbackFolder,'content/bodies/5195.html'),'other');
+  assert.equal(run(next),null);
+});
+
+test('publication defaults to the guarded session and preparation stays local',()=>{
+  const {cli}=require('./prepare-isolated-release.cjs'),args=['base','content/bodies/8395.html'];
+  assert.deepEqual(cli(args),{action:'prepare',args});
+  for(const flags of [['--upload'],['--upload','--session']])
+    assert.deepEqual(cli([...flags,...args]),{action:'session',args});
+  assert.deepEqual(cli(['--upload','--stage-only',...args]),{action:'stage',args:['--upload',...args]});
+});
+
+test('session timing separates approval wait and never counts review only as publication',async t=>{
+  const dir=temporary(t),{report,timed}=require('./release-timing.cjs');
+  await report('release-session',()=>timed('Waiting for approval',async()=>{}),dir);
+  await report('release-session',()=>timed('Promotion and live checks',async()=>{}),dir);
+  const logs=fs.readdirSync(dir).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f))));
+  const review=logs.find(x=>!x.published),live=logs.find(x=>x.published);
+  assert.equal(review.underTarget,false);
+  assert.equal(review.automatedMs,Math.max(0,review.elapsedMs-review.steps[0].ms));
+  assert.equal(live.targetMs,60000);
+  assert.equal(live.underTarget,live.automatedMs<60000);
+});
+
+test('component styles require unchanged selectors, breakpoints and surrounding CSS',()=>{
+  const {componentStyles}=require('./release-scope.cjs');
+  const before=fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
+  const changed=before.replace(/(\.furniture-tiles \.item-card span \{ line-height: )[\d.]+/,(_,prefix)=>prefix+'1.234')
+    .replace(/(\.blog-grid \.blog-card \{\s*position: relative;\s*box-shadow: )[^;]+/,(_,prefix)=>prefix+'0 1px 2px black')
+    .replace(/(not\(\.clearance-info\) > summary \{\s*min-height: )[\d.]+rem/,(_,prefix)=>prefix+'3.125rem');
+  assert.deepEqual(componentStyles(before,changed),['faq','guides','tiles']);
+  for(const unsafe of [changed+'body{color:red}',changed.replace('.furniture-tiles','.other'),
+    changed.replace('1.234','url(/new.png)'),changed.replace('3.125rem','3rem; color: red'),
+    changed.replace('@media','@supports'),changed+'{'])
+    assert.equal(componentStyles(before,unsafe),null);
+});
+
+test('only existing same-path service photos qualify, never keys, shared assets or removals',()=>{
+  const {replacements}=require('./release-scope.cjs');
+  const key='furniture-disposal/project.webp',a={[key]:[10,'a']},b={[key]:[20,'b']};
+  assert.deepEqual(replacements(a,b),[key]);
+  for(const invalid of [a,{}, {...b,extra:[1,'b']},{'new.jpg':[2,'c']}])
+    assert.equal(replacements(a,invalid),null);
+  for(const name of ['google742f32473356b21d.html','key.txt','demolition/a.webp','logo.png','junk-removal/../a.jpg'])
+    assert.equal(replacements({[name]:[1,'a']},{[name]:[2,'b']}),null);
+});
+
+test('unscoped audit, comparison and shared changes cannot start catalogue crawls',async t=>{
+  const {releaseScope}=require('./release-scope.cjs');
+  const stage=temporary(t),rollbackFolder=temporary(t);
+  for(const dir of [stage,rollbackFolder]){
+    fs.mkdirSync(path.join(dir,'app'));
+    fs.writeFileSync(path.join(dir,'app/globals.css'),'.furniture-tiles .item-card span { line-height: '+(dir===stage?'1.23':'1.15')+'; }');
+  }
+  t.mock.method(global,'fetch',()=>{throw Error('Unexpected page request');});
+  assert.equal(releaseScope({stage,rollbackFolder,url:prod,routes:['/']}),null);
+  await assert.rejects(require('./check-release-origin.cjs').audit(prod),/No proven affected pages/);
+  await assert.rejects(require('./release-pages.cjs').pages(prod),/Affected pages required/);
+  assert.equal(global.fetch.mock.callCount(),0);
+});
+test('media deltas are per source and include posters, inline backgrounds, srcset and new pages',()=>{
+  const {snapshot,newMedia}=require('./release-pages.cjs');
+  const snap=media=>snapshot('<title>Test</title><body><main>'+media+'</main></body>');
+  const old=snap('<img src="/old.webp">');
+  const current=snap('<img src="/old.webp" srcset="/new.webp 2x"><video poster="/poster.webp"></video><div style="background:url(/bg.webp)"></div>');
+  assert.deepEqual(newMedia(current,old).sort(),['bg.webp','new.webp','poster.webp']);
+  assert.equal(newMedia(current,{}).length,4);
+  assert.deepEqual(newMedia(old,old),[]);
+});
 const {parse}=require('next/dist/compiled/node-html-parser');
-test('known families expand together and unknown changes trigger full review',()=>{
+test('known families expand together and unknown changes block unproven releases',()=>{
   const junk=['/junk-removal/','/zh/清理垃圾/'];
   assert.deepEqual(classify(['content/bodies/4994.html','content/sections/junk-guides-zh.html']),junk);
   assert.deepEqual(classify(['content/bodies/6705.html']),['/furniture-disposal/','/zh/棄置傢俬/']);
@@ -195,7 +785,7 @@ test('focused digest binds scope and validates the published pages before record
   assert.equal(release.verification.pages,2);
 });
 
-test('10Q service ownership, paired sections and full review fallbacks',()=>{
+test('10Q service ownership, paired sections and uncertain ownership',()=>{
   const index=require('../content/body-index.json'),pairs=require('../content/language-pairs.json');
   for(const page of require('../content/pages.json')){
     if(page.language!=='en'||!(['item-service','core-service','moving','demolition'].includes(page.template)||page.path==='/donation/'))continue;
@@ -256,7 +846,17 @@ test('every published body resolves to exactly its active routes',()=>{
   const pages=require('../content/pages.json').filter(p=>p.template!=='category');
   const index=require('../content/body-index.json'),pairs=require('../content/language-pairs.json');
   const bodies=pages.map(({path})=>'content/bodies/'+(path==='/'?'4993':index[path].id)+'.html');
-  assert.equal(pages.length,126);
+  // The unpublished legal translation is present only in the authoring catalogue.
+  const legal='/zh/條款及細則/',hasLegal=pages.some(p=>p.path===legal);
+  const paths=pages.map(p=>p.path).filter(p=>p!==legal).sort();
+  assert.equal(pages.length,hasLegal?129:128);
+  assert.equal(require('./check-release-assets.cjs').sha(JSON.stringify(paths)),'6f812096438b0f4dcd5531d41ad7e8b69b33a40fb8390bb1260165e8a847a2dd');
+  if(hasLegal){
+    assert.equal(index[legal].id,'zh-terms');
+    assert.equal(pairs[legal],'/terms-conditions/');
+    assert.equal(pairs['/terms-conditions/'],legal);
+  }
+  assert.equal(pairs['/buildings-department-removal-order-guide/'],'/zh/屋宇署清拆令指南/');
   for(const [i,{path}] of pages.entries()){
     const expected=pairs[path]?[path,pairs[path]].sort():[path];
     assert.deepEqual(classify([bodies[i]]),expected,path);
@@ -264,9 +864,52 @@ test('every published body resolves to exactly its active routes',()=>{
   assert.equal(classify(bodies),null);
   assert.equal(classify([...bodies].reverse()),null);
   assert.deepEqual(classify(['content/bodies/8767.html','content/bodies/4993.html','content/bodies/5784.html']),
-    ['/','/terms-conditions/','/zh/首頁/']);
+    ['/','/terms-conditions/',...(hasLegal?[legal]:[]),'/zh/首頁/'].sort());
   for(const other of ['content/blog-posts.json','components/shared-sections.tsx','content/sections/unknown.html','content/bodies/3559.html'])
     assert.equal(classify([bodies[0],other]),null);
+});
+
+test('new article pairs include blog navigation and reject unrelated changes',t=>{
+  const stage=temporary(t),rollbackFolder=temporary(t);
+  const fresh=['/new-guide/','/zh/新指南/'];
+  for(const dir of [stage,rollbackFolder]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    const save=(name,value)=>fs.writeFileSync(path.join(dir,'content',name+'.json'),JSON.stringify(value));
+    const urls=['/blog/','/zh/網誌/','/prior/','/zh/前文/',...(dir===stage?fresh:[])];
+    const map=fn=>Object.fromEntries(urls.map((p,i)=>[p,fn(i)]));
+    save('pages',[...urls.map((p,i)=>({path:p,language:i%2?'zh':'en',template:i<2?'company':'article',postType:i<2?'page':'post'})),{path:'/terms/',language:'en',template:'legal'}]);
+    save('language-pairs',map(i=>urls[i^1]));
+    save('body-index',{...map(i=>({id:String(i),kind:i<2?'page':'post'})),'/terms/':{id:'terms',kind:'page'}});
+    save('blog-posts',urls.slice(2).map(p=>({path:p,categories:[]})));
+    save('blog-covers',map(i=>'/'+i+'.jpg'));
+    urls.forEach((p,i)=>fs.writeFileSync(path.join(dir,'content/bodies',i+'.html'),p));
+  }
+  const receipt={stage,rollbackFolder};
+  assert.deepEqual(scope(receipt),[...fresh,'/blog/','/zh/網誌/','/prior/','/zh/前文/'].sort());
+  fs.writeFileSync(path.join(stage,'unrelated.ts'),'changed');
+  assert.equal(scope(receipt),null);
+  fs.unlinkSync(path.join(stage,'unrelated.ts'));
+  fs.writeFileSync(path.join(stage,'content/language-pairs.json'),'{}');
+  assert.equal(scope(receipt),null);
+});
+
+test('partial removal-order workspace restores fail closed',()=>{
+  const check=require('./check-order-recovery.cjs');
+  check(root);
+  for(const [file,token] of [
+    ['content/pages.json','僭建物清拆及還原工程｜天台屋'],
+    ['content/pages.json','/zh/屋宇署清拆令指南/'],
+    ['content/body-index.json','/zh/屋宇署清拆令指南/'],
+    ['content/language-pairs.json','/zh/屋宇署清拆令指南/'],
+    ['app/globals.css','nav.order-contents'],
+    ['scripts/check-consistency.cjs','UBW enquiry journey'],
+    ['content/bodies/removal-order-guide.html','#rooftops']
+  ]) {
+    assert.throws(()=>check(root,name=>{
+      const source=fs.readFileSync(path.join(root,name),'utf8');
+      return name===file?source.replace(token,'missing'):source;
+    }),assert.AssertionError,file);
+  }
 });
 
 test('only isolated homepage pricing text qualifies inside the shared component',t=>{
@@ -307,4 +950,24 @@ test('single and mixed selections bind every route through promotion and IndexNo
     assert(matchesPair(result,routes,routes.map(r=>prod+encodeURI(r))));
     assert(!matchesPair(result,routes,[prod+'/unrelated/']));
   }
+});
+
+test('offline results bind the shared runner and only their own suite registration',()=>{
+  const {runnerHash}=require('./release-tests.cjs');
+  const source=fs.readFileSync(path.join(__dirname,'release-tests.cjs'),'utf8');
+  const modified=source.replace(/assets.test.cjs',\d+/,"assets.test.cjs',999");
+  assert.notEqual(runnerHash(source,'assets'),runnerHash(modified,'assets'));
+  for(const group of ['flow','indexnow']){
+    assert.equal(runnerHash(source,group),runnerHash(modified,group));
+    assert.notEqual(runnerHash(source,group),runnerHash(source+'// changed',group));
+  }
+});
+test('offline lock excludes concurrent owners and releases after failure',t=>{
+  const {withProofLock}=require('./release-tests.cjs');
+  const lock=path.join(temporary(t),'test.lock');
+  assert.throws(()=>withProofLock(lock,()=>{
+    assert.throws(()=>fs.mkdirSync(lock),{code:'EEXIST'});
+    throw Error('suite failed');
+  }),/suite failed/);
+  assert.equal(withProofLock(lock,()=>42),42);
 });

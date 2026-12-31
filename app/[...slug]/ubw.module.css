@@ -1,0 +1,548 @@
+.removal {
+  & :global(#furniture-collection-process) a:global(.uw-order-link) {
+    display: block;
+    width: fit-content;
+    padding-block: 10px;
+    min-height: 44px;
+    color: var(--text-link);
+    font-weight: 700;
+    &:is(:hover, :focus-visible) { color: var(--ink); }
+    &:focus-visible { outline: 2px solid var(--text-link); }
+  }
+  & :global(.home-copy):has(> :is(:global(#ubw-process),:global(#housing-process))) { padding-top: 0 !important; }
+  @media (min-width: 800px) {
+    & :global(.home-copy):has(> :is(:global(#ubw-process),:global(#housing-process))) { padding-top: 32px !important; }
+  }
+  & [data-shared="contact-info"] > :global(.cta) { text-align: center; margin-top: 1.5rem; }
+  & :global(.uw-rows) ul { list-style: disc; padding-inline-start: 1.25rem; }
+  & :global(.uw-included) { max-width: 800px; margin: 24px auto 0; }
+  & :global(.uw-included) h3 { text-align: left; }
+  & :global(.uw-included) ul {
+    margin: 10px 0 0;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    columns: 2;
+    column-gap: 36px;
+  }
+  & :global(.uw-included) li { break-inside: avoid; margin: 0; padding-block: 3px; }
+  & :global(.uw-included) li::marker { color: var(--orange); }
+  @media (max-width: 639px) {
+    & :global(.uw-included) ul { columns: 1; }
+  }
+  & :global(.uw-trust) + :global(.uw-register) a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    & :global(.uw-register) a span { transition: transform 180ms ease; }
+    & :global(.uw-register) a:hover span { transform: translateX(4px); }
+  }
+  & :global(.uw-rows) li::marker { color: var(--orange); }
+  & :global(.uw-pair) :global(.cta) { margin-top: 12px; }
+  & :global(.uw-links) { line-height: 2; }
+  & :is([aria-labelledby="ubw-related"],[aria-labelledby="housing-related"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 24px);
+    max-width: 896px;
+    margin-inline: auto;
+    & a[href] {
+      display: flex;
+      flex-direction: column;
+      background: var(--sand);
+      border-radius: 20px;
+      color: var(--ink);
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    & a[href] img { aspect-ratio: 16/9; object-fit: cover; border-radius: 20px 20px 0 0; }
+    & a[href] :is(h3,p,b) { margin-inline: clamp(10px, 2vw, 20px); }
+    & b { margin-top: auto; padding-block: 14px; color: var(--text-link); font-size: .875rem; }
+    & b span { display: inline-block; }
+    & a:focus-visible { outline: 3px solid var(--text-link); outline-offset: 3px; }
+    & a:is(:hover,:focus-visible) b { color: var(--ink); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      & a, & b span { transition: transform 180ms ease; }
+      & a:hover { transform: translateY(-4px); }
+      & a:hover b span { transform: translateX(4px); }
+    }
+    @media (max-width: 599px) {
+      & a[href] h3 { font-size: 1rem; }
+      & a[href] p { font-size: .875rem; line-height: 1.5; }
+    }
+  }
+  @media (min-width: 960px) {
+    & :global(.page-hero.hero-clear) > p { margin-inline: 0 !important; align-self: flex-start !important; text-align: left !important; }
+    & :global(.page-hero.hero-clear) { align-items: flex-start; text-align: left; background-position: center 34%; }
+    & :global(.page-hero.hero-clear) > :is(h1,p,a) { align-self: flex-start; text-align: left; max-width: 48%; }
+  }
+  @media (max-width: 799px) {
+    & :global(.uw-pair) :global(.cta) { text-align: center; }
+    & :global(.page-hero.hero-clear) { background-position: 66% center; }
+  }
+  & [id] { scroll-margin-top: 6rem; }
+  & :global(.uw-block) {
+    max-width: 1088px;
+    margin-inline: auto;
+    width: 100%;
+    padding: 0;
+    margin-block: clamp(40px, 5vw, 72px);
+    display: block;
+  }
+  & :global(.uw-block) h2 { text-align: center; margin: 0 0 24px; }
+  & :global(#ubw-examples) + p { text-align: center; text-wrap: balance; }
+  & :global(#ubw-identification), & :global(#project-track) + p { text-align: center; }
+  & :global(#ubw-identification) a, & :global(#project-track) + p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  & :global(#project-track) > div {
+    background: var(--sand);
+    border-radius: 20px;
+    overflow: hidden;
+    padding-bottom: 20px;
+  }
+  & :global(#project-track) img { border-radius: 0; }
+  & :global(#project-track) :is(h3,strong,p) { margin-inline: clamp(16px,2vw,24px); }
+  & :global(#ubw-contractor) + p + p { text-align: left; max-width: 800px; }
+  & :global(#project-track) h3 { text-align: left; text-wrap: balance; }
+  & :global(#project-track) p, & :global(.uw-cards) p { text-wrap: pretty; }
+  & :global(#ubw-contractor) + p, & :global(.uw-trust) + p {
+    max-width: 800px;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  & :global(.uw-block) h3 { margin: 16px 0 6px; }
+  & :global(.uw-block) p { margin: 0; }
+  & :global(.uw-block) > p, & :global(.uw-links) { max-width: 800px; text-align: center; margin: 16px auto; }
+  & :global(.uw-block) img { width: 100%; height: auto; border-radius: 20px; display: block; }
+  & :global(.uw-pair), & :global(.uw-cards), & :global(.uw-trust), & :global(.uw-guide) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: clamp(16px,3vw,40px);
+    align-items: center;
+  }
+  & :global(#project-track) { align-items: stretch; }
+  & :global(#project-track) strong { display: block; margin-bottom: 8px; }
+  & :global(.uw-pair) a { display: inline-flex; align-items: center; min-height: 44px; }
+  & :global(.uw-cards) img { aspect-ratio: 3 / 2; object-fit: cover; }
+  & :global(#pricing) :global(.uw-rates) { line-height: 1.75; }
+  @media (max-width: 359px) {
+    & :global(.uw-rates) strong span { display: none; }
+  }
+  & :global(#rooftop) + div h3 {
+    text-align: left;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  & :global(#rooftop) + div a[href$="#rooftops"] {
+    gap: 5px;
+    & span { display: inline-block; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      & span { transition: transform 180ms ease; }
+      &:hover span { transform: translateX(4px); }
+    }
+  }
+  & :global(.uw-cards), & :global(.uw-trust) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+  & :global(.uw-cards) > div, & :global(.uw-trust) > div { background: var(--sand); border-radius: 20px; overflow: hidden; }
+  & :global(.uw-cards) img { border-radius: 0; }
+  & :global(.uw-cards) h3 { margin: 14px 16px 4px; }
+  & :global(.uw-cards) p { padding: 0 16px 16px; }
+  & :global(.uw-trust) > div { text-align: center; padding: 18px; }
+  & :global(.uw-trust) strong, & :global(.uw-guide) strong, & :global(.uw-guide) b { display: block; margin-block: 8px; }
+  & :global(.uw-trust) svg { margin: auto; color: var(--text-link); }
+  & :global(.uw-guide) { max-width: 896px; margin-inline: auto; color: var(--ink); font-weight: 400; }
+  & :global(.uw-guide) strong { font-size: 1.25rem; line-height: 1.35; }
+  & :global(.uw-guide) b, & :global(.uw-links) a, & :global(.uw-block) a:not(:is([aria-labelledby="ubw-related"],[aria-labelledby="housing-related"]) a,:global(.uw-guide),[href*="wa.me"]) { color: var(--text-link); font-weight: 700; }
+  & :global(.uw-guide):is(:hover,:focus-visible) b, & :global(.uw-links) a:hover, & :global(.uw-block) a:not(:is([aria-labelledby="ubw-related"],[aria-labelledby="housing-related"]) a,[href*="wa.me"]):hover { color: var(--ink); }
+  & :global(.uw-actions) { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  & :global(.uw-rows) { max-width: 800px; margin: 20px auto 0; }
+  & :global(.uw-rows:not(.db-reading)) details { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  & :global(.uw-rows:not(.db-reading)) summary { padding: 12px 0 0; cursor: pointer; font-weight: 700; min-height: 44px; }
+  & :global(.uw-rows) summary:hover, & :global(.db-reading) summary:hover { color: var(--text-link); }
+  & :global(#ubw-pricing-details) ul { margin-bottom: 16px; }
+  @media (max-width: 960px) {
+    & :global(.db-reading) details > :is(p, ul) {
+      padding-inline-end: clamp(0px, calc(480px - 50vw), 4rem);
+    }
+  }
+  & :global(.uw-rows) p, & :global(.uw-rows) li { margin-top: 8px; }
+  & :global(.uw-block) table { width:100%; border-collapse: collapse; margin-block: 16px; }
+  & :global(.uw-block) :is(th,td) { text-align:left; padding: 8px; border-bottom: 1px solid var(--line); }
+  & :global(.uw-block) thead { background:var(--sand); }
+  @media (width < 800px) {
+    & :global(.uw-pair), & :global(.uw-guide), & :global(.uw-trust) { grid-template-columns: 1fr; }
+    & :global(.uw-cards) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    & :global(.uw-cards) h3 { margin: 10px 10px 4px; }
+    & :global(.uw-cards) p { padding: 0 10px 12px; }
+    & :global(.uw-block) :is(th,td) { padding: 8px 3px; font-size: .875rem; }
+    & :global(.uw-trust) > div { text-align: left; padding: 12px; }
+    & :global(.uw-trust) svg { float: left; margin: 8px 12px 0 0; }
+    & :global(.uw-trust) strong { margin: 0; }
+  }
+}
+
+.removal.housing {
+  & :global(.home-highlights) { margin-bottom: 0; }
+  & :global(#furniture-collection-process) { padding-top: 24px !important; }
+
+  & :global(.uw-links):has(a + a) { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+  & :global(.ph-nav) {
+    margin-top: 0;
+    position: sticky;
+    top: var(--jump-header,60px);
+    background: white;
+    z-index: 10;
+    border-bottom: 1px solid var(--line,#ddd);
+    &[data-more]::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 18px;
+      background: linear-gradient(to right, transparent, white);
+      pointer-events: none;
+    }
+    & > div {
+      max-width: 1088px;
+      margin: auto;
+      display: flex;
+      justify-content: safe space-between;
+      overflow-x: auto;
+      padding: 0;
+      scrollbar-width: none;
+    }
+    & a[href] {
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      border-radius: 24px;
+    }
+    & a:focus-visible { outline-offset: -2px; }
+    & a:is(:hover,:focus-visible,[aria-current]) { background: var(--sand); color: var(--text-link); }
+  }
+  & [id] { scroll-margin-top: calc(var(--jump-header,72px) + 64px); }
+  & [aria-labelledby="housing-related"] {
+    max-width: 1088px;
+    @media (min-width: 800px) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  }
+  @media (max-width: 799px) {
+    & :global(.page-hero.hero-clear) { background-position: center 22%; }
+  }
+}
+:global(body:has(header.site-nav.is-away)) .housing :global(.ph-nav) { top: 0; }
+
+.removal.housing {
+  & :global(.uw-rows.db-reading) {
+    margin-top: 16px;
+    & details[open] { padding-bottom: 16px; }
+    & details > summary { padding-block: 10px; min-height: 48px; }
+    & details > :is(p,ul) { margin: 8px 0 0; }
+    & details > ul { padding-inline-start: 20px; }
+    & details > ul li { margin-top: 8px; }
+    & details > :last-child:not(summary) { margin-bottom: 0; }
+  }
+  & :global(#housing-handover) > :global(.ph-steps) {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    & > li {
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      margin: 0;
+      padding: 8px 0;
+      counter-increment: step;
+      text-align: left;
+      text-wrap: pretty;
+      & + li { border-top: 1px solid var(--line); }
+      &:first-child { padding-top: 0; }
+      &::before {
+        content: counter(step);
+        font-family: var(--font-display), "Playfair Display", serif;
+        font-size: 1.25rem;
+        line-height: 1.1;
+        color: var(--text-link);
+      }
+    }
+  }
+  & :global(.ph-examples) { position: relative; }
+  & :global(.project-controls) { display: none; }
+  & :global(.uw-block) > h2 { margin-bottom: 16px; }
+  & :global(.uw-trust) > div { padding: 12px; }
+  & section:has(> :global(#housing-related)) { margin-bottom: 40px !important; }
+  & [data-shared="contact-info"] { padding-top: 0 !important; margin-top: 0 !important; }
+  @media (max-width: 799px) {
+    & :global(.uw-trust) { gap: 10px; }
+    & :global(.uw-trust) > div { padding: 8px 12px; }
+    & :global(#project-track) {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      & > div { min-width: 0; flex: 0 0 100%; scroll-snap-align: start; }
+    }
+    & :global(.project-controls)[data-ready] {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 8px;
+      & button {
+        position: absolute;
+        top: 0;
+        margin-top: min(33.3333%, 14rem);
+        transform: translateY(-50%);
+        left: 8px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgb(255 255 255 / 94%);
+        color: var(--ink);
+        cursor: pointer;
+        &:last-child { left: auto; right: 8px; }
+        &:hover { color: var(--text-link); }
+        &:focus-visible { outline: 3px solid var(--text-link); }
+      }
+    }
+  }
+}
+
+.removal.housing {
+  & :global(#project-track) dl {
+    margin: 12px clamp(16px,2vw,24px) 0;
+    & > div {
+      display: grid;
+      grid-template-columns: 4.75em 1fr;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+    & dt { font-weight: 700; }
+    & dd { margin: 0; }
+    @media (max-width: 359px) {
+      & > div { display: block; }
+    }
+  }
+}
+
+
+.removal.housing.pricing {
+  &:where(:not(.residential)) :global(.ph-nav) > div { justify-content: safe center; }
+  @media (min-width: 768px) {
+    &:where(:not(.residential)) :global(.ph-nav) > div {
+      max-width: 896px;
+      justify-content: space-between;
+    }
+  }
+  & :global(.uw-links) {
+    text-align: center;
+    margin-top: 20px;
+  }
+  @media (min-width: 768px) {
+    & :global(.uw-links) { margin-top: 24px; }
+    & :global(#price-contractor) + p { text-align: center; text-wrap: balance; }
+    & :global(#price-contractor) ~ :global(.uw-trust) {
+      max-width: 800px;
+      margin-inline: auto;
+      gap: 16px;
+    }
+  }
+  @media (min-width: 960px) {
+    &:where(:not(.residential)) :global(.page-hero.hero-clear) > :is(h1,p,:global(.furniture-hero-actions)) {
+      width: 45%;
+      max-width: none;
+      align-self: flex-end !important;
+      text-align: center !important;
+      text-wrap: balance;
+    }
+    &:where(:not(.residential)) :global(.page-hero.hero-clear) > :global(.furniture-hero-actions) { justify-content: center; }
+  }
+  & :global(#project-track) strong span, & table td span, & table td:not(:has(span)) { white-space: nowrap; }
+  & table td:has(span) { word-break: keep-all; overflow-wrap: normal; }
+  &:where(:not(.residential)) :global(.ph-nav) + section { margin-top: 24px; }
+  & :global(.dp-row) > img { aspect-ratio: 3/2; object-fit: cover; }
+  & :global(.uw-block) h2 { text-wrap: balance; }
+  & :global(.dp-row) > div { min-width: 0; }
+  & :global(.dp-row) p + p { margin-top: 8px; }
+  & :global(.dp-row) p a { display: inline; }
+  & :global(.dp-row) h3 { text-align: left; margin-top: 24px; }
+  & :global(.uw-block) table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.45;
+    & th, & td {
+      padding: 10px 8px;
+      vertical-align: middle;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    & thead { background: var(--sand); }
+    & a { min-height: 0; }
+    @media (max-width: 420px) {
+      & th, & td { padding: 10px 4px; }
+    }
+  }
+  & :global(.dp-cards) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: clamp(12px,2vw,24px);
+    & > a[href] {
+      display: flex;
+      flex-direction: column;
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 400;
+      border-radius: 20px;
+      overflow: hidden;
+      padding-bottom: 16px;
+      & img { aspect-ratio: 3/2; object-fit: cover; border-radius: 0; }
+      & h3, & p, & b { padding-inline: clamp(12px,2vw,22px); text-align: left; }
+      & p { margin: 4px 0; }
+      & b { margin-top: auto; padding-top: 14px; color: var(--text-link); }
+      & b span { display: inline-block; }
+      &:focus-visible { outline: 2px solid var(--text-link); outline-offset: 3px; }
+      &:is(:hover,:focus-visible) b { color: var(--ink); }
+      @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+        & b span { transition: transform 180ms ease; }
+        &:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgb(0 0 0 / 9%); }
+        &:hover b span { transform: translateX(4px); }
+      }
+    }
+  }
+  & :global(.uw-rows) { margin-top: 16px; }
+  & :global(.uw-rows) details { padding-bottom: 0; }
+  & :global(.uw-rows) details[open] { padding-bottom: 14px; }
+  & :global(.uw-rows) li { margin-bottom: 6px; }
+  & :global(.dp-action), & :global(.uw-block) > :global(.cta) { text-align: center; margin: 20px auto 0; }
+  & :global(.uw-block) > :global(.dp-note) { text-align: center; text-wrap: balance; }
+  & :global(#project-track) > div img { aspect-ratio: 3/2; object-fit: cover; }
+  @media (min-width:800px) {
+    & :global(#project-track) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    & :global(.dp-related) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  }
+  @media (max-width:799px) {
+    & :global(#partial-prices) + div > img { display: none; }
+    & :global(.dp-cards) > a[href] :is(b,p) { font-size: 15px; line-height: 1.5; }
+    & :global(.dp-cards) > a[href] h3 { text-wrap: balance; }
+    & :global(.dp-cards) > a[href] strong { white-space: nowrap; }
+    & :global(.dp-row) > img { aspect-ratio: 2/1; }
+    & :global(.dp-row) + :global(.uw-rows) { margin-top: 12px; }
+    &:where(:not(.residential)) :global(.uw-block) h2 { font-size: 28px; }
+    @media (max-width:359px) {
+      & :global(.dp-cards):not(:global(.dp-related)) { grid-template-columns: minmax(0,1fr); }
+    }
+  }
+}
+
+.removal.housing.pricing.residential {
+  @media (min-width: 960px) {
+    & :global(.page-hero.hero-clear) > :global(.furniture-hero-actions) {
+      align-self: flex-start;
+      justify-content: flex-start;
+      margin-inline: 0;
+      width: fit-content;
+    }
+  }
+  & :global(.uw-cards) img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  & :global(.uw-block) > :global(.furniture-hero-actions) { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:16px; margin-top:20px; }
+  & :global(.uw-block) > :global(.furniture-hero-actions) p { margin:0; }
+  & :global(.uw-block) > :global(.furniture-hero-actions) > a { display:inline-flex; align-items:center; min-height:44px; }
+  & :global(#project-track) p strong { display:inline; white-space:nowrap; }
+  & :global(#strip-options) { text-align:center; text-wrap:balance; }
+  & :global(#project-track) > div img { object-position:center 62%; }
+  & :global(#residential-rates) td span { display:inline-block; }
+  & :global(.dp-related) > a[href] img { aspect-ratio: 16/9; }
+  & :global(.dp-related) h3 { margin-top:12px; overflow-wrap:anywhere; }
+  @media (max-width: 767px) {
+    & :global(.dp-row) > div { display:contents; }
+    & :global(.dp-row) { display:flex; flex-direction:column; gap:0; align-items:stretch; }
+    & :global(.dp-row) > img { order:1; margin-top:16px; }
+    & :global(.uw-cards) h3 { overflow-wrap:anywhere; }
+  }
+  & :global(.res-short) { display:none; }
+  @media (max-width: 359px) {
+    & :global(.res-short) { display:inline; }
+    & :global(.res-long) { display:none; }
+  }
+  & :global(.uw-rows) details[name="res-scope"] p,
+  & :global(.uw-rows) details[name="res-proof"]:last-child p { margin-block:8px 0; }
+  & :global(.uw-links) a { display:inline-flex; align-items:center; min-height:44px; margin-block:-8px; }
+  & [data-shared="contact-info"] a:is([href^="tel:"],[href^="mailto:"]):is(:hover,:focus-visible) {
+    --text-link: #ad5000;
+    color:var(--text-link);
+    & :is(strong, svg) { color:inherit; }
+  }
+}
+
+.removal.housing.pricing.directory {
+  & :global(.dp-cards) > a[href] :global(.directory-brief) { display:none; }
+  & :global(.dp-cards) > a[href] b :global(.directory-full) { display:inline; }
+  & :global(.dp-cards) > a[href] b :is(:global(.directory-full),:global(.directory-brief)) { transition:none; transform:none; }
+  & :global(.dp-cards) > a[href] img { transition:transform 180ms ease; }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    & :global(.dp-cards) > a[href]:hover img { transform:scale(1.025); }
+  }
+  & :global(#project-track) > div > a:not(:global(.project-photo)) { margin:0 16px 8px; }
+  & :global(.uw-rows) table td { white-space:normal; }
+  & :global(.uw-rows) table { width:100%; }
+  & :global(.uw-rows) table th { white-space:normal; }
+  & :global(.dp-row) > div > h3:first-child { margin-top:0; }
+  @media (max-width:1023px) {
+    & :global(.dp-cards) > a[href] :is(p,b) :global(.directory-full) { display:none; }
+    & :global(.dp-cards) > a[href] :global(.directory-brief) { display:inline; }
+    & :global(.dp-cards) > a[href] b { display:none; }
+    & :global(.dp-cards) > a[href] { padding-bottom:12px; }
+  }
+  @media (max-width:767px) {
+    & :global(.dp-row) h3 { margin-top:14px; }
+    & :global(#project-track) > div img { aspect-ratio:16/9; }
+    & :global(.project-controls) button { margin-top:min(28.125%,14rem); }
+    & :global(.uw-block) > h3 { margin-top:16px; }
+    & :global(.uw-block) > :global(.furniture-hero-actions) { margin-top:16px; }
+  }
+  @media (min-width:768px) and (max-width:1023px) {
+    & :global(.dp-related) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    & :global(.dp-related) > a[href] h3 { text-wrap:balance; }
+  }
+  & :global(.main-demo-logos) { display:grid; grid-template-columns:minmax(0,1fr); position:relative; width:100%; padding:12px 0; gap:0; }
+  & :global(.main-demo-logos) :is(input,:global(.venue-window)) { grid-area:1 / 1; }
+  & :global(.main-demo-logos) :global(.venue-logo) img { max-width:100%; height:44px; width:100%; object-fit:contain; }
+  & :global(.uw-trust) a { display:inline-flex; min-height:44px; align-items:center; }
+  & :global(#furniture-collection-process) > :global(.uw-rows) { grid-column:1; width:100%; margin:0; }
+  @media (min-width:800px) {
+    & :global(#furniture-collection-process) > :global(.how-photo) { grid-row:2 / 4; align-self:center; }
+  }
+  & :global(#project-track) > div > a:global(.project-photo) {
+    position:relative; display:block; width:100%; margin:0; padding:0; cursor:zoom-in;
+    & img { width:100%; display:block; margin:0; object-position:center 55%; }
+    & span { position:absolute; right:12px; bottom:12px; display:grid; place-items:center; width:32px; height:32px; background:white; border-radius:50%; color:var(--ink); font-size:20px; }
+    &:focus-visible { outline:3px solid var(--text-link); outline-offset:-3px; }
+  }
+  & :global(#project-track) > div:nth-child(2) :global(.project-photo) img { object-position:center 48%; }
+  & :global(#project-track) > div:nth-child(3) :global(.project-photo) img { object-position:center 62%; }
+  & :global(.project-viewer) {
+    position:fixed; margin:auto; padding:0; border:0; border-radius:16px; max-width:94vw; max-height:92dvh;
+    &::backdrop { background:rgb(0 0 0 / 80%); }
+    & figure { margin:0; }
+    & figure img { display:block; width:auto; height:auto; max-width:94vw; max-height:92dvh; margin:0; object-fit:contain; }
+    & button { position:absolute; right:12px; top:12px; background:white; color:var(--ink); width:44px; height:44px; font-size:28px; border-radius:50%; cursor:pointer; }
+  }
+  & :global(.uw-block) > h3 { margin-top:24px; text-align:center; }
+  & :global(#project-track) > div > a:not(:global(.project-photo)) { display:inline-flex; align-items:center; min-height:44px; }
+  & :global(.dp-cards) > a[href] { overflow-wrap:anywhere; }
+  & :global(.dp-cards) > a[href] b { white-space:normal; }
+  & :global(.page-hero.hero-clear) { background-image:linear-gradient(to top,rgba(0,0,0,.72),transparent 80%),var(--hero); }
+}

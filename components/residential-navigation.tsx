@@ -10,6 +10,16 @@ export function ResidentialNavigation() {
     const row = nav?.querySelector<HTMLElement>("#residential-menu");
     if (!nav || !header || !root || !row) return;
 
+    const housingMenu = nav.matches(".ph-nav");
+    const clickRoot: HTMLElement = housingMenu ? root : nav;
+    const updateFade = () => {
+      nav.toggleAttribute("data-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+    };
+    if (housingMenu) row.addEventListener("scroll", updateFade, { passive: true });
+    const floating = housingMenu ? document.querySelector<HTMLAnchorElement>("a.whatsapp-float") : null;
+    const previous = floating?.href;
+    const quote = root.querySelector<HTMLAnchorElement>('.page-hero a[href*="wa.me"]');
+    if (floating && quote) floating.href = quote.href;
     const links = Array.from(nav.querySelectorAll("a"));
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
     const reveal = (link?: HTMLAnchorElement) => {
@@ -20,9 +30,45 @@ export function ResidentialNavigation() {
         row.scrollLeft += item.left - bounds.left + (item.width - bounds.width) / 2;
       }
     };
+    // Native grouped details close the previous answer before the next paint.
+    // Keep the selected summary in view for both pointer and keyboard activation.
+    let restoreFrame = 0;
+    const keepSummary = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.defaultPrevented) return;
+      const summary = event.target.closest<HTMLElement>("details[name] > summary");
+      const panel = summary?.parentElement;
+      if (!summary || !panel || panel.hasAttribute("open")) return;
+      const other = root.querySelector<HTMLDetailsElement>(
+        'details[open][name="' + CSS.escape(panel.getAttribute("name")!) + '"]'
+      );
+      if (!other || !(other.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      const before = summary.getBoundingClientRect().top;
+      cancelAnimationFrame(restoreFrame);
+      restoreFrame = requestAnimationFrame(() => {
+        if (!panel.hasAttribute("open") || !summary.isConnected) return;
+        const after = summary.getBoundingClientRect();
+        const target = Math.max(header.offsetHeight + nav.offsetHeight + 12,
+          Math.min(before, window.innerHeight - after.height - 80));
+        const delta = after.top - target;
+        if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
+      });
+    };
+    if (housingMenu) root.addEventListener("click", keepSummary);
+    let lastTarget: HTMLElement | null = null;
     const follow = (event: MouseEvent) => {
       if (event.target instanceof HTMLAnchorElement) {
-        document.getElementById(event.target.hash.slice(1))?.focus({ preventScroll: true });
+        if (!event.target.matches('a[href^="#"]')) return;
+        const heading = document.getElementById(event.target.hash.slice(1));
+        if (!heading || !sections.includes(heading)) return;
+        // The global header returns when scrolling back up. Reserve its height only then.
+        if (housingMenu) {
+          lastTarget?.style.removeProperty("scroll-margin-top");
+          lastTarget = heading;
+          const gap = nav.offsetHeight + 22;
+          const down = heading.getBoundingClientRect().top > gap + 8;
+          heading.style.scrollMarginTop = (gap + (down ? 0 : header.offsetHeight)) + "px";
+        }
+        heading.focus({ preventScroll: true });
       }
     };
     // Both comparisons explain scope, even though they follow the price tables.
@@ -52,22 +98,29 @@ export function ResidentialNavigation() {
       root.style.setProperty("--jump-header", header.offsetHeight + "px");
       update();
       reveal(links[current]);
+      if (housingMenu) updateFade();
     };
     nav.dataset.ready = "";
     sections.forEach(section => section?.setAttribute("tabindex", "-1"));
     const observer = new ResizeObserver(resize);
     observer.observe(header);
     observer.observe(root);
-    nav.addEventListener("click", follow);
+    clickRoot.addEventListener("click", follow);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", resize);
     resize();
     return () => {
+      if (floating && previous) floating.href = previous;
       observer.disconnect();
       delete nav.dataset.ready;
       sections.forEach(section => section?.removeAttribute("tabindex"));
       root.style.removeProperty("--jump-header");
-      nav.removeEventListener("click", follow);
+      lastTarget?.style.removeProperty("scroll-margin-top");
+      cancelAnimationFrame(restoreFrame);
+      root.removeEventListener("click", keepSummary);
+      clickRoot.removeEventListener("click", follow);
+      row.removeEventListener("scroll", updateFade);
+      nav.removeAttribute("data-more");
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", resize);
     };
@@ -76,12 +129,15 @@ export function ResidentialNavigation() {
     const root = document.querySelector<HTMLElement>("main article:has(#project-track)");
     if (!root) return;
     // Keep the full copy readable without scripting and on desktop.
-    const mobile = window.matchMedia("(max-width: 767px)");
+    const housing = !!root.querySelector(".ph-examples");
+    const mobile = window.matchMedia(housing ? "(max-width: 799px)" : "(max-width: 767px)");
     const track = root.querySelector<HTMLElement>("#project-track")!;
-    const controls = root.querySelector<HTMLElement>(".project-controls")!;
+    const controls = root.querySelector<HTMLElement>(".project-controls");
+    if (!controls) return;
     const status = controls.querySelector("span")!;
     const [previous, next] = Array.from(controls.querySelectorAll("button"));
-    const slides = Array.from(track.querySelectorAll("article"));
+    const slides = Array.from(track.querySelectorAll(housing ? ":scope > div" : "article"));
+    controls.dataset.ready = "";
     const syncProject = () => {
       if (!mobile.matches) {
         track.removeAttribute("tabindex");
@@ -112,6 +168,7 @@ export function ResidentialNavigation() {
     trackObserver.observe(track);
     syncProject();
     return () => {
+      delete controls.dataset.ready;
       trackObserver.disconnect();
       track.removeEventListener("scroll", syncProject);
       track.removeEventListener("keydown", projectKeys);

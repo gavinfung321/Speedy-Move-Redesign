@@ -457,6 +457,10 @@ function renderFaq(section: Section): string {
 
 /** FAQPage entities from visible demolition FAQ copy (must match on-page answers). */
 export function demolitionFaqEntities(html: string): { question: string; answer: string }[] {
+  if (html.includes('data-removal-faq')) {
+    return Array.from(html.matchAll(/<details name="faq"><summary>(.*?)<\/summary><div class="faq-a"><p>(.*?)<\/p><\/div><\/details>/g),
+      ([, question, answer]) => ({ question: textOf(question), answer: textOf(answer) }));
+  }
   const lines = html
     .replaceAll("\u00a0", " ")
     .split(/\r?\n/)

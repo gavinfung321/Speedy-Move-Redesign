@@ -9,7 +9,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "indexnow:demolition": "node scripts/indexnow.mjs --demolition",
     "check:release": "node scripts/check-consistency.cjs --release-assets",
-    "test:release": "node --test scripts/release-assets.test.cjs scripts/release-flow.test.cjs",
+    "test:release": "node scripts/release-tests.cjs",
     "release:prepare": "node scripts/prepare-isolated-release.cjs",
     "deploy:prod": "node scripts/prepare-isolated-release.cjs --upload",
     "release:candidate": "node scripts/check-release-origin.cjs",

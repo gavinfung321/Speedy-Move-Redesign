@@ -1,0 +1,284 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const execFile=require('node:util').promisify(require('node:child_process').execFile);
+const {timed,report:timingReport}=require('./release-timing.cjs');
+const {root,sha}=require('./check-release-assets.cjs');
+const {buildGate,overlay}=require('./check-build.cjs');
+const {sourceHash,current,parent}=require('./prepare-isolated-release.cjs');
+const {prod,digest,pages,diff}=require('./release-pages.cjs');
+const {audit}=require('./check-release-origin.cjs');
+const idPattern=/^dpl_[a-zA-Z0-9]+$/;
+const urlPattern=/^https:\/\/speedy-move-[a-z0-9-]+\.vercel\.app$/;
+const write=(file,data)=>fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const assetHash=()=>sha(fs.readFileSync(path.join(__dirname,'release-assets.json')));
+function cli(args,cwd=root) {
+  // Dynamic arguments must be validated IDs or immutable deployment URLs.
+  assert(args.every(x=>/^[A-Za-z0-9.:/_-]+$/.test(x)),'Unsafe CLI argument');
+  const win=process.platform==='win32';
+  return execFileSync(win?'cmd.exe':'vercel',win?['/d','/c','vercel.cmd',...args]:args,
+    {cwd,stdio:['ignore','pipe','inherit'],encoding:'utf8',maxBuffer:16*1024*1024,timeout:900000}).trim();
+}
+// Only independent reads may overlap. Drain both on failure before releasing
+// a promotion lock or starting the next phase.
+async function parallel(...tasks){
+  const results=await Promise.allSettled(tasks.map(fn=>Promise.resolve().then(fn)));
+  const failed=results.find(r=>r.status==='rejected');
+  if(failed)throw failed.reason;
+  return results.map(r=>r.value);
+}
+async function api(endpoint,request=fetch){
+  assert(/^\/(v13\/deployments\/(speedy-move\.com|dpl_[a-zA-Z0-9]+)|v9\/projects\/prj_[a-zA-Z0-9]+)$/.test(endpoint),'Unexpected API path');
+  const token=process.env.VERCEL_TOKEN;
+  if(token){
+    const {orgId}=read(path.join(root,'.vercel/project.json'));
+    assert(/^team_[a-zA-Z0-9]+$/.test(orgId),'Invalid team');
+    const response=await request('https://api.vercel.com'+endpoint+'?teamId='+orgId,{
+      method:'GET',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000),
+      headers:{Authorization:'Bearer '+token,'Cache-Control':'no-cache'}
+    });
+    assert.equal(response.status,200,'Vercel identity read failed: HTTP '+response.status);
+    return response.json();
+  }
+  // No explicit API credential. Keep using the existing authenticated CLI.
+  const win=process.platform==='win32';
+  const args=['api',endpoint];
+  const {stdout}=await execFile(win?'cmd.exe':'vercel',win?['/d','/c','vercel.cmd',...args]:args,
+    {cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:900000,windowsHide:true});
+  return JSON.parse(stdout);
+}
+async function inspect(ref,get=api) {
+  assert(ref===prod || idPattern.test(ref),'Unrecognised deployment reference');
+  const info=await get('/v13/deployments/'+(ref===prod?new URL(prod).hostname:ref));
+  assert(idPattern.test(info.id),'Unrecognised deployment ID');
+  return info;
+}
+function identity(info,project,id,url) {
+  assert(idPattern.test(id) && info.id===id,'Deployment ID mismatch');
+  assert(info.projectId===project && info.name==='speedy-move','Wrong project');
+  assert(info.target==='production' && info.readyState==='READY','Expected ready production build');
+  assert(urlPattern.test('https://'+info.url),'Invalid deployment URL');
+  if(url) assert.equal('https://'+info.url,url,'Candidate URL mismatch');
+}
+function project() {
+  const id=read(path.join(root,'.vercel/project.json')).projectId;
+  assert.equal(id,'prj_90DwPsewIoyrCntOyXygqLmN3vu5','Unexpected Speedy Move project');
+  return id;
+}
+function verifyStage(stage) {
+  assert(fs.readFileSync(path.join(stage,'.vercel/project.json')).equals(fs.readFileSync(path.join(root,'.vercel/project.json'))),'Wrong project link');
+}
+function uploaded(output) {
+  const result=JSON.parse(output);
+  const build=result.deployment ?? result;
+  assert(!result.error && !build.error && idPattern.test(build.id) && urlPattern.test(build.url)
+    && build.readyState==='READY' && build.target==='production','Unexpected upload response. No promotion.');
+  return build;
+}
+async function deployIsolated(stage){
+  const win=process.platform==='win32';
+  const args=['deploy','--prod','--skip-domain','--yes','--json'];
+  const job=execFile(win?'cmd.exe':'vercel',win?['/d','/c','vercel.cmd',...args]:args,
+    {cwd:stage,encoding:'utf8',maxBuffer:16*1024*1024,timeout:900000,windowsHide:true});
+  job.child.stderr.pipe(process.stderr,{end:false});
+  return uploaded((await job).stdout);
+}
+async function prepareComparison(stage,previous,readPages=pages){
+  const rollbackFolder=previous.folder||path.join(parent,'candidate-3NvzaB');
+  assert.equal(sourceHash(rollbackFolder),previous.sha256,'Rollback source drift during build');
+  // No deployment URL exists yet. Never infer a component's consumers or
+  // expand an unknown scope into a speculative sitewide crawl.
+  const routes=require('./release-scope.cjs').scope({stage,rollbackFolder});
+  if(!routes)return null;
+  const old=read(path.join(rollbackFolder,'content/pages.json'));
+  const added=routes.filter(p=>!old.some(row=>row.path===p));
+  const before=await readPages(prod,routes,added);
+  assert.deepEqual(Object.keys(before).sort(),[...routes].sort(),'Incomplete build-time baseline');
+  return {routes,baseline:digest(before)};
+}
+async function upload(stage,base,changes,previous) {
+  assert.equal(current().deployment,previous.deployment);
+  verifyStage(stage);
+  const hash=sourceHash(stage);
+  const projectId=project();
+  const [currentInfo,cfg]=await timed('Production identity and project settings',()=>parallel(
+    ()=>inspect(prod),()=>api('/v9/projects/'+projectId)));
+  identity(currentInfo,projectId,previous.deployment);
+  assert(cfg.id===projectId && cfg.autoAssignCustomDomains===false &&
+    cfg.buildCommand==='node scripts/check-build.cjs && next build','Production safeguards changed');
+  const [{url,id},comparison]=await parallel(
+    ()=>timed('Vercel upload and build',()=>deployIsolated(stage)),
+    ()=>timed('Rollback, source scope and baseline during build',()=>prepareComparison(stage,previous)));
+  const [info,baseline]=await timed('Check staged ID and live alias',()=>parallel(()=>inspect(id),()=>inspect(prod)));
+  identity(info,projectId,id,url);
+  identity(baseline,projectId,previous.deployment);
+  assert.notEqual(info.id,previous.deployment);
+  assert.equal(sourceHash(stage),hash,'Staged files changed during upload');
+  const receipt={id:info.id,url,projectId,stage,sha256:hash,assetHash:assetHash(),
+    previous:previous.deployment,rollbackFolder:previous.folder||path.join(parent,'candidate-3NvzaB'),
+    previousSource:previous.sha256,base,changes,tooling:overlay,comparison};
+  write(path.join(parent,info.id+'.json'),receipt);
+  console.log('Staged only. Review',info.id,url);
+  return info.id;
+}
+function record(dir,receipt,approval,summary) {
+  const time=new Date().toISOString();
+  const next={deployment:receipt.id,sha256:receipt.sha256,folder:receipt.stage,
+    previous:receipt.previous,rollbackFolder:receipt.rollbackFolder,assetHash:receipt.assetHash,
+    changes:receipt.changes,tooling:receipt.tooling,approval,time,verification:summary};
+  const temp=path.join(dir,receipt.id+'.next');
+  write(path.join(dir,receipt.id+'.verified.json'),next);
+  write(temp,next);
+  fs.renameSync(temp,path.join(dir,'current.json'));
+  return next;
+}
+function operations(dir) {
+  return {
+    inspect,project,pages,audit,assetHash,scope:require('./release-scope.cjs').releaseScope,
+    async baseline(r,routes){
+      const old=JSON.parse(fs.readFileSync(path.join(r.rollbackFolder,'content/pages.json')));
+      const added=routes.filter(p=>!old.some(row=>row.path===p));
+      const before=await pages(prod,routes,added);
+      if(r.comparison){
+        assert.deepEqual(routes,r.comparison.routes,'Scope changed since staging');
+        if(digest(before)!==r.comparison.baseline)
+          console.warn('Production changed during build. Reviewing the fresh baseline.');
+      }
+      return before;
+    },
+    async stage(r) {
+      verifyStage(r.stage);
+      assert.equal(sourceHash(r.rollbackFolder),r.previousSource,'Rollback source drift');
+      assert.equal(sourceHash(r.stage),r.sha256,'Staged source drift');
+      await buildGate(r.stage);
+    },
+    promote:id=>cli(['promote',id,'--yes']),
+    current:()=>current(dir), record:(...args)=>record(dir,...args)
+  };
+}
+function checkScope(changes,plan) {
+  const actual={};
+  for(const {route,field} of changes) (actual[route]??=[]).push(field);
+  for(const fields of Object.values(actual)) fields.sort();
+  assert.deepEqual(actual,plan,'Page changes differ from approved routes and fields');
+}
+async function verifyPublished(routes,before,after,live,audit,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+  for(let attempt=1;;attempt++){
+    const result=await audit(attempt);
+    if(digest(result)===digest(after))return result;
+    assert(routes && attempt<=2 && Object.keys(result).length===routes.length &&
+      routes.every(p=>Object.hasOwn(result,p) && (digest(result[p])===digest(after[p]) ||
+        (Object.keys(before[p]).length && digest(result[p])===digest(before[p])))) &&
+      routes.some(p=>digest(result[p])!==digest(after[p])),
+      'Live pages differ from candidate');
+    console.warn('Previous production content still served. Rechecking alias and repeating live audit.');
+    await wait(attempt*750);
+    await live();
+  }
+}
+async function gate(r,approval,ops,plan) {
+  assert(idPattern.test(r.id) && urlPattern.test(r.url) && r.id!==r.previous,'Invalid receipt');
+  const checkIdentity=async()=>{
+    const [live,candidate]=await parallel(()=>ops.inspect(prod),()=>ops.inspect(r.id));
+    assert.equal(ops.current().deployment,r.previous,'Stale release record');
+    assert.equal(ops.project(),r.projectId,'Wrong linked project');
+    assert.equal(ops.assetHash(),r.assetHash,'Inventory drift');
+    identity(live,r.projectId,r.previous);
+    identity(candidate,r.projectId,r.id,r.url);
+  };
+  await parallel(
+    ()=>timed('Initial deployment identities',checkIdentity),
+    ()=>timed('Source, rollback and asset checks',()=>ops.stage(r)));
+  const routes=(await timed('Determine scope',()=>ops.scope?.(r)))||null;
+  if(process.env.SPEEDY_REQUIRE_FOCUSED==='1')assert(routes?.length,'Focused verification required, stopping before audit');
+  const mode=routes?'focused':'full';
+  console.log('Release verification',mode,routes||'all routes');
+  // Promotion rechecks both immutable page fingerprints and the production
+  // baseline. The approved digest still binds the receipt, scope and exact diff.
+  const baseline=timed('Production baseline',()=>routes&&ops.baseline?ops.baseline(r,routes):ops.pages(prod,routes));
+  // Only a fresh, complete baseline matching the isolated build may narrow
+  // outbound requests. Shared changes, new pages and drift keep all checks.
+  const linkBaseline=async()=>{
+    if(!routes || !r.comparison)return null;
+    const prior=await baseline;
+    return digest(prior)===r.comparison.baseline && routes.every(p=>prior[p]?.links)
+      ? prior : null;
+  };
+  const candidate=async()=>routes && approval!==undefined
+    ? ops.pages(r.url,routes)
+    : await ops.audit(r.url,r.stage,routes,r.rollbackFolder,linkBaseline) || ops.pages(r.url,routes);
+  const [after,before]=await parallel(
+    ()=>timed('Candidate verification',candidate),
+    ()=>baseline);
+  if(routes){
+    assert(routes.length>0 && new Set(routes).size===routes.length,'Invalid release routes');
+    for(const snapshot of [before,after])
+      assert.deepEqual(Object.keys(snapshot).sort(),[...routes].sort(),'Incomplete release scope');
+  }
+  const report={receipt:r,mode,routes,changes:diff(before,after),candidate:digest(after)};
+  // The candidate browser has passed on both widths. Bind its complete HTML
+  // (including scripts, styles and bundle URLs) to this exact approval.
+  if(routes && require('./release-scope.cjs').isTextReceipt(r) && await linkBaseline() &&
+     report.changes.some(c=>c.field==='copy') &&
+     report.changes.every(c=>c.field==='copy'||c.field==='markup')){
+    const proof=require('./release-pages.cjs').layoutProof(routes,after);
+    if(proof)report.textLayout=proof;
+  }
+  if(report.textLayout)console.log('Text-only review: candidate layout bound to approval');
+  const token=digest(report);
+  await timed('Recheck identities before approval',checkIdentity);
+  if(approval===undefined) return {report,token};
+  assert.equal(approval,token,'Unapproved release differences. Review again.');
+  checkScope(report.changes,plan);
+  await timed('Promote approved deployment',()=>ops.promote(r.id));
+  const live=async()=>identity(await ops.inspect(prod),r.projectId,r.id,r.url);
+  await timed('Check promoted alias',live);
+  // Retry only complete pages matching the immediately preceding baseline.
+  // Every attempt uses fresh production reads and repeats the entire live audit.
+  const published=await verifyPublished(routes,before,after,live,attempt=>
+    timed('Verify live website '+attempt,async()=>
+      await ops.audit(prod,r.stage,routes,r.rollbackFolder,linkBaseline,report.textLayout) || await ops.pages(prod,routes)));
+  assert.equal(digest(published),report.candidate,'Live pages differ from candidate');
+  await timed('Final source and asset checks',()=>ops.stage(r));
+  await timed('Final production identity',live);
+  assert.equal(ops.current().deployment,r.previous,'Release record moved');
+  return ops.record(r,token,{mode,routes,candidate:'passed',live:'passed',pages:Object.keys(after).length,
+    assets:r.assetHash,pageHash:report.candidate});
+}
+async function main([action,id,approval,planPath,...extra]) {
+  assert(idPattern.test(id) && !extra.length && ((action==='review' && approval===undefined && !planPath)
+    || (action==='promote' && /^[a-f0-9]{64}$/.test(approval) && planPath)),'Expected review ID or promote ID APPROVED_DIGEST PLAN.json');
+  const plan=planPath?read(planPath):undefined;
+  const r=read(path.join(parent,id+'.json'));
+  assert.equal(r.id,id);
+  const lock=path.join(parent,'promotion.lock');
+  if(action==='promote') {
+    assert.equal(digest(read(path.join(parent,id+'.'+approval+'.review.json'))),approval,'Missing approved report');
+    write(lock,{id,time:new Date().toISOString()});
+  }
+  try {
+    const result=await gate(r,approval,operations(parent),plan);
+    if(action==='review') {
+      const file=path.join(parent,id+'.'+result.token+'.review.json');
+      if(!fs.existsSync(file)) write(file,result.report);
+      assert.equal(digest(read(file)),result.token);
+      console.log('Review exact changes before authorising promotion:',file,JSON.stringify(result,null,2));
+    } else console.log('Verified production release',result);
+    return id;
+  } finally {
+    if(action==='promote') fs.unlinkSync(lock);
+  }
+}
+module.exports={verifyPublished,gate,record,upload,uploaded,inspect,parallel,api,prepareComparison};
+if(require.main===module){
+  const [action,id,option]=process.argv.slice(2);
+  if(action==='review'&&option==='--session'&&process.argv.length===5){
+    assert(idPattern.test(id),'Expected immutable deployment ID');
+    const win=process.platform==='win32';
+    const args=['exec','--yes','--package=playwright@1.63.0','--','node','scripts/release-session.cjs',id];
+    execFileSync(win?'cmd.exe':'npm',win?['/d','/c','npm.cmd',...args]:args,{cwd:root,stdio:'inherit'});
+  }else timingReport(action==='promote'?'promote':'review',()=>main(process.argv.slice(2)))
+    .catch(e=>{console.error(e.message);process.exitCode=1;});
+}

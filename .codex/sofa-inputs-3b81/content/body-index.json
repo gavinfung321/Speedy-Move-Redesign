@@ -1,0 +1,687 @@
+{
+  "/zh/常見問題/": {
+    "id": "zh-faq",
+    "words": 1136,
+    "kind": "page"
+  },
+  "/zh/關於我們/": {
+    "id": "zh-about",
+    "words": 323,
+    "kind": "page"
+  },
+  "/category/furniture-disposal/": {
+    "id": "category-furniture-disposal",
+    "words": 11,
+    "kind": "category"
+  },
+  "/category/home-moving/": {
+    "id": "category-home-moving",
+    "words": 10,
+    "kind": "category"
+  },
+  "/category/junk-removal/": {
+    "id": "category-junk-removal",
+    "words": 13,
+    "kind": "category"
+  },
+  "/category/office-moving/": {
+    "id": "category-office-moving",
+    "words": 11,
+    "kind": "category"
+  },
+  "/category/recycling/": {
+    "id": "category-recycling",
+    "words": 15,
+    "kind": "category"
+  },
+  "/air-conditioner-removal/": {
+    "id": "8547",
+    "words": 1997,
+    "kind": "page"
+  },
+  "/appliance-removal/": {
+    "id": "8524",
+    "words": 1527,
+    "kind": "page"
+  },
+  "/bbq-grill-disposal/": {
+    "id": "8582",
+    "words": 1547,
+    "kind": "page"
+  },
+  "/bed-removal/": {
+    "id": "8515",
+    "words": 1319,
+    "kind": "page"
+  },
+  "/bicycle-removal/": {
+    "id": "8664",
+    "words": 1459,
+    "kind": "page"
+  },
+  "/blog/": {
+    "id": "3518",
+    "words": 66,
+    "kind": "page"
+  },
+  "/carpet-removal/": {
+    "id": "8621",
+    "words": 1765,
+    "kind": "page"
+  },
+  "/computer-recycling/": {
+    "id": "8645",
+    "words": 2362,
+    "kind": "page"
+  },
+  "/contact/": {
+    "id": "4995",
+    "words": 31,
+    "kind": "page"
+  },
+  "/demolition-and-restoration/": {
+    "id": "5531",
+    "words": 1963,
+    "kind": "page"
+  },
+  "/home-demolition/": {
+    "id": "12001",
+    "words": 2200,
+    "kind": "page"
+  },
+  "/shop-demolition/": {
+    "id": "12002",
+    "words": 2600,
+    "kind": "page"
+  },
+  "/restaurant-demolition/": {
+    "id": "12003",
+    "words": 2800,
+    "kind": "page"
+  },
+  "/office-demolition/": {
+    "id": "12004",
+    "words": 2400,
+    "kind": "page"
+  },
+  "/unauthorized-structure-demolition/": {
+    "id": "12005",
+    "words": 2300,
+    "kind": "page"
+  },
+  "/demolition-prices/": {
+    "id": "12006",
+    "words": 2200,
+    "kind": "page"
+  },
+  "/demolition-faq/": {
+    "id": "12007",
+    "words": 2800,
+    "kind": "page"
+  },
+  "/public-housing-demolition/": {
+    "id": "12008",
+    "words": 2400,
+    "kind": "page"
+  },
+  "/demolition-projects/": {
+    "id": "12009",
+    "words": 2600,
+    "kind": "page"
+  },
+  "/dishwasher-removal/": {
+    "id": "8732",
+    "words": 1939,
+    "kind": "page"
+  },
+  "/donation/": {
+    "id": "3209",
+    "words": 756,
+    "kind": "page"
+  },
+  "/electronic-waste-disposal/": {
+    "id": "8632",
+    "words": 2034,
+    "kind": "page"
+  },
+  "/exercise-equipment-removal/": {
+    "id": "8627",
+    "words": 1438,
+    "kind": "page"
+  },
+  "/faq/": {
+    "id": "3081",
+    "words": 658,
+    "kind": "page"
+  },
+  "/furniture-disposal/": {
+    "id": "5195",
+    "words": 2424,
+    "kind": "page"
+  },
+  "/glass-removal/": {
+    "id": "8679",
+    "words": 1407,
+    "kind": "page"
+  },
+  "/hot-tub-removal/": {
+    "id": "8691",
+    "words": 1585,
+    "kind": "page"
+  },
+  "/junk-removal/": {
+    "id": "4994",
+    "words": 1311,
+    "kind": "page"
+  },
+  "/locations/": {
+    "id": "7082",
+    "words": 1027,
+    "kind": "page"
+  },
+  "/locations/discovery-bay/": {
+    "id": "7706",
+    "words": 1744,
+    "kind": "page"
+  },
+  "/massage-chair-disposal/": {
+    "id": "10766",
+    "words": 1248,
+    "kind": "page"
+  },
+  "/mattress-disposal/": {
+    "id": "8042",
+    "words": 2051,
+    "kind": "page"
+  },
+  "/microwave-disposal/": {
+    "id": "8739",
+    "words": 1496,
+    "kind": "page"
+  },
+  "/moving/office-relocation/": {
+    "id": "office-relocation",
+    "words": 700,
+    "kind": "page"
+  },
+  "/moving/warehouse-moving/": {
+    "id": "warehouse-moving",
+    "words": 603,
+    "kind": "page"
+  },
+  "/moving/village-house-moving/": {
+    "id": "village-house-moving",
+    "words": 932,
+    "kind": "page"
+  },
+  "/moving/residential-moving/": {
+    "id": "residential-moving",
+    "words": 901,
+    "kind": "page"
+  },
+  "/moving/": {
+    "id": "5198",
+    "words": 1065,
+    "kind": "page"
+  },
+  "/our-story/": {
+    "id": "15",
+    "words": 306,
+    "kind": "page"
+  },
+  "/outdoor-furniture-removal/": {
+    "id": "8702",
+    "words": 1105,
+    "kind": "page"
+  },
+  "/piano-removal/": {
+    "id": "8638",
+    "words": 1812,
+    "kind": "page"
+  },
+  "/pool-table-removal/": {
+    "id": "8712",
+    "words": 1668,
+    "kind": "page"
+  },
+  "/zh/收費/": {
+    "id": "zh-pricing",
+    "words": 124,
+    "kind": "page"
+  },
+  "/pricing/": {
+    "id": "3484",
+    "words": 953,
+    "kind": "page"
+  },
+  "/printer-recycling/": {
+    "id": "8651",
+    "words": 1390,
+    "kind": "page"
+  },
+  "/refrigerator-removal/": {
+    "id": "8590",
+    "words": 2118,
+    "kind": "page"
+  },
+  "/renovation-waste-disposal/": {
+    "id": "8615",
+    "words": 1462,
+    "kind": "page"
+  },
+  "/scrap-metal-disposal/": {
+    "id": "8684",
+    "words": 2079,
+    "kind": "page"
+  },
+  "/sofa-removal/": {
+    "id": "8395",
+    "words": 1843,
+    "kind": "page"
+  },
+  "/table-desk-removal/": {
+    "id": "8718",
+    "words": 1321,
+    "kind": "page"
+  },
+  "/television-removal/": {
+    "id": "8606",
+    "words": 1865,
+    "kind": "page"
+  },
+  "/terms-conditions/": {
+    "id": "8767",
+    "words": 841,
+    "kind": "page"
+  },
+  "/tire-recycling/": {
+    "id": "8725",
+    "words": 1865,
+    "kind": "page"
+  },
+  "/trampoline-playset-removal/": {
+    "id": "8707",
+    "words": 2194,
+    "kind": "page"
+  },
+  "/trash-removal/": {
+    "id": "8508",
+    "words": 1792,
+    "kind": "page"
+  },
+  "/treadmill-removal/": {
+    "id": "8669",
+    "words": 1485,
+    "kind": "page"
+  },
+  "/wardrobe-removal/": {
+    "id": "8570",
+    "words": 714,
+    "kind": "page"
+  },
+  "/washer-dryer-removal/": {
+    "id": "8560",
+    "words": 1876,
+    "kind": "page"
+  },
+  "/yard-waste-removal/": {
+    "id": "8696",
+    "words": 2533,
+    "kind": "page"
+  },
+  "/zh/住宅搬屋/": {
+    "id": "10455",
+    "words": 187,
+    "kind": "page"
+  },
+  "/zh/住宅清拆/": {
+    "id": "9182",
+    "words": 216,
+    "kind": "page"
+  },
+  "/zh/倉庫搬運/": {
+    "id": "10488",
+    "words": 153,
+    "kind": "page"
+  },
+  "/zh/公屋清拆/": {
+    "id": "9772",
+    "words": 155,
+    "kind": "page"
+  },
+  "/zh/商舖清拆/": {
+    "id": "9138",
+    "words": 226,
+    "kind": "page"
+  },
+  "/zh/家居垃圾處理/": {
+    "id": "10677",
+    "words": 295,
+    "kind": "page"
+  },
+  "/zh/工程案例/": {
+    "id": "9540",
+    "words": 318,
+    "kind": "page"
+  },
+  "/zh/戶外傢俬棄置/": {
+    "id": "10688",
+    "words": 125,
+    "kind": "page"
+  },
+  "/zh/捐贈電器傢俬/": {
+    "id": "6812",
+    "words": 97,
+    "kind": "page"
+  },
+  "/zh/搬別墅村屋/": {
+    "id": "10503",
+    "words": 187,
+    "kind": "page"
+  },
+  "/zh/搬屋/": {
+    "id": "6737",
+    "words": 194,
+    "kind": "page"
+  },
+  "/zh/棄置健身器材/": {
+    "id": "10735",
+    "words": 253,
+    "kind": "page"
+  },
+  "/zh/棄置傢俬/": {
+    "id": "6705",
+    "words": 275,
+    "kind": "page"
+  },
+  "/zh/棄置冷氣機/": {
+    "id": "10627",
+    "words": 273,
+    "kind": "page"
+  },
+  "/zh/棄置單車/": {
+    "id": "10727",
+    "words": 245,
+    "kind": "page"
+  },
+  "/zh/棄置地毯/": {
+    "id": "10665",
+    "words": 270,
+    "kind": "page"
+  },
+  "/zh/棄置床架/": {
+    "id": "10697",
+    "words": 260,
+    "kind": "page"
+  },
+  "/zh/棄置床褥/": {
+    "id": "10704",
+    "words": 309,
+    "kind": "page"
+  },
+  "/zh/棄置廢金屬/": {
+    "id": "10714",
+    "words": 415,
+    "kind": "page"
+  },
+  "/zh/棄置彈床及兒童遊樂設施服務/": {
+    "id": "10749",
+    "words": 251,
+    "kind": "page"
+  },
+  "/zh/棄置微波爐/": {
+    "id": "10645",
+    "words": 254,
+    "kind": "page"
+  },
+  "/zh/棄置打印機/": {
+    "id": "10743",
+    "words": 252,
+    "kind": "page"
+  },
+  "/zh/棄置按摩椅/": {
+    "id": "10772",
+    "words": 248,
+    "kind": "page"
+  },
+  "/zh/棄置按摩浴缸/": {
+    "id": "10758",
+    "words": 260,
+    "kind": "page"
+  },
+  "/zh/棄置桌子與書桌/": {
+    "id": "10700",
+    "words": 146,
+    "kind": "page"
+  },
+  "/zh/棄置桌球枱/": {
+    "id": "10751",
+    "words": 249,
+    "kind": "page"
+  },
+  "/zh/棄置梳化/": {
+    "id": "10683",
+    "words": 281,
+    "kind": "page"
+  },
+  "/zh/棄置洗碗機/": {
+    "id": "10635",
+    "words": 291,
+    "kind": "page"
+  },
+  "/zh/棄置洗衣機及乾衣機/": {
+    "id": "10640",
+    "words": 285,
+    "kind": "page"
+  },
+  "/zh/棄置熱水浴缸/": {
+    "id": "10669",
+    "words": 277,
+    "kind": "page"
+  },
+  "/zh/棄置燒烤爐/": {
+    "id": "10662",
+    "words": 265,
+    "kind": "page"
+  },
+  "/zh/棄置玻璃/": {
+    "id": "10712",
+    "words": 248,
+    "kind": "page"
+  },
+  "/zh/棄置衣櫃/": {
+    "id": "10693",
+    "words": 86,
+    "kind": "page"
+  },
+  "/zh/棄置跑步機/": {
+    "id": "10730",
+    "words": 245,
+    "kind": "page"
+  },
+  "/zh/棄置車胎/": {
+    "id": "10762",
+    "words": 275,
+    "kind": "page"
+  },
+  "/zh/棄置鋼琴/": {
+    "id": "10754",
+    "words": 252,
+    "kind": "page"
+  },
+  "/zh/棄置雪櫃/": {
+    "id": "10719",
+    "words": 282,
+    "kind": "page"
+  },
+  "/zh/棄置電器/": {
+    "id": "10648",
+    "words": 270,
+    "kind": "page"
+  },
+  "/zh/棄置電子廢物/": {
+    "id": "10746",
+    "words": 290,
+    "kind": "page"
+  },
+  "/zh/棄置電腦/": {
+    "id": "10738",
+    "words": 300,
+    "kind": "page"
+  },
+  "/zh/棄置電視/": {
+    "id": "10722",
+    "words": 300,
+    "kind": "page"
+  },
+  "/zh/清拆僭建物/": {
+    "id": "9270",
+    "words": 181,
+    "kind": "page"
+  },
+  "/zh/清拆價錢/": {
+    "id": "9068",
+    "words": 279,
+    "kind": "page"
+  },
+  "/zh/清拆常見問題/": {
+    "id": "9510",
+    "words": 369,
+    "kind": "page"
+  },
+  "/zh/清拆服務/": {
+    "id": "6796",
+    "words": 412,
+    "kind": "page"
+  },
+  "/zh/清理園藝廢物/": {
+    "id": "10672",
+    "words": 316,
+    "kind": "page"
+  },
+  "/zh/清理垃圾/": {
+    "id": "6686",
+    "words": 275,
+    "kind": "page"
+  },
+  "/zh/清理裝修廢料/": {
+    "id": "10707",
+    "words": 276,
+    "kind": "page"
+  },
+  "/zh/聯絡我們/": {
+    "id": "6970",
+    "words": 10,
+    "kind": "page"
+  },
+  "/zh/辦公室搬遷/": {
+    "id": "10472",
+    "words": 174,
+    "kind": "page"
+  },
+  "/zh/辦公室清拆/": {
+    "id": "9376",
+    "words": 227,
+    "kind": "page"
+  },
+  "/zh/餐廳清拆/": {
+    "id": "9256",
+    "words": 232,
+    "kind": "page"
+  },
+  "/zh/首頁/": {
+    "id": "5784",
+    "words": 286,
+    "kind": "page"
+  },
+  "/sell-donate-recycle-furniture-hong-kong/": {
+    "id": "3543",
+    "words": 1302,
+    "kind": "post"
+  },
+  "/essential-relocation-checklist-in-hong-kong/": {
+    "id": "3779",
+    "words": 2808,
+    "kind": "post"
+  },
+  "/how-do-i-get-rid-of-a-lot-of-junk-in-hong-kong/": {
+    "id": "7056",
+    "words": 627,
+    "kind": "post"
+  },
+  "/how-long-does-an-office-move-take-in-hong-kong/": {
+    "id": "3827",
+    "words": 483,
+    "kind": "post"
+  },
+  "/strategies-for-relocation-in-hong-kong/": {
+    "id": "3782",
+    "words": 540,
+    "kind": "post"
+  },
+  "/the-top-10-office-movers-in-hong-kong/": {
+    "id": "3836",
+    "words": 591,
+    "kind": "post"
+  },
+  "/top-10-international-movers-in-hong-kong/": {
+    "id": "3839",
+    "words": 511,
+    "kind": "post"
+  },
+  "/top-10-tips-for-a-relocating-office-in-hong-kong/": {
+    "id": "3814",
+    "words": 446,
+    "kind": "post"
+  },
+  "/when-to-plan-for-your-office-relocation/": {
+    "id": "3821",
+    "words": 448,
+    "kind": "post"
+  },
+  "/zh/香港十大最大垃圾處理場/": {
+    "id": "6326",
+    "words": 130,
+    "kind": "post"
+  },
+  "/zh/二手傢俬轉售捐贈回收/": {
+    "id": "6220",
+    "words": 150,
+    "kind": "post"
+  },
+  "/zh/網誌/": {
+    "id": "zh-blog",
+    "words": 6,
+    "kind": "page"
+  },
+  "/oven-removal/": {
+    "id": "oven-removal",
+    "words": 1018,
+    "kind": "page"
+  },
+  "/zh/棄置焗爐/": {
+    "id": "oven-removal-zh",
+    "words": 112,
+    "kind": "page"
+  },
+  "/zh/服務地區/": {
+    "id": "zh-locations",
+    "words": 1860,
+    "kind": "page"
+  },
+  "/zh/服務地區/愉景灣/": {
+    "id": "zh-discovery-bay",
+    "words": 1192,
+    "kind": "page"
+  },
+  "/buildings-department-removal-order-guide/": {
+    "id": "removal-order-guide",
+    "words": 1384,
+    "kind": "post"
+  },
+  "/zh/屋宇署清拆令指南/": {
+    "id": "zh-removal-order-guide",
+    "words": 139,
+    "kind": "post"
+  }
+}

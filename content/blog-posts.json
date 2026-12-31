@@ -42,6 +42,14 @@
     "group": "Junk Removal"
   },
   {
+    "path": "/buildings-department-removal-order-guide/",
+    "date": "2026-12-30T14:29:46+08:00",
+    "categories": [
+      "Demolition"
+    ],
+    "group": "Demolition"
+  },
+  {
     "path": "/zh/二手傢俬轉售捐贈回收/",
     "date": "2024-08-23T16:04:42+08:00",
     "categories": [
@@ -59,5 +67,13 @@
       "垃圾棄置"
     ],
     "group": "垃圾棄置"
+  },
+  {
+    "path": "/zh/屋宇署清拆令指南/",
+    "date": "2026-12-30T14:29:46+08:00",
+    "categories": [
+      "清拆工程"
+    ],
+    "group": "清拆工程"
   }
 ]

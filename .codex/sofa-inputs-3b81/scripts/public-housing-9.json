@@ -1,0 +1,76 @@
+{
+  "/public-housing-demolition/": {
+    "charges": [
+      "individual repairs",
+      "fair wear and tear",
+      "door and window glass",
+      "estate office",
+      "both estimates"
+    ],
+    "fixtures": [
+      "Original fixtures",
+      "Fitted wardrobes",
+      "Partition walls",
+      "Flooring",
+      "Kitchen fittings",
+      "Bathroom fittings",
+      "Air conditioners",
+      "Doors and window grilles"
+    ],
+    "stages": [
+      "Before work",
+      "Before returning the keys",
+      "Final handover"
+    ],
+    "handover": [
+      "estate office permits",
+      "follow-up work",
+      "outstanding rent",
+      "occupation licence",
+      "e-Payment Card",
+      "Water Authority",
+      "autopay",
+      "bank",
+      "Confirm acceptance",
+      "administration charges",
+      "from your deposit"
+    ]
+  },
+  "/zh/公屋清拆/": {
+    "charges": [
+      "個別標準裝置",
+      "正常損耗",
+      "門窗玻璃除外",
+      "屋邨辦事處",
+      "兩邊的工程範圍"
+    ],
+    "fixtures": [
+      "原有裝置",
+      "入牆櫃",
+      "間隔牆",
+      "地板及地台",
+      "廚房裝置",
+      "浴室裝置",
+      "冷氣機",
+      "門及窗花"
+    ],
+    "stages": [
+      "施工前",
+      "交還鎖匙前",
+      "正式交吉"
+    ],
+    "handover": [
+      "辦事處准許",
+      "驗樓及跟進",
+      "欠租",
+      "暫准證",
+      "繳租卡",
+      "水務監督",
+      "自動轉帳",
+      "銀行",
+      "交收手續",
+      "行政費用",
+      "從按金扣除"
+    ]
+  }
+}

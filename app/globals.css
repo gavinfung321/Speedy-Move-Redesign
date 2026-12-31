@@ -1604,23 +1604,23 @@ h2:has(+ .item-grid) {
   color: white;
 }
 
-.home-items .item-card {
+:is(.home-items, .furniture-tiles) .item-card {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: transform 160ms var(--ease-out);
 }
 
-.home-items .item-card img {
+:is(.home-items, .furniture-tiles) .item-card img {
   transition: transform 200ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home-items .item-card:hover img {
+  :is(.home-items, .furniture-tiles) .item-card:hover img {
     transform: scale(1.04);
   }
 }
 
-.home-items .item-card:active {
+:is(.home-items, .furniture-tiles) .item-card:active {
   transform: scale(0.97);
 }
 
@@ -2964,9 +2964,14 @@ section[data-shared="contact-info"] .contact-layout {
 }
 
 [data-shared="contact-info"] .contact-map {
-  max-width: 22rem;
   height: 8rem;
   min-height: 0;
+}
+
+@media (width < 768px) {
+  [data-shared="contact-info"] .contact-map {
+    justify-self: center;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2976,6 +2981,7 @@ section[data-shared="contact-info"] .contact-layout {
   }
 
   [data-shared="contact-info"] .contact-map {
+    max-width: 22rem;
     height: 11rem;
   }
 }
@@ -3719,6 +3725,15 @@ article.home-page section.home-copy[data-shared^="how-it-works"] .how-photo img 
   margin-inline: auto;
 }
 
+.terms-copy:lang(zh) :is(p, li, td) {
+  text-wrap: balance;
+}
+
+.terms-copy .terms-sentence {
+  display: inline-block;
+  max-width: 100%;
+}
+
 article.service-page .service-detail.terms-copy > h2 {
   margin-block: 2.5rem 1rem;
   font-size: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
@@ -4097,6 +4112,42 @@ article.service-page .contact-points a {
   background: linear-gradient(to bottom, rgb(0 0 0 / 58%) 0, rgb(0 0 0 / 28%) 4.75rem, transparent 9rem);
 }
 
+nav.order-contents {
+  position: sticky;
+  top: var(--order-header, 72px);
+  z-index: 5;
+  background: var(--paper);
+  box-shadow: 0 1px var(--line);
+  transition: top 220ms var(--ease-out);
+  & ol {
+    display: flex;
+    justify-content: safe center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+    padding: 0 8px;
+    margin: 0;
+  }
+  & li { margin: 0; padding: 0; flex: none; }
+  & a {
+    display: block;
+    padding: 0 clamp(10px, 1vw, 18px);
+    font-size: .875rem;
+    line-height: 46px;
+    white-space: nowrap;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  & a:is([aria-current],:hover,:focus-visible) { color: var(--text-link); background: var(--sand); }
+  & a:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+body:has(header.site-nav.is-away) nav.order-contents { top: 0; }
+nav.order-contents ~ .post-article {
+  & > .blog-kicker, & > .blog-kicker time { color: var(--text-link); }
+  & > h2[id] { scroll-margin-top: calc(var(--order-header, 72px) + 64px) !important; }
+}
+
 article.service-page .post-article {
   position: relative;
   z-index: 2;
@@ -4115,6 +4166,11 @@ article.service-page .post-article:first-child {
 .post-article .blog-kicker {
   margin: 0 0 0.75rem;
   text-align: center;
+}
+
+.post-article :is(.blog-kicker, em):has(> time[datetime]),
+.post-article :is(.blog-kicker, em) > time[datetime] {
+  color: var(--text-link);
 }
 
 .post-article h1 {
@@ -4177,6 +4233,16 @@ article.service-page .blog-index .blog-grid {
   display: grid;
   overflow: visible;
   scroll-snap-type: none;
+}
+
+.blog-index[data-section] .blog-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  @media (768px <= width < 1024px) {
+    grid-template-columns: minmax(0, calc((100% - 1.25rem) / 2));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, calc((100% - 2.5rem) / 3));
+  }
 }
 
 article.service-page .blog-index .blog-card {
@@ -7381,6 +7447,26 @@ article.home-copy .feature .demo-icon svg {
     margin-top: 0;
   }
 
+  /* Leave room for the shadow inside the scrollport without moving the next section. */
+  :is(article.service-page, article.home-page) .blog-grid {
+    padding-bottom: 14px;
+    margin-bottom: -14px;
+  }
+
+  :is(article.service-page, article.home-page) .blog-grid .blog-card {
+    position: relative;
+    box-shadow: 0 5px 7px -4px rgb(30 25 18 / 14%);
+  }
+
+  :is(article.service-page, article.home-page) .blog-grid .blog-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
   .carousel-frame:has(.blog-grid) {
     margin-top: 1.5rem;
   }
@@ -8519,8 +8605,6 @@ article.service-page a.post-similar-card {
 }
 #restaurant-clearance h3 {
   margin: 1.5rem 0 .5rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(30 25 18 / 15%);
   text-align: left;
 }
 #restaurant-clearance figure {
@@ -9536,7 +9620,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   #restaurant-clearance + .home-award { margin-top: 0; }
 }
 
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) {
+article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .sofa-types) {
   #after-collection {
     margin-block: var(--furniture-gap) 0;
     padding-block: 0;
@@ -10103,7 +10187,39 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   text-wrap: balance;
 }
 @media (width < 768px) {
-  .home-page .home-items .item-card img { aspect-ratio: 5 / 4; object-fit: cover; }
+  .home-page .home-items .item-card img, .service-page .furniture-tiles .item-card img { aspect-ratio: 5 / 4; object-fit: cover; }
+}
+.service-page .furniture-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: var(--homepage-section-width);
+  margin-inline: auto;
+  margin-top: var(--heading-space, 1.5rem);
+}
+.furniture-tiles .item-card::after {
+  height: 100%;
+  background: linear-gradient(transparent 20%, rgb(0 0 0 / 78%));
+}
+.sofa-tiles .item-card::after {
+  height: 100%;
+  background: linear-gradient(transparent 20%, rgb(0 0 0 / 78%));
+}
+.furniture-tiles .item-card span { line-height: 1.15; }
+.sofa-tiles .item-card span { line-height: 1.15; }
+@media (width < 768px) {
+  .service-page .furniture-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .furniture-tiles .item-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    /* Let the paired cards set the row height. */
+    img { position: absolute; inset: 0; height: 100%; }
+  }
+}
+.furniture-tiles .item-card img { width: 100%; object-fit: cover; }
+.furniture-tiles .item-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .furniture-tiles .item-card, .furniture-tiles .item-card img { transition: none; }
 }
 @media (width >= 960px) {
   .home-page .clearance-layout {
@@ -10155,7 +10271,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   text-wrap: balance;
 }
 
-.clearance-page:has(#commercial-furniture, .junk-services, .appliance-ovens) [data-shared="contact-info"] > .cta,
+.clearance-page:has(#commercial-furniture, .junk-services, .appliance-ovens, .sofa-price, .mattress-price, .bed-price, .wardrobe-price) [data-shared="contact-info"] > .cta,
 .home-page:has(.collection-pricing) [data-shared="contact-info"] > .cta {
   text-align: center;
   margin-top: 1.5rem;
@@ -11659,9 +11775,14 @@ article.demolition-page:has(#housing-services) {
     a > :not(img) { margin: 0 1.25rem; }
     a > span { color: var(--text-link); margin-top: auto; font-weight: 600; white-space: nowrap; }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    a:focus-visible > span { color: var(--ink); }
     @media (hover: hover) and (pointer: fine) {
       a:hover { color: var(--ink); text-decoration: none; }
-      a:hover > span { color: var(--orange); }
+      a:hover > span { color: var(--ink); }
+      @media (prefers-reduced-motion: no-preference) {
+        a { transition: transform 180ms ease-out; }
+        a:hover { transform: translateY(-3px); }
+      }
     }
   }
   :is(.housing-services, .housing-related, .housing-scope) img {
@@ -12742,10 +12863,25 @@ article.clearance-page :is(.blog-card, .haul-grid > article:has(a)) {
     p { margin:0; }
   }
 }
+@media (width < 900px) {
+  .clearance-page #restaurant-clearance h2 { text-align: center; }
+}
 article.clearance-page #commercial-arrangements {
-  margin-top:var(--section-space);
+  margin-top:calc(var(--section-space) * .75);
   width:min(100%,1088px);
   margin-inline:auto;
+  > .cta { text-align:center; }
+  + .homepage-award figure {
+    border-block: 0;
+    @media (width < 768px) {
+      img { width: 140px; }
+    }
+    @media (min-width: 768px) {
+      padding-block: 1rem;
+      img { width: 10.75rem; }
+      figcaption h3 { font-size: clamp(1.625rem, 3.2vw, 2.375rem); }
+    }
+  }
   > h2 { margin-top:0; }
   .commercial-plan { display:grid; align-items:center; gap:1.25rem; }
   img { display:block; width:100%; height:auto; border-radius:1rem; margin:0; }
@@ -12896,9 +13032,11 @@ article:is(.home-page,.clearance-page) .home-reviews button.open-review {
 }
 
 /* Furniture Disposal: quote conditions stay within the surrounding text column. */
-.clearance-page :is(#clearance-fees, #commercial-quote-details) {
+.clearance-page #clearance-fees {
   margin-top: 1rem;
   border-top: 1px solid #ddd;
+}
+.clearance-page :is(#clearance-fees, #commercial-quote-details) {
   .faq-a { padding-inline: 0; max-width: none; }
   .faq-a p + p { margin-top: .75rem; }
 }
@@ -12945,22 +13083,570 @@ article.junk-page #after-collection p a {
 .junk-page #after-collection .faq-a .refuse-point-photo { max-width: 32rem; margin-inline: auto; }
 
 /* Appliance collection uses the clearance card grid and actions. */
+article:is(.appliance-page, .fridge-page) {
+  & #furniture-guides {
+    & .blog-grid.guide-pair {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      & > .blog-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+    }
+    @media (width >= 768px) {
+      & .carousel-frame, & > .blog-grid { max-width: 34rem; margin: 1.5rem auto 0; }
+      & .carousel-frame { position: relative; }
+      & .carousel-frame .blog-grid { margin: 0 auto; padding-bottom: .75rem; }
+      & .carousel-nav {
+        position: absolute;
+        inset: 0 .5rem auto;
+        height: 9rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+        & button {
+          pointer-events: auto;
+          display: grid;
+          place-items: center;
+          width: 2.5rem;
+          height: 2.5rem;
+          border: none;
+          border-radius: 50%;
+          color: var(--ink);
+          background: rgb(255 255 255 / 94%);
+          box-shadow: 0 1px 5px rgb(30 25 18 / 18%);
+          cursor: pointer;
+          &:disabled { color: rgb(30 25 18 / 55%); cursor: default; }
+          & svg { width: 1rem; height: 1rem; }
+        }
+      }
+    }
+  }
+}
 article.appliance-page {
-  & .haul-grid > article { position: relative; }
-  & .haul-grid > article a::after { content: ""; position: absolute; inset: 0; }
+  & .appliance-tiles .item-card span { text-wrap: balance; }
+  @media (width < 360px) {
+    & .appliance-tiles .item-card span { inset-inline: .375rem; }
+  }
+  @media (width >= 768px) {
+    & .appliance-tiles .item-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+  }
   & [data-shared="contact-info"] a:is([href^="tel:"],[href^="mailto:"]):is(:hover,:focus-visible) {
     --text-link: #ad5000;
     color: var(--text-link);
     & strong, & svg { color: inherit; }
   }
-  & .appliance-examples ul { text-align: start; width: fit-content; margin-inline: auto; padding-inline-start: 1.25rem; list-style: disc; }
-  & .appliance-cost, & .appliance-examples {
-    margin-block: 1rem;
-    & summary { cursor: pointer; font-weight: 700; color: var(--text-link); padding-block: .625rem; }
-    & summary:hover { color: var(--home-link-hover); }
+  & .appliance-cost {
+    width: 100%;
+    margin-block: .75rem 0;
+    & .faq-a { padding-inline: 0; }
+    & .stacked-options { margin-block: 0 1rem; }
   }
-  & .appliance-ovens { max-width: 1088px; margin-inline: auto; }
+  & [data-section="haul"] > h2 { --heading-space: .5rem; }
+  & [data-section="haul"] > .appliance-intro {
+    margin: 0 auto;
+    max-width: 50rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  & .appliance-ovens {
+    max-width: 1088px;
+    margin-inline: auto;
+    & .stacked-options { text-align: start; }
+    & :is(li, p) { text-wrap: pretty; }
+  }
+  @media (width < 800px) {
+    &.service-page:has(.appliance-ovens) #after-collection .furniture-routes {
+      gap: .75rem;
+      > div {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: .25rem .75rem;
+        padding: .75rem 1rem;
+        align-items: start;
+      }
+      svg { grid-row: 1 / 3; margin: 0; }
+      h3, p { grid-column: 2; margin: 0; text-align: left; }
+    }
+  }
   @media (min-width:1024px) {
     & .haul-grid > article:nth-child(9) { grid-column: 2; }
+  }
+}
+
+@media (max-width: 767px) {
+  /* Price and service disclosures also use .faq-a, but aren't FAQ rows. */
+  main article details:is([name="faq"], [name="guide-faq"], .service-faq > details, [data-shared="faq"] > details):not(.clearance-info) > summary {
+    min-height: 2.9375rem;
+    padding-block: .75rem;
+    line-height: 1.4375 !important; /* Override the shared mobile body line height. */
+  }
+}
+
+article.service-page:has(.mattress-types, .bed-types, .wardrobe-types) {
+  @media (max-width: 350px) {
+    .wardrobe-tiles .item-card span { inset-inline: .5rem; }
+  }
+  .mattress-tiles, .bed-tiles, .wardrobe-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Display one quadrant of the shared product sheet per card. */
+    img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 0; transform: scale(2.02); }
+    .item-card:nth-child(1) img { transform-origin: top left; object-position: top left; }
+    .item-card:nth-child(2) img { transform-origin: top right; object-position: top right; }
+    .item-card:nth-child(3) img { transform-origin: bottom left; object-position: bottom left; }
+    .item-card:nth-child(4) img { transform-origin: bottom right; object-position: bottom right; }
+    span { font-size: 1.25rem; line-height: 1.15; }
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      img { aspect-ratio: 1; }
+    }
+  }
+}
+
+article.service-page:has(.bed-types, .wardrobe-types, .table-types, .fridge-types) {
+  .chair-row {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--heading-space) 3rem;
+    align-items: center;
+    text-align: left;
+    h2 { text-align: left; text-wrap: balance; }
+    > img { width: 100%; height: auto; max-height: none; border-radius: 1.25rem; }
+    @media (min-width: 800px) {
+      grid-template-columns: 1fr 1.1fr;
+      &.bedroom-clearance, &.wardrobe-fitted, &.table-commercial, &.fridge-commercial {
+        grid-template-columns: 1.1fr 1fr;
+        > img { order: 1; }
+      }
+    }
+  }
+}
+
+article.service-page {
+  .bed-types, .wardrobe-types, .table-types {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+    > h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    > p { max-width: 50rem; margin: 1rem auto; text-align: center; text-wrap: balance; }
+    details { max-width: 50rem; margin-inline: auto; border-top: 1px solid var(--sand-deep); }
+    summary { padding-block: .75rem; min-height: 44px; }
+    .faq-a { padding: 0 0 .75rem; }
+  }
+}
+
+article.service-page:has(.mattress-types, .bed-types, .wardrobe-types, .table-types) {
+  #after-collection {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto 0;
+    padding-block: 0;
+    > h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    > p { max-width: 50rem; margin: 1rem auto 0; text-align: center; text-wrap: balance; }
+    a { color: var(--text-link); text-decoration: none; white-space: normal; }
+    a:hover { color: var(--text-link-hover); }
+  }
+  #after-collection {
+    .furniture-routes {
+      display: grid;
+      gap: .75rem;
+      > div {
+        background: var(--sand);
+        border-radius: 1.25rem;
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: .25rem .75rem;
+        padding: .75rem 1rem;
+        align-items: start;
+      }
+      svg { grid-row: 1 / 3; margin: 0; color: var(--text-link); }
+      h3, p { grid-column: 2; margin: 0; text-align: left; }
+      @media (min-width: 800px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+        > div { display: block; padding: 1.5rem 1rem; }
+        svg { margin: 0 auto .75rem; }
+        h3 { text-align: center; margin-bottom: var(--related-space, .5rem); }
+      }
+      @media (min-width: 1024px) {
+        > div { padding-inline: 1.5rem; }
+      }
+    }
+  }
+  #after-collection {
+    details {
+      max-width: 50rem;
+      margin: var(--heading-space, 1.5rem) auto 0;
+      border-top: 1px solid var(--sand-deep);
+      li::marker { color: var(--orange); }
+      .faq-a > p + ul, .faq-a > ul + p { margin-top: 1rem; }
+    }
+    [id] { scroll-margin-top: 6rem; }
+  }
+}
+
+article.service-page:has(.mattress-types) {
+  .mattress-types, .mattress-replacement, .mattress-access, .mattress-commercial {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+  }
+  .mattress-types {
+    > h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    > p { max-width: 50rem; margin: 1rem auto; text-align: center; text-wrap: balance; }
+    details { max-width: 50rem; margin-inline: auto; }
+  }
+  .mattress-replacement, .mattress-access, .mattress-commercial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--heading-space) 3rem;
+    text-align: left;
+    h2 { text-align: left; text-wrap: balance; }
+    > img { width: 100%; height: auto; max-height: none; border-radius: 1.25rem; }
+    @media (min-width: 800px) {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  .mattress-access {
+    @media (min-width: 800px) {
+      grid-template-columns: 1.1fr 1fr;
+      > .mattress-lift-photo { order: 1; }
+    }
+  }
+  .mattress-condition {
+    width: min(50rem, 100%);
+    margin: var(--section-space, 3rem) auto 0;
+    h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    .condition-rows {
+      > div {
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        gap: .125rem .75rem;
+        align-items: start;
+      }
+      > div + div {
+        margin-top: .75rem;
+        border-top: 1px solid var(--sand-deep);
+        padding-top: .75rem;
+      }
+      svg { grid-row: 1 / 3; width: 1.5rem; height: 1.5rem; color: var(--text-link); margin: 0; }
+      h3, p { grid-column: 2; margin: 0; text-align: left; }
+    }
+    details { max-width: 50rem; margin: 1rem auto 0; }
+  }
+  .mattress-replacement .stacked-options, .mattress-access .stacked-options, .mattress-commercial .stacked-options {
+    margin-block: .75rem 1rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    li::marker { color: var(--orange); }
+    li + li { margin-top: .375rem; }
+  }
+  .mattress-types, .mattress-replacement, .mattress-condition, .mattress-commercial {
+    .clearance-info {
+      border-top: 1px solid var(--sand-deep);
+      summary { padding-block: .75rem; min-height: 44px; }
+      .faq-a { padding: 0 0 .75rem; }
+      .faq-a p + p { margin-top: .75rem; }
+    }
+  }
+}
+
+article.service-page:has(.sofa-types, .bed-types, .wardrobe-types, .table-types) {
+  .chair-row {
+    .stacked-options {
+      margin-block: .75rem 1rem;
+      padding-inline-start: 1.25rem;
+      list-style: disc;
+      li::marker { color: var(--orange); }
+      li + li { margin-top: .375rem; }
+    }
+    .clearance-info {
+      border-top: 1px solid var(--sand-deep);
+      summary { padding-block: .75rem; min-height: 44px; }
+      .faq-a { padding: 0 0 .75rem; }
+      .faq-a p + p { margin-top: .75rem; }
+    }
+  }
+}
+
+article.service-page:has(.table-types) {
+  .table-types > p { text-align: center; }
+  .table-types .item-card span { text-wrap: balance; }
+  .table-types .faq-a .stacked-options {
+    margin-block: 0 .75rem;
+    padding-inline-start: 1.25rem;
+    li::marker { color: var(--orange); }
+    li + li { margin-top: .375rem; }
+  }
+  #table-access .faq-a .stacked-options { margin-block: 0; }
+}
+
+article.service-page.fridge-page {
+  .fridge-types {
+    width: min(1088px, 100%);
+    margin: var(--section-space) auto;
+    > h2 { text-align: center; }
+    > p, > details { max-width: 50rem; margin: 1rem auto 0; }
+    > p { text-align: center; text-wrap: balance; }
+    .sofa-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+      span { text-wrap: balance; }
+      @media (width < 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        .item-card:last-child { grid-column: 1 / -1; }
+        .item-card:last-child img { aspect-ratio: 5 / 2; }
+      }
+    }
+  }
+  .chair-row .stacked-options { margin-block: .75rem 1rem; text-align: start; }
+  .chair-row :is(li, p) { text-wrap: pretty; }
+  .clearance-info { margin-block-start: 1rem; }
+  .clearance-info .faq-a { padding-inline: 0; }
+  .clearance-info .stacked-options { margin: 0 0 1rem; }
+  #after-collection {
+    width: min(1088px, 100%);
+    > h2 { text-align: center; }
+    > details { max-width: 50rem; margin-inline: auto; }
+  }
+  @media (width < 800px) {
+    .chair-row h2 { text-align: center; }
+  }
+}
+
+article.service-page:has(.sofa-types) {
+  .sofa-types, #after-collection {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+    > h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    > p { max-width: 56rem; margin: 1rem auto 0; text-align: center; }
+    > p + p { margin-top: .5rem; }
+  }
+  .sofa-types > p {
+    max-width: 50rem;
+    text-wrap: balance;
+    a { white-space: nowrap; }
+  }
+}
+
+article.service-page:has(.sofa-types, .table-types) {
+  .sofa-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    img { width: 100%; object-fit: cover; aspect-ratio: 5 / 4; }
+    span { font-size: 1.25rem; }
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      img { aspect-ratio: 1; }
+    }
+  }
+}
+
+article.service-page:has(.sofa-types) {
+  @media (min-width: 800px) {
+    .chair-row.sofa-commercial:has(> img:first-child) {
+      grid-template-columns: 1.1fr 1fr;
+      > img { order: 1; }
+    }
+  }
+}
+
+article.service-page:has(.renovation-types) {
+  /* This anchor is inline, so the service-area banner must not cover the summary. */
+  #clearance-fees #service-areas {
+    padding: 0;
+    margin: 0;
+    &::before { content: none; }
+  }
+  .page-hero a.hero-price-link { text-decoration: none; }
+  #furniture-collection-process #quote-checklist { margin-top: 0; }
+  .renovation-types .item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+    @media (min-width: 768px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    > div {
+      background: var(--sand);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    h3 { margin: 0; padding: 1rem 1rem .375rem; text-align: start; text-wrap: balance; }
+    p { margin: 0; padding: 0 1rem 1rem; text-align: start; }
+    .collection-ending { white-space: normal; }
+    > div:nth-child(3n+2) { --tile-x: -104%; }
+    > div:nth-child(3n) { --tile-x: -206%; }
+    > div:nth-child(n+4) { --tile-center: -50%; }
+  }
+  .material-photo, .commercial-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    > img {
+      position: absolute;
+      width: 308%;
+      max-width: none;
+      max-height: none;
+      aspect-ratio: 1;
+      border-radius: 0;
+      height: auto;
+      left: var(--tile-x, -2%);
+      top: var(--tile-y, -2%);
+    }
+  }
+  .material-photo {
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    > img { top: 50%; transform: translateY(var(--tile-center, -16.666667%)); }
+  }
+  .commercial-photo {
+    aspect-ratio: 3 / 2;
+    --tile-y: -340%;
+    @media (min-width: 800px) { order: 1; }
+  }
+  .chair-row p + p, .chair-row p + details, #clearance-fees ul + p { margin-top: 1rem; }
+  #after-collection #furniture-guides { margin-top: 1.5rem; }
+}
+
+article.service-page:has(.treadmill-types) {
+  .page-hero a.hero-price-link { text-decoration: none; }
+  :is(.treadmill-types, .quote-intro) a:is(:hover, :focus-visible) {
+    color: var(--home-link-hover);
+    text-decoration: none;
+  }
+  #furniture-collection-process #quote-checklist { margin-top: 0; }
+  #furniture-quote .quote-intro h3 span { color: var(--text-link); white-space: nowrap; }
+  .treadmill-types .item-card img { aspect-ratio: 1; height: auto; }
+  .treadmill-types .item-card span { text-wrap: balance; }
+  .sofa-commercial p + details { margin-top: 1rem; }
+  #after-collection > p { margin-bottom: var(--heading-space, 1.5rem); }
+  #after-collection #furniture-guides {
+    max-width: 50rem;
+    margin-inline: auto;
+    margin-block-start: 24px;
+    text-align: start;
+    @media (max-width: 767px) { margin-block-start: 16px; }
+    ul { list-style: disc; padding-inline-start: 1.25rem; margin-top: .75rem; }
+    li + li { margin-top: .5rem; }
+    li::marker { color: var(--orange); }
+  }
+}
+
+.clearance-page #sofa-alternatives {
+  max-width: 50rem;
+  margin: var(--heading-space, 1.5rem) auto 0;
+  border-top: 1px solid var(--sand-deep);
+  li::marker { color: var(--orange); }
+  .faq-a > p { margin-top: 1rem; }
+}
+
+@media (800px <= width < 1024px) {
+  article.service-page:has(.sofa-types, .fridge-types) #after-collection .furniture-routes > div {
+    padding-inline: 1rem;
+  }
+}
+
+@media (width < 800px) {
+  article.service-page:has(.sofa-types, .fridge-types) #after-collection .furniture-routes {
+    gap: .75rem;
+    > div {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .25rem .75rem;
+      padding: .75rem 1rem;
+      align-items: start;
+    }
+    svg { grid-row: 1 / 3; margin: 0; }
+    h3, p { grid-column: 2; margin: 0; text-align: left; }
+  }
+}
+@media (width < 768px) {
+  .clearance-page #sofa-alternatives .faq-a > p { margin-top: 1.25rem; padding-bottom: .75rem; }
+}
+
+article.service-page:has(.massage-chair-types) {
+  .chair-row, .chair-options {
+    .stacked-options {
+      margin-block: .75rem 1rem;
+      padding-inline-start: 1.25rem;
+      list-style: disc;
+      li::marker { color: var(--orange); }
+      li + li { margin-top: .375rem; }
+    }
+    .clearance-info {
+      border-top: 1px solid var(--sand-deep);
+      summary { padding-block: .75rem; min-height: 44px; }
+      .faq-a { padding: 0 0 .75rem; }
+      .faq-a p + p { margin-top: .75rem; }
+    }
+  }
+  .massage-chair-types, #after-collection, .chair-case, .chair-options {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+    > h2 { text-align: center; margin-bottom: var(--heading-space, 1.5rem); }
+    > p { max-width: 56rem; margin: 1rem auto 0; text-align: center; }
+    > p + p { margin-top: .5rem; }
+  }
+  .massage-chair-types > p {
+    max-width: 50rem;
+    text-wrap: balance;
+    a { white-space: nowrap; }
+  }
+  .sofa-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    img { width: 100%; object-fit: cover; aspect-ratio: 5 / 4; }
+    span { font-size: 1.25rem; }
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      img { aspect-ratio: 1; }
+    }
+  }
+  .sofa-tiles span { text-wrap: balance; }
+  .chair-options { max-width: 50rem; }
+  #after-collection .furniture-routes {
+    display: grid;
+    gap: 2rem;
+    margin-block: 1rem;
+    > div { background: var(--sand); border-radius: 1.25rem; padding: 1.5rem; }
+    svg { margin: 0 auto .75rem; color: var(--text-link); }
+    h3 { text-align: center; }
+    @media (min-width: 800px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .chair-options > p { text-align: start; }
+  .chair-row p + :is(p, details) { margin-top: 1rem; }
+  .chair-case .chair-gallery {
+    max-width: 42rem;
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+    gap: .75rem;
+    figure:first-child { grid-row: span 2; align-self: center; }
+    img { max-height: none; }
+    figcaption { font-weight: 600; text-wrap: balance; }
+  }
+  @media (min-width: 800px) {
+    .chair-row.chair-commercial:has(> img:first-child) {
+      grid-template-columns: 1.1fr 1fr;
+      > img { order: 1; }
+    }
+  }
+  @media (800px <= width < 1024px) {
+    #after-collection .furniture-routes > div { padding-inline: 1rem; }
+  }
+  @media (width < 800px) {
+    .chair-row h2 { text-align: center; }
+    #after-collection .furniture-routes {
+      gap: .75rem;
+      > div {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: .25rem .75rem;
+        padding: .75rem 1rem;
+        align-items: start;
+      }
+      svg { grid-row: 1 / 3; margin: 0; }
+      h3, p { grid-column: 2; margin: 0; text-align: left; }
+    }
   }
 }

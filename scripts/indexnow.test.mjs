@@ -1,7 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {canonical,options,select,pending,send,fingerprint} from './indexnow.mjs';
+import {canonical,options,select,pending,send,fingerprint,verifySelected} from './indexnow.mjs';
+test('explicit selection compares only requested paths and keeps live indexing checks',async t=>{
+  const release={url:'https://speedy-move-test.vercel.app'},calls=[];
+  let blocked=false,drift=false;
+  t.mock.method(global,'fetch',async u=>{
+    calls.push(u);
+    const reference=u.startsWith(release.url+'/');
+    const target=u.replace(release.url,'https://speedy-move.com');
+    return new Response('<link rel="canonical" href="'+target+'"><main><h1>'+(drift&&reference?'changed':'live')+'</h1></main>',
+      {headers:{'content-type':'text/html','x-robots-tag':reference||blocked?'noindex':'index'}});
+  });
+  const urls=['/furniture-disposal/','/zh/棄置傢俬/'].map(canonical);
+  for(const u of urls)await verifySelected(u,release);
+  assert.deepEqual(calls,urls.flatMap(u=>[u,release.url+new URL(u).pathname]));
+  blocked=true;
+  await assert.rejects(verifySelected(urls[0],release),/Blocked indexing/);
+  blocked=false;drift=true;
+  await assert.rejects(verifySelected(urls[1],release),/differs from verified/);
+});
 const url='https://speedy-move.com/moving/', items=[{url,hash:'a'}];
 test('only generated review age labels are volatile in both languages',()=>{
   const page='<link rel="canonical" href="'+url+'"><title>Service</title><main><h1>Move</h1>'+

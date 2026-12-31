@@ -1,4 +1,9 @@
 {
+  "/zh/條款及細則/": {
+    "id": "zh-terms",
+    "words": 1555,
+    "kind": "page"
+  },
   "/zh/常見問題/": {
     "id": "zh-faq",
     "words": 1136,
@@ -673,5 +678,15 @@
     "id": "zh-discovery-bay",
     "words": 1192,
     "kind": "page"
+  },
+  "/buildings-department-removal-order-guide/": {
+    "id": "removal-order-guide",
+    "words": 1384,
+    "kind": "post"
+  },
+  "/zh/屋宇署清拆令指南/": {
+    "id": "zh-removal-order-guide",
+    "words": 139,
+    "kind": "post"
   }
 }

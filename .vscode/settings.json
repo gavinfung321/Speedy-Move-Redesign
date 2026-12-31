@@ -1,2 +1,6 @@
 {
+  "files.exclude": {
+    "Project-Archive": true,
+    "Speedy-Move-baselines": true
+  }
 }

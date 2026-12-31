@@ -1,3 +1,7 @@
+import { HomepageContact } from "@/components/homepage-contact";
+import styles from "./ubw.module.css";
+import { ProjectPhotoDialog } from "@/components/project-photo-dialog";
+import { OrderContents } from "@/components/order-contents";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
@@ -5,6 +9,7 @@ import Link from "next/link";
 import { loadPageReviews } from "@/lib/review-isr";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CarouselControls } from "@/components/carousel-controls";
+import { AccordionPhotos } from "@/components/accordion-photos";
 import { GoogleCarousel } from "@/components/google-carousel";
 import { addHomeHighlights } from "@/lib/home-highlights";
 import { HomeReviewDialog } from "@/components/home-review-dialog";
@@ -19,7 +24,7 @@ import { DemoServiceTabs } from "@/components/demo-service-tabs";
 import { ImportedBody } from "@/components/imported-body";
 import bodyIndex from "@/content/body-index.json";
 import { PostFooter } from "@/components/post-footer";
-import { layoutCategoryPage, layoutChineseBlog, layoutCompanyPage, layoutContactPage, layoutPostPage, postCategory, relatedPosts } from "@/lib/company-layout";
+import { layoutCategoryPage, layoutChineseBlog, layoutCompanyPage, layoutContactPage, layoutPostPage, postCategory, relatedPosts, selectedBlogCards } from "@/lib/company-layout";
 import { layoutChineseDemolition } from "@/lib/demolition-layout";
 import { demolitionJsonLd } from "@/lib/demolition-schema";
 import { layoutChineseContact, layoutCollectionAreas, layoutChineseHome, layoutChineseMoving } from "@/lib/home-layout";
@@ -29,7 +34,7 @@ import { allPages, findPage, languageAlternates, pageSlug, seoTitle, socialMetad
 import { layoutBlog } from "@/lib/home-layout";
 import { highlights } from "@/lib/home-highlights";
 import { applianceQuote, clearanceQuote, junkQuote } from "@/lib/home-quote";
-import { reviewBadge, furnitureReviewsHtml, applyHomepageReviews, googleCardMark, reviewDateLabel } from "@/lib/gbp-reviews";
+import { companyReviewsHtml, reviewBadge, furnitureReviewsHtml, applyHomepageReviews, googleCardMark, reviewDateLabel } from "@/lib/gbp-reviews";
 import { site } from "@/lib/site";
 
 const bodies = bodyIndex as Record<string, { id: string }>;
@@ -121,21 +126,33 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const isElectronics = body.includes("<section data-electronics-reviews>");
   const isKitchen = body.includes("<section data-appliance-reviews>") && !isAirConditioner && !isFridge && page.template === "item-service";
   const collectionGroup = body.match(/<section data-(fitness|billiards|playset|household|grill|garden|glass|bath|debris|metal|tyres|discovery)-reviews>/)?.[1] as "fitness" | "billiards" | "playset" | "household" | "grill" | "garden" | "glass" | "bath" | "debris" | "metal" | "tyres" | "discovery" | undefined;
-  const serviceClass = collectionGroup || isKitchen || isElectronics || isAirConditioner || isBicycle || isCarpet || isFridge || isWasher || parent?.path === "/furniture-disposal/" || parent?.path === "/zh/棄置傢俬/"
-    ? "home-copy service-page furniture-subservice"
-    : "home-copy service-page";
-  const isAppliance = page.path === "/appliance-removal/" || page.path === "/zh/棄置電器/";
-  const serviceBody = layoutCollectionAreas(!isAppliance && page.template === "item-service" ? layoutItemPage(body, Boolean(parent)) : body, page.path);
-  const hero = body.startsWith('<section class="page-hero"');
-  const isFurnitureDisposal = page.path === "/furniture-disposal/" || page.path === "/zh/棄置傢俬/";
   const isSofa = page.path === "/sofa-removal/" || page.path === "/zh/棄置梳化/";
   const isMattress = page.path === "/mattress-disposal/" || page.path === "/zh/棄置床褥/";
   const isBed = page.path === "/bed-removal/" || page.path === "/zh/棄置床架/";
+  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";
   const isWardrobe = page.path === "/wardrobe-removal/" || page.path === "/zh/棄置衣櫃/";
   const isTable = page.path === "/table-desk-removal/" || page.path === "/zh/棄置桌子與書桌/";
-  const isChair = page.path === "/massage-chair-disposal/" || page.path === "/zh/棄置按摩椅/";
-  const isPiano = page.path === "/piano-removal/" || page.path === "/zh/棄置鋼琴/";
   const isOutdoor = page.path === "/outdoor-furniture-removal/" || page.path === "/zh/戶外傢俬棄置/";
+  const accordionPhotos = (isOutdoor || isTable || isWardrobe || isSofa || isMattress || isBed) && <AccordionPhotos key={page.path} />;
+  const isRenovationWaste = page.path === "/renovation-waste-disposal/" || page.path === "/zh/清理裝修廢料/";
+  const isChair = page.path === "/massage-chair-disposal/" || page.path === "/zh/棄置按摩椅/";
+  const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste;
+  const serviceClass = isFridge
+    ? "home-copy service-page furniture-subservice clearance-page fridge-page"
+    : useItemLayout
+    ? "home-copy service-page furniture-subservice clearance-page"
+    : collectionGroup || isKitchen || isElectronics || isAirConditioner || isBicycle || isCarpet || isFridge || isWasher || parent?.path === "/furniture-disposal/" || parent?.path === "/zh/棄置傢俬/"
+    ? "home-copy service-page furniture-subservice"
+    : "home-copy service-page";
+  const isAppliance = page.path === "/appliance-removal/" || page.path === "/zh/棄置電器/";
+  const itemBody = !isAppliance && page.template === "item-service" ? layoutItemPage(body, Boolean(parent)) : body;
+  const serviceContent = isAppliance || isFridge
+    ? selectedBlogCards(itemBody, await readBody(page.path.startsWith("/zh/") ? "/zh/網誌/" : "/blog/"), page.path.startsWith("/zh/"))
+    : itemBody;
+  const serviceBody = layoutCollectionAreas(serviceContent, page.path);
+  const hero = body.startsWith('<section class="page-hero"');
+  const isFurnitureDisposal = page.path === "/furniture-disposal/" || page.path === "/zh/棄置傢俬/";
+  const isPiano = page.path === "/piano-removal/" || page.path === "/zh/棄置鋼琴/";
   const isOffice = page.path === "/moving/office-relocation/" || page.path === "/zh/辦公室搬遷/";
   const reviewService = body.includes("<section data-junk-reviews>") ? "junk" : isOffice ? "office" : body.includes("<section data-moving-reviews>") ? "moving" : collectionGroup ? collectionGroup : isElectronics ? "electronics" : isWasher ? "washer" : isKitchen || isAppliance || isFridge || isAirConditioner ? "appliance" : isCarpet ? "carpet" : isBicycle ? "bicycle" : isOutdoor ? "outdoor" : isPiano ? "piano" : isChair ? "chair" : isTable ? "table" : isWardrobe ? "wardrobe" : isBed ? "bed" : isMattress ? "mattress" : isSofa ? "sofa" : "furniture";
   const showServiceReviews = isFurnitureDisposal || reviewService !== "furniture";
@@ -145,6 +162,10 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     ? furnitureReviewsHtml(reviewData, furnitureLanguage, reviewService, page.path)
     : "";
   const withReviews = (html: string) => {
+    if (useItemLayout || isFridge) {
+      html = html.replace("<!--rating-->", () => reviewBadge(reviewData, furnitureLanguage))
+        .replace('<section class="service-faq">', `<section class="home-copy${furnitureLanguage === "zh" ? " faq-zh" : ""}" id="furniture-faq" data-shared="faq">`);
+    }
     if (isAppliance || isFurnitureDisposal || reviewService === "junk") {
       const quote = (isAppliance ? applianceQuote : isFurnitureDisposal ? clearanceQuote : junkQuote)(furnitureLanguage === "zh");
       html = html.replace("<!--rating-->", () => reviewBadge(reviewData, furnitureLanguage))
@@ -156,6 +177,45 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const reviewControls = showServiceReviews && (
     <><GoogleCarousel /><HomeReviewDialog language={furnitureLanguage} /></>
   );
+  const pricing = page.path === "/demolition-prices/" || page.path === "/zh/清拆價錢/";
+  const housing = page.path === "/public-housing-demolition/" || page.path === "/zh/公屋清拆/";
+  const residential = page.path === "/home-demolition/" || page.path === "/zh/住宅清拆/";
+  const directory = page.path === "/demolition-and-restoration/" || page.path === "/zh/清拆服務/";
+  if (directory || residential || pricing || housing || page.path === "/unauthorized-structure-demolition/" || page.path === "/zh/清拆僭建物/") {
+    const zh = furnitureLanguage === "zh";
+    const reviews = await loadPageReviews();
+    const draft = directory ? (zh
+      ? "你好，我想查詢清拆及還原工程報價。\n\n1. 現場相片或影片：\n2. 面積或圖則：\n3. 地址：\n4. 清拆還原指引或政府文件（如有）："
+      : "Hi, I’d like a quote for demolition and reinstatement work.\n\n1. Site photos or video:\n2. Floor area or plans:\n3. Address:\n4. Reinstatement requirements or government documents, if available:") : residential ? (zh
+      ? "你好，我想查詢住宅清拆報價。\n\n1. 單位相片或影片：\n2. 面積或圖則：\n3. 地址：\n4. 清拆還原指引或相關文件（如有）："
+      : "Hi, I’d like a quote for residential demolition.\n\n1. Photos or videos of the flat:\n2. Floor area or floor plan:\n3. Address:\n4. Demolition or reinstatement requirements and relevant documents, if available:") : pricing ? (zh
+      ? "你好，我想查詢清拆工程報價。\n\n1. 現場影片或相片：\n2. 面積或圖紙：\n3. 工程地址：\n4. 清拆還原指引或政府文件（如有）："
+      : "Hi, I'd like a quote for demolition work.\n\n1. Site photos or video:\n2. Floor area or plans:\n3. Property address:\n4. Reinstatement instructions or government documents, if any:") : housing ? (zh
+      ? "你好，我想查詢公屋清拆報價。\n\n1. 單位相片或影片：\n2. 面積：\n3. 屋邨名稱：\n4. 服務日期："
+      : "Hi, I'd like a quote for public housing demolition.\n\n1. Photos or video of the flat:\n2. Floor area:\n3. Estate name:\n4. Preferred service date:") : zh
+      ? "你好，我想查詢僭建物清拆服務。\n1. 相片或影片：\n2. 面積或圖則：\n3. 工程地址：\n4. 清拆及還原指引或政府文件（如有）："
+      : "Hi, I’d like a quote for unauthorised structure removal.\n1. Photos or video:\n2. Floor area or plans:\n3. Property address:\n4. Removal and reinstatement guidelines or government documents (if available):";
+    const url = site.whatsapp + "?text=" + encodeURIComponent(draft);
+    const specificQuote = (service: string) => site.whatsapp + "?text=" + encodeURIComponent(
+      draft.replace(zh ? "清拆及還原工程" : "demolition and reinstatement work", service)
+    );
+    const html = body.replaceAll(site.whatsapp, () => url)
+      .replace("{{factory}}", () => specificQuote(zh ? "廠房清拆" : "factory demolition"))
+      .replace("{{structure}}", () => specificQuote(zh ? "結構還原" : "structural reinstatement"))
+      .replace("<!--rating-->", () => reviewBadge(reviews, furnitureLanguage))
+      .replace("<!--benefits-->", () => highlights(furnitureLanguage, false, false, true, housing, pricing || residential || directory, directory))
+      .replace("<!--company-reviews-->", () => companyReviewsHtml(reviews, furnitureLanguage, housing, pricing, residential, directory));
+    return <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(demolitionJsonLd(page, body)).replace(/</g, "\\u003c") }} />
+      <article className={"home-copy service-page clearance-page " + styles.removal + (directory || housing || pricing || residential ? " " + styles.housing : "") + (directory || pricing || residential ? " " + styles.pricing : "") + (residential || directory ? " " + styles.residential : "") + (directory ? " " + styles.directory : "")}>
+        <ImportedBody html={html} variant="home" language={furnitureLanguage} />
+        {directory && <ProjectPhotoDialog zh={zh} />}
+        <HomepageContact zh={zh} directory={directory} housing={housing} pricing={pricing} residential={residential} removalUrl={url} />
+        {(directory || housing || pricing || residential) && <ResidentialNavigation />}
+        <GoogleCarousel /><HomeReviewDialog language={furnitureLanguage} />
+      </article>
+    </>;
+  }
   const serviceTemplates = new Set(["core-service", "item-service", "moving", "demolition"]);
   if (page.path === "/locations/" || page.path === "/zh/服務地區/") {
     return (
@@ -199,7 +259,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     );
   }
 
-  if (page.path === "/zh/關於我們/" || page.path === "/zh/常見問題/" || page.path === "/zh/收費/" || (page.language === "en" && (page.path === "/pricing/" || page.path === "/faq/" || page.path === "/our-story/" || page.path === "/blog/" || page.path === "/terms-conditions/"))) {
+  if (page.path === "/zh/條款及細則/" || page.path === "/zh/關於我們/" || page.path === "/zh/常見問題/" || page.path === "/zh/收費/" || (page.language === "en" && (page.path === "/pricing/" || page.path === "/faq/" || page.path === "/our-story/" || page.path === "/blog/" || page.path === "/terms-conditions/"))) {
     return (
       <article className={(page.path === "/our-story/" || page.path === "/zh/關於我們/") ? "home-copy service-page story-page" : (page.path === "/faq/" || page.path === "/zh/常見問題/") ? "home-copy service-page faq-page" : "home-copy service-page"}>
         <ImportedBody html={layoutCompanyPage(page.path, body)} variant="home" />
@@ -221,6 +281,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     return (
       <article className="home-copy service-page">
         <ImportedBody html={layoutPostPage(page.path, page.title, postCategory(page.path), body)} variant="home" />
+        {body.includes('class="order-contents"') && <OrderContents key={page.path} />}
         <PostFooter previous={related.previous} next={related.next} similar={related.similar} language={page.language} />
       </article>
     );
@@ -235,7 +296,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
         <article className="home-copy service-page demolition-page">
           <ImportedBody html={processFirst(layoutChineseDemolition(body, { locale: "en" }))} variant="home" />
           <DemoServiceTabs />
-          {(["/unauthorized-structure-demolition/", "/zh/清拆僭建物/", "/restaurant-demolition/", "/zh/餐廳清拆/", "/office-demolition/", "/zh/辦公室清拆/", "/shop-demolition/", "/zh/商舖清拆/", "/public-housing-demolition/", "/zh/公屋清拆/", "/home-demolition/", "/zh/住宅清拆/", "/demolition-and-restoration/", "/zh/清拆服務/"].includes(page.path)) && <ResidentialNavigation />}
+          {(["/restaurant-demolition/", "/zh/餐廳清拆/", "/office-demolition/", "/zh/辦公室清拆/", "/shop-demolition/", "/zh/商舖清拆/", "/home-demolition/", "/zh/住宅清拆/", "/demolition-and-restoration/", "/zh/清拆服務/"].includes(page.path)) && <ResidentialNavigation />}
           <CarouselControls />
         </article>
       </>
@@ -250,6 +311,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
         <article className={isAppliance ? "home-copy service-page clearance-page appliance-page" : isFurnitureDisposal ? "home-copy service-page clearance-page" : reviewService === "junk" ? "home-copy service-page clearance-page junk-page" : serviceClass}>
           <ImportedBody route={page.path} collection={isFurnitureDisposal || isAppliance || serviceClass.includes("furniture-subservice")} html={withReviews(isAppliance ? serviceBody : processFirst(serviceBody))} variant="home" language="en" breadcrumb={parent && [parent, page]} />
           <CarouselControls />
+          {accordionPhotos}
           {reviewControls}
         </article>
       </>
@@ -306,7 +368,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
         <article className="home-copy service-page demolition-page">
           <ImportedBody html={processFirst(layoutChineseDemolition(body))} variant="home" />
           <DemoServiceTabs />
-          {(["/unauthorized-structure-demolition/", "/zh/清拆僭建物/", "/restaurant-demolition/", "/zh/餐廳清拆/", "/office-demolition/", "/zh/辦公室清拆/", "/shop-demolition/", "/zh/商舖清拆/", "/public-housing-demolition/", "/zh/公屋清拆/", "/home-demolition/", "/zh/住宅清拆/", "/demolition-and-restoration/", "/zh/清拆服務/"].includes(page.path)) && <ResidentialNavigation />}
+          {(["/restaurant-demolition/", "/zh/餐廳清拆/", "/office-demolition/", "/zh/辦公室清拆/", "/shop-demolition/", "/zh/商舖清拆/", "/home-demolition/", "/zh/住宅清拆/", "/demolition-and-restoration/", "/zh/清拆服務/"].includes(page.path)) && <ResidentialNavigation />}
           <CarouselControls />
         </article>
       </>
@@ -341,6 +403,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
       <article className={isAppliance ? "home-copy service-page clearance-page appliance-page" : isFurnitureDisposal ? "home-copy service-page clearance-page" : reviewService === "junk" ? "home-copy service-page clearance-page junk-page" : serviceClass}>
         <ImportedBody route={page.path} collection={isFurnitureDisposal || isAppliance || serviceClass.includes("furniture-subservice")} html={withReviews(isAppliance ? serviceBody : processFirst(serviceBody))} variant="home" breadcrumb={parent && [parent, page]} />
         {reviewControls}
+        {accordionPhotos}
         <CarouselControls />
       </article>
     );

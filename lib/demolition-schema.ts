@@ -31,8 +31,8 @@ export function demolitionJsonLd(page: PageRecord, body: string) {
     : page.path === "/zh/辦公室清拆/" ? "辦公室清拆及寫字樓還原工程"
     : page.path === "/shop-demolition/" ? "Shop Demolition and Reinstatement"
     : page.path === "/zh/商舖清拆/" ? "商舖清拆及還原工程"
-    : page.path === "/public-housing-demolition/" ? "Public Housing Reinstatement and Demolition"
-    : page.path === "/zh/公屋清拆/" ? "公屋還原及清拆服務" : undefined;
+    : page.path === "/public-housing-demolition/" ? "Public Housing Demolition and Reinstatement"
+    : page.path === "/zh/公屋清拆/" ? "公屋清拆及還原服務" : undefined;
   const name = serviceLabel ?? decodeEntities(page.title);
   const zh = page.language === "zh";
   const description = zh ? "Speedy Move 提供清拆及還原工程報價及協調服務。"

@@ -71,10 +71,14 @@ export function options(args) {
   return {submit, deployment, requested: flags.includes('--demolition') ? DEMOLITION_PATHS : paths};
 }
 
-async function read(url, type) {
+async function read(url, type,referenceOrigin) {
   const response = await fetch(url, {redirect:'error', signal:AbortSignal.timeout(30000)});
   assert.equal(response.status, 200, url + ' HTTP ' + response.status);
-  assert(!/\b(noindex|none)\b/i.test(response.headers.get('x-robots-tag')||''),'Blocked indexing: '+url);
+  // Vercel excludes its immutable host from indexing. Only use it for comparison.
+  if(referenceOrigin){
+    assert.match(referenceOrigin,/^https:\/\/speedy-move-[a-z0-9-]+\.vercel\.app$/);
+    assert.equal(new URL(url).origin,referenceOrigin);
+  }else assert(!/\b(noindex|none)\b/i.test(response.headers.get('x-robots-tag')||''),'Blocked indexing: '+url);
   assert(response.headers.get('content-type')?.includes(type), 'Unexpected content type: ' + url);
   return response.text();
 }
@@ -115,7 +119,7 @@ export function fingerprint(html,url) {
   return createHash('sha256').update(JSON.stringify(content)).digest('hex');
 }
 
-function verifyDeployment(id) {
+function verifyDeployment(id,expectedOrigin) {
   // Only constant arguments reach the Windows command interpreter.
   const args=['inspect',origin,'--json'];
   const win=process.platform==='win32';
@@ -123,6 +127,38 @@ function verifyDeployment(id) {
     {cwd:root,encoding:'utf8',timeout:60000}));
   assert(info.id===id && info.name==='speedy-move' && info.target==='production' && info.readyState==='READY',
     'Deployment is not the ready production domain target');
+  if(expectedOrigin)assert.equal('https://'+info.url.replace(/^https:\/\//,''),expectedOrigin,'Unexpected immutable deployment');
+}
+
+function verifiedRelease(id){
+  const {parent,current}=require('./prepare-isolated-release.cjs');
+  const {digest}=require('./release-pages.cjs');
+  const record=current();
+  assert.match(record.deployment,/^dpl_[a-zA-Z0-9]+$/);
+  if(id)assert.equal(record.deployment,id,'Stale deployment');
+  const load=suffix=>JSON.parse(fs.readFileSync(path.join(parent,record.deployment+suffix),'utf8'));
+  assert.deepEqual(record,load('.verified.json'));
+  assert.equal(record.verification.live,'passed');
+  assert.equal(record.verification.candidate,'passed');
+  assert.match(record.approval,/^[a-f0-9]{64}$/);
+  const report=load('.'+record.approval+'.review.json');
+  assert.equal(digest(report),record.approval,'Review digest mismatch');
+  assert.equal(report.candidate,record.verification.pageHash);
+  assert.deepEqual(report.receipt,load('.json'));
+  assert.equal(report.receipt.id,record.deployment);
+  assert.equal(report.receipt.stage,record.folder);
+  assert.equal(report.receipt.sha256,record.sha256);
+  assert.match(report.receipt.url,/^https:\/\/speedy-move-[a-z0-9-]+\.vercel\.app$/);
+  return {id:record.deployment,url:report.receipt.url,inventory:JSON.parse(fs.readFileSync(path.join(record.folder,'content/pages.json'),'utf8'))};
+}
+
+export async function verifySelected(url,release,readPage=read){
+  assert.equal(canonical(url),url);
+  const [live,approved]=await Promise.all([readPage(url,'text/html'),
+    readPage(release.url+new URL(url).pathname,'text/html',release.url)]);
+  const hash=fingerprint(live,url);
+  assert.equal(hash,fingerprint(approved,url),'Published page differs from verified deployment: '+url);
+  return hash;
 }
 
 export function pending(items, records) {
@@ -172,14 +208,19 @@ export async function send(items, deployment, {post, log, verify, report=console
 
 async function main(){
   const {submit,deployment,requested}=options(process.argv.slice(2));
+  if(submit)require('./release-tests.cjs').ensure(['indexnow']);
   console.log(submit?'Submission preflight':'DRY RUN - GET only, no submissions or history writes');
   assert.equal(fs.readFileSync(path.join(root,'public',KEY+'.txt'),'utf8'),KEY,'Invalid local key file');
   const keyText=await read(KEY_LOCATION,'text/plain');
   if(!submit && keyText===KEY+'\n') console.warn('Live key has a trailing LF. Submission blocked until the corrected key is live.');
   else assert(keyText===KEY,'Invalid live key file');
-  const urls=select(await read(origin+'/sitemap.xml','xml'),requested,require('../content/pages.json'));
+  const selected=requested.length>0 && !process.argv.slice(2).includes('--demolition');
+  const release=selected?verifiedRelease(deployment):null;
+  const urls=select(await read(origin+'/sitemap.xml','xml'),requested,release?.inventory??require('../content/pages.json'));
   console.log('Verified production sitemap. Selected',urls.length,'URLs');
-  if(submit){
+  if(release){
+    verifyDeployment(release.id,release.url);
+  }else if(submit){
     verifyDeployment(deployment);
     if(!await require('./release-scope.cjs').verifyFocused(deployment,[...urls])) execFileSync(process.platform==='win32'?'cmd.exe':'npm',
       process.platform==='win32'?['/d','/c','npm.cmd','run','release:verify']:['run','release:verify'],{cwd:root,stdio:'inherit'});
@@ -188,7 +229,7 @@ async function main(){
   await Promise.all(Array.from({length:5},async()=>{
     while(queue.length){
       const url=queue.shift();
-      hashes.set(url,fingerprint(await read(url,'text/html'),url));
+      hashes.set(url,release?await verifySelected(url,release):fingerprint(await read(url,'text/html'),url));
     }
   }));
   const lock=path.join(state,'submit.lock');
@@ -204,7 +245,10 @@ async function main(){
       for(const item of items) console.log(item.url);
       return;
     }
-    await send(items,deployment,{post:fetch,verify:verifyDeployment,
+    await send(items,deployment,{post:fetch,verify:id=>{
+      if(release)assert.equal(verifiedRelease(id).url,release.url);
+      verifyDeployment(id,release?.url);
+    },
       log:record=>fs.appendFileSync(history,JSON.stringify({time:new Date().toISOString(),...record})+'\n',{mode:0o600,flush:true})});
   } finally {
     if(submit) fs.unlinkSync(lock);

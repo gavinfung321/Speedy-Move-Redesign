@@ -1,0 +1,102 @@
+.home-reviews .review-grid details > p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.review-grid .open-review,
+.review-grid summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.review-grid .open-review {
+  align-self: flex-start;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+}
+
+.open-review:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.home-review-dialog {
+  margin: auto;
+  width: min(38rem, calc(100% - 2rem));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--sand);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 20%);
+}
+
+.home-review-dialog::backdrop { background: rgb(30 25 18 / 55%); }
+html:has(.home-review-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.review-dialog-card { position: relative; }
+.review-dialog-content {
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+.review-dialog-content .google-person { padding-right: 3rem; }
+.home-review-dialog .review-dialog-content .google-person img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.review-dialog-content .review-stars { justify-content: flex-start; margin: 1rem 0; }
+.home-review-dialog .full-review-text {
+  margin: 0;
+  font: 400 17px/1.65 var(--font-body), sans-serif;
+  text-align: left;
+}
+.close-review {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sand);
+  color: inherit;
+  font: 400 1.6rem/1 sans-serif;
+  cursor: pointer;
+}
+
+.review-grid summary::-webkit-details-marker,
+.review-grid details:not([open]) .review-less,
+.review-grid details[open] .review-more {
+  display: none;
+}
+
+.review-grid summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.review-grid details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.review-grid summary:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

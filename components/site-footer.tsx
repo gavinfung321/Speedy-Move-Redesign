@@ -88,7 +88,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-center gap-x-5 border-t border-white/20 pt-2 text-sm text-white/80 md:col-span-3 md:pt-4">
           <Link href={chinese ? "/zh/首頁/" : "/"}>{chinese ? "首頁" : "Home"}</Link>
           <Link href={chinese ? "/zh/聯絡我們/" : "/contact/"}>{chinese ? "聯絡我們" : "Contact"}</Link>
-          <Link href="/terms-conditions/" hrefLang="en">{chinese ? "條款及細則（英文）" : "Terms and Conditions"}</Link>
+          {chinese ? <Link href="/zh/條款及細則/">條款及細則</Link> : <Link href="/terms-conditions/" hrefLang="en">Terms and Conditions</Link>}
           <p className="md:ml-auto">
             {chinese ? "網站製作：" : "Website by "}
             <a href="https://hkaiautomation.com/" className="underline underline-offset-4">HKAAA</a>

@@ -172,8 +172,8 @@
   {
     "path": "/demolition-and-restoration/",
     "title": "Demolition &amp; Restoration",
-    "description": "Residential and commercial demolition and reinstatement in Hong Kong. Compare prices, project timelines and completed work. Request a free site assessment and quote.",
-    "seoTitle": "Demolition & Reinstatement Contractor in Hong Kong | Speedy Move",
+    "description": "Residential and commercial demolition, unauthorised structure removal and reinstatement in Hong Kong. Full flat demolition from HK$12,500 for 300 sq ft. Free site visits.",
+    "seoTitle": "Demolition & Reinstatement Contractor Hong Kong | Speedy Move",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -181,8 +181,8 @@
   {
     "path": "/home-demolition/",
     "title": "Home Demolition",
-    "description": "Compare home demolition prices and timelines in Hong Kong. Full and partial flat strip-outs, kitchen and bathroom removal, waste clearance and free site assessments.",
-    "seoTitle": "Home Demolition Hong Kong | Flat Strip-Out Costs & Services",
+    "description": "Residential demolition in Hong Kong from HK$12,500 for a 300 sq ft flat. Full and partial strip-outs, kitchen and bathroom removal, and rental reinstatement. Free site visits.",
+    "seoTitle": "Residential Demolition Hong Kong | Flat Strip-Out Prices",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -217,8 +217,8 @@
   {
     "path": "/unauthorized-structure-demolition/",
     "title": "Unauthorized Structure Demolition",
-    "description": "Compare Hong Kong removal prices for rooftop structures, canopies and other unauthorised building works. Get help with repairs and Buildings Department orders.",
-    "seoTitle": "Unauthorised Building Works Removal Hong Kong | UBW Prices",
+    "description": "Unauthorised building works removal in Hong Kong, including rooftop structures and canopies. Free site visits, written quotes and help with removal orders.",
+    "seoTitle": "Unauthorised Building Works Removal | Rooftop Costs & Removal Orders",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -227,7 +227,7 @@
     "path": "/demolition-prices/",
     "socialImage": "/demolition/pricing-site-visit-share.jpg",
     "title": "Demolition Prices",
-    "description": "Full flat demolition starts at HK$19,000 for 300 sq ft. Compare home and commercial strip-out prices, reinstatement costs, quotation examples and extra charges.",
+    "description": "Full flat demolition from HK$12,500 for 300 sq ft. Compare residential, public housing, rooftop and commercial demolition costs, timelines and extra charges.",
     "seoTitle": "Demolition Prices in Hong Kong | Strip-Out & Reinstatement Costs",
     "language": "en",
     "template": "demolition",
@@ -245,8 +245,8 @@
   {
     "path": "/public-housing-demolition/",
     "title": "Public Housing Demolition",
-    "description": "Compare public housing reinstatement costs in Hong Kong. Arrange flat clearance, demolition and repairs to meet estate handover requirements. Free site assessment.",
-    "seoTitle": "Public Housing Reinstatement Hong Kong | Costs & Clearance",
+    "description": "Public housing demolition from HK$12,500 for a 300 sq ft flat. We arrange clearance, repairs and reinstatement for your handover, with a free site assessment.",
+    "seoTitle": "Public Housing Demolition & Reinstatement Hong Kong | Speedy Move",
     "language": "en",
     "template": "demolition",
     "postType": "page"
@@ -601,6 +601,15 @@
     "postType": "page"
   },
   {
+    "path": "/zh/條款及細則/",
+    "title": "條款及細則",
+    "description": "查閱 Speedy Move 清理垃圾及搬屋服務的預約、付款、取消及改期安排，以及客戶責任、額外收費和索償細則。",
+    "seoTitle": "%title% %sitename%",
+    "language": "zh",
+    "template": "legal",
+    "postType": "page"
+  },
+  {
     "path": "/terms-conditions/",
     "title": "Terms and Conditions",
     "description": "Speedy Move's terms and conditions cover our policies, customer's responsibilities, liability, fees & claims.",
@@ -699,8 +708,8 @@
   {
     "path": "/zh/住宅清拆/",
     "title": "住宅清拆",
-    "description": "香港住宅清拆及裝修前打拆工程，包括全屋清拆、局部清拆、廚廁拆卸、地台及間隔牆拆除。查看住宅清拆價錢、預計工期及實際案例，預約免費上門評估。",
-    "seoTitle": "香港住宅清拆｜全屋及局部清拆・裝修清拆價錢｜Speedy Move",
+    "description": "住宅清拆及還原工程，300平方呎全屋清拆由HK$12,500起。提供二手樓裝修清拆、局部清拆、廚廁拆卸及退租還原。免費上門視察及書面報價。",
+    "seoTitle": "住宅清拆及還原工程｜全屋清拆價錢及局部清拆｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -719,8 +728,8 @@
   {
     "path": "/zh/公屋清拆/",
     "title": "公屋清拆",
-    "description": "香港公屋還原及清拆服務，包括傢俬清走、全屋清場、拆除入牆櫃及間隔牆、牆身修補。查看公屋還原收費、房署自費修葺價目表及交吉要求，免費上門評估，按屋邨辦事處清單逐項報價。",
-    "seoTitle": "公屋還原收費及價目表｜公屋清拆服務｜Speedy Move",
+    "description": "300平方呎公屋全屋清拆由HK$12,500起。按屋邨辦事處的交吉清單安排清拆、修補及傢俬清走，免費上門評估及提供書面報價。",
+    "seoTitle": "公屋清拆及還原服務｜公屋還原收費及價目表｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -1115,8 +1124,8 @@
   {
     "path": "/zh/清拆僭建物/",
     "title": "清拆僭建物",
-    "description": "香港僭建物清拆，住宅僭建物每平方呎約HK$30–40，天台屋約HK$50–70。提供簷篷、鐵皮屋及平台清拆，安排防水修復、廢料清運及屋宇署清拆令跟進。",
-    "seoTitle": "香港僭建物清拆｜天台屋清拆價錢及屋宇署清拆令處理",
+    "description": "提供住宅、村屋及天台屋僭建物清拆服務，協助跟進屋宇署清拆令。一般住宅僭建物每平方呎約HK$30–40，天台屋約HK$50–70。免費上門視察及書面報價。",
+    "seoTitle": "僭建物清拆及還原工程｜天台屋清拆價錢｜屋宇署清拆令",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -1125,7 +1134,7 @@
     "path": "/zh/清拆價錢/",
     "socialImage": "/demolition/pricing-site-visit-share.jpg",
     "title": "清拆價錢",
-    "description": "全屋清拆價錢由HK$19,000起（300平方呎），寫字樓清拆每平方呎HK$30–40。查看住宅、廚廁、商舖及餐廳清拆還原收費、報價例子、工程時間及附加費。免費上門評估。",
+    "description": "300平方呎全屋清拆由HK$12,500起，寫字樓清拆每平方呎HK$30–40。比較住宅、公屋、僭建物、廚廁及商業清拆價錢、工期及附加費。免費上門評估及書面報價。",
     "seoTitle": "清拆工程價目表｜全屋清拆、打拆及還原價錢｜Speedy Move",
     "language": "zh",
     "template": "demolition",
@@ -1143,8 +1152,8 @@
   {
     "path": "/zh/清拆服務/",
     "title": "清拆服務",
-    "description": "Speedy Move 提供香港住宅及商業清拆還原工程，包括全屋清拆、公屋還原、寫字樓、商舖及餐廳清拆。查看參考收費、工期及工程案例，預約免費上門評估及索取書面報價。",
-    "seoTitle": "香港清拆公司｜住宅及商業清拆還原工程｜Speedy Move",
+    "description": "Speedy Move 提供住宅、公屋、僭建物、寫字樓、商舖及餐廳清拆還原工程。300平方呎全屋清拆HK$12,500起，免費上門評估及書面報價。",
+    "seoTitle": "清拆公司｜住宅、商業清拆及還原工程｜Speedy Move",
     "language": "zh",
     "template": "demolition",
     "postType": "page"
@@ -1364,5 +1373,31 @@
     "language": "zh",
     "template": "location",
     "postType": "page"
+  },
+  {
+    "path": "/buildings-department-removal-order-guide/",
+    "title": "What to Do After Receiving a Buildings Department Removal Order in Hong Kong",
+    "description": "Received a Buildings Department removal order in Hong Kong? Learn about deadlines, extensions, contractor requirements, penalties and property records.",
+    "socialImage": "/demolition/ubw-survey-14f.webp",
+    "socialTitle": "What to Do After Receiving a Buildings Department Removal Order in Hong Kong",
+    "socialDescription": "Received a Buildings Department removal order in Hong Kong? Learn about deadlines, extensions, contractor requirements, penalties and property records.",
+    "socialType": "article",
+    "seoTitle": "Buildings Department Removal Orders in Hong Kong | Speedy Move",
+    "language": "en",
+    "template": "article",
+    "postType": "post"
+  },
+  {
+    "path": "/zh/屋宇署清拆令指南/",
+    "title": "收到屋宇署清拆令怎麼辦？處理流程、限期及解釘指南",
+    "description": "收到屋宇署清拆令，應該如何處理？了解清拆期限、延期申請、工程申報、罰款及解釘程序，以及如何安排天台屋、簷篷及其他僭建物清拆。",
+    "socialImage": "/demolition/ubw-survey-14f.webp",
+    "socialTitle": "收到屋宇署清拆令怎麼辦？處理流程、限期及解釘指南",
+    "socialDescription": "收到屋宇署清拆令，應該如何處理？了解清拆期限、延期申請、工程申報、罰款及解釘程序，以及如何安排天台屋、簷篷及其他僭建物清拆。",
+    "socialType": "article",
+    "seoTitle": "收到屋宇署清拆令怎麼辦？限期、延期及解釘指南｜Speedy Move",
+    "language": "zh",
+    "template": "article",
+    "postType": "post"
   }
 ]
