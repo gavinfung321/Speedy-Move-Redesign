@@ -1,0 +1,12 @@
+---
+description: Bilingual Speedy Move furniture sub-service redesigns, including Piano Removal and Pool Table Removal
+globs: "content/bodies/8395.html,content/bodies/10683.html,content/bodies/8042.html,content/bodies/10704.html,content/bodies/8515.html,content/bodies/10697.html,content/bodies/8570.html,content/bodies/10693.html,content/bodies/8718.html,content/bodies/10700.html,content/bodies/10766.html,content/bodies/10772.html,content/bodies/8638.html,content/bodies/10754.html,content/bodies/8702.html,content/bodies/10688.html,content/bodies/8712.html,content/bodies/10751.html,notes/furniture-sub-services-implementation-plan.md,notes/piano-removal-implementation-plan.md,notes/pool-table-removal-implementation-plan.md,notes/cursor-handover.md"
+alwaysApply: false
+---
+
+Read @AGENTS.md, @notes/cursor-handover.md and @notes/furniture-sub-services-implementation-plan.md before furniture sub-service work. For either Piano page also read @notes/piano-removal-implementation-plan.md. For either Pool Table page read @notes/pool-table-removal-implementation-plan.md.
+
+- Follow the owner's requested stage and language scope. Check both body IDs and localised routes. Inspect existing edits before changing shared files.
+- Follow the 10 procedures in the shared furniture plan. Record Search Console, the bilingual competitor comparison and the fact map before Stage 1. Pool Table procedure 2 was recorded on 1 January 2027. Wait for Stage 3 owner review before Stage 4.
+- Use Sofa and Outdoor Furniture Removal as design references. Preserve service conditions, pricing, successful search answers, SEO, Google reviews and localised links unless specifically approved.
+- Keep review requests read-only. For implementation, work locally, check the affected pair and report results. Never infer permission to publish, submit URLs or run a full-site audit from these plans.

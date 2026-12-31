@@ -505,6 +505,15 @@ function scope(receipt){
     if(pin!=='1b1045c1f73bd6963fc83d3a07d71158310222accfb935938c304a77984c8b10' || require('./prepare-isolated-release.cjs').sourceHash(base)!=='c64a34be58e81e26b74c964412ced54b7301d411de9041ba3e35ff8a4113d809')return null;
     return classify(changed.filter(n=>n.startsWith('content/bodies/')),stage);
   }
+  // Exact reviewed exercise-equipment dispatcher, scoped styles, catalogue and translated bodies.
+  if(changed.length===6 && changed.includes('content/bodies/8627.html') && changed.includes('scripts/disposal-category-changes.json')){
+    const {sourceHash,exerciseSelection}=require('./prepare-isolated-release.cjs');
+    const {sha}=require('./check-release-assets.cjs');
+    if(!exerciseSelection(sourceHash(base),changed))return null;
+    const pin=sha(JSON.stringify([...changed].sort().map(n=>[n,sha(fs.readFileSync(path.join(stage,n)))])));
+    if(pin!=='355867c4a84c72b77d34e1b2496d1798d5a60b27e2e34a61865a33f1cb2552db')return null;
+    return classify(changed.filter(n=>n.startsWith('content/bodies/')),stage);
+  }
   // Reviewed refrigerator dispatcher, scoped styles, carousel and translated bodies.
   if(changed.length===5 && [...changed].sort().join(' ')==='app/[...slug]/page.tsx app/globals.css components/carousel-controls.tsx content/bodies/10719.html content/bodies/8590.html'){
     const {sha}=require('./check-release-assets.cjs');

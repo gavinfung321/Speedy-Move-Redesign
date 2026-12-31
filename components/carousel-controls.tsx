@@ -19,12 +19,12 @@ export function CarouselControls() {
 
     function mount() {
       cleanups.splice(0).forEach((remove) => remove());
-      if (!narrow.matches && !document.querySelector(":is(.appliance-page, .fridge-page) #furniture-guides")) return;
+      if (!narrow.matches && !document.querySelector(":is(.appliance-page, .fridge-page, .washer-page) #furniture-guides")) return;
 
       for (const { selector, label } of tracks) {
         const track = document.querySelector(selector);
         if (!(track instanceof HTMLElement)) continue;
-        const applianceGuides = track.matches(":is(.appliance-page, .fridge-page) #furniture-guides .blog-grid");
+        const applianceGuides = track.matches(":is(.appliance-page, .fridge-page, .washer-page) #furniture-guides .blog-grid");
         if (!narrow.matches && !applianceGuides) continue;
         if (track.scrollWidth <= track.clientWidth + 2) continue;
 

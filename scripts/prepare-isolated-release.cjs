@@ -78,6 +78,41 @@ function treadmillOverlay(base,stage){
     [css]:read(base,css)+'\n'+blocks[0]+'\n'
   };
 }
+const exerciseParent='a7ce167ef494c08472d6611445b1763b950d21b66d670cc8a81176537eff3d56';
+const exerciseFiles=['app/[...slug]/page.tsx','app/globals.css','content/bodies/10735.html',
+  'content/bodies/8627.html','content/pages.json','scripts/disposal-category-changes.json'];
+const exerciseRoutes=['/exercise-equipment-removal/','/zh/棄置健身器材/'];
+function exerciseSelection(parentHash,changes){
+  return parentHash===exerciseParent && JSON.stringify([...changes].sort())===JSON.stringify([...exerciseFiles].sort());
+}
+function exerciseOverlay(base,stage){
+  const [page,css,,,catalogue,inventory]=exerciseFiles;
+  const read=(dir,file)=>fs.readFileSync(path.join(dir,file),'utf8').replaceAll('\r','');
+  const prior=read(base,page),draft=read(stage,page);
+  const flag=draft.match(/^  const isExerciseEquipment = .*;$/gm);
+  const layout=prior.match(/^  const useItemLayout = .*;$/m)?.[0];
+  const blocks=read(stage,css).match(/^article\.service-page:has\(\.exercise-types\) \{[^]+?\n\}/gm);
+  if(flag?.length!==1 || !layout || blocks?.length!==1 || prior.includes('isExerciseEquipment') ||
+      read(base,css).includes('.exercise-types') ||
+      !/^  const useItemLayout = .*isExerciseEquipment.*;$/m.test(draft) ||
+      !prior.includes('  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";\n'))
+    throw Error('Exercise equipment layout drift');
+  const pages=JSON.parse(read(base,catalogue)),nextPages=JSON.parse(read(stage,catalogue));
+  const hashes=JSON.parse(read(base,inventory)),nextHashes=JSON.parse(read(stage,inventory));
+  for(const route of exerciseRoutes){
+    const target=pages.find(p=>p.path===route),source=nextPages.find(p=>p.path===route);
+    if(!target||!source||!nextHashes[route])throw Error('Missing exercise catalogue '+route);
+    if(route.startsWith('/zh/'))Object.assign(target,{seoTitle:source.seoTitle,description:source.description});
+    hashes[route]=nextHashes[route];
+  }
+  return {
+    [page]:prior.replace('  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";\n',
+      line=>line+flag[0]+'\n').replace(layout,layout.replace(/;$/, ' || isExerciseEquipment;')),
+    [css]:read(base,css).trimEnd()+'\n\n'+blocks[0]+'\n',
+    [catalogue]:JSON.stringify(pages,null,2)+'\n',
+    [inventory]:JSON.stringify(hashes,null,2)+'\n'
+  };
+}
 function wardrobeOverlay(base){
   const read=f=>fs.readFileSync(path.join(base,f),'utf8');
   const page='app/[...slug]/page.tsx',css='app/globals.css';
@@ -375,6 +410,7 @@ async function prepare(base,changes) {
   const wardrobe=lock.sha256==='5254fb4a15cf6bf92853e0c44693becd512d405a4a468fd785d1c16431083898' &&
     [...changes].sort().join(' ')==='app/[...slug]/page.tsx app/globals.css content/bodies/10693.html content/bodies/8570.html';
   const treadmill=treadmillSelection(lock.sha256,changes);
+  const exercise=exerciseSelection(lock.sha256,changes);
   const terms=changes.includes('content/bodies/zh-terms.html') && changes.includes('components/site-footer.tsx') &&
     lock.sha256==='0f26969a33e65dd5518cb774a4f9bbcbb61bee24a3020a21ce0de9c9134bc6e5';
   const residential=lock.sha256===residentialParent &&
@@ -576,6 +612,11 @@ async function prepare(base,changes) {
     require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
       ['/treadmill-removal/','/zh/棄置跑步機/'],'Treadmill scope drift');
   }
+  if(exercise){
+    for(const [file,data] of Object.entries(exerciseOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),data);
+    require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
+      ['/exercise-equipment-removal/','/zh/棄置健身器材/'],'Exercise equipment scope drift');
+  }
   if(lock.sha256==='c3befdf51e8361109ca5c3e5ec670cb21b39e0b3f1acb4792df268fecadaed1c' && JSON.stringify([...changes].sort())===JSON.stringify(fridgeFiles)){
     for(const [file,data] of Object.entries(fridgeOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),data);
   }
@@ -627,7 +668,7 @@ function cli(args){
   if(args[1]==='--stage-only')return {action:'stage',args:['--upload',...args.slice(2)]};
   return {action:'session',args:args.slice(args[1]==='--session'?2:1)};
 }
-module.exports={chairSelection,tableSelection,termsOverlay,sourceHash,prepare,current,parent,releaseFiles,main,cli,mattressOverlay,treadmillSelection,treadmillOverlay,renovationSelection,renovationOverlay};
+module.exports={chairSelection,tableSelection,termsOverlay,sourceHash,prepare,current,parent,releaseFiles,main,cli,mattressOverlay,treadmillSelection,treadmillOverlay,exerciseSelection,exerciseOverlay,renovationSelection,renovationOverlay};
 const request=cli(process.argv.slice(2));
 if(require.main===module && request.action==='session'){
   verifyTools(root);

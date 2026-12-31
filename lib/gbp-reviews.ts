@@ -702,10 +702,10 @@ const pricingSources = [
   },
 ];
 
-export function companyReviewsHtml(data: HomepageReviews | null, language: ReviewLanguage, housing = false, pricing = false, residential = false, directory = false) {
+export function companyReviewsHtml(data: HomepageReviews | null, language: ReviewLanguage, housing = false, pricing = false, residential = false, directory = false, office = false) {
   const title = (directory || pricing || residential ? "" : "Speedy Move ") + (language === "zh" ? "客戶評價" : "Customer Reviews");
   return '<section' + (directory ? ' id="parent-reviews"' : residential ? ' id="residential-testimonials"' : '') + ' class="home-reviews furniture-reviews"><h2>' + title + '</h2>' +
-    googleReviewsHtml(data, language, directory ? serviceReviews(language, [translatedSources.bath[0], applianceSources[1], pricingSources[1]]) : residential ? serviceReviews(language, [pricingSources[0], pricingSources[2], pricingSources[1]]) : pricing ? serviceReviews(language, pricingSources) : housing ? serviceReviews(language, [applianceSources[1], translatedSources.bath[0], translatedSources.bath[1]]) : data?.reviews.slice(0, 3) ?? furnitureReviews[language]) + '</section>';
+    googleReviewsHtml(data, language, directory ? serviceReviews(language, [translatedSources.bath[0], applianceSources[1], pricingSources[1]]) : residential ? serviceReviews(language, [pricingSources[0], pricingSources[2], pricingSources[1]]) : pricing ? serviceReviews(language, pricingSources) : office ? serviceReviews(language, [carpetSources[0], pricingSources[1], translatedSources.bath[0]]) : housing ? serviceReviews(language, [applianceSources[1], translatedSources.bath[0], translatedSources.bath[1]]) : data?.reviews.slice(0, 3) ?? furnitureReviews[language]) + '</section>';
 }
 
 function googleReviewsHtml(data: HomepageReviews | null, language: ReviewLanguage, selected?: HomepageReviews["reviews"], tyreReviews = false, pinned = "") {

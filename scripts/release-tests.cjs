@@ -10,7 +10,7 @@ const {root,sha}=require('./check-release-assets.cjs');
 const {verifyTools,overlay,buildGate}=require('./check-build.cjs');
 const folder=path.join(os.homedir(),'.speedy-move','test-proofs');
 const suites={
-  flow:['release-flow.test.cjs',72],
+  flow:['release-flow.test.cjs',74],
   assets:['release-assets.test.cjs',6],
   indexnow:['indexnow.test.mjs',8]
 };

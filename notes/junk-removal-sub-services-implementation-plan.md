@@ -12,7 +12,7 @@ Body numbers refer to HTML files in [content/bodies](../content/bodies/). Rechec
 | --- | --- | --- | --- | --- |
 | 1. Treadmill removal | Related | /treadmill-removal/ 8669 | /zh/棄置跑步機/ 10730 | Implemented locally. Pair checks passed. Unpublished |
 | 2. Renovation waste disposal | Direct | /renovation-waste-disposal/ 8615 | /zh/清理裝修廢料/ 10707 | Published and verified |
-| 3. Exercise equipment removal | Direct | /exercise-equipment-removal/ 8627 | /zh/棄置健身器材/ 10735 | Next priority due to customer demand. HK GSC 1 Oct–29 Dec 2026, mobile clicks/impressions EN 0/7, ZH 27/194. Preserve 健身器材回收 and 上門回收健身器材. |
+| 3. Exercise equipment removal | Direct | /exercise-equipment-removal/ 8627 | /zh/棄置健身器材/ 10735 | Live on production alias `dpl_AXb9aGHMG2d6msaKooppfM2as9zh`. Guarded live verify failed on a stale Chinese page, so `current.json` still records the fridge release. |
 | 4. Glass removal | Related | /glass-removal/ 8679 | /zh/棄置玻璃/ 10712 | Pending |
 | 5. Scrap metal disposal | Direct | /scrap-metal-disposal/ 8684 | /zh/棄置廢金屬/ 10714 | Pending |
 | 6. Household rubbish removal | Direct | /trash-removal/ 8508 | /zh/家居垃圾處理/ 10677 | Pending |
@@ -141,6 +141,97 @@ Removed banner padding and decoration on the inline service areas anchor within 
 #### Renovation waste publication
 
 Both routes published and verified in dpl_eQTvSqaY7QhmJ5PdoF2RnahSvMK7. A concurrent appliance checker update stopped the first attempt before promotion. Fresh session took 51.78 seconds automated and 4.00 seconds approval wait. Live pricing panel passed 120 pointer interactions plus keyboard checks. Search Console ownership file and account access verified. No IndexNow submission.
+
+#### Exercise Equipment Removal / 棄置健身器材服務 — 1 January 2027
+
+- Aim for paid collection of home and commercial gym equipment. Hong Kong mobile GSC, 1 October–29 December 2026: English 0 clicks from 7 impressions, Chinese 27 from 194. Keep both URLs, H1s, SEO titles and descriptions. Chinese hero stays 上門清走, not buy-back.
+- Owner approved the short hero, three steps, HK$980 minimum and four inclusions, four type cards, dismantling, commercial walkthrough, moving, recycling cards, visible alternatives and four FAQs. Coverage sits in the pricing accordion. Standalone areas, checklist, guides and junk catalogue were removed after facts and links moved. Treadmill, bicycle, pool table, moving, donation and facility links remain. Dismantling copy keeps floor bolts / 固定螺栓.
+- Changed bodies 8627 and 10735, item layout in app/[...slug]/page.tsx, scoped `.exercise-types` rules in app/globals.css, recreation checks in scripts/check-consistency.cjs and fingerprints in scripts/disposal-category-changes.json. Metadata in pages.json was not edited. Reviews stayed Wingsea, Brenda Ho and Ching-tsz Yu. Pre-edit originals saved under ~/.speedy-move/backups/exercise-equipment-2027-01-01.
+- Both local routes returned 200 with locked titles, H1s, canonicals and 1200×630 social image. Recreation audit passed this pair. Process reported 112 failures and preservation 103, none named these routes. Unique disposal FAQ titles on localhost are 382 against the checker’s 368, with concurrent FAQ edits elsewhere. DOM checks at 17 widths found no overflow. Cards are two columns below 768px. Pricing jump is 96px. Accordion and FAQs open by keyboard. Language switches resolve both ways. English H1 and Gym Equipment Dismantling wrap at narrow widths without changing approved wording. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment Search Console and competitor review — 1 January 2027
+
+Read-only review of the current local pair against production and Hong Kong competitors. No copy changed.
+
+Search Console, Hong Kong Web, inclusive Pacific dates, final data through 29 December 2026. Both live URLs were submitted and indexed, with matching Google canonicals. English last crawl 19 December 2026; Chinese last crawl 22 December 2026.
+
+| Page | 3 Jul–30 Sep 2026, all devices | 1 Oct–29 Dec 2026, all devices | 1 Oct–29 Dec, mobile |
+| --- | --- | --- | --- |
+| English | 1 click / 8,532 impressions / pos. 7.85 | 0 / 11 / 2.09 | 0 / 7 / 1.71 |
+| Chinese | 47 / 2,413 / 10.82 | 39 / 1,438 / 4.41 | 27 / 194 / 4.18 |
+
+Chinese mobile queries, 1 October–29 December: 健身器材回收 8/41 pos. 1.71; 上門回收健身器材 6/40 pos. 2.42; 健身器材回收價格 3/12 pos. 2.33; 啞鈴回收 2/14 pos. 1.43. English queries in the same period are sparse and include how to dispose of gym equipment, unwanted gym equipment and treadmill pickup. The earlier English impression spike came from donation queries that produced no clicks.
+
+Competitor pages read on 1 January 2027:
+
+- [Moving Master gym clearance](https://movingmaster.com.hk/info/gym-clearance-disposal): gym closure, Smith Machine, mats and mirrors, buy-back of working machines, three FAQs.
+- [Moving Master gym moving](https://movingmaster.com.hk/info/gym-equipment-moving): separate relocation page with dismantling, floor protection and reassembly.
+- [Moving Master treadmill disposal](https://movingmaster.com.hk/info/treadmill-disposal): treadmill-specific collection and a published range.
+- [信達回收](https://www.hkshunda.com/): 上門收取 of treadmills and bikes as a recycling buyer.
+- [威尼斯環保](https://www.vncrecycle.com/article/fitness-equipment-recycling-disposal): institutional heavy-equipment destruction and certificates.
+- [興記清拆](https://www.tenderproject.com.hk/content/健身室打拆還原-清走大型器材-興記打拆經驗非常豐富！免費上門報價！店舖清拆還原交吉-商舖還原工程-清拆工程公司-店舖還原-還原裝修): gym reinstatement and demolition, outside this service.
+- [Junk Removal HK](https://junkremoval.hk/zh-hk/services/specialist-disposal/): gym items listed on a general disposal page.
+- [Bye Bye Junk](https://www.byebyejunk.hk/): treadmill and exercise equipment named on the homepage only.
+- [Protato Health](https://protatohealth.com/en-mo/pages/健身器材棄置): install, move or dispose, with donation matching.
+- [FDC Trade-in](https://www.fdcshop.com.hk/Trade-in): the URL now shows a product catalogue, not a current trade-in offer.
+- [24 Fitness Solution](https://www.24fitnesssolution.com/recycling-and-reuse): refurbish and resale of used gym equipment, not paid disposal.
+- [上善服務](https://sshks.com/furniture-disposal): furniture disposal; gym items need a photo quote.
+
+Live production on 1 January 2027 is an intermediate Next.js version, not the old donation-led WordPress copy. Both live pages keep locked titles and H1s, a short hero, four booking steps, visible HK$980, list-style type groups, a dismantling note, commercial gym FAQ, standalone 18-district areas and five FAQs. Some Google snippets still quote the older donation wording, which matches the December crawls. The unpublished local pair keeps that scope, then adds three steps, four type cards, recycling cards, walk-up and no-buy-back FAQs, and moves coverage into the pricing accordion.
+
+The local pages already answer paid collection, HK$980, no buy-back, dismantling with collection, commercial gym clearance, moving, walk-up access and 18-district coverage. Keep the Chinese SEO title’s 回收 wording because those queries convert, and keep the hero on 上門清走. Do not copy competitor buy-back, insurance slogans or demolition claims. Production FAQs on commercial gym clearance, bolted equipment and multi-gym dismantling now live in the local sections; keep those facts visible. Unconfirmed extras such as Smith Machine dismantling or mirror and rubber-floor removal stay off the page until the owner confirms them. Treadmill queries that land here should keep the treadmill link. Open items: no copy change proposed from this review; publication and IndexNow remain separate.
+
+#### Exercise equipment pricing line — 1 January 2027
+
+The owner noted that 只清走一件亦適用。 was shorter than the matching Sofa and Treadmill lines. Both languages now keep the HK$980 minimum and add the combined-collection point. Chinese: 只清走一件也有最低收費。如有跑步機或其他傢俬需要清走，一併處理通常較划算。 English: The minimum applies even for one item. Collecting a treadmill or other furniture at the same time is usually more economical. Updated the two copy fingerprints. Recreation no longer flags this pair. Pool table preservation differences remain outside this change. Local only.
+
+#### Exercise equipment competitor follow-up — 1 January 2027
+
+Owner approved four local changes in both languages. Hero crop now uses the existing `--photo-position: 30% 33%` under the `.exercise-types` wrapper so the worker and bike stay in frame. Types support restored live item names: cross trainers, stair steppers, ski machines, rowing machines, racks, kettlebells, barbells, mats, punch bags and resistance bands, with the treadmill and bicycle links kept. Commercial clearance now states that gyms, clubhouses and other commercial sites can be cleared after assessment, then asks for the walkthrough. Quote factors sit beside the HK$980 line: size, weight, truck space, access and dismantling. No Smith Machine, mirrors, rubber floors, buy-back, certificates or competitor price range. Updated the two copy fingerprints in `scripts/check-consistency.cjs` and `scripts/disposal-category-changes.json`. Recreation reported 10 pool-table failures only. Computed hero position is 30% 33% at 320–1440px; treadmill remains 50% 50%. Changed lines wrap without overflow or isolated Chinese characters at 320, 360, 375, 390 and 430px. Pool-table links stay on one line. Titles, H1s and canonicals unchanged. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment live wording restore — 1 January 2027
+
+Owner asked to retain live ranking copy after reporting 棄置健身器材 at number 1. Restored five live items on the local pair. Dismantling keeps “leave in place”, then the live multi-gym, plates, sections, wall or floor bolts and separate structural-work sentences. Restored the three live FAQs on commercial gym clearance, bolted equipment and multi-gym removal, and kept the walk-up and no-buy-back questions, for seven FAQs. Types line adds pads and tubing / 護墊及拉力管. Chinese coverage line restores 回收及棄置 and keeps 包括離島. Chinese fees line uses 所佔車廂空間. English fees line matches the live “based on size, weight, truck space, access and dismantling needs” wording, then keeps the combined-collection sentence. Quote-checklist extras from live were not restored in this pass. Updated copy, answers and links fingerprints, and the exercise FAQ count. Recreation reported 10 pool-table failures only. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment live price sentence — 1 January 2027
+
+Restored the live first pricing sentences so HK$980 stays in the paragraph, not only the heading. English: Our minimum charge is HK$980, even for one item. Chinese: 最低收費為 HK$980，只清走一件亦適用。 Quote factors and the combined-collection sentence remain. Updated the two copy fingerprints. Recreation reported 10 pool-table failures only. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment price heading removal — 1 January 2027
+
+Removed the duplicate H3 price headings `From HK$980 per collection` and `每次清運 HK$980 起`. The restored live sentences already state the minimum. Fees now follow the live pattern: H2, then the HK$980 paragraph. Updated the two copy fingerprints. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment shorter pricing lines — 1 January 2027
+
+Owner approved shorter pricing paragraphs in both languages. Chinese: 最低收費為 HK$980，只清走一件亦適用。報價按大小、重量、所佔車廂空間、搬運通道及拆卸需要而定。跑步機或傢俬一併清走通常較划算。 English: Our minimum charge is HK$980, even for one item. Quotes depend on size, weight, truck space, access and dismantling. Collecting a treadmill or furniture together is usually more economical. The accordion still keeps the longer whole-collection quote sentence. Updated the two copy fingerprints. Sofa, treadmill and other item pages keep the H3 `每次清運 HK$980 起` / `From HK$980 per collection` pattern because their paragraphs do not repeat HK$980. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment sofa fee format — 1 January 2027
+
+Owner asked to follow the Sofa Removal fee format for consistency. Both languages now use the sofa H3 plus a short supporting line. English: `From HK$980 per collection` / `The minimum applies even for one item. Collecting a treadmill or furniture together is usually more economical.` Chinese: `每次清運 HK$980 起` / `只清走一件也有最低收費。跑步機或傢俬一併清走通常較划算。` Quote factors stay in the pricing accordion. Sofa, treadmill and other item pages were left unchanged. Updated the two copy fingerprints. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment moving section removed — 1 January 2027
+
+Owner confirmed this pair dismantles and disposes only, and moving should not sit on the disposal pages. Removed `Exercise Equipment Moving` / `健身器材搬運` and the moving-page links. The dismantling FAQ now says dismantling is part of collection only. Locked titles, H1s and descriptions were left unchanged, including the Chinese SEO title’s 搬運 wording. Treadmill pages were not changed. Updated copy, heading, answer, media and link fingerprints. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment Chinese title and bolted FAQ wrap — 1 January 2027
+
+Owner chose title option C and asked to fix the wrapping of `固定在牆身或地面的健身器材可以拆走嗎？`. Chinese SEO title is now `健身器材回收及棄置｜香港上門清走服務｜Speedy Move`. Description is `香港健身器材回收及棄置服務。單件器材或整間健身室均可安排清運，清運最低收費 HK$980。傳送器材及通道相片，免費查詢報價。` H1 stays `棄置健身器材服務`. English title and description are unchanged. The FAQ question wording is unchanged; the nowrap span no longer leaves `健身器材` on its own line. Recorded the Chinese metadata hash in `scripts/check-consistency.cjs` without changing the locked preservation inventory. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment commercial clearance layout — 1 January 2027
+
+Owner asked to shorten the commercial gym block and stop repeating photo instructions. Both languages now follow the Sofa and Treadmill commercial pattern: one scope line, three bullets, and a closed quote-details disclosure. Walkthrough, loading route, handover deadline and pool-table photos sit only in that disclosure. The commercial FAQ is a short yes plus assessment of equipment, access and handover. The pool-table link stays in the commercial section. Updated copy, answer and link fingerprints, and added the new disclosure to the exercise panel inventory. Recreation reported 10 pool-table failures only. Heading audit flagged office-demolition and pool-table pages only. Chinese wrap checks kept `安排清場`, `交場期限`, `桌球枱` and `通道相片` intact. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment recycling card width — 1 January 2027
+
+Owner asked for narrower recycling cards. From 800px the three `.furniture-routes` cards on this pair now sit in a centred 50rem row, matching `其他處理方法`. At 1440px each card is 245px wide, down from 341px. Mobile stacked cards are unchanged. Sofa and treadmill cards stay at the previous 1,088px row. No illustration labels were added. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment type support grouping — 1 January 2027
+
+Owner approved grouping the leftover type list. Both languages now name cardio, strength and accessory items in three short sentences, then put the treadmill and bicycle referrals on a second line. Every item name, the four type cards and both specialist links stay. Updated copy fingerprints in `scripts/disposal-category-changes.json` and `scripts/check-consistency.cjs`. Answers hashes are unchanged. Chinese wrap checks kept `滑雪機及划艇機`, `器材架`, `地墊`, `護墊`, `配件包括` and `拉力管` intact from 320px to 1440px. Recreation reported 10 pool-table failures only. Local only. No staging, publication or IndexNow.
+
+#### Exercise equipment go-live — 1 January 2027
+
+Owner asked to publish this pair. Isolated overlay kept washer, pool-table and office edits out. First staging failed review because `faqByBody` still expected five FAQs on bodies 8627 and 10735. Those IDs now sit in the seven-question inventory, and the full heading total is 871. Restaged `dpl_AXb9aGHMG2d6msaKooppfM2as9zh`. Review matched the independent plan: English copy, links, markup and media; Chinese those fields plus metadata. Vercel promoted that ID. The first live heading audit still saw the previous Chinese page with five FAQs, so recording stopped. `current.json` remains `dpl_Hr9erC9HSLbfQhrE8o3M8ECSWgiX`. A later read-only recheck found both live pages identical to the candidate, 14 FAQs, matching fingerprints, and a passing focused origin audit. Search Console ownership file returned 200. Search Console API access was unavailable (API disabled). IndexNow was not sent. Next guarded release must stop until the live alias and `current.json` are reconciled.
 
 ## Deferred work
 

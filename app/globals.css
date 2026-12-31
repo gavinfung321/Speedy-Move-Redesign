@@ -2707,7 +2707,7 @@ section.home-copy[data-shared="blog-teaser"] > .cta {
 }
 
 .service-page:has(#junk-pricing) [data-shared="blog-teaser"] .blog-grid,
-.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens) #furniture-guides .blog-grid,
+.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) #furniture-guides .blog-grid,
 .home-page [data-shared="blog-teaser"] .blog-grid {
   max-width: var(--homepage-section-width);
   margin-inline: auto;
@@ -3452,7 +3452,7 @@ section[data-shared="contact-info"] .contact-layout {
 article.home-page section.home-copy.collection-pricing > h2,
 article.home-page section.home-copy[data-shared^="how-it-works"] h2,
 article.service-page.furniture-subservice #furniture-collection-process > h2,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-collection-process, #furniture-quote, #junk-pricing) > h2 {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-collection-process, #furniture-quote, #junk-pricing) > h2 {
   font-size: var(--collection-heading-size);
   line-height: 1.2;
   text-wrap: balance;
@@ -3461,8 +3461,8 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 article.home-page .collection-price-row :is(p, li),
 article.home-page section.home-copy[data-shared^="how-it-works"] li,
 article.service-page.furniture-subservice #furniture-collection-process > ol > li,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process > ol > li,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing) :is(.quote-intro p, .quote-terms p, .stacked-options li) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process > ol > li,
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing) :is(.quote-intro p, .quote-terms p, .stacked-options li) {
   font-size: var(--collection-body-size);
   line-height: 1.6;
 }
@@ -3470,7 +3470,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 article.service-page #moving-process > ol > li::before,
 article.home-page section.home-copy[data-shared^="how-it-works"] li::before,
 article.service-page.furniture-subservice #furniture-collection-process > ol > li::before,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process > ol > li::before {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process > ol > li::before {
   color: var(--text-link);
   font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
 }
@@ -9506,7 +9506,7 @@ article.service-page:has(.chair-commercial, .sofa-commercial) {
   }
 }
 
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) :is([data-section="haul"], #commercial-furniture, #restaurant-clearance, :is(#furniture-quote, #junk-pricing), #furniture-faq, #furniture-guides, #after-collection) :is(h2, h3, summary) { text-wrap: balance; }
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) :is([data-section="haul"], #commercial-furniture, #restaurant-clearance, :is(#furniture-quote, #junk-pricing), #furniture-faq, #furniture-guides, #after-collection) :is(h2, h3, summary) { text-wrap: balance; }
 
 @media (max-width: 799px) {
   article.service-page #furniture-collection-process:has(> .quote-details) {
@@ -9519,7 +9519,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 }
 
 /* Bilingual furniture disposal — keep the quote and project details with their sections. */
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) {
   --furniture-gap: clamp(2.75rem, 6vw, 4.5rem);
 
   /* The following furniture grid already supplies the section gap. */
@@ -9559,7 +9559,7 @@ article.service-page:has(.mattress-price, .sofa-price, .bed-price, .wardrobe-pri
   }
 }
 
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) {
   :is(#furniture-quote, #junk-pricing) {
     max-width: var(--homepage-section-width);
     padding-bottom: 0;
@@ -9590,7 +9590,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 
 }
 
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) {
   #commercial-furniture {
     grid-template-rows: auto;
     align-items: center;
@@ -9620,7 +9620,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   #restaurant-clearance + .home-award { margin-top: 0; }
 }
 
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .sofa-types) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .sofa-types) {
   #after-collection {
     margin-block: var(--furniture-gap) 0;
     padding-block: 0;
@@ -9647,7 +9647,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
     .furniture-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 }
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) {
   #service-areas { margin-top: 2rem; padding-top: var(--furniture-gap); }
   @media (min-width: 640px) {
     #service-areas { margin-top: 2.5rem; }
@@ -10073,7 +10073,7 @@ article.service-page .appliance-ovens > .split-photo {
   max-width: 48rem;
   margin-inline: auto;
 }
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing) .quote-overview,
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing) .quote-overview,
 .home-page .collection-pricing .collection-price-row {
   max-width: var(--homepage-section-width);
   margin: 1.5rem auto;
@@ -10086,7 +10086,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   }
 }
 @media (width < 800px) {
-  article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing),
+  article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) :is(#furniture-quote, #junk-pricing),
   .home-page .collection-pricing {
     .quote-overview { gap: .75rem; margin-block: 1rem; }
     .quote-photo, .collection-price-row > .split-photo img { aspect-ratio: 16 / 9; max-height: none; object-position: center top; }
@@ -10291,7 +10291,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   @media (max-width: 767px) { font-size: .9375rem; }
 }
 .service-page .mv-guides[data-shared="blog-teaser"] .blog-card,
-:is(.home-page, .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services)) [data-shared="blog-teaser"] .blog-card {
+:is(.home-page, .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services)) [data-shared="blog-teaser"] .blog-card {
   h3 { font-family: var(--font-display), "Playfair Display", serif; }
   .blog-more { font-size: .9375rem; line-height: 1.7; }
   .blog-more span { color: inherit; }
@@ -10302,12 +10302,12 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 
 /* Heroes and category panels keep their own hover tokens. */
 .service-page.furniture-subservice a:not(.kind-grid *, .page-hero *),
-:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price)) {
+:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price)) {
   --text-link-hover: var(--orange);
 }
 @media (hover: hover) and (pointer: fine) {
   .service-page .mv-guides .blog-card a:hover .blog-more,
-  :is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services)) .blog-card a:hover .blog-more {
+  :is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services)) .blog-card a:hover .blog-more {
     color: var(--orange);
     text-decoration: none;
   }
@@ -10347,7 +10347,7 @@ article.service-page:has(.sofa-price) .chair-alternatives {
 
 article.service-page:has(.sofa-checklist) .sofa-checklist,
 article.service-page:has(.mattress-checklist) .mattress-checklist,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens) .furniture-checklist {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) .furniture-checklist {
   max-width: 68rem;
   margin: var(--furniture-gap, clamp(2.75rem, 6vw, 4.5rem)) auto 0;
   padding-inline: 0;
@@ -10370,7 +10370,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 }
 
 .furniture-review { padding-inline: 1rem; }
-article.service-page:lang(zh):has(#furniture-quote):has(.furniture-checklist, .commercial-plan, .appliance-ovens) {
+article.service-page:lang(zh):has(#furniture-quote):has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) {
   :is(summary, h1, h2, h3, h4, .hero-price-link, .haul-grid a) {
     text-wrap-style: balance;
   }
@@ -10378,14 +10378,14 @@ article.service-page:lang(zh):has(#furniture-quote):has(.furniture-checklist, .c
 }
 
 article.service-page.furniture-subservice #furniture-collection-process,
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) #furniture-collection-process {
   padding-bottom: 0;
   > ol { align-self: center; }
   li { text-wrap: pretty; }
 }
 
 /* Main disposal and mattress pages share the mobile service-area treatment. */
-article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) {
+article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services, .mattress-price, .sofa-price, .bed-price, .wardrobe-price) {
   .haul-grid article:has(> p:last-child a) {
     display: flex;
     flex-direction: column;
@@ -10457,7 +10457,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
 }
 
 /* Avoid isolated English endings without changing customer reviews or category panels. */
-:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens)):lang(en)
+:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens)):lang(en)
   :is(p, li, summary):not(.kind-grid *, .home-reviews *, .page-hero *) {
   text-wrap: pretty;
 }
@@ -10502,7 +10502,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   article.home-page .home-items { margin-top: 0; }
   article.service-page .furniture-reviews.home-reviews { margin-block: 2.5rem 0; padding-bottom: 0; }
   article.service-page #furniture-quote { padding-top: 0; }
-  :is(article.home-page,article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services)) {
+  :is(article.home-page,article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services)) {
     [data-shared="blog-teaser"] { padding-block: .75rem; }
     .carousel-frame:has(.blog-grid) {
       container-type: inline-size;
@@ -10526,7 +10526,7 @@ article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-oven
   article.service-page:lang(en) :is(#collection-scope,#furniture-items,#office-clearance-comparison) > h2 { text-wrap: balance; }
 }
 @media (width < 375px) {
-  article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens) .furniture-hero-actions {
+  article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens) .furniture-hero-actions {
     flex-direction: column;
     gap: .25rem;
     a { white-space: nowrap; }
@@ -10575,7 +10575,7 @@ article.service-page.furniture-subservice #service-areas {
 article.service-page.furniture-subservice h2:lang(en) { text-wrap: balance; }
 
 /* Each major block owns its leading space. Keep the skyline's internal fade clear. */
-article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services)) {
+article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services)) {
   --section-space: 4rem;
   --heading-space: 1.5rem;
   --related-space: 1rem;
@@ -10810,7 +10810,7 @@ article.service-page:has(.moving-guide) {
 
 /* Phase 13C-5B: use the process scale for service headings and prose.
    Editorial cards, navigation and controls retain their own scale. */
-article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
+article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
   &:has(#furniture-collection-process, .collection-pricing) h2:not(.kind-grid *, .homepage-award *, .home-award *) {
     font-size: var(--collection-heading-size);
     line-height: 1.2;
@@ -10825,7 +10825,7 @@ article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-che
 
 /* Reading rhythm within furniture service copy. Keep card layouts, category
    panels, caption pairs and navigation independent of prose spacing. */
-article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
+article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
   --prose-gap: 1rem;
   @media (width < 800px) { --prose-gap: .75rem; }
 
@@ -10848,7 +10848,7 @@ article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-che
 
 /* Allow room for unbroken charity names when the three columns first fit. */
 @media (800px <= width < 900px) {
-  article.service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services) #after-collection .furniture-routes > div { padding-inline: 1rem; }
+  article.service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services) #after-collection .furniture-routes > div { padding-inline: 1rem; }
 }
 
 @media (width < 384px) {
@@ -10863,7 +10863,7 @@ article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-che
 }
 
 /* Keep a short closing phrase together without balancing body paragraphs. */
-article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
+article:is(.home-page:has(.collection-pricing), .service-page:has(.furniture-checklist, .washer-types, .commercial-plan, .appliance-ovens, .junk-services), .furniture-subservice) {
   .collection-ending { display: inline; white-space: nowrap; }
   /* Keep the checkmark gutter, but let all inline text share one line box. */
   .bedding-inclusions li:has(> .collection-ending) {
@@ -13083,7 +13083,7 @@ article.junk-page #after-collection p a {
 .junk-page #after-collection .faq-a .refuse-point-photo { max-width: 32rem; margin-inline: auto; }
 
 /* Appliance collection uses the clearance card grid and actions. */
-article:is(.appliance-page, .fridge-page) {
+article:is(.appliance-page, .fridge-page, .washer-page) {
   & #furniture-guides {
     & .blog-grid.guide-pair {
       display: flex;
@@ -13382,6 +13382,30 @@ article.service-page:has(.table-types) {
   #table-access .faq-a .stacked-options { margin-block: 0; }
 }
 
+article.service-page:has(.pool-table-types) {
+  .pool-table-types > img {
+    display: block;
+    width: min(100%, 50rem);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 55%;
+    margin: 0 auto;
+    border-radius: 1.25rem;
+  }
+  /* Coverage now sits inside the quote disclosure, so the old skyline banner must not apply. */
+  #quote-checklist #service-areas {
+    padding: 0;
+    margin: 0;
+    &::before { content: none; }
+  }
+  #furniture-quote #quote-checklist { margin-top: 0; }
+  #after-collection .furniture-routes {
+    width: min(50rem, 100%);
+    margin-inline: auto;
+  }
+}
+
 article.service-page.fridge-page {
   .fridge-types {
     width: min(1088px, 100%);
@@ -13403,6 +13427,62 @@ article.service-page.fridge-page {
   }
   .chair-row .stacked-options { margin-block: .75rem 1rem; text-align: start; }
   .chair-row :is(li, p) { text-wrap: pretty; }
+  .clearance-info { margin-block-start: 1rem; }
+  .clearance-info .faq-a { padding-inline: 0; }
+  .clearance-info .stacked-options { margin: 0 0 1rem; }
+  #after-collection {
+    width: min(1088px, 100%);
+    > h2 { text-align: center; }
+    > details { max-width: 50rem; margin-inline: auto; }
+  }
+  @media (width < 800px) {
+    .chair-row h2 { text-align: center; }
+  }
+}
+
+article.service-page.washer-page {
+  /* Coverage now sits inside the fees disclosure, so the old skyline banner must not apply. */
+  #washer-fees #service-areas {
+    padding: 0;
+    margin: 0;
+    &::before { content: none; }
+  }
+  .washer-types {
+    width: min(1088px, 100%);
+    margin: var(--section-space) auto;
+    > h2 { text-align: center; }
+    > p, > details { max-width: 50rem; margin: 1rem auto 0; }
+    > p { text-align: center; text-wrap: balance; }
+    .sofa-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+      span { text-wrap: balance; }
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  }
+  .chair-row {
+    width: min(1088px, 100%);
+    margin: var(--section-space, 3rem) auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--heading-space) 3rem;
+    align-items: center;
+    text-align: left;
+    h2 { text-align: left; text-wrap: balance; }
+    > img { width: 100%; height: auto; max-height: none; border-radius: 1.25rem; }
+    .stacked-options { margin-block: .75rem 1rem; text-align: start; }
+    :is(li, p) { text-wrap: pretty; }
+    @media (min-width: 800px) {
+      grid-template-columns: 1fr 1.1fr;
+      &.washer-stacked {
+        grid-template-columns: 1.1fr 1fr;
+        > img { order: 1; }
+      }
+    }
+  }
   .clearance-info { margin-block-start: 1rem; }
   .clearance-info .faq-a { padding-inline: 0; }
   .clearance-info .stacked-options { margin: 0 0 1rem; }
@@ -13535,6 +13615,44 @@ article.service-page:has(.treadmill-types) {
   }
 }
 
+article.service-page:has(.exercise-types) {
+  /* Coverage now sits inside the fees disclosure, so the old skyline banner must not apply. */
+  #clearance-fees #service-areas {
+    padding: 0;
+    margin: 0;
+    &::before { content: none; }
+  }
+  .page-hero { background-position: var(--photo-position, center); }
+  :is(.sofa-commercial, #furniture-faq) a { white-space: nowrap; }
+  .page-hero a.hero-price-link { text-decoration: none; }
+  :is(.exercise-types, .quote-intro) a:is(:hover, :focus-visible) {
+    color: var(--home-link-hover);
+    text-decoration: none;
+  }
+  #furniture-collection-process #quote-checklist { margin-top: 0; }
+  .exercise-types .item-card img { aspect-ratio: 1; height: auto; object-fit: cover; }
+  .exercise-types .item-card span { text-wrap: balance; }
+  #after-collection #furniture-guides {
+    max-width: 50rem;
+    margin-inline: auto;
+    margin-block-start: 24px;
+    text-align: start;
+    @media (max-width: 767px) { margin-block-start: 16px; }
+    ul { list-style: disc; padding-inline-start: 1.25rem; margin-top: .75rem; }
+    li + li { margin-top: .5rem; }
+    li::marker { color: var(--orange); }
+  }
+  @media (min-width: 800px) {
+    #after-collection .furniture-routes {
+      max-width: 50rem;
+      margin-inline: auto;
+    }
+  }
+  @media (width < 800px) {
+    .chair-row h2 { text-align: center; }
+  }
+}
+
 .clearance-page #sofa-alternatives {
   max-width: 50rem;
   margin: var(--heading-space, 1.5rem) auto 0;
@@ -13547,10 +13665,25 @@ article.service-page:has(.treadmill-types) {
   article.service-page:has(.sofa-types, .fridge-types) #after-collection .furniture-routes > div {
     padding-inline: 1rem;
   }
+  article.service-page.washer-page #after-collection .furniture-routes > div {
+    padding-inline: 1rem;
+  }
 }
 
 @media (width < 800px) {
   article.service-page:has(.sofa-types, .fridge-types) #after-collection .furniture-routes {
+    gap: .75rem;
+    > div {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .25rem .75rem;
+      padding: .75rem 1rem;
+      align-items: start;
+    }
+    svg { grid-row: 1 / 3; margin: 0; }
+    h3, p { grid-column: 2; margin: 0; text-align: left; }
+  }
+  article.service-page.washer-page #after-collection .furniture-routes {
     gap: .75rem;
     > div {
       display: grid;

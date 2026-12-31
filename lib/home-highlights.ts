@@ -36,9 +36,14 @@ const benefits = [
   ["English &amp; Chinese", "中英文服務", "M21 11a9 8 0 0 1-12 7.5L3 21l1.5-5.5A9 8 0 1 1 21 11z M8 10h8 M8 14h5"],
 ];
 
-export function highlights(language: "zh" | "en", clearance = false, appliance = false, removal = false, housing = false, pricing = false, directory = false) {
+export function highlights(language: "zh" | "en", clearance = false, appliance = false, removal = false, housing = false, pricing = false, directory = false, office = false) {
   const zh = language === "zh";
-  const items = removal ? [
+  const items = office ? [
+    ["Free Site Assessment", "免費上門評估", "M3 10l9-7 9 7v11H3z M9 21v-8h6v8"],
+    ["Itemised Written Quote", "分項書面報價", benefits[1][2]],
+    ["MWC 80/2010", "MWC 80/2010", "M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h4"],
+    ["HK$10 million Cover", "1,000萬第三者保險", "M12 2l9 4v6q0 6-9 10Q3 18 3 12V6z M8 12l3 3 5-6"],
+  ] : removal ? [
     ["40+ Years’ Experience", "逾40年清拆經驗", benefits[0][2]],
     [directory ? "Free Site Assessment" : "Free Site Visits", directory ? "免費上門評估" : "免費上門視察", "M3 10l9-7 9 7v11H3z M9 21v-8h6v8"],
     [directory ? "Written Quotations" : "Written Quotes", "書面報價", benefits[1][2]],
@@ -52,7 +57,7 @@ export function highlights(language: "zh" | "en", clearance = false, appliance =
   const features = items.map(([en, cn, d]) =>
     `<div role="listitem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><span>${zh ? cn : en}</span></div>`
   ).join("");
-  if (housing || pricing) return `<div class="home-highlights"><div role="list" class="home-benefits">${features}</div></div>`;
+  if (housing || pricing || office) return `<div class="home-highlights"><div role="list" class="home-benefits">${features}</div></div>`;
   const logos = venues.map(([slug, en, cn, zoom, x, y]) =>
     `<span class="venue-logo"><img src="/demolition/logo-${slug}.webp" alt="${zh ? cn : en}" style="transform:scale(${zoom}) translate(${x}%, ${y}%)"></span>`
   ).join("");

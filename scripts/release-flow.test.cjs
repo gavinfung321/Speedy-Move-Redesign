@@ -54,6 +54,52 @@ test('isolated inventory rejects unreviewed manifests',()=>{
     assert.throws(()=>require('./check-release-assets.cjs').inventoryFor(dir),/Unapproved/);
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('exercise equipment selection requires the reviewed parent and exact bilingual input set',()=>{
+  const {exerciseSelection}=require('./prepare-isolated-release.cjs');
+  const parent='a7ce167ef494c08472d6611445b1763b950d21b66d670cc8a81176537eff3d56';
+  const files=['content/bodies/8627.html','content/bodies/10735.html','content/pages.json',
+    'scripts/disposal-category-changes.json','app/globals.css','app/[...slug]/page.tsx'];
+  assert(exerciseSelection(parent,files));
+  assert(!exerciseSelection('other',files));
+  for(const f of files)assert(!exerciseSelection(parent,files.filter(n=>n!==f)));
+  for(const extra of ['components/homepage-contact.tsx',files[0],'scripts/release-assets.json'])
+    assert(!exerciseSelection(parent,[...files,extra]));
+});
+test('exercise equipment isolation keeps production dispatch and excludes unrelated draft styles',t=>{
+  const {exerciseOverlay}=require('./prepare-isolated-release.cjs');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'exercise-test-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const page='app/[...slug]/page.tsx',css='app/globals.css',catalogue='content/pages.json',inventory='scripts/disposal-category-changes.json';
+  const base=path.join(dir,'before'),stage=path.join(dir,'after');
+  for(const d of [base,stage]){
+    fs.mkdirSync(path.join(d,'app/[...slug]'),{recursive:true});
+    fs.mkdirSync(path.join(d,'content'),{recursive:true});
+    fs.mkdirSync(path.join(d,'scripts'),{recursive:true});
+  }
+  const prior='  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";\n  const useItemLayout = isTreadmill || isRenovationWaste;\n';
+  const flag='  const isExerciseEquipment = page.path === "/exercise-equipment-removal/" || page.path === "/zh/棄置健身器材/";';
+  fs.writeFileSync(path.join(base,page),prior);
+  fs.writeFileSync(path.join(base,css),'prior\n');
+  fs.writeFileSync(path.join(stage,page),'unrelated washer\n'+flag+'\n  const useItemLayout = isTreadmill || isRenovationWaste || isPoolTable || isExerciseEquipment;\n');
+  const block='article.service-page:has(.exercise-types) {\n  color: inherit;\n}';
+  const write=s=>fs.writeFileSync(path.join(stage,css),s);
+  write('body {}\n'+block+'\n.washer-page {}\n');
+  const livePages=[{path:'/exercise-equipment-removal/',seoTitle:'EN',description:'old-en'},{path:'/zh/棄置健身器材/',seoTitle:'舊標題',description:'舊描述'}];
+  const draftPages=[{path:'/exercise-equipment-removal/',seoTitle:'EN',description:'old-en'},{path:'/zh/棄置健身器材/',seoTitle:'新標題',description:'新描述'},{path:'/washer-dryer-removal/',description:'washer'}];
+  fs.writeFileSync(path.join(base,catalogue),JSON.stringify(livePages,null,2)+'\n');
+  fs.writeFileSync(path.join(stage,catalogue),JSON.stringify(draftPages,null,2)+'\n');
+  fs.writeFileSync(path.join(base,inventory),JSON.stringify({'/exercise-equipment-removal/':{copy:'old'},'/zh/棄置健身器材/':{copy:'舊'},'/pool-table-removal/':{copy:'pool'}},null,2)+'\n');
+  fs.writeFileSync(path.join(stage,inventory),JSON.stringify({'/exercise-equipment-removal/':{copy:'new'},'/zh/棄置健身器材/':{copy:'新'},'/pool-table-removal/':{copy:'changed-pool'}},null,2)+'\n');
+  const result=exerciseOverlay(base,stage);
+  assert.equal(result[css],'prior\n\n'+block+'\n');
+  assert.equal(result[page],prior.replace('  const useItemLayout = isTreadmill || isRenovationWaste;','  const useItemLayout = isTreadmill || isRenovationWaste || isExerciseEquipment;').replace('  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";\n','  const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";\n'+flag+'\n'));
+  assert.deepEqual(JSON.parse(result[catalogue]),[{path:'/exercise-equipment-removal/',seoTitle:'EN',description:'old-en'},{path:'/zh/棄置健身器材/',seoTitle:'新標題',description:'新描述'}]);
+  assert.deepEqual(JSON.parse(result[inventory]),{'/exercise-equipment-removal/':{copy:'new'},'/zh/棄置健身器材/':{copy:'新'},'/pool-table-removal/':{copy:'pool'}});
+  for(const s of ['',block+'\n'+block]){
+    write(s);
+    assert.throws(()=>exerciseOverlay(base,stage),/layout drift/);
+  }
+});
 test('treadmill selection requires the reviewed parent and exact bilingual input set',()=>{
   const {treadmillSelection}=require('./prepare-isolated-release.cjs');
   const parent='7d6636a6028bb33e6cb6a0de01f50f7cddc87d1edd5324bd72cd1f607160f4c8';

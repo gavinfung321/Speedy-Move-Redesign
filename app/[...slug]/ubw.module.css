@@ -456,6 +456,15 @@
       width: fit-content;
     }
   }
+  &:has(:global(#office-process)) {
+    @media (min-width: 1024px) {
+      & :global(.page-hero.hero-clear) > :global(.furniture-hero-actions) {
+        align-self: auto;
+        justify-content: flex-end;
+        width: var(--hero-copy);
+      }
+    }
+  }
   & :global(.uw-cards) img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
   & :global(.uw-block) > :global(.furniture-hero-actions) { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:16px; margin-top:20px; }
   & :global(.uw-block) > :global(.furniture-hero-actions) p { margin:0; }
@@ -478,7 +487,18 @@
     & :global(.res-long) { display:none; }
   }
   & :global(.uw-rows) details[name="res-scope"] p,
-  & :global(.uw-rows) details[name="res-proof"]:last-child p { margin-block:8px 0; }
+  & :global(.uw-rows) details[name="res-proof"]:last-child p,
+  & :global(.uw-rows) details[name="office-scope"] p,
+  & :global(.uw-rows) details[name="office-work"] p,
+  & :global(.uw-rows) details[name="office-proof"] p { margin-block:8px 0; }
+  & :global(#office-reinstatement) + p,
+  & :global(#office-reinstatement) ~ :is(p, ul, table) { max-width: 800px; margin-inline: auto; }
+  & :global(#office-reinstatement) ~ table :is(th, td) { white-space: normal; }
+  & :global(.shop-lease) { display: grid; gap: 8px; padding: 0; list-style: none; }
+  & :global(.shop-lease) li { margin: 0; }
+  & :global(.case-facts) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 16px 12px; }
+  & :global(.case-facts) dt { font-size: 0.8125rem; color: var(--ink); }
+  & :global(.case-facts) dd { margin: 0; font-weight: 700; }
   & :global(.uw-links) a { display:inline-flex; align-items:center; min-height:44px; margin-block:-8px; }
   & [data-shared="contact-info"] a:is([href^="tel:"],[href^="mailto:"]):is(:hover,:focus-visible) {
     --text-link: #ad5000;
@@ -545,4 +565,65 @@
   & :global(.dp-cards) > a[href] { overflow-wrap:anywhere; }
   & :global(.dp-cards) > a[href] b { white-space:normal; }
   & :global(.page-hero.hero-clear) { background-image:linear-gradient(to top,rgba(0,0,0,.72),transparent 80%),var(--hero); }
+}
+
+.removal.housing:has(:global(#housing-process)),
+.removal.housing:has(:global(#office-process)) {
+  & :global(#furniture-collection-process) > :global(ol) > li {
+    align-items: center;
+  }
+  & :global(#furniture-collection-process) > :global(ol) > li::before {
+    color: var(--text-link);
+  }
+  @media (min-width: 768px) {
+    & :global(#furniture-collection-process) > :global(ol) {
+      align-self: center;
+    }
+  }
+  @media (min-width: 960px) and (max-width: 1023px) {
+    & :global(.page-hero.hero-clear) {
+      align-items: center;
+      text-align: center;
+    }
+    & :global(.page-hero.hero-clear) > :is(h1, p, a) {
+      align-self: center;
+      text-align: center;
+      max-width: min(var(--hero-copy), 100%);
+    }
+    & :global(.page-hero.hero-clear) > p {
+      margin-inline: auto !important;
+      align-self: center !important;
+      text-align: center !important;
+    }
+    & :global(.page-hero.hero-clear) > :global(.furniture-hero-actions) {
+      align-self: center;
+      justify-content: center;
+      width: auto;
+    }
+  }
+  @media (min-width: 1024px) {
+    & :global(.page-hero.hero-clear) {
+      align-items: flex-end;
+      text-align: right;
+    }
+    & :global(.page-hero.hero-clear) > :is(h1, p, a) {
+      align-self: flex-end;
+      text-align: right;
+      max-width: none;
+    }
+    & :global(.page-hero.hero-clear) > h1 {
+      width: auto;
+      max-width: 46rem;
+    }
+    & :global(.page-hero.hero-clear) > p {
+      margin-inline: 0 !important;
+      align-self: flex-end !important;
+      text-align: right !important;
+    }
+    & :global(.page-hero.hero-clear) > :global(.furniture-hero-actions) {
+      align-self: flex-end;
+      justify-content: flex-end;
+      width: var(--hero-copy);
+    }
+  }
 }

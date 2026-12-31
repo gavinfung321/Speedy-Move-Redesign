@@ -130,15 +130,19 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const isMattress = page.path === "/mattress-disposal/" || page.path === "/zh/棄置床褥/";
   const isBed = page.path === "/bed-removal/" || page.path === "/zh/棄置床架/";
   const isTreadmill = page.path === "/treadmill-removal/" || page.path === "/zh/棄置跑步機/";
+  const isExerciseEquipment = page.path === "/exercise-equipment-removal/" || page.path === "/zh/棄置健身器材/";
   const isWardrobe = page.path === "/wardrobe-removal/" || page.path === "/zh/棄置衣櫃/";
   const isTable = page.path === "/table-desk-removal/" || page.path === "/zh/棄置桌子與書桌/";
   const isOutdoor = page.path === "/outdoor-furniture-removal/" || page.path === "/zh/戶外傢俬棄置/";
-  const accordionPhotos = (isOutdoor || isTable || isWardrobe || isSofa || isMattress || isBed) && <AccordionPhotos key={page.path} />;
+  const isPoolTable = page.path === "/pool-table-removal/" || page.path === "/zh/棄置桌球枱/";
+  const accordionPhotos = (isOutdoor || isTable || isWardrobe || isSofa || isMattress || isBed || isPoolTable) && <AccordionPhotos key={page.path} />;
   const isRenovationWaste = page.path === "/renovation-waste-disposal/" || page.path === "/zh/清理裝修廢料/";
   const isChair = page.path === "/massage-chair-disposal/" || page.path === "/zh/棄置按摩椅/";
-  const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste;
+  const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste || isPoolTable || isExerciseEquipment;
   const serviceClass = isFridge
     ? "home-copy service-page furniture-subservice clearance-page fridge-page"
+    : isWasher
+    ? "home-copy service-page furniture-subservice clearance-page washer-page"
     : useItemLayout
     ? "home-copy service-page furniture-subservice clearance-page"
     : collectionGroup || isKitchen || isElectronics || isAirConditioner || isBicycle || isCarpet || isFridge || isWasher || parent?.path === "/furniture-disposal/" || parent?.path === "/zh/棄置傢俬/"
@@ -146,7 +150,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     : "home-copy service-page";
   const isAppliance = page.path === "/appliance-removal/" || page.path === "/zh/棄置電器/";
   const itemBody = !isAppliance && page.template === "item-service" ? layoutItemPage(body, Boolean(parent)) : body;
-  const serviceContent = isAppliance || isFridge
+  const serviceContent = isAppliance || isFridge || isWasher
     ? selectedBlogCards(itemBody, await readBody(page.path.startsWith("/zh/") ? "/zh/網誌/" : "/blog/"), page.path.startsWith("/zh/"))
     : itemBody;
   const serviceBody = layoutCollectionAreas(serviceContent, page.path);
@@ -162,7 +166,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     ? furnitureReviewsHtml(reviewData, furnitureLanguage, reviewService, page.path)
     : "";
   const withReviews = (html: string) => {
-    if (useItemLayout || isFridge) {
+    if (useItemLayout || isFridge || isWasher) {
       html = html.replace("<!--rating-->", () => reviewBadge(reviewData, furnitureLanguage))
         .replace('<section class="service-faq">', `<section class="home-copy${furnitureLanguage === "zh" ? " faq-zh" : ""}" id="furniture-faq" data-shared="faq">`);
     }
@@ -180,8 +184,9 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const pricing = page.path === "/demolition-prices/" || page.path === "/zh/清拆價錢/";
   const housing = page.path === "/public-housing-demolition/" || page.path === "/zh/公屋清拆/";
   const residential = page.path === "/home-demolition/" || page.path === "/zh/住宅清拆/";
+  const office = page.path === "/office-demolition/" || page.path === "/zh/辦公室清拆/";
   const directory = page.path === "/demolition-and-restoration/" || page.path === "/zh/清拆服務/";
-  if (directory || residential || pricing || housing || page.path === "/unauthorized-structure-demolition/" || page.path === "/zh/清拆僭建物/") {
+  if (directory || residential || pricing || housing || office || page.path === "/unauthorized-structure-demolition/" || page.path === "/zh/清拆僭建物/") {
     const zh = furnitureLanguage === "zh";
     const reviews = await loadPageReviews();
     const draft = directory ? (zh
@@ -192,7 +197,9 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
       ? "你好，我想查詢清拆工程報價。\n\n1. 現場影片或相片：\n2. 面積或圖紙：\n3. 工程地址：\n4. 清拆還原指引或政府文件（如有）："
       : "Hi, I'd like a quote for demolition work.\n\n1. Site photos or video:\n2. Floor area or plans:\n3. Property address:\n4. Reinstatement instructions or government documents, if any:") : housing ? (zh
       ? "你好，我想查詢公屋清拆報價。\n\n1. 單位相片或影片：\n2. 面積：\n3. 屋邨名稱：\n4. 服務日期："
-      : "Hi, I'd like a quote for public housing demolition.\n\n1. Photos or video of the flat:\n2. Floor area:\n3. Estate name:\n4. Preferred service date:") : zh
+      : "Hi, I'd like a quote for public housing demolition.\n\n1. Photos or video of the flat:\n2. Floor area:\n3. Estate name:\n4. Preferred service date:") : office ? (zh
+      ? "你好，我想查詢辦公室清拆及還原報價。\n\n1. 影片／相片：\n2. 面積／圖則：\n3. 地址：\n4. 還原指引／業主文件（如有）：\n5. 交吉日期："
+      : "Hi, I'd like a quote for office demolition and reinstatement.\n\n1. Photos or video:\n2. Floor area or plans:\n3. Address:\n4. Landlord's requirements, if available:\n5. Handover date:") : zh
       ? "你好，我想查詢僭建物清拆服務。\n1. 相片或影片：\n2. 面積或圖則：\n3. 工程地址：\n4. 清拆及還原指引或政府文件（如有）："
       : "Hi, I’d like a quote for unauthorised structure removal.\n1. Photos or video:\n2. Floor area or plans:\n3. Property address:\n4. Removal and reinstatement guidelines or government documents (if available):";
     const url = site.whatsapp + "?text=" + encodeURIComponent(draft);
@@ -203,15 +210,15 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
       .replace("{{factory}}", () => specificQuote(zh ? "廠房清拆" : "factory demolition"))
       .replace("{{structure}}", () => specificQuote(zh ? "結構還原" : "structural reinstatement"))
       .replace("<!--rating-->", () => reviewBadge(reviews, furnitureLanguage))
-      .replace("<!--benefits-->", () => highlights(furnitureLanguage, false, false, true, housing, pricing || residential || directory, directory))
-      .replace("<!--company-reviews-->", () => companyReviewsHtml(reviews, furnitureLanguage, housing, pricing, residential, directory));
+      .replace("<!--benefits-->", () => highlights(furnitureLanguage, false, false, true, housing, pricing || residential || directory, directory, office))
+      .replace("<!--company-reviews-->", () => companyReviewsHtml(reviews, furnitureLanguage, housing, pricing, residential, directory, office));
     return <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(demolitionJsonLd(page, body)).replace(/</g, "\\u003c") }} />
-      <article className={"home-copy service-page clearance-page " + styles.removal + (directory || housing || pricing || residential ? " " + styles.housing : "") + (directory || pricing || residential ? " " + styles.pricing : "") + (residential || directory ? " " + styles.residential : "") + (directory ? " " + styles.directory : "")}>
+      <article className={"home-copy service-page clearance-page " + styles.removal + (directory || housing || pricing || residential || office ? " " + styles.housing : "") + (directory || pricing || residential || office ? " " + styles.pricing : "") + (residential || directory || office ? " " + styles.residential : "") + (directory ? " " + styles.directory : "")}>
         <ImportedBody html={html} variant="home" language={furnitureLanguage} />
         {directory && <ProjectPhotoDialog zh={zh} />}
-        <HomepageContact zh={zh} directory={directory} housing={housing} pricing={pricing} residential={residential} removalUrl={url} />
-        {(directory || housing || pricing || residential) && <ResidentialNavigation />}
+        <HomepageContact zh={zh} directory={directory} housing={housing} pricing={pricing} residential={residential} office={office} removalUrl={url} />
+        {(directory || housing || pricing || residential || office) && <ResidentialNavigation />}
         <GoogleCarousel /><HomeReviewDialog language={furnitureLanguage} />
       </article>
     </>;

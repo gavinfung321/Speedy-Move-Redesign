@@ -2,13 +2,13 @@
 
 ## Current priority
 
-16M · Four pairs released, one locally updated and five awaiting review in this optimisation round. All ten pairs already exist. Prioritise qualified paid enquiries, especially public housing handovers and residential or rooftop jobs involving government correspondence. Finish existing pages before adding routes.
+Phases 12–16 are live. Office Demolition has completed its 17A audit. Four pairs remain to audit after Office. All ten pairs already exist. Prioritise qualified paid enquiries, especially public housing handovers and residential or rooftop jobs involving government correspondence. Finish existing pages before adding routes.
 
-**Next — 16N.** Review the refined bilingual main pages before any isolated release. No deployment authorised.
+**Next — 15D-AI-5C-17B.** Draft operating and pricing answers for owner review. Read the [Cursor handover](cursor-demolition-handover.md) and [17A findings](#17a-office-demolition-audit). No implementation, deployment or submission is authorised.
 
 ## Page register and search intent
 
-Use [language pairs](../content/language-pairs.json) for reciprocal routes. Keep existing URLs. Search terms below describe the intended customer journey, not approved title replacements. Phases 16–21 are the proposed sequence.
+Use [language pairs](../content/language-pairs.json) for reciprocal routes. Keep existing URLs. Search terms below describe the intended customer journey, not approved title replacements. Continue in register order through phase 21.
 
 | Phase | English route | Traditional Chinese route | Status | Primary enquiry and page responsibility |
 |---|---|---|---|---|
@@ -16,14 +16,78 @@ Use [language pairs](../content/language-pairs.json) for reciprocal routes. Keep
 | 13 | /public-housing-demolition/ | /zh/公屋清拆/ | Live | 公屋清拆、交吉還原. Use the estate checklist to distinguish clearance, partial work and full reinstatement. Explain inspection follow-up. |
 | 14 | /demolition-prices/ | /zh/清拆價錢/ | Live | 清拆價錢、清拆工程價目表. Own detailed tables, units, exclusions and like-for-like estimates. Link to each specialist service. |
 | 15 | /home-demolition/ | /zh/住宅清拆/ | Live | 住宅清拆、全屋清拆、裝修清拆、局部清拆. Help flat owners choose full or partial removal for renovation or handover. |
-| 16 | /demolition-and-restoration/ | /zh/清拆服務/ | 16M local | 清拆工程、清拆公司、清拆還原. Route customers by property and job, including specialist work. Keep detailed rates on Pricing. |
-| 17 | /office-demolition/ | /zh/辦公室清拆/ | Pending | 辦公室清拆、寫字樓還原. Separate furniture clearance from strip-out and landlord reinstatement. Confirm access and deadlines. |
+| 16 | /demolition-and-restoration/ | /zh/清拆服務/ | Live | 清拆工程、清拆公司、清拆還原. Route customers by property and job, including specialist work. Keep detailed rates on Pricing. |
+| 17 | /office-demolition/ | /zh/辦公室清拆/ | 17A audited · 17B next | 辦公室還原、辦公室清拆、寫字樓清拆、寫字樓還原. Separate furniture clearance from strip-out and landlord reinstatement. Confirm access and deadlines. |
 | 18 | /shop-demolition/ | /zh/商舖清拆/ | Pending | 商舖清拆、地舖還原. Check shopfront, signage, retained fittings, trading hours and handover conditions. |
 | 19 | /restaurant-demolition/ | /zh/餐廳清拆/ | Pending | 餐廳清拆、食肆還原. Separate kitchen equipment, ducts and grease traps from standard strip-out. |
 | 20 | /demolition-projects/ | /zh/工程案例/ | Pending | 清拆工程案例. Help customers find a comparable project, inspect evidence and reach the relevant service. |
 | 21 | /demolition-faq/ | /zh/清拆常見問題/ | Pending | 清拆常見問題. Answer genuine cross-service concerns and route customers to prices and specialist help. |
 
 Reopen released pairs for a specific discrepancy, change in policy or performance finding. Monitor Google indexing, landing pages, mobile clicks, impressions, CTR and position across comparable complete periods. Keep deferred public housing guidance separate until demand warrants it.
+
+## 17A Office Demolition audit
+
+Recorded 31 December 2026. This is a historical baseline. No Office edits or approvals resulted from the audit.
+
+### Search performance
+
+Google Search Console, Hong Kong web search, all devices. The last complete 28 days were 2–29 December 2026. Compare 4 November–1 December 2026. Both pages were submitted and indexed. Both recorded zero clicks in the latest window.
+
+| Page | Prior impressions | Latest impressions | Average position | Mobile impressions | Mobile position |
+|---|---:|---:|---:|---:|---:|
+| Traditional Chinese | 12 | 343 | 18.4 | 153 | 19.3 |
+| English | No row | 2 | 41.5 | 1 | 81 |
+
+| Chinese Office page query | Impressions | Average position |
+|---|---:|---:|
+| 辦公室還原 | 101 | 10.5 |
+| 辦公室清拆 | 68 | 11.4 |
+| 寫字樓清拆 | 51 | 13.2 |
+| 寫字樓還原 | 43 | 10.4 |
+| 寫字樓清拆還原 | 39 | 26.4 |
+| 辦公室還原工程 | 37 | 59.9 |
+
+Lead with both strip-out and lease reinstatement. Keep the specialist URLs. For the four leading terms plus office demolition and office reinstatement, the Office ZH page averaged 11.2 versus 53.8 for the main ZH directory and 49.9 for ZH Pricing. Overlap alone does not establish cannibalisation. English data is too sparse to justify a keyword pivot. Refresh dated figures before restructuring if access is available.
+
+### Scroll baseline
+
+Local DOM, disclosures closed. Distances in pixels from initial load. Price means the first pricing paragraph, project means the first project heading. The reference checker uses a different price target. Compare like elements on remeasurement.
+
+| Page and viewport | Height | Public Housing height | Max scroll | Scope intro | Price | Project | Contact |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ZH 390×844 | 12082 | 7977 | 11238 | 43 | 893 | 3726 | 10263 |
+| ZH 429×944 | 12048 | 7986 | 11104 | 0 | 807 | 3561 | 10128 |
+| ZH 1440×900 | 11600 | 7258 | 10700 | 0 | 1027 | 3327 | 10131 |
+| EN 390×844 | 14567 | 9083 | 13723 | 117 | 1098 | 4495 | 12629 |
+| EN 429×944 | 13918 | 8951 | 12974 | 0 | 964 | 4211 | 11879 |
+| EN 1440×900 | 12797 | 7607 | 11897 | 0 | 1184 | 3620 | 11294 |
+
+Quote visible at entry. At 390px pricing alone occupied 1,361px ZH and 1,551px EN. The longest pricing disclosure added 222/304px and FAQ 136/208px respectively. Provisional 390px height goals are 8,000–9,000px ZH and 9,000–10,000px EN. These are design targets, not observed behaviour or pass thresholds. Preserve readable type and essential conditions.
+
+Both languages triggered REVIEW flags. The checker missed the older scope and project markup. Direct DOM checks found both. Eight anchors worked, but downward jumps left 96–100px above headings. Allow scrolling to settle before checking reverse jumps. Both mobile carousels reached all three slides in both directions with 44px controls. No horizontal overflow at the three recorded widths. Each route had one H1, seven FAQs, a localised canonical and language alternates. All four main WhatsApp links per page opened a blank conversation.
+
+### Competitors and direction for owner review
+
+- [鴻興](https://www.hunghing-demolition.hk/寫字樓清拆/) foregrounds substantial projects and invites customers to share plans or a handover list. Bring comparable documented work and a short quotation prompt forward.
+- [英豪](https://yingho.com.hk/category/工程案例/寫字樓清拆/) explains landlord outcomes and has a [calculator](https://yingho.com.hk/清拆報價計算機/). Keep our direct area table and condense the technical detail.
+- [MJPM](https://www.mjpm.com.hk/services/office-reinstatement-works/) emphasises commercial reinstatement scope and itemised quotations. Explain what is separate from the strip-out rate. Competitor terms are not Speedy Move commitments.
+
+Proposed sequence for 17C — short hero → four trust indicators → verified commercial logos if suitable → compact navigation → three-step process → pricing and duration → verified reviews → six service cards → landlord requirements → three projects → site work and handover → contractor credentials → FAQs → related services → combined quote and contact.
+
+Retain all three landlord outcomes and the comparison table. Group eight building types under one disclosure. Keep management, protection, specialist work, documents, inspection and repair responsibilities accessible. Fold moving, storage, recycling and clearance into supporting content. Keep the service area with contact. Verify the existing testimonial before reuse.
+
+### Remaining milestones
+
+| Phase | Output and decision |
+|---|---|
+| 17B | Draft answers from both pages and related price sources. Identify unsupported policies for owner confirmation. Stop for review. |
+| 17C | Draft bilingual headings, copy, pricing, section order and a fact-by-fact retention map. Seek approval. |
+| 17D | Recommend existing photos and genuine office reviews with provenance. Seek selection. |
+| 17E–17K | After approval implement both languages, retaining conditions, links, evidence and accessible interactions. |
+| 17L | Focused reference, bilingual SEO, interaction, competitor and scroll review. Document exceptions. |
+| 17M | Apply approved corrections and repeat affected checks. |
+| 17N | Only with explicit authorisation, prepare and verify an isolated Office pair release. Keep promotion and IndexNow approvals distinct. |
+| 18–21 | Shop → Restaurant → Projects → FAQ. Start each with its own audit and follow the register and pair checklist. Defer 清拆鐵閘. |
 
 ## Design standard for all ten pairs · 15N
 
@@ -145,6 +209,12 @@ Local DOM checks without screenshots: --demolition-parent and --demolition-refer
 
 ## 16L–16M · Main directory refinement
 
+Historical snapshot. Superseded by the release record below.
+
 Applied all eight refinements locally. Keep two columns below 768px and four above, with compact actions through 1023px. Keep project links usable without scripting. Include components/project-photo-dialog.tsx when preparing a future release. Moved coordination, packing, storage and return details under process preparation. No pricing changes.
 
 Both focused checks and TypeScript passed. Verified photo enlargement on all three slides, keyboard focus return, logo pause and reduced motion without screenshots. At 390px, EN/ZH heights are 8,774/7,860px with first price rows reached after 1,257/1,114px. At 768px, heights are 8,110/7,784px. Registry links point to the corresponding language. Credential validity remains a separate documentary check.
+
+## 16N–16P and follow-up release
+
+Both main pages went live. The follow-up placed the 24-logo carousel below the four indicators, matched homepage logo scaling, retained the contractor clarification and shortened both hero descriptions. Verified deployment `dpl_2sdNg8Xy3je8kdWYnm2DsK5pSu5G` passed focused checks. IndexNow acknowledged both URLs with HTTP 200. Use the current verified release record for future work, never this historical ID as a baseline.
