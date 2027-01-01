@@ -20,12 +20,20 @@ The initial inventory was checked against [language pairs](../content/language-p
 | 6. Ovens and steam ovens | /oven-removal/ [oven-removal](../content/bodies/oven-removal.html) | /zh/棄置焗爐/ [oven-removal-zh](../content/bodies/oven-removal-zh.html) | 5 | Reviewed locally, unpublished |
 | 7. Televisions | /television-removal/ [8606](../content/bodies/8606.html) | /zh/棄置電視/ [10722](../content/bodies/10722.html) | 5 | Reviewed locally, unpublished |
 | 8. Computers | /computer-recycling/ [8645](../content/bodies/8645.html) | /zh/棄置電腦/ [10738](../content/bodies/10738.html) | 6 | Reviewed locally, unpublished |
-| 9. Printers and copiers | /printer-recycling/ [8651](../content/bodies/8651.html) | /zh/棄置打印機/ [10743](../content/bodies/10743.html) | 5 | Pending |
+| 9. Printers and copiers | /printer-recycling/ [8651](../content/bodies/8651.html) | /zh/棄置打印機/ [10743](../content/bodies/10743.html) | 5 | Reviewed locally, unpublished |
 | 10. Electronic waste | /electronic-waste-disposal/ [8632](../content/bodies/8632.html) | /zh/棄置電子廢物/ [10746](../content/bodies/10746.html) | 5 | Pending |
 
 ### Preparation moved into FAQs, 1 January 2027
 
 Latest local revision for both languages supersedes the earlier standalone preparation rows. Refrigerator now has nine FAQs covering preparation, connections and leak precautions. Computer keeps six and e-waste keeps five, with backup, data erasure, accessories and damage guidance in the answers. Removed the refrigerator and computer preparation photos. E-waste preparation was text-only. Its full redesign is still pending. All three focused checks passed at 18 widths. Verified keyboard operation at 390, 744 and 1440px. Unpublished.
+
+### Printer baseline, 1 January 2027
+
+- Completed both local pages with three steps, three equipment tiles, one office copier row and five FAQs. Compared with the computer layout at 14 widths. Checked loaded photos, tablet cap, keyboard disclosures, reduced-motion hover, pricing, WhatsApp and ten internal destinations per language. Titles, H1s, descriptions, canonicals, schema, review names, existing IDs and questions matched production. The --printer check passed at 18 widths with no manual items. Offline safeguards passed. No deployment or IndexNow.
+
+- Paid pickup enquiries for a household printer or office copiers. Hong Kong mobile Search Console, exact landing pages, 1–28 December 2026. 影印機回收 had 2 clicks and 59 impressions. Other reported queries included printer 回收, 二手影印機, broken printer and disposal of printers. Data may be partial.
+- [Wingo](https://wingorecycle.com/en/printer-recycling/) highlights business recycling. [香港廢電子電器回收中心](https://weee.hk/打印機回收、影印機回收/) asks for photos and advertises buying used devices. Clarify paid collection, no buyback and the single-item minimum. Verify eligibility with the [English](https://www.wastereduction.gov.hk/en-hk/waste-reduction-programme/weee-hk) or [Chinese](https://www.wastereduction.gov.hk/zh-hk/waste-reduction-programme/weee-hk) official guidance.
+- Saved local and live baselines. SEO titles, H1s, descriptions, canonicals, schema, review names, questions, IDs and links matched. Retain these SEO fields, electronics reviews, hero, quote and office photos, five FAQ topics, conditional arrival, access costs, toner limits, 3D material assessment and data exclusions. Consolidate coverage and quote requirements into pricing. Replace legacy guide cards with inline destinations. Follow computer layout without a preparation row.
 
 ### Computer baseline, 1 January 2027
 

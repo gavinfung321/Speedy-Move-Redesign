@@ -4,7 +4,7 @@
   "scripts/check-release-assets.cjs": "c2254a06ddc40e93bde6269390e60399d60850bc1f3dfdb336523922bd039d98",
   "scripts/check-release-origin.cjs": "9af81873a08a591d59a7ed0479c2bb55a4611480bf512c268ca96752948ed95e",
   "scripts/check-demolition-images.cjs": "8160a0c1ff269efabb25eec66a59f97e730f2d5c038ccd8f44383d474c47f50d",
-  "scripts/check-consistency.cjs": "94b5d91ae4100c7f9c8aec66dc8e400b2fabd5613b9528521e3b8316fdab269a",
+  "scripts/check-consistency.cjs": "6a4edcdf1bb31611dc3478f93e2b01fcccf2090be669bcaa850472c139a6f6d5",
   "scripts/check-inventories.cjs": "e4cd5c80b8bfba6cfb14d1c6264522f98ab6e1ee31843d1cd73a900fd5ac9df6",
   "scripts/prepare-isolated-release.cjs": "11096431f0cb802207c2a188412b4ddb691f1f6f8955cdbb112af63f2e55056e",
   "scripts/release-flow.cjs": "8153b6d046e351aceae876a72e35401717cc9d60ea0d09f4c24cad8d05d345d2",

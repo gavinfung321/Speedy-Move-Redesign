@@ -497,10 +497,34 @@ const directHeadingDigests = {
     "copy": "2c6a26b6899923b6482e8345a66257df82beb10a6dd5c68f4f79cdc1b6906121"
   },
   "/printer-recycling/": {
-    "copy": "269571b0949c120e4812a45ad72b4f3704571c4c2ab6d8faa9b6f0b1b65ddc71"
+    "media": "ed26699f9e81b3b0c7dba06cbda75c245b8ea2bb8b6279d162b01517240d29de",
+    "links": "5fbd77844929273acf5f54d10b37e3c63980ca5dfbd636cd01fbd7072b29a402",
+    "headings": [
+      "How Printer Removal Works",
+      "Printer Removal Fees",
+      "Printers and Copiers We Collect",
+      "Office Printer and Copier Removal",
+      "Printer Recycling",
+      "Printer Recycling FAQs",
+      "Contact Info"
+    ],
+    "answers": "c650fae747f2601341d31388e456beb2dc5db66e5537840881ee25ef394d14f7",
+    "copy": "75f668fa100d229d87d43182951dd22c5c9938b69107ca40f8d74fa7fd07bed4"
   },
   "/zh/棄置打印機/": {
-    "copy": "0a63862e225585ec42d9d2cf86c7b7ae7aef1b094b063c9387faa29513e26a29"
+    "media": "2743a3aa68cf6d82c7ced8bc4ec066214d4a5ba0b901d330e6939a5f3fe09bf9",
+    "links": "9393172fa79f82e152ae4a823524cbfb85ae179b0cf7b74ee714f9e8a5f3732a",
+    "headings": [
+      "清走打印機流程",
+      "上門清走打印機收費",
+      "可清走的打印機及影印機",
+      "辦公室打印機及影印機回收",
+      "打印機回收",
+      "打印機清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "d102447ced928b800eed90265c033471add0133533c0e4f6406d8dc876a6837b",
+    "copy": "da3cdf65057fd26418f9b5056e257e03ed2b2e710de3472b70407139c204803f"
   },
   "/refrigerator-removal/": {
     "media": "6738a028fa8817df2ac0f6b80808d52343bce3fff4ef13f809c1a9389675aaa9",
@@ -2785,7 +2809,7 @@ function checkSpecialist(doc, r, key, zh) {
     return;
   }
   const dishwasher=key==='/dishwasher-removal/';
-  const appliance=dishwasher?'dishwasher':key==='/microwave-disposal/'?'microwave':key==='/oven-removal/'?'oven':key==='/television-removal/'?'television':key==='/computer-recycling/'?'computer':null;
+  const appliance=dishwasher?'dishwasher':key==='/microwave-disposal/'?'microwave':key==='/oven-removal/'?'oven':key==='/television-removal/'?'television':key==='/computer-recycling/'?'computer':key==='/printer-recycling/'?'printer':null;
   const order=appliance ? ['#furniture-collection-process','#furniture-quote','.home-reviews','.'+appliance+'-types','.chair-row','#after-collection','#furniture-faq'] : ['#furniture-collection-process','#furniture-quote','.home-reviews','#service-areas','#furniture-faq','#furniture-guides','#quote-checklist'];
   const positions = order.map(selector=>main.querySelector(selector)?.range[0] ?? -1);
   check(positions.every((n,i)=>n>=0 && (!i || n>positions[i-1])),r+' specialist section order');
@@ -2796,8 +2820,8 @@ function checkSpecialist(doc, r, key, zh) {
       check(!main.querySelector('.oven-steam, img[src="/oven-removal/steam.webp"]') && /steam ovens|蒸焗爐/i.test(main.querySelector('.oven-types')?.text||'') && main.querySelector('.oven-types a[href="'+(zh?pairs['/appliance-removal/']:'/appliance-removal/')+'"]'),r+' steam ovens and appliance parent');
     }
     check(main.querySelector('#'+appliance+'-fees #quote-checklist') && main.querySelector('#'+appliance+'-fees #service-areas') && main.querySelector('#'+appliance+'-fees a[href="'+(zh?pairs['/locations/']:'/locations/')+'"]') && main.querySelector('#furniture-quote a[href="https://wa.me/85298477838"]'),r+' '+appliance+' quote and coverage');
-    check(!main.querySelector('.'+appliance+'-types details') && main.querySelectorAll('.'+appliance+'-types .item-card').length===3 && main.querySelectorAll('.chair-row').length===(['microwave','computer'].includes(appliance)?1:dishwasher?3:2) && main.querySelectorAll('#after-collection .furniture-routes > div').length===3,r+' '+appliance+' cards and details');
-    check(main.querySelector('#furniture-faq details') && (dishwasher?/Let the cycle finish|洗碗程序結束後/:appliance==='oven'?/cool completely|完全冷卻/:appliance==='television'?/sign out|登出/i:appliance==='computer'?/don’t wipe devices|不提供資料清除/:/loose glass tray|活動玻璃轉盤/).test(main.querySelector('#furniture-faq').text),r+' '+appliance+' preparation FAQ');
+    check(!main.querySelector('.'+appliance+'-types details') && main.querySelectorAll('.'+appliance+'-types .item-card').length===3 && main.querySelectorAll('.chair-row').length===(['microwave','computer','printer'].includes(appliance)?1:dishwasher?3:2) && main.querySelectorAll('#after-collection .furniture-routes > div').length===3,r+' '+appliance+' cards and details');
+    check(main.querySelector('#furniture-faq details') && (dishwasher?/Let the cycle finish|洗碗程序結束後/:appliance==='oven'?/cool completely|完全冷卻/:appliance==='television'?/sign out|登出/i:['computer','printer'].includes(appliance)?/don’t wipe devices|不提供資料清除/:/loose glass tray|活動玻璃轉盤/).test(main.querySelector('#furniture-faq').text),r+' '+appliance+' preparation FAQ');
   }else check(quote?.querySelectorAll('.stacked-options li').length===4 && quote.querySelector('img') &&
     quote.querySelector('a[href="https://wa.me/85298477838"]'),r+' item quotation checklist');
   const pricing = main.querySelector('#furniture-quote');
@@ -2807,7 +2831,7 @@ function checkSpecialist(doc, r, key, zh) {
   const reviews=main.querySelectorAll('.home-reviews .google-person strong').map(e=>e.text.trim());
   check(new Set(reviews).size===3 && reviews.length===3,r+' three distinct customer reviews');
   const guides=main.querySelectorAll('#furniture-guides .blog-card a');
-  if(appliance)check(main.querySelector('#furniture-guides a[href^="https://"]')?.getAttribute('href')==='https://www.wastereduction.gov.hk/'+(zh?'zh':'en')+(['television','computer'].includes(appliance)?'-hk/waste-reduction-programme/weee-hk':'-hk/recycling-faq/greencommunity-faq') && main.querySelector('#after-collection a[href="'+(zh?pairs['/donation/']:'/donation/')+'"]'),r+' '+appliance+' alternatives');
+  if(appliance)check(main.querySelector('#furniture-guides a[href^="https://"]')?.getAttribute('href')==='https://www.wastereduction.gov.hk/'+(zh?'zh':'en')+(['television','computer','printer'].includes(appliance)?'-hk/waste-reduction-programme/weee-hk':'-hk/recycling-faq/greencommunity-faq') && main.querySelector('#after-collection a[href="'+(zh?pairs['/donation/']:'/donation/')+'"]'),r+' '+appliance+' alternatives');
   else check(guides.length===3 && guides.every(a=>{
     const href=a.getAttribute('href');
     if(href==='https://www.wastereduction.gov.hk/zh-hk/waste-reduction-programme/green-at-community')return r==='/zh/家居垃圾處理/';
@@ -3115,14 +3139,15 @@ function checkDisposalSteps(doc,r){
   const fitted=['/dishwasher-removal/','/microwave-disposal/','/oven-removal/'].includes(key);
   const tv=key==='/television-removal/';
   const computer=key==='/computer-recycling/';
-  const expectedSteps=fridge||washer||ac||fitted||tv||computer||chair||pool||furnitureHeadings[r]||appliances.includes(r)?3:4;
+  const printer=key==='/printer-recycling/';
+  const expectedSteps=fridge||washer||ac||fitted||tv||computer||printer||chair||pool||furnitureHeadings[r]||appliances.includes(r)?3:4;
   check(sections.length===1 && list.length===expectedSteps,r+' expected '+expectedSteps+' steps');
   if(list.length!==expectedSteps)return;
   const steps=list.map(li=>li.text.replace(li.querySelector('.quote-jump')?.text||'','').replace(/\s+/g,' ').trim());
   const hour=/\b(?:1|one)\s*[- ]?hour|[一1]\s*小時/i.test(steps[2]);
   check(hour,r+' missing conditional arrival');
   for(const [i,time] of [[1,zh?'10 分鐘':'10 minutes'],[2,zh?'1 小時':'1 hour']]){
-    if(fridge || washer || ac || fitted || tv || computer || chair || pool || furnitureHeadings[r] || appliances.includes(r))check(list[i].querySelector('.whitespace-nowrap')?.text.includes(time),r+' keep timing together '+time);
+    if(fridge || washer || ac || fitted || tv || computer || printer || chair || pool || furnitureHeadings[r] || appliances.includes(r))check(list[i].querySelector('.whitespace-nowrap')?.text.includes(time),r+' keep timing together '+time);
     else check(list[i].querySelectorAll('strong').filter(e=>e.text.trim()===time).length===1,r+' expected bold '+time);
   }
   const arrival = chair ? (zh ? /視乎檔期及大廈出入安排，最快 1 小時 ?內上門/ : /Depending on availability and building access, we can arrive in as little as 1 hour/)
@@ -3139,11 +3164,18 @@ function checkDisposalSteps(doc,r){
     check(!doc.querySelector('.quote-jump') && /WhatsApp only|只透過 WhatsApp/.test(doc.querySelector('#quote-checklist')?.text||''),r+' final remote quote');
     return;
   }
-  if(washer || ac || fitted || tv || computer){
+  if(washer || ac || fitted || tv || computer || printer){
     const labels=zh?['傳送相片','免費報價','輕鬆清走']:['Send Photos.','Get a Free Quote.','Sit Back & Relax.'];
     check(list.every((li,i)=>li.querySelector('strong')?.text.trim()===labels[i]),r+' appliance step labels');
     check(/WhatsApp/.test(steps[0]) && /district|地區/.test(steps[0]) && /usually|一般/.test(steps[1]),r+' photo quote');
     check(/15 至 30 分鐘|15–30 minutes/.test(steps[2]),r+' advance call');
+    if(printer){
+      check(!doc.querySelector('.quote-jump') && /machine size, access and availability|檔期、機身大小及搬運通道/.test(steps[2]),r+' printer arrival conditions');
+      const intro=doc.querySelector('#furniture-quote .quote-intro')?.text||'';
+      check(/one printer|一部打印機/.test(intro) && /don’t collect cartridges separately|不設單獨收集/.test(intro),r+' printer minimum and cartridge restrictions');
+      check(doc.querySelector('#furniture-guides a[href="tel:+85226768888"]') && /saved scans|掃描檔案/.test(doc.querySelector('.chair-row')?.text||''),r+' printer hotline and copier data');
+      return;
+    }
     if(computer){
       check(!doc.querySelector('.quote-jump') && /once we have the details|收齊資料後/.test(steps[1]),r+' computer photo quote');
       check(doc.querySelector('#furniture-guides a[href="tel:+85226768888"]') && /erase your data|自行清除資料/.test(doc.querySelector('#furniture-quote')?.text||''),r+' computer hotline and customer data responsibility');
@@ -3308,14 +3340,14 @@ async function auditCards(browser){
   const page=await browser.newPage({reducedMotion:'reduce'});
   try{
     await page.route('**/*',req=>req.request().url().startsWith(origin+'/')?req.continue():req.abort());
-    for(const slug of process.argv.includes('--fridge')?['refrigerator-removal']:process.argv.includes('--washer')?['washer-dryer-removal']:process.argv.includes('--ac')?['air-conditioner-removal']:process.argv.includes('--dishwasher')?['dishwasher-removal']:process.argv.includes('--microwave')?['microwave-disposal']:process.argv.includes('--oven')?['oven-removal']:process.argv.includes('--tv')?['television-removal']:process.argv.includes('--computer')?['computer-recycling']:process.argv.includes('--ewaste')?['electronic-waste-disposal']:cardServices){
+    for(const slug of process.argv.includes('--fridge')?['refrigerator-removal']:process.argv.includes('--washer')?['washer-dryer-removal']:process.argv.includes('--ac')?['air-conditioner-removal']:process.argv.includes('--dishwasher')?['dishwasher-removal']:process.argv.includes('--microwave')?['microwave-disposal']:process.argv.includes('--oven')?['oven-removal']:process.argv.includes('--tv')?['television-removal']:process.argv.includes('--computer')?['computer-recycling']:process.argv.includes('--ewaste')?['electronic-waste-disposal']:process.argv.includes('--printer')?['printer-recycling']:cardServices){
       const path='/'+slug+'/';
       const count=['electronic-waste-disposal','scrap-metal-disposal','yard-waste-removal'].includes(slug)?2:1;
       for(const route of [path,pairs[path]]){
         if(!route)throw Error('Missing counterpart for '+path);
         const res=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
         check(res.status()===200 && decodeURI(page.url())===origin+route,route+' card route unavailable or redirected');
-        if(fridgePaths.includes(route)||washerPaths.includes(route)||slug==='air-conditioner-removal'||slug==='dishwasher-removal'||slug==='microwave-disposal'||slug==='oven-removal'||slug==='television-removal'||slug==='computer-recycling'||slug==='electronic-waste-disposal'){
+        if(fridgePaths.includes(route)||washerPaths.includes(route)||slug==='air-conditioner-removal'||slug==='dishwasher-removal'||slug==='microwave-disposal'||slug==='oven-removal'||slug==='television-removal'||slug==='computer-recycling'||slug==='electronic-waste-disposal'||slug==='printer-recycling'){
           const html=await res.text();
           preserve(html,route);
           checkDisposalSteps(parse(html),route);
@@ -5584,7 +5616,10 @@ async function auditHeadings(documents){
       const fridgePanels=fridgePaths.includes(p) && !!root.querySelector('.fridge-types');
       const washerPanels=washerPaths.includes(p) && !!root.querySelector('.washer-types');
       const exercisePanels=['/exercise-equipment-removal/','/zh/棄置健身器材/'].includes(p) && !!root.querySelector('.exercise-types');
-      const itemPanels=root.querySelector('.computer-types') ? [
+      const itemPanels=root.querySelector('.printer-types') ? [
+        ['#printer-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Free Printer Recycling and Other Options','免費回收打印機及其他處理方法']
+      ] : root.querySelector('.computer-types') ? [
         ['#computer-fees','How We Calculate Your Quote','收費計算方式'],
         ['#after-collection #furniture-guides','Free Computer Recycling Options','免費回收電腦及顯示器']
       ] : root.querySelector('.television-types') ? [
@@ -5919,6 +5954,7 @@ async function main(){
   if(process.argv[2]==='--demolition-project-cards')return auditDemolitionReference('cards');
   if(process.argv[2]==='--residential-demolition')return auditResidentialDemolition();
   if(process.argv[2]==='--contact-maps')return auditContactMaps();
+  if(process.argv[2]==='--ubw-demolition')return auditDemolitionPolicies('ubw');
   if(process.argv[2]==='--office-demolition')return auditDemolitionPolicies('office');
   if(process.argv[2]==='--demolition-pricing'){await auditDemolitionPolicies('prices');return auditPricingWrap();}
   if(process.argv[2]==='--housing'){await auditDemolitionPolicies(true);return auditDemolitionLayout(true);}
@@ -5952,8 +5988,8 @@ async function main(){
     if(process.argv.length===2){await auditMenus(browser);await auditDiscoveryBay(browser);await auditMoving(browser)}
     const homeOnly=process.argv.includes('--homepages');
     if(!homeOnly && !process.argv.includes('--review-links') && !process.argv.includes('--main-services'))await auditCards(browser);
-    if(!homeOnly && !process.argv.some(a=>['--review-links','--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste','--main-services'].includes(a))){await auditRecreation();await auditOutdoor();}
-    const targets=process.argv.includes('--review-links')?[]:homeOnly?routes.slice(0,2):process.argv.some(a=>['--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste'].includes(a))?[]:process.argv.includes('--main-services')?[...routes.slice(0,4),...appliances]:routes;
+    if(!homeOnly && !process.argv.some(a=>['--review-links','--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste','--printer','--main-services'].includes(a))){await auditRecreation();await auditOutdoor();}
+    const targets=process.argv.includes('--review-links')?[]:homeOnly?routes.slice(0,2):process.argv.some(a=>['--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste','--printer'].includes(a))?[]:process.argv.includes('--main-services')?[...routes.slice(0,4),...appliances]:routes;
     for(let i=0;i<targets.length;i+=2)await Promise.all(targets.slice(i,i+2).map((r,j)=>audit(browser,r,i+j).catch(e=>errors.add(r+' '+e.message))));
   }finally{await browser.close()}
   const queue=[...links];
@@ -6077,7 +6113,7 @@ async function auditDemolitionPolicies(housingOnly=false){
     check(response.ok && parse(html).querySelectorAll('main .kind-grid details').length===categoryCount(route) &&
       fingerprint(html).categories===baseline[route]?.categories,route+' protected category markup');
   }
-  const parents = housingOnly==='office'?['/office-demolition/']:housingOnly==='prices'?['/demolition-prices/']:housingOnly?['/public-housing-demolition/']:Object.keys(pairs).filter(path=>path.includes('demolition') && !path.startsWith('/zh/'));
+  const parents = housingOnly==='ubw'?['/unauthorized-structure-demolition/']:housingOnly==='office'?['/office-demolition/']:housingOnly==='prices'?['/demolition-prices/']:housingOnly?['/public-housing-demolition/']:Object.keys(pairs).filter(path=>path.includes('demolition') && !path.startsWith('/zh/'));
   if(!housingOnly)check(parents.length===10,'Expected ten demolition route pairs');
   const projectRecords = new Map();
   const expectedProjects = {
@@ -6286,7 +6322,10 @@ async function auditDemolitionPolicies(housingOnly=false){
       verify(serviceDrafts.length===4 && guideDrafts.length===1 && new Set([...serviceDrafts,...guideDrafts]).size===1 &&
         (zh?['1. 相片或影片','2. 面積或圖則','3. 工程地址','4. 清拆及還原指引或政府文件']:['1. Photos or video','2. Floor area or plans','3. Property address','4. Removal and reinstatement guidelines or government documents']).every(item=>serviceDrafts[0].includes(item)),'UBW four-point quote drafts');
       verify(doc.querySelector('title')?.text===(zh?'僭建物清拆及還原工程｜天台屋清拆價錢｜屋宇署清拆令':'Unauthorised Building Works Removal | Rooftop Costs & Removal Orders'),'UBW SEO title');
-      verify(!list('.residential-jumps').length,'UBW no secondary navigation');
+      const targets=['ubw-process','demolition-pricing','rooftop','ubw-examples','ubw-contractor','ubw-scope','ubw-faq','ubw-handover'];
+      const links=list('.ph-nav.residential-jumps #residential-menu a');
+      verify(links.length===targets.length && targets.every((id,i)=>links[i].getAttribute('href')==='#'+id && main.querySelector('h2#'+id)), 'UBW section menu');
+      verify(list('.ph-examples .project-controls button[aria-controls="project-track"]').length===2,'UBW project controls');
       for(const [sel,n] of Object.entries({'.uw-cards > div':6,'.uw-rows details':8,'#ubw-credentials > details':3,'#ubw-pricing-details > details[name=ubw-pricing]':5,'.uw-trust strong':3,'[data-removal-faq] details':9,'#pricing tbody tr':4,'#furniture-collection-process li':3}))
         verify(list(sel).length===n,'UBW count '+sel);
       verify(terms(['no minimum charge','Land Registry','25,000–35,000','20%'],['不設最低收費','土地註冊處','25,000–35,000','20%']),'UBW pricing and order follow-up');
@@ -6640,7 +6679,7 @@ async function auditDemolitionLayout(housingOnly=false) {
               if(cards.length!==6 || (innerWidth<768 && cards[0].offsetTop!==cards[1].offsetTop)) problems.push('UBW scope layout');
               if(!table || table.offsetWidth>table.parentElement.clientWidth+1 ||
                  [...table.querySelectorAll('th,td')].some(c=>parseFloat(getComputedStyle(c).fontSize)<14 || c.scrollWidth>c.clientWidth+1)) problems.push('UBW rate fit');
-              if(document.querySelector('.residential-jumps')) problems.push('UBW secondary navigation');
+              if(!document.querySelector('.ph-nav.residential-jumps #residential-menu')) problems.push('missing UBW section navigation');
             }
             const contractorTopics=[...document.querySelectorAll('main .contract-topic')];
             const fivePoint=!!document.querySelector('#parent-contractor,#shop-contractor,#restaurant-contractor');

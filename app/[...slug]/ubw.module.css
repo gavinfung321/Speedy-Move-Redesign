@@ -652,7 +652,7 @@
   & :global(.uw-block) { margin-bottom: var(--demo-section-gap); }
   & :global(.uw-block) + :global(.uw-block) { margin-top: var(--demo-section-gap); }
   & :global(#furniture-collection-process) :global(.db-reading) summary {
-    font-size: 1rem;
+    @media (max-width: 767px) { font-size: 1rem; }
     padding-block: 10px;
     min-height: 48px;
   }

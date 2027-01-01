@@ -27,6 +27,31 @@ Use [language pairs](../content/language-pairs.json) for reciprocal routes. Keep
 
 Reopen released pairs for a specific discrepancy, change in policy or performance finding. Monitor Google indexing, landing pages, mobile clicks, impressions, CTR and position across comparable complete periods. Keep deferred public housing guidance separate until demand warrants it.
 
+## 17P Local layout review · 1 January 2027
+
+The four local specialist and pricing pages passed focused UI and policy checks. The specialist pages use eight section links and a two-example mobile carousel. Pricing uses the Public Housing scale for service headings. Keep the specialist order for rooftop and removal-order enquiries. The comparison still flags longer pages and different desktop text offsets inside the process sections. The extra tables and specialist content remain useful. Quotation is visible at the top in every measurement. Pricing has no separate scope card target.
+
+Local CSS pixels with panels closed. Price, project and phone show minimum scroll. Expansion shows the largest individual panel increase. No publication.
+
+| Pair | Width | Height | Max | Price row | Project | Phone | Expansion |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 12 EN | 390 | 10106 | 9262 | 997 | 3968 | 8168 | 418 |
+| 12 EN | 429 | 9926 | 8982 | 872 | 3834 | 7887 | 363 |
+| 12 EN | 768 | 9547 | 8523 | 716 | 3605 | 7875 | 217 |
+| 12 EN | 1440 | 8310 | 7410 | 659 | 2911 | 6793 | 227 |
+| 12 ZH | 390 | 8928 | 8084 | 826 | 3540 | 7109 | 285 |
+| 12 ZH | 429 | 9037 | 8093 | 726 | 3494 | 7118 | 231 |
+| 12 ZH | 768 | 9251 | 8227 | 674 | 3487 | 7617 | 192 |
+| 12 ZH | 1440 | 7905 | 7005 | 578 | 2748 | 6418 | 200 |
+| 14 EN | 390 | 9851 | 9007 | 175 | 3123 | 7912 | 722 |
+| 14 EN | 429 | 9731 | 8787 | 27 | 2986 | 7693 | 614 |
+| 14 EN | 768 | 8981 | 7957 | 0 | 2866 | 7310 | 325 |
+| 14 EN | 1440 | 8413 | 7513 | 43 | 2673 | 6897 | 413 |
+| 14 ZH | 390 | 8626 | 7782 | 87 | 2536 | 6807 | 451 |
+| 14 ZH | 429 | 8667 | 7723 | 0 | 2510 | 6748 | 369 |
+| 14 ZH | 768 | 8664 | 7640 | 0 | 2716 | 7029 | 274 |
+| 14 ZH | 1440 | 8196 | 7296 | 43 | 2619 | 6709 | 287 |
+
 ## 17M Office Demolition · local only
 
 Preserve the SEO titles, prices, five quotation fields, three projects, review attribution, specialist conditions and all original body links. The first project follows customer reviews so tenants can check comparable work before the detailed scope. Handover, lease comparison and specialist requirements stay on the page. The pricing tables match the pre-edit HTML exactly.

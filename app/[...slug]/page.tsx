@@ -122,6 +122,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const isCarpet = page.path === "/carpet-removal/" || page.path === "/zh/棄置地毯/";
   const isFridge = page.path === "/refrigerator-removal/" || page.path === "/zh/棄置雪櫃/";
   const isWasher = page.path === "/washer-dryer-removal/" || page.path === "/zh/棄置洗衣機及乾衣機/";
+  const isPrinter = page.path === "/printer-recycling/" || page.path === "/zh/棄置打印機/";
   const isComputer = page.path === "/computer-recycling/" || page.path === "/zh/棄置電腦/";
   const isTelevision = page.path === "/television-removal/" || page.path === "/zh/棄置電視/";
   const isOven = page.path === "/oven-removal/" || page.path === "/zh/棄置焗爐/";
@@ -147,6 +148,8 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste || isPoolTable || isExerciseEquipment || isPiano || collectionGroup === "glass";
   const serviceClass = isFridge
     ? "home-copy service-page furniture-subservice clearance-page fridge-page"
+    : isPrinter
+    ? "home-copy service-page furniture-subservice clearance-page printer-page"
     : isComputer
     ? "home-copy service-page furniture-subservice clearance-page computer-page"
     : isTelevision
@@ -183,7 +186,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     ? furnitureReviewsHtml(reviewData, furnitureLanguage, reviewService, page.path)
     : "";
   const withReviews = (html: string) => {
-    if (useItemLayout || isFridge || isWasher || isAirConditioner || isDishwasher || isMicrowave || isOven || isTelevision || isComputer) {
+    if (useItemLayout || isFridge || isWasher || isAirConditioner || isDishwasher || isMicrowave || isOven || isTelevision || isComputer || isPrinter) {
       html = html.replace("<!--rating-->", () => reviewBadge(reviewData, furnitureLanguage))
         .replace('<section class="service-faq">', `<section class="home-copy${furnitureLanguage === "zh" ? " faq-zh" : ""}" id="furniture-faq" data-shared="faq">`);
     }
