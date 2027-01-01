@@ -1,7 +1,9 @@
 // Normal audits are read-only. Only --backup-inventories writes external copies.
 const path = require("node:path");
 const backupInventories = process.argv.includes("--backup-inventories");
-require("./check-inventories.cjs").checkInventories(__dirname, backupInventories);
+const localPreflight=process.argv[2]==='--pre-upload';
+// The restricted preflight worker cannot launch Git. Its parent checks the lock.
+if(!localPreflight)require("./check-inventories.cjs").checkInventories(__dirname, backupInventories);
 if (backupInventories || process.argv.includes("--inventories")) process.exit(0);
 if (process.argv[2] === '--release-safeguards') {
   const {execFileSync} = require('node:child_process');
@@ -17,7 +19,7 @@ if (process.argv[2] === '--release-assets') {
 const { createRequire } = require("node:module");
 const bins = process.env.PATH.split(path.delimiter);
 const bin = bins.find(dir => require("node:fs").existsSync(path.join(dir, process.platform === "win32" ? "playwright.cmd" : "playwright")));
-const { chromium } = bin ? createRequire(path.resolve(bin, "check.cjs"))("playwright") : require("playwright");
+const { chromium } = localPreflight ? {} : bin ? createRequire(path.resolve(bin, "check.cjs"))("playwright") : require("playwright");
 const fs=require('node:fs'),{createHash}=require('node:crypto'),{parse}=require('next/dist/compiled/node-html-parser');
 const routes=['/','/zh/首頁/','/furniture-disposal/','/zh/棄置傢俬/'];
 function fingerprint(html){
@@ -243,10 +245,34 @@ const directHeadingLabels = {
 };
 const directHeadingDigests = {
   "/air-conditioner-removal/": {
-    "copy": "dae7666840a9a39d0815800432f3127fe7ec35e4725bd65c257677d5f4d8cb14"
+    "media": "96d924c8c019c1548b5e2c55cb5b86fc0a79052d50935cb46e6d95496b56743e",
+    "links": "716276c98b0614f5a0e79f95a78c3fe07c9ab41a6dfb96e1074ade8012ad80e2",
+    "headings": [
+      "How Air Conditioner Removal Works",
+      "Air Conditioner Removal Fees",
+      "Air Conditioners We Collect",
+      "Window Unit Dismantling",
+      "Air Conditioner Recycling",
+      "Air Conditioner Removal FAQs",
+      "Contact Info"
+    ],
+    "answers": "87944d209cb761172faaa0bc4a64f3aa103664119e2551cde587548a257ab004",
+    "copy": "874f3a20098077ec9834e1db1294e8e30e325d579f87a1c3bc72deb017e3181c"
   },
   "/zh/棄置冷氣機/": {
-    "copy": "a06bf60d493342b47d30751dc498b5c3a9e4d52e2ca067dc739d06f5b3112a36"
+    "media": "179528aed5f78db21b7dbc36604ef45f76b23c9e3159e70dfd74f9408713dfc4",
+    "links": "4eaf866da1cec2db1c5cce80b6e457c4d8645ca3e4f9738482cb5b6dd40c8692",
+    "headings": [
+      "清走冷氣機流程",
+      "上門清走冷氣機收費",
+      "可清走的冷氣機種類",
+      "窗口式冷氣機拆卸",
+      "冷氣機回收",
+      "冷氣機清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "9ce501c407a1ab44f261793efd85bb8136056552fdbb2208f99b01a1faaba993",
+    "copy": "1531ac9f86a28120d0ca8ce0f100d82fbfc531aebab532a514c69cde7a0b5e55"
   },
   "/appliance-removal/": {
     "copy": "9313fd2a5f44c96b2adc7c904b3dc91dc719f0c9d4f52875983f4187f4460fab"
@@ -279,22 +305,104 @@ const directHeadingDigests = {
     "copy": "9efef8b86f9b20f151df203ee87e3d3b19e4742ae1babb9258f86900f64eb502"
   },
   "/computer-recycling/": {
-    "copy": "e4970f77cd4248984e628be0f13ec6370c1ad65d14e5c60fc45d1ea4b8a1fddb"
+    "media": "106bf7ab293d607e2c02c0bcf4be79be0dbd0b81978adc147fc72399d2a82163",
+    "links": "2d8126266574f56da9cd93f09b7ef8ecbfab9be61b21af4fbfd7c5a4ead80bbc",
+    "headings": [
+      "How Computer Removal Works",
+      "Computer Removal Fees",
+      "Computers and Monitors We Collect",
+      "Office and School Computer Clearance",
+      "Computer Recycling",
+      "Computer Recycling FAQs",
+      "Contact Info"
+    ],
+    "answers": "728f991beebd08d0030e46d5c87d9460334f81cce7fc97ac3ffd5d7cd57dbe83",
+    "copy": "56bd4b52eaa2739c7dcba72950dd94bdc29eae121df291f09a52732ed24a33ab"
   },
   "/zh/棄置電腦/": {
-    "copy": "c145119e2932fb5db5781612a4e4ac23fa01ae98d1ca46bccbaa8ab2d10e38a8"
+    "media": "142afd7ec8bb5003299e1dfd6c4322546d88250d775b14046668f6b5e8f57401",
+    "links": "698114d84f54dee2832bb3d72c008211794534898cfe99a6cead3ce825fff561",
+    "headings": [
+      "清走電腦流程",
+      "上門清走電腦收費",
+      "可清走的電腦及螢幕",
+      "寫字樓及學校批量回收電腦",
+      "電腦回收",
+      "電腦清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "4ed73e189362001d4e8db2326a7a0968386127fc43815a9e4ae5ed12def85444",
+    "copy": "dd61ecedeedc8e03907bb5bab5a8f06e58b237895b24ffc31fa3ce9998d687b8"
   },
   "/dishwasher-removal/": {
-    "copy": "2873e0764b0647482051f9256d62d039e67c87de475288721d853a87213926c1"
+    "media": "52c64781c1c2985d4e20e2ce32c324520b06a9ef1a383278c2c20b52a8d3ce1d",
+    "links": "cc9081d329fe1c23f301e945927b483c8498f0b532de5a702b7c26599ba2ab4e",
+    "headings": [
+      "How Dishwasher Removal Works",
+      "Dishwasher Removal Fees",
+      "Dishwashers We Collect",
+      "Built-in Dishwasher Removal",
+      "Water and Power Connections",
+      "Commercial Dishwasher Removal",
+      "Dishwasher Recycling",
+      "Dishwasher Removal FAQs",
+      "Contact Info"
+    ],
+    "answers": "c6b0b9bfb938034019a95ef3b7665040bd87de0f6778accf78524b89e35eab6b",
+    "copy": "b80bbafd5c712e70cacf26cefba5692542492e299b538d507c9c5be2cac2a2fc"
   },
   "/zh/棄置洗碗機/": {
-    "copy": "35b423d9230b428b6a3702b1f4b5c72fa659f39337ff13959f4bb7bb330fccbe"
+    "media": "7bf7a373a11ef4607ea9649fb75d5c15be64290208eb801fbff068f929cd22f9",
+    "links": "124696e4c5041b7098d2588e5f7e02c22ae02d197c69f0b22f4b5a1c62933930",
+    "headings": [
+      "清走洗碗機流程",
+      "上門清走洗碗機收費",
+      "可清走的洗碗機種類",
+      "嵌入式洗碗機拆卸",
+      "洗碗機接駁安排",
+      "商用洗碗機清走服務",
+      "洗碗機回收",
+      "洗碗機清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "8a119e01c5742d1eb6e8d815501a86ad9fbadda48ebde13a57d33896134b59d2",
+    "copy": "bd7de8372dc2b35665c2d1a88b27ae4647f31628736831930b9a244c60ce64fa"
   },
   "/electronic-waste-disposal/": {
-    "copy": "2a08a115f8b5e61cc07ce9f909667ffccab274fd83f6955252ffb0f7e5665f54"
+    "copy": "21af4fd4663faa671b8cc4a282db30b2af8c15c1b9d9c5fe49964a4396a8f611",
+    "headings": [
+      "How e-waste collection works",
+      "E-waste removal prices",
+      "Electronics we collect",
+      "Office electronics and IT equipment",
+      "Recycling, donation and collection options",
+      "Electronic waste after collection",
+      "Electronics recycling locations in Hong Kong",
+      "E-waste collection areas",
+      "E-waste disposal FAQs",
+      "E-waste disposal guides",
+      "Get a free e-waste disposal quote",
+      "Contact Info"
+    ],
+    "answers": "bd71cfa25eb8af0689aba1b300e8a0fdcf4fc90e78ba7ee76806ea18e520cfbe"
   },
   "/zh/棄置電子廢物/": {
-    "copy": "436cb23190729bbb0bd674d9d03adc11d907d0939a4be65f6af39529b736a876"
+    "copy": "f6dd6f625dfa1ef071392818e4b5bada09e5152a0cfe179c7432f836b5baad3f",
+    "headings": [
+      "上門清走電子廢物的流程",
+      "上門清走電子廢物收費",
+      "可清走的電子產品",
+      "寫字樓電子設備清理",
+      "舊電子產品處理方法",
+      "電子廢物回收後的處理流程",
+      "香港電子垃圾回收地點",
+      "電子廢物服務地區",
+      "電子廢物清運常見問題",
+      "電子廢物處理指南",
+      "查詢電子廢物清運報價",
+      "聯絡資料"
+    ],
+    "answers": "a029cb7845c63107ebdf7736038e78ce3f47f1994b4def385e891fdeb430c20d"
   },
   "/exercise-equipment-removal/": {
     "copy": "bd7a8ec21c54b60470107ee36c9042fafa84447b2bf0478dc31adb3289bea8ec"
@@ -341,10 +449,34 @@ const directHeadingDigests = {
     "copy": "2ea23c797130b122ec4cefdeabce62cf6a0d48368bffbe22fc511099baf5217d"
   },
   "/microwave-disposal/": {
-    "copy": "74a7b13675d27504d696a8fc71cad2b364a74bfeed4c29ff6ee0b134ef192efa"
+    "media": "eeed56852ab4a952a70c50f8e57a4158414476c4f71aa28708ba38f88a58544a",
+    "links": "f85b0ed1818a7db8b88850e1ea2f7e5cc638f713a1467a19b1107c957dc5ced0",
+    "headings": [
+      "How Microwave Disposal Works",
+      "Microwave Disposal Fees",
+      "Microwaves We Collect",
+      "Built-in Microwave Removal",
+      "Microwave Recycling",
+      "Microwave Disposal FAQs",
+      "Contact Info"
+    ],
+    "answers": "e210e3f496cca9d9b7db18b105c9eea60ae5176a85a305dc59775f0f576f43c3",
+    "copy": "d99e39d4bcb13ae0f55135960b20295550bee1409a0af00b682b0ba9da2f919d"
   },
   "/zh/棄置微波爐/": {
-    "copy": "d2a7992be1ece71a90e1c77f26775fb9683b4a8a4c530700e384b61521bb3901"
+    "media": "67b10afc6146b8fefb9530798d5ffa64899af6f338ab950c60b37fcf1241fbae",
+    "links": "26e1b607a3b7c59b400e6a1e59db66b06b07597910f2e23731fcb36ee92be2d6",
+    "headings": [
+      "清走微波爐流程",
+      "上門清走微波爐收費",
+      "可清走的微波爐種類",
+      "嵌入式微波爐拆卸",
+      "微波爐回收",
+      "微波爐清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "1507e592704c50ef2c298d7f8ed919d00c8016e246f3bedeef5d7c42c3c66f2f",
+    "copy": "41f87a0de9fd5fe1ce82a8bed5bc309f5462f27dd8a6b134e4c0d1c0043cc689"
   },
   "/outdoor-furniture-removal/": {
     "copy": "abdda2e5054bb4698dbc0e9f33135d63f9a4faa3e0377bb33a6d7578ffaddd33"
@@ -371,17 +503,16 @@ const directHeadingDigests = {
     "copy": "0a63862e225585ec42d9d2cf86c7b7ae7aef1b094b063c9387faa29513e26a29"
   },
   "/refrigerator-removal/": {
-    "media": "262fe99c953d8898bb49d7a240de094bdeac1a8c7890087f9ca429b8b6c95880",
+    "media": "6738a028fa8817df2ac0f6b80808d52343bce3fff4ef13f809c1a9389675aaa9",
     "links": "fbc6613680064f516107d3c40a95aa1d18afaee5c3e1b1ac6fe1605ca5441558",
-    "answers": "7828d6225380910be2a1b42fe330f28219b2ad590e579ccaba3111852055a6a7",
-    "copy": "ddf441a08679cd22f47b13bb8ebe55097a2df323adc9b8e3e70fc85df1be043f",
+    "answers": "ef3acaadaf6bb697f87d0d8bf35ed4b9e7ffcf89f3fcd823c79a32a1966a5407",
+    "copy": "25cc858f4a1cefdb9a6d04eb2bb72e0d85586060d616078fc8cee66f67ba1bf8",
     "headings": [
       "How Fridge Removal Works",
       "Fridge Removal Fees",
       "Fridges and Freezers We Collect",
       "Built-in Fridge Removal",
       "Commercial Fridge Removal",
-      "Preparing Your Fridge for Collection",
       "Fridge Recycling and Reuse",
       "Fridge Collection Areas",
       "Fridge Removal FAQs",
@@ -391,17 +522,16 @@ const directHeadingDigests = {
     ]
   },
   "/zh/棄置雪櫃/": {
-    "media": "09b1c3aacc003373437b2e907e628738b36af6f3e67b7dd5917534e259e0179c",
+    "media": "fb5f89c8abfd8b10ffcb1b893c05d81c0d5208942a89b62b591c478988ca3a54",
     "links": "0f7a273477016ab333bc4838669c49ae02dc6876c8bb26636182dfbc82a2d6b6",
-    "answers": "2e2cc9588370cb3a49bf6be13d61ee4239d78baf00765bf40217db570276c3bb",
-    "copy": "d3c29664aed521ebeede281f81785a6eb81226d6da9ca6682b041b0f0cf6c809",
+    "answers": "bdb525257c3c9c49e68231dc4bde39429e94f3b6e2079560c1a760d398e924f7",
+    "copy": "53c04f792298b841c0e9055908619eb439331764e205e607b7526e09415b554b",
     "headings": [
       "清走雪櫃流程",
       "上門清走雪櫃收費",
       "可清走的雪櫃及冰櫃",
       "嵌入式雪櫃拆卸及棄置",
       "商用雪櫃回收及棄置",
-      "清走雪櫃前的準備",
       "舊雪櫃回收與重用",
       "雪櫃回收服務地區",
       "雪櫃回收常見問題",
@@ -461,10 +591,36 @@ const directHeadingDigests = {
     "copy": "22a51d38d3f8c7fca91443870137d65e6585be6273c6a931124cd3526b90c9e0"
   },
   "/television-removal/": {
-    "copy": "ef7c2ee55eecb709e0c98ec0b88e02613986102ee8adf79717f86f2b0e5958e9"
+    "media": "0d5ad7b270303c5591033b5b95170973637c568eabcc1445c0e1bae8a71c2b82",
+    "links": "82cc2c17d08948ad51e0796f0b3f42c1f346e94adb1c5de3a5471551826ba5aa",
+    "headings": [
+      "How TV Removal Works",
+      "TV Removal Fees",
+      "TVs and Accessories We Collect",
+      "Wall-mounted TV Removal",
+      "TV Accessories and Electronics",
+      "TV Recycling",
+      "TV Removal FAQs",
+      "Contact Info"
+    ],
+    "answers": "e920ba496ad9b2863b638e780152cd720c5fdf2cfe2d486102a7a28529d3aaad",
+    "copy": "f5c1fa3be80d19b3347b76e829f6caa50b8102caab590f8c1f2c3374d494c8c6"
   },
   "/zh/棄置電視/": {
-    "copy": "2cdd65c0e361a82e2d39a65847810c3e8b2e6a6d090d15da0147f6d6116c9ed3"
+    "media": "3714ffea354e2983616a570ae6fa19e0589bcf483ecae8e30154ca62213b7242",
+    "links": "af4b95b157f45f22759adca5006a975059979ab97eaf7239347746188ba8f572",
+    "headings": [
+      "清走電視流程",
+      "上門清走電視收費",
+      "可清走的電視及配件",
+      "掛牆電視拆卸",
+      "電視配件及電子產品",
+      "電視回收",
+      "電視清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "a4872dc11c0468dd179e6f7148e3a642cbf7976a2b7d8c4f7eb0763bdb759297",
+    "copy": "0c99b04104ee5171a875171f533d0cfab4cb25150ad555e88eb86ef1aaa33136"
   },
   "/tire-recycling/": {
     "copy": "092c0ab100a0910982ca7ca20952d9532b23f9b2d3192630baff9b40c6faa953"
@@ -563,10 +719,36 @@ const directHeadingDigests = {
     "copy": "97d12be42db201fef9df10b7d5e65db9072fa56e1520f23892a42db1deb80da1"
   },
   "/oven-removal/": {
-    "copy": "e4ecc0dd0106aac7f430a456741c7b7961ba6e315c5e2f78076145a97434b09a"
+    "media": "315108a8b146259965ca0e59558965f45aa51d3b4f28650ce49c2d6b7f7d5563",
+    "links": "4afe1350e047dc4e6816ea45fea0ba369b06f9546411744203822a1d711457d8",
+    "headings": [
+      "How Oven Removal Works",
+      "Oven Removal Fees",
+      "Ovens We Collect",
+      "Built-in Oven Removal",
+      "Commercial Oven Removal",
+      "Oven Recycling",
+      "Oven Removal FAQs",
+      "Contact Info"
+    ],
+    "answers": "006d493747c0b68eee7e64cdde3dc9eb7a9c675bda6cfe3fc16cb827210f520c",
+    "copy": "7455648adef17e0eb4106b4f23614c1f335ce2524f33822db8065d0d2cd6cfc2"
   },
   "/zh/棄置焗爐/": {
-    "copy": "d6ce2f8e50cee9d68e49d320ce0d37ccccff85683385bb809e57576def001835"
+    "media": "72f60dc97dd4bc34fac4df0c3a285d8366cf186595855f1d51104b31ea625f61",
+    "links": "66de913ea5daf62e0be579291cf712286dab3e6e2b5e2901183834836a93bf6e",
+    "headings": [
+      "清走焗爐流程",
+      "上門清走焗爐收費",
+      "可清走的焗爐種類",
+      "嵌入式焗爐拆卸",
+      "商用焗爐拆卸及棄置",
+      "焗爐回收",
+      "焗爐清運常見問題",
+      "聯絡資料"
+    ],
+    "answers": "7ddb68caa18a13343640f7675490bc6f13460af429bbe29bbdd4b2fdc4695165",
+    "copy": "d1161ac52f69cb5fc3f610b49df0f8cdec8517080c8c527d91a2619e39d906de"
   }
 };
 // Furniture guide consolidation: reviewed before/after variants for cards, links and mattress advice.
@@ -711,19 +893,21 @@ const clearanceFaqChanges={
 // Leave metadata, categories and structured data on their original reference.
 const junkBaselines = {
   '/junk-removal/': {
-    // 9M: the styled hero fingerprint includes its same-day introduction.
-    media: '1ab3d2f66d4a4fb6c0fa91aacd89565c748ef2a16257a245ed05b8e7d317d9ab',
-    links: '9ec39d4c31142b12289ac7a9ce1ec0eb5b0bb1d576315dc06af42ad6ca2bd8dc',
-    headings: ['How Junk Removal Works','Junk Removal Fees','What We Collect','Home and Business Clearance','Full Flat Clearance Before and After','Recycling and Disposal','Service Areas','Junk Removal FAQs','Other Items We Collect','Junk Removal Guides','Contact Us'],
-    answers: 'ce2832d9f557a8f5ad4aca6c2e371f49a1aa9e132a0deedde90d46f7c992c8fa',
-    copy: '6ecdb7b613de4451b752c132177c204279b2a97acc9c6494adb396fdaefcb739'
+    // Current service tiles replace the old category accordion in both languages.
+    categories: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+    media: 'da0807f905707cd7f1f785fe87e65ce405d629fa6f0e76e658a32f7a3f297c09',
+    links: '8e58e94bd8ffd698e3774b3db601cdc974a07ed6708395f3993c5424ea6d14c8',
+    headings: ['How Junk Removal Works','Junk Removal Fees','What We Collect','Home and Business Clearance','Full Flat Clearance Before and After','Recycling and Disposal','Service Areas','Junk Removal FAQs','Junk Removal Guides','Contact Us'],
+    answers: '7dc02fa17eba9d02e5d4c8377bbcb1e7c6abe2fd255de876064ed9c9ba448599',
+    copy: 'ab693ab0ccd5a7ff199b82b68e1798174405d7915591d80d1c7b8c61f1c4b425'
   },
   '/zh/清理垃圾/': {
-    media: '8801996b838a4be162dda54124f038e239d9ff44de53e592b189f6f28b023b3e',
-    links: '79e23f45b1193d966ce344b03db6298201c39638336d9db519271e11f83569b4',
-    headings: ['上門清理垃圾流程','上門清垃圾收費','可清走的垃圾及雜物','住宅及商業清場','全屋清場前後對比','垃圾分類及處理','香港服務地區','清理垃圾常見問題','其他可一併清走的物品','清理垃圾實用指南','聯絡我們'],
-    answers: 'ada1b4a9eb3f98a295b4651933a7414dc7047d3c7f5e5b7727d2cbc4691ebe77',
-    copy: '37075cc0b6a75e30b1e572e0e468c81daaa4d4eb6db460ccb86f7bd052bfbeca'
+    categories: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+    media: '13f39a7288b09a402a81eccc3518b43bb4cb8c7b5332bb4d6e91168e8ea10923',
+    links: '9eae78b40ea117295881a20c8e52970c44b94db5540343588752a4756116d60f',
+    headings: ['上門清理垃圾流程','上門清垃圾收費','可清走的垃圾及雜物','住宅及商業清場','全屋清場前後對比','垃圾分類及處理','香港服務地區','清理垃圾常見問題','清理垃圾實用指南','聯絡我們'],
+    answers: '125c51dc3e2a6ee905699dd9b39991802936279586582263c268410152081ea9',
+    copy: '4b333e9a6a335bc9e3f033d9034ebac9c1cb40f8fea69e3fee1708c0028c5992'
   }
 };
 // 10C–K: review badge, benefits, revised descriptions and hero, seven-field contact and recycling cards.
@@ -890,8 +1074,8 @@ const baseline = withApprovedChanges(require("./consistency-baseline.json"));
 // Only the parent audit constructs this list, from its verified tree diff.
 const scopedUI=process.argv[2]==='--affected-ui';
 if(process.argv[2]==='--release-ui')throw Error('Use the affected-page release session. Unscoped release checks are retired.');
-const releaseUI=scopedUI;
-const affected=scopedUI?new Set(JSON.parse(process.env.SPEEDY_AUDIT_ROUTES)):null;
+const releaseUI=scopedUI || localPreflight;
+const affected=releaseUI?new Set(JSON.parse(process.env.SPEEDY_AUDIT_ROUTES)):null;
 if(affected && !affected.size)throw Error('Empty affected routes');
 // Checked against the full inventory of 871 questions and 24 FAQPage graphs.
 // Each row contains question count, graph count, and the corresponding body IDs.
@@ -908,8 +1092,8 @@ for(const [questions,graphs,ids] of [
   [18,1,'3081 zh-faq'],
   [41,1,'12007 9510'],
   [4,0,'8395 10683 8515 10697 8570 10693'],
-  [5,0,'10503 10627 10635 10640 10645 10662 10665 10677 10688 10700 10704 10707 10712 10722 10727 10730 10743 10746 10749 10751 10754 10762 3543 6220 7706 8042 8508 8547 8560 8582 8606 8615 8621 8632 8638 8651 8664 8669 8679 8702 8707 8712 8718 8725 8732 8739 oven-removal oven-removal-zh village-house-moving zh-discovery-bay'],
-  [6,0,'10472 10488 10672 10738 10766 10772 8645 8696 office-relocation warehouse-moving'],
+  [5,0,'10503 10627 10635 10645 10662 10665 10677 10688 10700 10704 10707 10712 10722 10727 10730 10743 10746 10749 10751 10754 10762 3543 6220 7706 8042 8508 8547 8582 8606 8615 8621 8632 8638 8651 8664 8669 8679 8702 8707 8712 8718 8725 8732 8739 oven-removal oven-removal-zh village-house-moving zh-discovery-bay'],
+  [6,0,'10472 10488 10640 10672 10738 10766 10772 8560 8645 8696 office-relocation warehouse-moving'],
   [7,0,'10455 10714 10719 10735 10758 3836 3839 6326 8590 8627 8684 8691 residential-moving'],
   [7,1,'12003 12004 9256 9376'],
   [8,0,'4994 5198 6686 6737 7082 zh-locations'],
@@ -1001,7 +1185,7 @@ async function auditRecreation(){
     checkDisposalSteps(parse(html),r);
   }
 }
-const quoteRoutes=new Set([...outdoorKeys,...recreationKeys,...specialistKeys,'/air-conditioner-removal/','/appliance-removal/','/carpet-removal/','/bicycle-removal/','/outdoor-furniture-removal/','/furniture-disposal/','/massage-chair-disposal/','/sofa-removal/','/mattress-disposal/','/bed-removal/','/table-desk-removal/','/wardrobe-removal/','/piano-removal/'].flatMap(r=>[r,pairs[r]]));
+const quoteRoutes=new Set([...outdoorKeys,...recreationKeys,...specialistKeys,'/appliance-removal/','/carpet-removal/','/bicycle-removal/','/outdoor-furniture-removal/','/furniture-disposal/','/massage-chair-disposal/','/sofa-removal/','/mattress-disposal/','/bed-removal/','/table-desk-removal/','/wardrobe-removal/','/piano-removal/'].flatMap(r=>[r,pairs[r]]));
 const errors = new Set(), notes = new Set(), references = new Map(), links = new Map(), covers = new Map();
 const check = (ok, message) => { if (!ok) errors.add(message); };
 // SiteHeader sets this inline property in its first client effect. Changing
@@ -1087,7 +1271,7 @@ function inspect({order,home,zh,width,appliance=false}) {
       return desktop ? Math.abs(box.right-right)<2 : Math.abs(box.left+box.right-bounds.left-bounds.right)<4;
     }),'homepage hero alignment');
   }
-  expect(all('.kind-grid details').length===(home?14:appliance?4:0),'category count');
+  expect(all('.kind-grid details').length===(home?13:appliance?4:0),'category count');
   if(!home && !appliance){
     const viewport=document.documentElement.clientWidth;
     const shortcuts=all('.clearance-nav a');
@@ -1451,7 +1635,6 @@ async function auditReviewLinks(browser){
     "/sofa-removal/",
     "/table-desk-removal/",
     "/television-removal/",
-    "/tire-recycling/",
     "/trampoline-playset-removal/",
     "/trash-removal/",
     "/treadmill-removal/",
@@ -1460,7 +1643,7 @@ async function auditReviewLinks(browser){
     "/yard-waste-removal/"
 ];
   const queue=english.flatMap(path=>[path,pairs[path]]);
-  check(new Set(queue).size===84 && queue.every(Boolean),'Google review route pairs');
+  check(new Set(queue).size===82 && queue.every(Boolean),'Google review route pairs');
   await Promise.all(Array.from({length:4},async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     page.setDefaultTimeout(12000);
@@ -1785,7 +1968,7 @@ async function interactions(p,key,width,home){
     await p.keyboard.press('Enter');
     check(await directory.evaluate(el=>{
       const entries=[...el.querySelectorAll('details.kind')];
-      if(!el.open || entries.length!==14)return false;
+      if(!el.open || entries.length!==13)return false;
       return entries.every(entry=>{
         const summary=entry.querySelector('summary');
         summary.click();
@@ -1799,11 +1982,11 @@ async function interactions(p,key,width,home){
         summary.click();
         return valid;
       });
-    }),key+' keyboard directory and 14 category panels');
+    }),key+' keyboard directory and 13 category panels');
     await toggle.focus();
     await p.keyboard.press('Space');
     check(await directory.evaluate(el=>!el.open),key+' close directory');
-    // Finish keyboard focus scrolling and layout after collapsing all 14 categories
+    // Finish keyboard focus scrolling and layout after collapsing all 13 categories
     // before positioning the next carousel for the centre-point hit test.
     await directory.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   }
@@ -2086,7 +2269,7 @@ function reviewSections({categories,expectQuote,allowTypesIntro}){
       }
     }
   }
-  const quote=main.querySelector('#quote-checklist');
+  const quote=main.querySelector('#quote-checklist:not(li)');
   if(main.querySelector('#commercial-arrangements')){
     const link=main.querySelector('[data-shared="contact-info"] .cta a');
     if(quote || !link || !visible(link) || box(link).height<44 || main.querySelector('.clearance-number')) failures.push('clearance contact CTA');
@@ -2282,7 +2465,7 @@ function collectionTypography(){
 }
 
 
-const standardArrival=['/washer-dryer-removal/','/piano-removal/','/bed-removal/','/bicycle-removal/','/carpet-removal/','/mattress-disposal/','/outdoor-furniture-removal/','/sofa-removal/','/table-desk-removal/','/wardrobe-removal/'];
+const standardArrival=['/air-conditioner-removal/','/washer-dryer-removal/','/piano-removal/','/bed-removal/','/bicycle-removal/','/carpet-removal/','/mattress-disposal/','/outdoor-furniture-removal/','/sofa-removal/','/table-desk-removal/','/wardrobe-removal/'];
 const specialistArrival=['/massage-chair-disposal/','/pool-table-removal/'];
 async function checkArrival(p,r,zh){
   const route=[...standardArrival,...specialistArrival].find(path=>path===r||pairs[path]===r);
@@ -2293,7 +2476,7 @@ async function checkArrival(p,r,zh){
     check(text.includes(route==='/pool-table-removal/'?(zh?'最快 1 小時內上門':'we can arrive in as little as 1 hour'):(zh?'最快可在 1 小時內上門':'we can arrive in as little as 1 hour')),r+' chair arrival');
     return;
   }
-  if(route==='/washer-dryer-removal/'){
+  if(route==='/washer-dryer-removal/'||route==='/air-conditioner-removal/'){
     const wording=zh?'視乎檔期，最快可在 1 小時內上門。':'Depending on availability, we can arrive in as little as 1 hour.';
     check(text.includes(wording)&&text.split(wording).length===2,r+' conditional one-hour arrival');
     return;
@@ -2512,7 +2695,7 @@ const installationChecks = new Set(['/dishwasher-removal/', '/microwave-disposal
 const chinesePricingButtons=new Set([
   'air-conditioner-removal','appliance-removal','bbq-grill-disposal','exercise-equipment-removal',
   'glass-removal','pool-table-removal','printer-recycling','renovation-waste-disposal',
-  'television-removal','tire-recycling','trampoline-playset-removal','treadmill-removal','washer-dryer-removal'
+  'television-removal','trampoline-playset-removal','treadmill-removal','washer-dryer-removal'
 ].map(slug=>pairs['/'+slug+'/']));
 
 function checkChinesePricing(doc,r){
@@ -2601,20 +2784,31 @@ function checkSpecialist(doc, r, key, zh) {
     check(!main.querySelector('#furniture-guides .blog-card'),r+' pool table guides removed');
     return;
   }
-  const order = ['#furniture-collection-process','#furniture-quote','.home-reviews','#service-areas','#furniture-faq','#furniture-guides','#quote-checklist'];
+  const dishwasher=key==='/dishwasher-removal/';
+  const appliance=dishwasher?'dishwasher':key==='/microwave-disposal/'?'microwave':key==='/oven-removal/'?'oven':key==='/television-removal/'?'television':key==='/computer-recycling/'?'computer':null;
+  const order=appliance ? ['#furniture-collection-process','#furniture-quote','.home-reviews','.'+appliance+'-types','.chair-row','#after-collection','#furniture-faq'] : ['#furniture-collection-process','#furniture-quote','.home-reviews','#service-areas','#furniture-faq','#furniture-guides','#quote-checklist'];
   const positions = order.map(selector=>main.querySelector(selector)?.range[0] ?? -1);
   check(positions.every((n,i)=>n>=0 && (!i || n>positions[i-1])),r+' specialist section order');
   const quote = main.querySelector('#quote-checklist');
-  check(quote?.querySelectorAll('.stacked-options li').length===4 && quote.querySelector('img') &&
+  if(appliance){
+    if(appliance==='oven'){
+      check(/registered gas contractor|註冊氣體工程承辦商/.test(main.querySelector('#furniture-quote .quote-terms > p:nth-child(2)')?.text||''),r+' visible gas disconnection requirement');
+      check(!main.querySelector('.oven-steam, img[src="/oven-removal/steam.webp"]') && /steam ovens|蒸焗爐/i.test(main.querySelector('.oven-types')?.text||'') && main.querySelector('.oven-types a[href="'+(zh?pairs['/appliance-removal/']:'/appliance-removal/')+'"]'),r+' steam ovens and appliance parent');
+    }
+    check(main.querySelector('#'+appliance+'-fees #quote-checklist') && main.querySelector('#'+appliance+'-fees #service-areas') && main.querySelector('#'+appliance+'-fees a[href="'+(zh?pairs['/locations/']:'/locations/')+'"]') && main.querySelector('#furniture-quote a[href="https://wa.me/85298477838"]'),r+' '+appliance+' quote and coverage');
+    check(!main.querySelector('.'+appliance+'-types details') && main.querySelectorAll('.'+appliance+'-types .item-card').length===3 && main.querySelectorAll('.chair-row').length===(['microwave','computer'].includes(appliance)?1:dishwasher?3:2) && main.querySelectorAll('#after-collection .furniture-routes > div').length===3,r+' '+appliance+' cards and details');
+    check(main.querySelector('#furniture-faq details') && (dishwasher?/Let the cycle finish|洗碗程序結束後/:appliance==='oven'?/cool completely|完全冷卻/:appliance==='television'?/sign out|登出/i:appliance==='computer'?/don’t wipe devices|不提供資料清除/:/loose glass tray|活動玻璃轉盤/).test(main.querySelector('#furniture-faq').text),r+' '+appliance+' preparation FAQ');
+  }else check(quote?.querySelectorAll('.stacked-options li').length===4 && quote.querySelector('img') &&
     quote.querySelector('a[href="https://wa.me/85298477838"]'),r+' item quotation checklist');
   const pricing = main.querySelector('#furniture-quote');
-  check(pricing?.text.includes('HK$980') && pricing.querySelectorAll('li').length===4,r+' minimum and inclusions');
+  check(pricing?.text.includes('HK$980') && pricing.querySelectorAll(appliance?'.quote-overview > div > ul.stacked-options li':'li').length===4,r+' minimum and inclusions');
   const faq = main.querySelector('#furniture-faq')?.text || '';
 
   const reviews=main.querySelectorAll('.home-reviews .google-person strong').map(e=>e.text.trim());
   check(new Set(reviews).size===3 && reviews.length===3,r+' three distinct customer reviews');
   const guides=main.querySelectorAll('#furniture-guides .blog-card a');
-  check(guides.length===3 && guides.every(a=>{
+  if(appliance)check(main.querySelector('#furniture-guides a[href^="https://"]')?.getAttribute('href')==='https://www.wastereduction.gov.hk/'+(zh?'zh':'en')+(['television','computer'].includes(appliance)?'-hk/waste-reduction-programme/weee-hk':'-hk/recycling-faq/greencommunity-faq') && main.querySelector('#after-collection a[href="'+(zh?pairs['/donation/']:'/donation/')+'"]'),r+' '+appliance+' alternatives');
+  else check(guides.length===3 && guides.every(a=>{
     const href=a.getAttribute('href');
     if(href==='https://www.wastereduction.gov.hk/zh-hk/waste-reduction-programme/green-at-community')return r==='/zh/家居垃圾處理/';
     return href.startsWith('/zh/')===zh;
@@ -2623,7 +2817,7 @@ function checkSpecialist(doc, r, key, zh) {
     '/dishwasher-removal/': [/inlet and drain hoses|入水喉、去水喉/,/registered electrical contractor|註冊電業承辦商/,/plinth|地腳線/],
     '/microwave-disposal/': [/ventilation|排氣管/,/Ordinary dismantling|一般拆卸/],
     '/oven-removal/': [/professional gas disconnection|專業人員拆除氣體接駁/,/Ordinary dismantling|一般拆卸/],
-    '/television-removal/': [/bracket after assessment|經評估後.*掛牆支架/,/Wall repairs and reinstatement are excluded|不包括修補牆身或還原/],
+    '/television-removal/': [/check the fixings and available space before confirming whether we can remove the bracket|先評估固定方式及拆卸空間，再確認能否一併拆走支架/,/Wall repairs and reinstatement are excluded|不包括修補牆身或還原/],
     '/printer-recycling/': [/condition of ink and toner|墨水匣及碳粉盒須視乎狀況/,/don’t offer cartridge-only|不設單獨收集/]
   };
   for(const rule of rules[key]||[])check(rule.test(body),r+' service condition '+rule);
@@ -2855,12 +3049,16 @@ function checkDisposalSteps(doc,r){
     check(main.querySelector('#furniture-quote')?.text.includes('HK$980') && /recycled|recycling|回收/.test(materials),r+' paid collection and materials');
   }
   if(key==='/air-conditioner-removal/'){
-    const processText=sections.map(el=>el.text).join(' ');
-    check(!/business hours|office hours|辦公時間|營業時間|工作時間/i.test(processText),r+' quotation hours qualifier');
-    check((zh?/資料齊全.*通常.*10\s*分鐘.*視乎檔期.*1\s*小時/s:/usually quote within 10 minutes once we have enough details.*availability.*1 hour/is).test(processText),r+' conditional AC timings');
-    const scope=doc.querySelector('main .fridge-detail')?.text || '';
-    check((zh?/搭棚.*繩索.*分體機.*另行安排專人拆卸/s:/scaffolding.*rope access.*professional dismantling of split systems separately/is).test(scope),r+' AC access and split unit limits');
-    check(doc.querySelectorAll('#quote-checklist li').length===4 && doc.querySelectorAll('#furniture-guides .blog-card').length===3,r+' AC quotation and guides');
+    const scope=doc.querySelectorAll('main .chair-row').map(el=>el.text).join(' ');
+    check((zh?/搭棚.*繩索/s:/scaffolding.*rope access/is).test(scope),r+' AC access limits');
+    const faq=doc.querySelector('#furniture-faq')?.text||'';
+    check((zh?/分體機須先由您另約專人拆卸/:/have split systems dismantled before collection/i).test(doc.querySelector('.page-hero')?.text||''),r+' split unit notice');
+    check((zh?/切勿自行拆機或拆除冷媒喉管.*另約專人拆機/s:/disconnect refrigerant lines yourself.*specialist dismantling first/is).test(faq),r+' AC preparation and split unit limits');
+    const fees=doc.querySelector('#furniture-quote')?.text||'';
+    check(/HK\$980/.test(fees)&&/quote separately for window unit dismantling|窗口機拆卸費另計/.test(fees),r+' AC fees');
+    check(doc.querySelector('#ac-fees #quote-checklist')&&doc.querySelector('#ac-fees #service-areas')&&!doc.querySelector('#furniture-guides'),r+' AC quote and coverage in fees');
+    check(doc.querySelectorAll('.ac-types .item-card').length===3&&doc.querySelectorAll('#after-collection .furniture-routes > div').length===3,r+' AC cards');
+    check(!/business hours|office hours|辦公時間|營業時間|工作時間/i.test(sections.map(el=>el.text).join(' ')),r+' AC quotation hours qualifier');
   }
   if(key==='/washer-dryer-removal/'){
     const prep=doc.querySelector('main .washer-connections')?.text || '';
@@ -2913,14 +3111,18 @@ function checkDisposalSteps(doc,r){
   const pool=key==='/pool-table-removal/';
   const fridge=fridgePaths.includes(r);
   const washer=washerPaths.includes(r);
-  const expectedSteps=fridge||washer||chair||pool||furnitureHeadings[r]||appliances.includes(r)?3:4;
+  const ac=key==='/air-conditioner-removal/';
+  const fitted=['/dishwasher-removal/','/microwave-disposal/','/oven-removal/'].includes(key);
+  const tv=key==='/television-removal/';
+  const computer=key==='/computer-recycling/';
+  const expectedSteps=fridge||washer||ac||fitted||tv||computer||chair||pool||furnitureHeadings[r]||appliances.includes(r)?3:4;
   check(sections.length===1 && list.length===expectedSteps,r+' expected '+expectedSteps+' steps');
   if(list.length!==expectedSteps)return;
   const steps=list.map(li=>li.text.replace(li.querySelector('.quote-jump')?.text||'','').replace(/\s+/g,' ').trim());
   const hour=/\b(?:1|one)\s*[- ]?hour|[一1]\s*小時/i.test(steps[2]);
   check(hour,r+' missing conditional arrival');
   for(const [i,time] of [[1,zh?'10 分鐘':'10 minutes'],[2,zh?'1 小時':'1 hour']]){
-    if(fridge || washer || chair || pool || furnitureHeadings[r] || appliances.includes(r))check(list[i].querySelector('.whitespace-nowrap')?.text.includes(time),r+' keep timing together '+time);
+    if(fridge || washer || ac || fitted || tv || computer || chair || pool || furnitureHeadings[r] || appliances.includes(r))check(list[i].querySelector('.whitespace-nowrap')?.text.includes(time),r+' keep timing together '+time);
     else check(list[i].querySelectorAll('strong').filter(e=>e.text.trim()===time).length===1,r+' expected bold '+time);
   }
   const arrival = chair ? (zh ? /視乎檔期及大廈出入安排，最快 1 小時 ?內上門/ : /Depending on availability and building access, we can arrive in as little as 1 hour/)
@@ -2937,11 +3139,28 @@ function checkDisposalSteps(doc,r){
     check(!doc.querySelector('.quote-jump') && /WhatsApp only|只透過 WhatsApp/.test(doc.querySelector('#quote-checklist')?.text||''),r+' final remote quote');
     return;
   }
-  if(washer){
+  if(washer || ac || fitted || tv || computer){
     const labels=zh?['傳送相片','免費報價','輕鬆清走']:['Send Photos.','Get a Free Quote.','Sit Back & Relax.'];
-    check(list.every((li,i)=>li.querySelector('strong')?.text.trim()===labels[i]),r+' washer step labels');
+    check(list.every((li,i)=>li.querySelector('strong')?.text.trim()===labels[i]),r+' appliance step labels');
     check(/WhatsApp/.test(steps[0]) && /district|地區/.test(steps[0]) && /usually|一般/.test(steps[1]),r+' photo quote');
     check(/15 至 30 分鐘|15–30 minutes/.test(steps[2]),r+' advance call');
+    if(computer){
+      check(!doc.querySelector('.quote-jump') && /once we have the details|收齊資料後/.test(steps[1]),r+' computer photo quote');
+      check(doc.querySelector('#furniture-guides a[href="tel:+85226768888"]') && /erase your data|自行清除資料/.test(doc.querySelector('#furniture-quote')?.text||''),r+' computer hotline and customer data responsibility');
+      check(/drive has failed|硬碟故障/.test(doc.querySelector('#furniture-faq')?.text||''),r+' failed drive preparation');
+      return;
+    }
+    if(tv){
+      check(!doc.querySelector('.quote-jump') && /once we have the details|收齊資料後/.test(steps[1]),r+' TV photo quote');
+      const alternatives=doc.querySelector('#furniture-guides')?.text||'';
+      check(alternatives.includes('2676 8888') && /don’t buy used TVs|不收購二手電視/.test(doc.querySelector('#furniture-faq')?.text||''),r+' TV free collection and purchase limits');
+      return;
+    }
+    if(fitted){
+      check(!doc.querySelector('.quote-jump') && (zh?steps[2].includes('安裝情況'):steps[2].includes('how the '+key.split('-')[0].slice(1)+' is fitted')),r+' installation condition');
+      return;
+    }
+    if(ac){check(!doc.querySelector('.quote-jump') && /once we have the details|收齊資料後/.test(steps[1]),r+' AC photo quote');return;}
     check(!doc.querySelector('.quote-jump') && !doc.querySelector('#quote-checklist') && /WhatsApp only|只透過 WhatsApp/.test(doc.querySelector('#washer-fees')?.text||''),r+' final remote quote');
     return;
   }
@@ -3033,7 +3252,7 @@ function checkFridgeWidths(){
   const viewport=document.documentElement.clientWidth;
   const expected=Math.min(1088,viewport-32);
   const failures=[];
-  for(const [selector,count] of [['.chair-row.fridge-built-in',1],['.fridge-detail',3],['#service-areas .near-layout',1],['#quote-checklist',1]]){
+  for(const [selector,count] of [['.chair-row.fridge-built-in',1],['.fridge-detail',2],['#service-areas .near-layout',1],['#quote-checklist',1]]){
     const groups=document.querySelectorAll('main '+selector);
     if(groups.length!==count)failures.push('expected '+count+' '+selector);
     for(const group of groups){
@@ -3089,14 +3308,14 @@ async function auditCards(browser){
   const page=await browser.newPage({reducedMotion:'reduce'});
   try{
     await page.route('**/*',req=>req.request().url().startsWith(origin+'/')?req.continue():req.abort());
-    for(const slug of process.argv.includes('--fridge')?['refrigerator-removal']:process.argv.includes('--washer')?['washer-dryer-removal']:cardServices){
+    for(const slug of process.argv.includes('--fridge')?['refrigerator-removal']:process.argv.includes('--washer')?['washer-dryer-removal']:process.argv.includes('--ac')?['air-conditioner-removal']:process.argv.includes('--dishwasher')?['dishwasher-removal']:process.argv.includes('--microwave')?['microwave-disposal']:process.argv.includes('--oven')?['oven-removal']:process.argv.includes('--tv')?['television-removal']:process.argv.includes('--computer')?['computer-recycling']:process.argv.includes('--ewaste')?['electronic-waste-disposal']:cardServices){
       const path='/'+slug+'/';
-      const count=['computer-recycling','electronic-waste-disposal','scrap-metal-disposal','yard-waste-removal'].includes(slug)?2:1;
+      const count=['electronic-waste-disposal','scrap-metal-disposal','yard-waste-removal'].includes(slug)?2:1;
       for(const route of [path,pairs[path]]){
         if(!route)throw Error('Missing counterpart for '+path);
         const res=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
         check(res.status()===200 && decodeURI(page.url())===origin+route,route+' card route unavailable or redirected');
-        if(fridgePaths.includes(route)||washerPaths.includes(route)){
+        if(fridgePaths.includes(route)||washerPaths.includes(route)||slug==='air-conditioner-removal'||slug==='dishwasher-removal'||slug==='microwave-disposal'||slug==='oven-removal'||slug==='television-removal'||slug==='computer-recycling'||slug==='electronic-waste-disposal'){
           const html=await res.text();
           preserve(html,route);
           checkDisposalSteps(parse(html),route);
@@ -3145,7 +3364,7 @@ function junkWidthIssues() {
   const edge = (width-content)/2;
   for (const selector of [
     '#furniture-collection-process :is(ol,.how-photo img)', '#junk-pricing :is(.quote-photo,.quote-intro)',
-    '.clearance-scale article', '.junk-services article',
+    '.clearance-scale article', '.junk-services .item-card',
     ...(width>=768?['.blog-grid .blog-card']:[])
   ]) {
     const rects = [...document.querySelectorAll(selector)].map(e=>e.getBoundingClientRect());
@@ -3910,7 +4129,7 @@ const localFaqCounts = {
   "/bicycle-removal/": 5,
   "/carpet-removal/": 5,
   "/computer-recycling/": 6,
-  "/dishwasher-removal/": 5,
+  "/dishwasher-removal/": 6,
   "/electronic-waste-disposal/": 5,
   "/exercise-equipment-removal/": 7,
   "/furniture-disposal/": 9,
@@ -3925,7 +4144,7 @@ const localFaqCounts = {
   "/piano-removal/": 5,
   "/pool-table-removal/": 5,
   "/printer-recycling/": 5,
-  "/refrigerator-removal/": 7,
+  "/refrigerator-removal/": 9,
   "/renovation-waste-disposal/": 5,
   "/scrap-metal-disposal/": 7,
   "/sofa-removal/": 4,
@@ -4147,7 +4366,7 @@ async function auditDiscoveryLanguage(browser,zh){
 }
 
 async function auditMenus(browser){
-  const specialists=['glass-removal','hot-tub-removal','renovation-waste-disposal','scrap-metal-disposal','tire-recycling'];
+  const specialists=['glass-removal','hot-tub-removal','renovation-waste-disposal','scrap-metal-disposal'];
   for(const route of routes.slice(0,2)){
     const local=r=>route.startsWith('/zh/')?pairs[r]:r;
     const page=await browser.newPage();
@@ -4188,7 +4407,7 @@ async function auditMenus(browser){
             check(items.length===4 && moving.every((href,j)=>items[j].path===href),key+' moving cards '+items.map(x=>x.path));
           }
           if(i===0){
-            check(items.length===13 && new Set(items.map(x=>x.path)).size===13,key+' expected 13 distinct Junk Removal cards');
+            check(items.length===12 && new Set(items.map(x=>x.path)).size===12 && !items.some(x=>/tire-recycling|棄置車胎/.test(x.path)),key+' expected 12 distinct Junk Removal cards without tyres');
             for(const slug of specialists)check(items.some(x=>x.path===local('/'+slug+'/')),key+' missing '+slug);
             if(desktop){
               const size=await page.locator('.service-mega').evaluate(e=>[e.clientHeight,e.scrollHeight,e.scrollWidth-e.clientWidth]);
@@ -4522,22 +4741,22 @@ async function auditMoving(browser) {
 }
 
 const serviceInventory = {
-  junk:'site-nav|page-hero|home-benefits|home-venues|furniture-collection-process|junk-pricing|home-reviews|service-detail|collection-scope|home-clearance-comparison|homepage-award|after-collection|near-layout|faq|furniture-items|blog-teaser|contact-info|site-footer',
+  junk:'site-nav|page-hero|home-benefits|home-venues|furniture-collection-process|junk-pricing|home-reviews|service-detail|collection-scope|home-clearance-comparison|homepage-award|after-collection|near-layout|faq|blog-teaser|contact-info|site-footer',
   home:'site-nav|home-hero|home-benefits|home-venues|how-it-works|home-copy|home-reviews|home-services|home-items|home-clearance|DIV|homepage-award|near-layout|faq|blog-teaser|contact-info|site-footer',
   furniture:'site-nav|page-hero|home-benefits|home-venues|furniture-collection-process|furniture-quote|home-reviews|service-detail|collection-scope|commercial-furniture|DIV|DIV|commercial-arrangements|homepage-award|after-collection|near-layout|furniture-faq|furniture-guides|contact-info|site-footer'
 };
 
-function signature(){return [...document.querySelectorAll('header,main h1,main h2,main .home-benefits,main .home-venues,main .homepage-award,footer')].map(el=>{const e=el.matches('h1,h2')?el.parentElement:el;return e.id||e.dataset.shared||e.classList[0]||e.tagName}).join('|')}
+function signature(){return [...document.querySelectorAll('header,main h1,main h2,main .home-benefits,main .home-venues,main #commercial-arrangements:has(> details.clearance-info > summary),main .homepage-award,footer')].map(el=>{const e=el.matches('h1,h2')?el.parentElement:el;return e.id||e.dataset.shared||e.classList[0]||e.tagName}).join('|')}
 function componentStyles(){
   const result={};
   const groups={
     nav:'header',hero:'.page-hero h1',benefits:'.home-benefits',logos:'.home-venues',logoLabel:'.home-venues strong',contactLink:'.contact-facts a',
     steps:'#furniture-collection-process ol',review:'.home-reviews .google-score',
-    service:'.haul-grid article',scope:'#collection-scope h2',award:'.homepage-award',
+    service:'.furniture-tiles .item-card',scope:'#collection-scope h2',award:'.homepage-award',
     disposal:'#after-collection .furniture-routes > div',icon:'#after-collection .furniture-routes svg',
     label:'#after-collection .furniture-routes h3',copy:'#after-collection .furniture-routes p',
     receipt:'#after-collection summary',areas:'#service-areas h2',
-    faq:':is(#furniture-faq,[data-shared="faq"]) summary',categories:'.kind-grid summary',
+    faq:':is(#furniture-faq,[data-shared="faq"]) summary',
     guide:'.blog-card',guideImage:'.blog-card img',contact:'.contact-layout',footer:'footer'
   };
   for(const [name,selector] of Object.entries(groups)){
@@ -4554,17 +4773,24 @@ function disposalIssues(){
   const row=root?.querySelector('.furniture-routes');
   if(!row || row.children.length!==3)return ['missing disposal grid'];
   const issues=[], mobile=innerWidth<768, columns=innerWidth>=800?3:1;
+  const junk=root.classList.contains('junk-after-collection'), compact=junk && columns===1;
   const css=getComputedStyle(row);
-  if(css.gridTemplateColumns.split(' ').length!==columns || css.gap!==(mobile?'16px':'32px'))issues.push('grid');
+  if(css.gridTemplateColumns.split(' ').length!==columns || css.gap!==(compact?'12px':mobile?'16px':'32px'))issues.push('grid');
   for(const card of row.children){
     const c=getComputedStyle(card),icon=card.querySelector('svg');
     if(!icon || icon.getBoundingClientRect().width!==32 || getComputedStyle(icon).color!=='rgb(173, 80, 0)')issues.push('icon');
     if(c.backgroundColor!=='rgb(247, 244, 237)'||c.borderRadius!=='20px')issues.push('surface');
-    if(!card.querySelector('h3')||getComputedStyle(card.querySelector('h3')).textAlign!=='center')issues.push('title');
+    const heading=card.querySelector('h3');
+    if(!heading||getComputedStyle(heading).textAlign!==(compact?'left':'center'))issues.push('title');
+    if(compact && (c.padding!=='12px 16px' || !icon || !heading ||
+       heading.getBoundingClientRect().left-icon.getBoundingClientRect().right!==12))issues.push('compact layout');
     if(card.scrollWidth>card.clientWidth+1 || !card.querySelector('p'))issues.push('content');
   }
-  const next=row.nextElementSibling;
-  if(!next?.matches('details') || Math.abs(next.getBoundingClientRect().top-row.getBoundingClientRect().bottom-(mobile?16:24))>1)issues.push('spacing');
+  const next=row.nextElementSibling, receipt=junk?next?.nextElementSibling:next;
+  if(junk && (!next?.matches('.junk-donation-guide') || getComputedStyle(next).textAlign!=='center' ||
+    decodeURI(next.querySelector('a')?.pathname||'')!==(location.pathname.startsWith('/zh/')?'/zh/捐贈電器傢俬/':'/donation/')))issues.push('guide');
+  if(!receipt?.matches('details') || (junk?[next,receipt]:[receipt]).some(el=>
+    Math.abs(el.getBoundingClientRect().top-el.previousElementSibling.getBoundingClientRect().bottom-(mobile?16:24))>1))issues.push('spacing');
   return issues;
 }
 
@@ -4574,6 +4800,7 @@ async function checkJunkCoverage(browser,page,reference,zh,route){
     const res=await home.goto(origin+(zh?pairs['/']:'/'),{waitUntil:'domcontentloaded'});
     check(res.status()===200,route+' homepage reference');
     for(const [key,p] of Object.entries({junk:page,home,furniture:reference})){
+      if(key!=='home')check(await p.locator('main .kind-grid').count()===0,route+' legacy category grid on '+key);
       const order=(await p.evaluate(signature)).replace('how-it-works-zh','how-it-works');
       check(order===serviceInventory[key],route+' REVIEW section inventory '+key+' '+order);
     }
@@ -4596,7 +4823,7 @@ async function checkJunkCoverage(browser,page,reference,zh,route){
     for(const [reason,rule] of Object.entries({
       icon:'svg{display:none!important}',surface:'div{background:transparent!important}',
       title:'h3{text-align:left!important}',grid:'{grid-template-columns:1fr!important}',
-      spacing:'+ details{margin-top:0!important}'
+      spacing:'+ .junk-donation-guide{margin-top:0!important}'
     })){
       const tag=await page.addStyleTag({content:'#after-collection .furniture-routes '+rule});
       try{check((await page.evaluate(disposalIssues)).includes(reason),route+' missed regression '+reason)}
@@ -4610,7 +4837,7 @@ async function checkJunkCoverage(browser,page,reference,zh,route){
 
 function serviceMetrics(){
 const data={},one=s=>document.querySelector(s),box=s=>one(s)?.getBoundingClientRect(),how='#furniture-collection-process ',price=':is(#junk-pricing,#furniture-quote) ';
-for(const [name,s] of Object.entries({step:how+'li',number:how+'li',title:how+'h2',price:price+'h3',intro:price+'.quote-intro p',list:price+'li',fee:price+'summary',card:'.haul-grid h3',body:'.haul-grid article p',faq:':is(#furniture-faq,[data-shared="faq"]) summary',guide:'.blog-card h3',contact:'[data-shared="contact-info"] .cta a',award:'.homepage-award figcaption',button:price+'.quote-actions a'})){
+for(const [name,s] of Object.entries({step:how+'li',number:how+'li',title:how+'h2',price:price+'h3',intro:price+'.quote-intro p',list:price+'li',fee:price+'summary',card:'.furniture-tiles .item-card span',body:'.furniture-tiles .item-card',faq:':is(#furniture-faq,[data-shared="faq"]) summary',guide:'.blog-card h3',contact:'[data-shared="contact-info"] .cta a',award:'.homepage-award figcaption',button:price+'.quote-actions a'})){
 if(!one(s)){data[name]='missing';continue}
 const c=getComputedStyle(one(s),name==='number'?'::before':null);data[name]=[c.fontSize,c.lineHeight,c.fontWeight,c.color,c.fontFamily].join(' ')}
   const faq=':is(#furniture-faq,[data-shared="faq"]) .cta a';
@@ -4663,13 +4890,13 @@ async function auditJunk(browser) {
       const doc = parse(html);
       checkDisposalFees(doc, route);
       preserve(html,route);
-      check(fingerprint(html).categories === inventory[route].categories, route+' category markup');
+      check(!doc.querySelector('main .kind-grid, main #furniture-items'), route+' obsolete item catalogue');
       const main = doc.querySelector('main');
-      const order = ['#furniture-collection-process','#junk-pricing','.home-reviews','.haul-grid','#collection-scope','#home-clearance-comparison','.homepage-award','#after-collection','#service-areas','[data-shared="faq"]','.kind-grid','[data-shared="blog-teaser"]','[data-shared="contact-info"]'];
+      const order = ['#furniture-collection-process','#junk-pricing','.home-reviews','.junk-services','#collection-scope','#home-clearance-comparison','.homepage-award','#after-collection','#service-areas','[data-shared="faq"]','[data-shared="blog-teaser"]','[data-shared="contact-info"]'];
       const at = order.map(s=>main.querySelector(s)?.range[0] ?? -1);
       check(at.every((x,i)=>x>=0 && (!i || x>at[i-1])),route+' section sequence '+at);
       const count = (s,n)=>check(main.querySelectorAll(s).length===n,route+' expected '+n+' '+s);
-      count('.kind-grid details',6);
+      count('.junk-related a',2);
       count('#furniture-collection-process li',3);
       count('#furniture-collection-process li:last-child a[href="#quote-checklist"]',0);
       count('#junk-pricing details',2);
@@ -4680,8 +4907,8 @@ async function auditJunk(browser) {
       count('.homepage-award figure img[src="/hkct-business-awards-2024.png"]',1);
       count('h1',1);
       const headings = zh
-        ? ['上門清理垃圾流程','上門清垃圾收費','客戶評價','可清走的垃圾及雜物','住宅及商業清場','全屋清場前後對比','垃圾分類及處理','香港服務地區','清理垃圾常見問題','其他可一併清走的物品','清理垃圾實用指南','聯絡我們']
-        : ['How Junk Removal Works','Junk Removal Fees','Customer Reviews','What We Collect','Home and Business Clearance','Full Flat Clearance Before and After','Recycling and Disposal','Service Areas','Junk Removal FAQs','Other Items We Collect','Junk Removal Guides','Contact Us'];
+        ? ['上門清理垃圾流程','上門清垃圾收費','客戶評價','可清走的垃圾及雜物','住宅及商業清場','全屋清場前後對比','垃圾分類及處理','香港服務地區','清理垃圾常見問題','清理垃圾實用指南','聯絡我們']
+        : ['How Junk Removal Works','Junk Removal Fees','Customer Reviews','What We Collect','Home and Business Clearance','Full Flat Clearance Before and After','Recycling and Disposal','Service Areas','Junk Removal FAQs','Junk Removal Guides','Contact Us'];
       const actual = await page.locator('main h2').allTextContents();
       check(actual.length===headings.length && headings.every((h,i)=>actual[i].trim()===h),route+' heading sequence '+actual.join(' | '));
       await waitForSiteEffects(page);
@@ -4696,18 +4923,17 @@ async function auditJunk(browser) {
       if(zh)check(doc.querySelector('meta[name="description"]').getAttribute('content').includes('檔期、車輛容量及出入安排'),route+' conditional same-day metadata');
       count('#junk-pricing a[href="'+(zh?'/zh/收費/':'/pricing/')+'"]',1);
       count('#collection-scope article',3);
-      const featured = ["/trash-removal/","/carpet-removal/","/exercise-equipment-removal/","/yard-waste-removal/","/renovation-waste-disposal/","/scrap-metal-disposal/"];
-      const cardPhotos = ["trash-removal/household-items","carpet-removal/rugs","exercise-equipment-removal/bench","yard-waste/branches","collection-photos/renovation-materials","scrap-metal-disposal/iron-racks"];
-      const labels = [["Household Junk","Carpets and Rugs","Exercise Equipment","Garden Waste","Renovation Waste","Scrap Metal"],["家居垃圾","地氈及地毯","健身器材","園藝廢物","裝修廢料","廢金屬"]][Number(zh)];
-      count('.haul-grid article',6);
-      count('.junk-services article',6);
+      const featured = ["/trash-removal/","/carpet-removal/","/exercise-equipment-removal/","/treadmill-removal/","/yard-waste-removal/","/renovation-waste-disposal/","/scrap-metal-disposal/","/glass-removal/","/bicycle-removal/","/bbq-grill-disposal/","/hot-tub-removal/","/trampoline-playset-removal/"];
+      const cardPhotos = ["trash-removal/household-items","carpet-removal/rugs","exercise-equipment-removal/bench","treadmill-removal/non-folding","yard-waste/branches","collection-photos/renovation-materials","scrap-metal-disposal/iron-racks","collection-photos/glass-cleanup","bicycle-removal/hero","bbq-grill-disposal/grill-types","bathtubs/outdoor-hot-tub","trampoline-playset-removal/playset"];
+      const labels = zh ? ["家居垃圾","地氈","健身器材","跑步機","園藝廢物","裝修廢料","廢金屬","玻璃","單車","燒烤爐","按摩浴缸","彈床及遊樂設施"] : ["Household Rubbish","Carpets","Exercise Equipment","Treadmills","Garden Waste","Renovation Waste","Scrap Metal","Glass","Bicycles","BBQ Grills","Hot Tubs","Trampolines & Playsets"];
+      count('.junk-services.furniture-tiles > a.item-card',12);
       const localPath = path => zh ? pairs[path] : path;
       for(const path of ['/furniture-disposal/','/appliance-removal/'])
         check(main.querySelectorAll('.junk-related a').some(a=>decodeURI(a.getAttribute('href'))===localPath(path)),route+' missing clearance link '+path);
-      for(const [i,card] of main.querySelectorAll('.junk-services article').entries()){
-        const link=card.querySelector('a'), target=localPath(featured[i]);
-        check(card.querySelectorAll('a').length===1 && decodeURI(link?.getAttribute('href')||'')===target,route+' card destination '+i);
-        check(card.querySelector('h3')?.text===labels[i] && link.querySelector('.clearance-arrow') && !/View details|查看詳情/.test(link.text),route+' card label '+i);
+      for(const [i,card] of main.querySelectorAll('.junk-services a.item-card').entries()){
+        const target=localPath(featured[i]);
+        check(decodeURI(card.getAttribute('href'))===target,route+' card destination '+i);
+        check(card.querySelector('span')?.text.replaceAll('&amp;','&')===labels[i],route+' card label '+i);
         check(card.querySelector('img')?.getAttribute('src')==='/'+cardPhotos[i]+'.webp',route+' card photo '+i);
         const response=await page.request.get(origin+target,{maxRedirects:0});
         check(response.status()===200,route+' broken card '+target);
@@ -4717,7 +4943,7 @@ async function auditJunk(browser) {
       count('[data-shared="faq"] details',8);
       count('.blog-grid.guide-pair .blog-card .blog-excerpt',2);
       count('#quote-checklist',0);
-      count('.kind-grid a',27);
+      count('.junk-services .clearance-arrow',0);
       count('#collection-scope details',1);
       count('#after-collection details',2);
       count('#home-clearance-comparison video',2);
@@ -4730,17 +4956,28 @@ async function auditJunk(browser) {
       }
       for(const [selector,words] of [
         ['#junk-pricing',zh?['HK$980','同日','不同日子','實報實銷','車輛容量','旺季','額外包裝']:['HK$980','same day','Separate dates','at cost with receipts','vehicle capacity','peak periods','Extra materials']],
-        ['#collection-scope',zh?['免費上門視察','簡單掃地','機械設備','非食品','車輛登記','機密']:['free site visit','basic sweep','machinery','non-food','vehicle registration','confidential']],
+        ['#collection-scope',zh?['免費上門視察','按要求免費掃地','不包括專業清潔','機械設備','非食品','車輛登記','機密']:['free site visit','basic sweep is free on request','Professional cleaning isn’t included','machinery','non-food','vehicle registration','confidential']],
         ['#after-collection',zh?['棄置設施收據','有關費用','GoodCity']:['facility receipt','extra cost','GoodCity']],
-        ['[data-shared="faq"]',zh?['電池','輪圈','清場後的相片','安全銷毀','蟲患']:['batteries','rims','completion photos','secure data destruction','pest']]
+        ['[data-shared="faq"]',zh?['電池','化學廢料','清場後的相片','安全銷毀','蟲患']:['batteries','chemicals','completion photos','secure data destruction','pest']]
       ])for(const word of words)check(main.querySelector(selector)?.text.includes(word),route+' missing '+word);
-      for(const href of ['/moving/office-relocation/','/office-demolition/','/tire-recycling/'])
+      for(const href of ['/moving/office-relocation/','/office-demolition/'])
         count('a[href="'+localPath(href)+'"]',1);
       await page.evaluate(()=>document.fonts.ready);
       count('.home-benefits > *',4);
       check(main.querySelectorAll('.home-venues img').length>0,route+' client logos');
       await page.setViewportSize({width:1440,height:900});
-      for (const selector of ['.junk-services article','.blog-card']){
+      const tile=page.locator('.junk-services a.item-card').first();
+      await tile.hover();
+      await page.waitForTimeout(350);
+      check(await tile.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return document.elementFromPoint(r.left+20,r.top+20)?.closest('a')===el &&
+          getComputedStyle(el.querySelector('img')).transform!=='none';
+      }),route+' photo hover and full card link');
+      await page.keyboard.press('Tab');
+      await tile.focus();
+      check(await tile.evaluate(el=>getComputedStyle(el).outlineStyle!=='none'),route+' tile focus');
+      for (const selector of ['.blog-card']){
         const card=page.locator('main '+selector).first();
         await card.hover();
         await page.waitForTimeout(350);
@@ -4801,8 +5038,13 @@ async function auditJunk(browser) {
           return {...metrics,...Object.fromEntries(Object.entries(styles).map(([key,val])=>['style-'+key,val]))};
         }));
         for(const [key,value] of Object.entries(expected)){
-          const match=typeof value==='number'?Math.abs(actual[key]-value)<=1:value!=='missing'&&actual[key]===value;
-          if(!match)check(false,route+' '+width+' Furniture comparison '+key+' '+actual[key]+' vs '+value);
+          // Junk's mobile labels use 18px with the same 1.15 line height as Furniture.
+          let target=key==='card' && width<768 ? value.replace(/^20px 23px /,'18px 20.7px ') : value;
+          // Stacked Junk cards place the icon beside the copy. Keep all other Furniture styles.
+          if(width<800 && key==='style-disposal')target=value.replace(width<768?'|16px|normal|':'|24px|normal|','|12px 16px|4px 12px|');
+          if(width<800 && key==='style-label')target=value.replace('|center|','|left|');
+          const match=typeof target==='number'?Math.abs(actual[key]-target)<=1:target!=='missing'&&actual[key]===target;
+          if(!match)check(false,route+' '+width+' Furniture comparison '+key+' '+actual[key]+' vs '+target);
         }
         for(const issue of await page.evaluate(junkWidthIssues))check(false,route+' '+width+' '+issue);
         const issues = await page.evaluate(()=>{
@@ -4819,37 +5061,19 @@ async function auditJunk(browser) {
               errors.push('portrait video, controls or caption');
           }
           const grid=document.querySelector('.junk-services');
-          const columns=innerWidth<1024?2:3;
+          if(innerWidth<768 && (getComputedStyle(grid).gap!=='12px' ||
+              [...grid.querySelectorAll('img')].some(img=>Math.abs(img.getBoundingClientRect().height-img.getBoundingClientRect().width*9/16)>1)))
+            errors.push('mobile card gap or aspect ratio');
+          const columns=innerWidth<768?2:innerWidth<1024?3:4;
           if(getComputedStyle(grid).gridTemplateColumns.split(' ').length!==columns)errors.push('card columns');
-          const cards=[...grid.querySelectorAll('article')];
+          const cards=[...grid.querySelectorAll('a.item-card')];
           for(const [i,card] of cards.entries()){
-            const link=card.querySelector('a'), overlay=getComputedStyle(link,'::after');
-            // Measure the rendered words, including nested spans. A lone arrow still fits the card.
-            const arrow=link.querySelector('.clearance-arrow');
-            const walker=document.createTreeWalker(link,NodeFilter.SHOW_TEXT);
-            const range=document.createRange(), lines=new Set();
-            let last;
-            while(walker.nextNode()){
-              const node=walker.currentNode;
-              if(arrow?.contains(node))continue;
-              for(const match of node.data.matchAll(/\S+/gu)){
-                range.setStart(node,match.index);
-                range.setEnd(node,match.index+match[0].length);
-                const rects=[...range.getClientRects()];
-                if(rects.length>1 && /[a-z]/i.test(match[0]))errors.push('split action word '+match[0]);
-                for(const rect of rects){lines.add(Math.round(rect.top));last=rect;}
-              }
-            }
-            const icon=arrow?.getBoundingClientRect();
-            if(!last || !icon || !icon.width || Math.abs(icon.top+icon.height/2-last.top-last.height/2)>4)
-              errors.push('isolated action arrow '+i);
-            if(lines.size>3 || link.parentElement.scrollWidth>link.parentElement.clientWidth+1)
-              errors.push('action wrapping '+i);
-            const row=cards[i-i%columns];
-            if(card.scrollWidth>card.clientWidth+1 || Math.abs(parseFloat(overlay.width)-card.offsetWidth)>1 ||
-              Math.abs(parseFloat(overlay.height)-card.offsetHeight)>1 || overlay.position!=='absolute' ||
-              Math.abs(link.getBoundingClientRect().bottom-row.querySelector('a').getBoundingClientRect().bottom)>1)
-              errors.push('card bounds or action alignment '+i);
+            const label=card.querySelector('span'), img=card.querySelector('img');
+            const rect=card.getBoundingClientRect(), text=label.getBoundingClientRect();
+            if(!img.naturalWidth || label.scrollWidth>label.clientWidth+1 || text.top<rect.top ||
+               text.bottom>rect.bottom || text.left<rect.left || text.right>rect.right ||
+               Math.abs(rect.bottom-cards[i-i%columns].getBoundingClientRect().bottom)>1)
+              errors.push('card photo, label bounds or alignment '+i);
           }
           const gap=innerWidth<768?40:64;
           const sections=[...document.querySelectorAll('main section')];
@@ -5060,6 +5284,11 @@ async function auditWordPress(){
     .split(/\r?\n/).filter(line=>line.split(',')[1]==='publish').map(line=>line.split(',')[4]);
   assert.equal(new Set(rows).size,301,'Historical inventory changed');
   for(const route of rows) if(!live.has(route)) add(route,null);
+  const retiredTyres = ['/tire-recycling/', '/zh/棄置車胎/'];
+  for (const route of retiredTyres) {
+    assert(!live.has(route) && !pairs[route], 'Retired service still listed '+route);
+    add(route,410);
+  }
   for(const [source,target] of Object.entries(aliases)) add(source,target);
   // Later consolidation sources missing from the original migration CSV.
   for(const district of ['kwun-tong','sha-tin','tuen-mun']) add('/locations/'+district,'/locations/');
@@ -5097,6 +5326,11 @@ async function auditWordPress(){
     assert(!live.has(source),'Redirect in sitemap');
     const response = await request(source+'?utm_source=legacy');
     await response.body?.cancel();
+    if(expected===410){
+      assert.equal(response.status,410);
+      assert.equal(response.headers.get('location'),null);
+      return;
+    }
     assert.equal(response.status,301);
     const url = new URL(response.headers.get('location'),origin);
     assert.equal(url.origin,origin);
@@ -5132,7 +5366,7 @@ async function auditWordPress(){
     await response.body?.cancel();
     assert.equal(response.status,status);
   });
-  console.log('WordPress audit',rows.length,'historical URLs,',checks.size,'redirect variants,',live.size,'current URLs,',failures.length,'failures');
+  console.log('WordPress audit',rows.length,'historical URLs,',checks.size,'historical path variants,',live.size,'current URLs,',failures.length,'failures');
   if(failures.length) throw Error(failures.join('\n'));
 }
 
@@ -5272,7 +5506,8 @@ async function auditHeadings(documents){
         const moved=updatedFees[p] && /Collection is chargeable|上門清運屬收費服務/.test(root.querySelector('#clearance-fees')?.text||'');
         for(const [key,value] of Object.entries({...furnitureRefresh[p],...(moved?updatedFees[p]:{})}))
           check(JSON.stringify(actual[key])===JSON.stringify(value),p+' approved furniture '+key);
-        check(actual.metadata===baseline[p].metadata,p+' furniture SEO metadata');
+        // Only the hosted head contains Next's full serialized Twitter and Open Graph tags.
+        if(!localPreflight)check(actual.metadata===baseline[p].metadata,p+' furniture SEO metadata');
       }
       const title=clean(root.querySelector('h1'));
       check(root.querySelectorAll('h1').length===1 && (retained.has(p)?title===retained.get(p):!!title&&!/[?？]/.test(title)),p+' H1 '+title);
@@ -5333,6 +5568,8 @@ async function auditHeadings(documents){
         }
       }
       const questions=[];
+      const officePanels=['/office-demolition/','/zh/辦公室清拆/'].includes(p) && root.querySelector('#office-faq') &&
+        ['rate','scope','lease','work','proof'].flatMap((key,i)=>Array([4,2,2,3,3][i]).fill('office-'+key));
       const parentPanels=['/demolition-and-restoration/','/zh/清拆服務/'].includes(p) && root.querySelector('#parent-faq') &&
         'scope scope rates rates rates rates prep prep reinstate proof proof proof'.split(' ');
       const residentialPanels=['/home-demolition/','/zh/住宅清拆/'].includes(p) && root.querySelector('#residential-faq') &&
@@ -5347,7 +5584,25 @@ async function auditHeadings(documents){
       const fridgePanels=fridgePaths.includes(p) && !!root.querySelector('.fridge-types');
       const washerPanels=washerPaths.includes(p) && !!root.querySelector('.washer-types');
       const exercisePanels=['/exercise-equipment-removal/','/zh/棄置健身器材/'].includes(p) && !!root.querySelector('.exercise-types');
-      const itemPanels=fridgePanels ? [
+      const itemPanels=root.querySelector('.computer-types') ? [
+        ['#computer-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Free Computer Recycling Options','免費回收電腦及顯示器']
+      ] : root.querySelector('.television-types') ? [
+        ['#television-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Free TV Recycling and Other Options','免費回收電視及其他處理方法']
+      ] : root.querySelector('.oven-types') ? [
+        ['#oven-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Other Ways to Dispose of an Oven','其他焗爐處理方法']
+      ] : root.querySelector('.microwave-types') ? [
+        ['#microwave-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Other Ways to Dispose of a Microwave','其他微波爐處理方法']
+      ] : root.querySelector('.dishwasher-types') ? [
+        ['#dishwasher-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #furniture-guides','Other Ways to Dispose of a Dishwasher','其他洗碗機處理方法']
+      ] : root.querySelector('.ac-types') ? [
+        ['#furniture-quote #ac-fees','How We Calculate Your Quote','收費計算方式'],
+        ['#after-collection #ac-alternatives','Free Collection Eligibility','免費回收冷氣機的條件']
+      ] : fridgePanels ? [
         ['#furniture-quote #fridge-fees','How We Calculate Your Quote','收費計算方式'],
         ['.fridge-types #fridge-models','Fridge and Freezer Models','常見雪櫃及冰櫃型號'],
         ['#after-collection #fridge-alternatives','Free Collection and Other Options','免費回收雪櫃及其他處理方法']
@@ -5387,8 +5642,12 @@ async function auditHeadings(documents){
       for(const s of root.querySelectorAll('summary')){
         const q=clean(s),answer=s.nextElementSibling;
         if(['/unauthorized-structure-demolition/','/zh/清拆僭建物/'].includes(p) &&
-          s.closest('#ubw-pricing-details,#furniture-collection-process') && s.closest('.db-reading')){
-          check(q&&clean(answer),p+' empty pricing or visit panel');
+          s.closest('#ubw-pricing-details,#furniture-collection-process,#ubw-credentials') && s.closest('.db-reading')){
+          check(q&&clean(answer),p+' empty pricing, visit or credential panel');
+          continue;
+        }
+        if(officePanels && s.closest('details[name]') && !s.closest('details[name="faq"]')){
+          check(s.parentNode.getAttribute('name')===officePanels.shift() && !!q && !/[?？]/.test(q) && !!answer && !!clean(answer),p+' office information panel '+q);
           continue;
         }
         if(parentPanels && s.closest('details[name]') && !s.closest('details[name="faq"]')){
@@ -5441,10 +5700,11 @@ async function auditHeadings(documents){
         check(!!clean(answer),p+' empty answer '+q);
         questions.push([q,clean(answer)]);
       }
+      if(officePanels)check(!officePanels.length && questions.length===9,p+' office panel and FAQ inventory');
       if(parentPanels)check(!parentPanels.length && questions.length===8,p+' demolition panel and FAQ inventory');
       if(residentialPanels)check(!residentialPanels.length && questions.length===10,p+' residential panel and FAQ inventory');
       if(pricePanels)check(!pricePanels.length && questions.length===9,p+' pricing panel and FAQ inventory');
-      if(itemPanels)check(!itemPanels.length && questions.length===(fridgePanels?7:washerPanels||chairPanels?6:exercisePanels?7:5),p+' item panel and FAQ inventory');
+      if(itemPanels)check(!itemPanels.length && questions.length===(fridgePanels?9:root.querySelector('.computer-types')?6:washerPanels||chairPanels?6:exercisePanels?7:5),p+' item panel and FAQ inventory');
       if(housingPanels)check(!housingPanels.length && questions.length===9,p+' housing panel and FAQ inventory');
       if(junk.includes(p)) check(panelIndex===junkPanels.length && questions.length===8,p+' Junk Removal panel and FAQ inventory');
       if(['/appliance-removal/',pairs['/appliance-removal/']].includes(p)) check(questions.length===9,p+' Appliance Removal FAQ inventory');
@@ -5453,7 +5713,7 @@ async function auditHeadings(documents){
       if(affected){
         const id=p==='/'?'4993':require(path.join(catalogueDir,'content/body-index.json'))[p]?.id;
         const original=require('./release-scope.cjs').priorWardrobe(catalogueDir,id);
-        const counts=parentPanels && ['5531','6796'].includes(String(id)) ? [8,1] :
+        const counts=officePanels && ['12004','9376'].includes(String(id)) ? [9,1] : parentPanels && ['5531','6796'].includes(String(id)) ? [8,1] :
           residentialPanels && ['9182','12001'].includes(String(id)) ? [10,1] : original ? [5,0] : faqByBody.get(id);
         check(counts && counts[0]===questions.length && counts[1]===schemas.length,p+' unexpected FAQ inventory');
       }
@@ -5547,6 +5807,14 @@ function auditServiceStrategy(){
   if(failures)process.exitCode=1;
 }
 async function main(){
+  if(localPreflight){
+    global.fetch=async()=>{throw Error('Network access during local preflight');};
+    const docs=await require('./release-preflight.cjs').documents(process.cwd(),[...affected]);
+    await auditHeadings(docs);
+    if(errors.size)throw Error([...errors].join('\n'));
+    console.log('Local preflight passed '+JSON.stringify([...affected]));
+    return;
+  }
   if(process.argv[2]==='--service-strategy')return auditServiceStrategy();
   if(process.argv.includes('--appliance')){
     const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL || (process.platform==='win32'?'msedge':undefined)});
@@ -5646,8 +5914,12 @@ async function main(){
     return;
   }
   if(process.argv[2]==='--demolition-reference')return auditDemolitionReference(process.argv[3]);
+  if(process.argv[2]==='--demolition-menus')return auditDemolitionReference('menus');
+  if(process.argv[2]==='--demolition-credentials')return auditDemolitionReference('credentials');
+  if(process.argv[2]==='--demolition-project-cards')return auditDemolitionReference('cards');
   if(process.argv[2]==='--residential-demolition')return auditResidentialDemolition();
   if(process.argv[2]==='--contact-maps')return auditContactMaps();
+  if(process.argv[2]==='--office-demolition')return auditDemolitionPolicies('office');
   if(process.argv[2]==='--demolition-pricing'){await auditDemolitionPolicies('prices');return auditPricingWrap();}
   if(process.argv[2]==='--housing'){await auditDemolitionPolicies(true);return auditDemolitionLayout(true);}
   if(process.argv.includes('--demolition-policies'))return auditDemolitionPolicies();
@@ -5680,8 +5952,8 @@ async function main(){
     if(process.argv.length===2){await auditMenus(browser);await auditDiscoveryBay(browser);await auditMoving(browser)}
     const homeOnly=process.argv.includes('--homepages');
     if(!homeOnly && !process.argv.includes('--review-links') && !process.argv.includes('--main-services'))await auditCards(browser);
-    if(!homeOnly && !process.argv.some(a=>['--review-links','--card-widths','--fridge','--washer','--main-services'].includes(a))){await auditRecreation();await auditOutdoor();}
-    const targets=process.argv.includes('--review-links')?[]:homeOnly?routes.slice(0,2):process.argv.includes('--card-widths')||process.argv.includes('--fridge')||process.argv.includes('--washer')?[]:process.argv.includes('--main-services')?[...routes.slice(0,4),...appliances]:routes;
+    if(!homeOnly && !process.argv.some(a=>['--review-links','--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste','--main-services'].includes(a))){await auditRecreation();await auditOutdoor();}
+    const targets=process.argv.includes('--review-links')?[]:homeOnly?routes.slice(0,2):process.argv.some(a=>['--card-widths','--fridge','--washer','--ac','--dishwasher','--microwave','--oven','--tv','--computer','--ewaste'].includes(a))?[]:process.argv.includes('--main-services')?[...routes.slice(0,4),...appliances]:routes;
     for(let i=0;i<targets.length;i+=2)await Promise.all(targets.slice(i,i+2).map((r,j)=>audit(browser,r,i+j).catch(e=>errors.add(r+' '+e.message))));
   }finally{await browser.close()}
   const queue=[...links];
@@ -5702,7 +5974,14 @@ async function main(){
   console.log(errors.size,'failures;',notes.size,'manual review items');
   if(errors.size)process.exitCode=1;
 }
-main().catch(e=>{console.error(e);process.exitCode=1});
+// Keep local checks read-only. A passing layout test alone cannot clear a stale checker.
+const checkerGate=require('./check-build.cjs');
+let checkerAtStart;
+try { checkerAtStart=checkerGate.verifyChecker(); }
+catch(error) { console.error(error.message); process.exitCode=1; }
+main().then(()=>{
+  if(checkerGate.verifyChecker()!==checkerAtStart)throw Error('Checker changed during the audit. Repeat the focused check.');
+}).catch(e=>{console.error(e);process.exitCode=1});
 
 // Phase 15D-9. Include translated FAQ and project routes even with different templates.
 // Count the same rendered fields as the pre-edit copy inventory, including FAQ answers.
@@ -5798,7 +6077,7 @@ async function auditDemolitionPolicies(housingOnly=false){
     check(response.ok && parse(html).querySelectorAll('main .kind-grid details').length===categoryCount(route) &&
       fingerprint(html).categories===baseline[route]?.categories,route+' protected category markup');
   }
-  const parents = housingOnly==='prices'?['/demolition-prices/']:housingOnly?['/public-housing-demolition/']:Object.keys(pairs).filter(path=>path.includes('demolition') && !path.startsWith('/zh/'));
+  const parents = housingOnly==='office'?['/office-demolition/']:housingOnly==='prices'?['/demolition-prices/']:housingOnly?['/public-housing-demolition/']:Object.keys(pairs).filter(path=>path.includes('demolition') && !path.startsWith('/zh/'));
   if(!housingOnly)check(parents.length===10,'Expected ten demolition route pairs');
   const projectRecords = new Map();
   const expectedProjects = {
@@ -5891,12 +6170,12 @@ async function auditDemolitionPolicies(housingOnly=false){
     }
     if(key==='/office-demolition/'){
       const list=s=>main.querySelectorAll(s);
-      const ids='office-process demolition-pricing office-scope office-reinstatement office-projects office-handover office-contractor office-faq office-related';
+      const ids='office-process demolition-pricing office-projects office-scope office-reinstatement office-handover office-contractor office-faq office-related';
       verify(list('h2[id]').map(h=>h.id).join(' ')===ids,'office section order');
-      verify(list('.ph-nav a').map(a=>a.getAttribute('href').slice(1)).join(' ')==='office-process demolition-pricing office-scope office-reinstatement office-projects office-faq','office navigation');
+      verify(list('.ph-nav a').map(a=>a.getAttribute('href').slice(1)).join(' ')==='office-process demolition-pricing office-projects office-scope office-reinstatement office-faq','office navigation');
       verify(list('h1').length===1 && doc.querySelector('title').text.includes(zh?'寫字樓還原工程':'Office Demolition & Reinstatement'),'office SEO');
-      verify(list('h1')[0].text.replace(/\s+/g,' ').includes(zh?'香港辦公室清拆及寫字樓還原工程':'Office Demolition and Reinstatement in Hong Kong'),'office H1 lock');
-      for(const [sel,n] of Object.entries({'.uw-cards > div':6,'.shop-lease li':3,'#office-reinstatement ~ table tbody tr':7,'#office-properties strong':8,'#project-track > div':3,'[data-removal-faq] details':9,'.dp-related a':4,'details[name=office-rate]':4,'#office-process + ol li':3,'.uw-trust strong':3}))
+      verify(list('h1')[0].text.replace(/\s+/g,' ').trim()===(zh?'辦公室清拆及寫字樓還原工程':'Office Demolition and Reinstatement'),'office H1 lock');
+      for(const [sel,n] of Object.entries({'.uw-cards > div':6,'.office-conditions tbody tr':3,'.office-conditions th[scope=row]':3,'#office-handover + ol li':3,'details[name=office-scope]':2,'details[name=office-lease]':2,'details[name=office-work]':3,'details[name=office-lease] table tbody tr':7,'#office-properties strong':3,'details[name=office-proof]':3,'.home-venues .venue-track img':48,'#project-track > div':3,'[data-removal-faq] details':9,'.dp-related a':4,'details[name=office-rate]':4,'#office-process + ol li':3,'.uw-trust strong':3}))
         verify(list(sel).length===n,'office count '+sel);
       const facts=list('.office-estimates tbody tr').map(r=>r.querySelectorAll('th,td').map(x=>x.text.trim()).join('|'));
       const assess=zh?'按評估':'On review';
@@ -5905,7 +6184,7 @@ async function auditDemolitionPolicies(housingOnly=false){
       verify(list('.office-estimates thead').some(h=>h.text.includes(zh?'港元':'HK$') && h.text.includes(zh?'平方呎':'sq ft')) && list('.office-estimates').length===1 && facts.join(';')===expected.join(';'),'office estimates and days');
       verify(body.includes(zh?'螺絲孔':'screw holes') && body.includes(zh?'牆身開孔':'wall openings') && body.includes(zh?'受損批盪':'damaged plaster'),'office repair checks');
       verify(body.includes(zh?'廢棄喉管':'redundant pipes') && body.includes(zh?'封口':'capping') && body.includes('WR1') && body.includes('FS 251'),'office specialist checks');
-      verify(list('#office-specialists').some(x=>x.text.includes(zh?'註冊石棉顧問':'registered asbestos consultant') && x.text.includes(zh?'註冊石棉承辦商':'registered asbestos contractor')) && !body.includes(zh?'不處理石棉':'exclude asbestos'),'office asbestos specialists');
+      verify(list('details[name=office-work]').some(x=>x.text.includes(zh?'註冊石棉顧問':'registered asbestos consultant') && x.text.includes(zh?'註冊石棉承辦商':'registered asbestos contractor')) && !body.includes(zh?'不處理石棉':'exclude asbestos'),'office asbestos specialists');
       verify(doc.querySelector('meta[name=description]')?.getAttribute('content')?.includes('HK$30–40'),'office meta estimate');
       verify(['500–999','3–5',zh?'超過1,000':'Above 1,000',zh?'分區排期':'phased schedule'].every(t=>body.includes(t)),'office scheduling bands');
       verify(body.includes('HK$5–10') && body.includes(zh?'貨𨋢':'goods lift') && body.includes(zh?'一個工作天':'one working day'),'office access and quote timing');
@@ -5916,7 +6195,7 @@ async function auditDemolitionPolicies(housingOnly=false){
       verify(list('.dp-row > img')[0]?.getAttribute('src')==='/demolition/office-price.webp','office pricing photo');
       const reviews=list('.home-reviews .google-track blockquote');
       verify(reviews.length===3 && list('.home-reviews .google-arrow').length===2 && reviews.map(card=>card.querySelector('strong')?.text.trim()).join('|')===(zh?'Gary Lui|KY Chia|Ming Chung Chan':'Gary Lui|KY Chia|Ming Chung Chan') && !body.includes('review-cheung.webp'),'office review');
-      for(const term of ['HK$30–40','20%','1981','MWC 80/2010',...(zh?['架空地台','另行報價','升降機','註冊電業工程人員','機密','石棉','廢料處理記錄','一至兩個月','消防喉轆','保單','收樓相片']:['raised floors','partial demolition by item','goods lift','registered electrical workers','confidential','asbestos','waste disposal records','one to two months','sprinklers','hose reels','insurance documents','original photos'])]) verify(body.includes(term),'office retained '+term);
+      for(const term of ['HK$30–40','20%','1981','MWC 80/2010',...(zh?['架空地台','另行報價','升降機','註冊電業工程人員','機密','石棉','廢料處理記錄','一至兩個月','消防喉轆','保單','收樓相片']:['raised floors','partial demolition by item','goods lift','registered electrical workers','confidential','asbestos','waste disposal records','One to two months','sprinklers','hose reels','insurance documents','original photos'])]) verify(body.includes(term),'office retained '+term);
       verify(!/degauss|消磁/i.test(body),'unconfirmed data service');
       for(const dest of ['/carpet-removal/','/moving/office-relocation/','/furniture-disposal/','/shop-demolition/','/restaurant-demolition/']) verify(list('a').some(a=>decodeURI(a.getAttribute('href'))===(zh?pairs[dest]:dest)),'office link '+dest);
       const questions=list('[data-removal-faq] summary'), entities=schema.flatMap(x=>x['@graph']||[x]).find(x=>x['@type']==='FAQPage')?.mainEntity||[];
@@ -6008,7 +6287,7 @@ async function auditDemolitionPolicies(housingOnly=false){
         (zh?['1. 相片或影片','2. 面積或圖則','3. 工程地址','4. 清拆及還原指引或政府文件']:['1. Photos or video','2. Floor area or plans','3. Property address','4. Removal and reinstatement guidelines or government documents']).every(item=>serviceDrafts[0].includes(item)),'UBW four-point quote drafts');
       verify(doc.querySelector('title')?.text===(zh?'僭建物清拆及還原工程｜天台屋清拆價錢｜屋宇署清拆令':'Unauthorised Building Works Removal | Rooftop Costs & Removal Orders'),'UBW SEO title');
       verify(!list('.residential-jumps').length,'UBW no secondary navigation');
-      for(const [sel,n] of Object.entries({'.uw-cards > div':6,'.uw-rows details':8,'#ubw-pricing-details > details[name=ubw-pricing]':5,'.uw-trust strong':3,'[data-removal-faq] details':9,'#pricing tbody tr':4,'#furniture-collection-process li':3}))
+      for(const [sel,n] of Object.entries({'.uw-cards > div':6,'.uw-rows details':8,'#ubw-credentials > details':3,'#ubw-pricing-details > details[name=ubw-pricing]':5,'.uw-trust strong':3,'[data-removal-faq] details':9,'#pricing tbody tr':4,'#furniture-collection-process li':3}))
         verify(list(sel).length===n,'UBW count '+sel);
       verify(terms(['no minimum charge','Land Registry','25,000–35,000','20%'],['不設最低收費','土地註冊處','25,000–35,000','20%']),'UBW pricing and order follow-up');
       verify(Date.now()<Date.parse('2027-04-01T00:00:00+08:00'),'Review expired village reporting scheme');
@@ -7265,15 +7544,111 @@ async function auditResidentialDemolition(){
 }
 
 // 15N. Explicit local design comparison. Never part of release scope discovery.
+async function checkDemolitionMenu(page,route,width){
+  const error=await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const nav=document.querySelector('main .ph-nav'),row=nav?.querySelector('#residential-menu');
+    if(!row || getComputedStyle(nav).position!=='sticky')return 'missing sticky menu';
+    const links=[...row.querySelectorAll('a')];
+    const boxes=links.map(a=>a.getBoundingClientRect());
+    if(boxes.length<2 || row.offsetHeight!==44 || boxes.some(b=>b.height!==44) ||
+       links.some(a=>!a.hash || !document.getElementById(a.hash.slice(1))))return 'invalid links or row height';
+    if(innerWidth<768){
+      if(getComputedStyle(row).overflowX!=='auto' || boxes.some((b,i)=>i && Math.abs(b.left-boxes[i-1].right)>1))
+        return 'mobile scrolling or spacing changed';
+      return;
+    }
+    const gaps=boxes.slice(1).map((b,i)=>b.left-boxes[i].right);
+    const left=boxes[0].left,right=document.documentElement.clientWidth-boxes.at(-1).right;
+    if(Math.abs(left-right)>1 || Math.abs(row.clientWidth-Math.min(896,nav.clientWidth))>1 ||
+       row.scrollWidth>row.clientWidth || Math.min(...gaps)<1 || Math.max(...gaps)-Math.min(...gaps)>1 ||
+       Math.abs(boxes.at(-1).right-boxes[0].left-row.clientWidth)>1)
+      return JSON.stringify({left,right,gaps,width:row.clientWidth});
+  });
+  if(error)throw Error(route+' '+width+'px sticky menu '+error);
+}
+
+async function checkDemolitionCredentials(page,route,width){
+  const issue=await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const row=document.querySelector('main .uw-trust');
+    if(!row || row.children.length!==3)return 'expected three cards';
+    const rect=e=>e.getBoundingClientRect(),box=rect(row),cards=[...row.children];
+    const stacked=innerWidth<800;
+    if(cards.some(c=>c.scrollWidth>c.clientWidth || !c.querySelector('strong')))return 'overflow or missing label';
+    if(stacked){
+      if(cards.some((c,i)=>Math.abs(rect(c).width-box.width)>1 || (i && rect(c).top<rect(cards[i-1]).bottom)))
+        return 'mobile cards must stack';
+      return;
+    }
+    const intro=row.parentElement.querySelector('h2 + p');
+    if(!intro || getComputedStyle(intro).textAlign!=='center' ||
+       [...row.parentElement.querySelectorAll(':scope > p')].some(p=>p!==intro && getComputedStyle(p).textAlign!=='left'))
+      return 'intro or explanatory text alignment';
+    if(Math.abs(box.width-Math.min(896,row.parentElement.clientWidth))>1 ||
+       Math.abs(box.left+box.right-document.documentElement.clientWidth)>1)return 'row width or centring';
+    for(const [i,c] of cards.entries()){
+      const b=rect(c),label=c.querySelector('strong');
+      if(Math.abs(b.width-(box.width-32)/3)>1 || Math.abs(b.top-box.top)>1 ||
+         (i && Math.abs(b.left-rect(cards[i-1]).right-16)>1))return 'column width or gap';
+      if(box.width>=896 && label.offsetHeight>parseFloat(getComputedStyle(label).lineHeight)+1)return 'wrapped '+label.innerText;
+    }
+  });
+  if(issue)throw Error(route+' '+width+'px credentials: '+issue);
+}
+
+async function checkProjectPair(page,route,width){
+  const issue=await page.evaluate(()=>{
+    const track=document.querySelector('main #project-track');
+    if(!track || track.children.length!==2)return 'expected two examples';
+    const rect=node=>node.getBoundingClientRect();
+    const row=rect(track),[first,last]=Array.from(track.children,rect);
+    if(innerWidth<800){
+      const shop=track.matches('[aria-labelledby="shop-projects"]');
+      const carousel=!shop||innerWidth<768;
+      if(!shop){
+        const controls=track.closest('.ph-examples')?.querySelectorAll('button[aria-controls="project-track"]');
+        if(controls?.length!==2 || [...controls].some(b=>b.offsetWidth<40 || b.offsetHeight<40))
+          return 'missing mobile project controls';
+        const img=rect(track.querySelector('img'));
+        if(Math.abs(img.height-img.width*9/16)>1 || [...controls].some(b=>Math.abs(rect(b).top+rect(b).height/2-img.top-img.height/2)>2))
+          return 'mobile project photo ratio or arrow alignment';
+      }
+      if(Math.abs(first.width-row.width)>1 || Math.abs(last.width-row.width)>1 ||
+         (carousel?track.scrollWidth<row.width*1.95:last.top<first.bottom-1))
+        return 'mobile carousel or stacked layout changed';
+      return;
+    }
+    if(Math.abs(row.width-Math.min(896,track.parentElement.clientWidth))>1 ||
+       Math.abs(row.left+row.right-document.documentElement.clientWidth)>1 ||
+       Math.abs(first.top-last.top)>1 || Math.abs(last.left-first.right-24)>1)
+      return 'expected centred two-column layout with 24px gap';
+    for(const card of track.children){
+      const photo=card.querySelector('img'),box=rect(card);
+      if(!photo || Math.abs(box.width-(row.width-24)/2)>1 || card.scrollWidth>card.clientWidth)
+        return 'card width or overflow';
+      const img=rect(photo);
+      if(Math.abs(img.width-box.width)>1 || Math.abs(img.height-img.width*9/16)>1 ||
+         Math.abs(img.top-box.top)>1 || getComputedStyle(photo).objectFit!=='cover')
+        return 'expected full-width 16:9 photo above text';
+    }
+  });
+  if(issue)throw Error(route+' '+width+'px projects: '+issue);
+}
+
 async function auditDemolitionReference(phase){
   const routes=['unauthorized-structure-demolition','public-housing-demolition','demolition-prices',
     'home-demolition','demolition-and-restoration','office-demolition','shop-demolition',
     'restaurant-demolition','demolition-projects','demolition-faq'].map(s=>'/'+s+'/');
   const ids=routes.map((_,i)=>String(i+12));
-  if(phase!=='all'&&!ids.includes(phase))throw Error('Choose phase 12–21 or all');
+  const menusOnly=phase==='menus',menuIds=['12','13','14','15','16','17'];
+  const credentialsOnly=phase==='credentials',credentialIds=[...menuIds];
+  const cardsOnly=phase==='cards',pairIds=['12','13','18'];
+  const focused=cardsOnly?pairIds:credentialsOnly?credentialIds:menusOnly?menuIds:null;
+  if(!focused&&phase!=='all'&&!ids.includes(phase))throw Error('Choose phase 12–21 or all');
   const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge'});
   let reviews=0;
-  const widths=[[390,844],[429,944],[768,1024],[1440,900]];
+  const widths=[[390,844],[429,944],[768,1024],...(cardsOnly?[[800,1024],[1150,900]]:[]),[1440,900]];
   async function measure(id,zh){
     const en=routes[Number(id)-12],route=zh?pairs[en]:en;
     if(!route)throw Error('Missing translation '+en);
@@ -7287,6 +7662,12 @@ async function auditDemolitionReference(phase){
       for(const [width,height] of widths){
         await p.setViewportSize({width,height});
         await p.waitForTimeout(200);
+        if((cardsOnly||!focused)&&pairIds.includes(id))await checkProjectPair(p,route,width);
+        if(cardsOnly)continue;
+        if(menuIds.includes(id))await checkDemolitionMenu(p,route,width);
+        if(menusOnly)continue;
+        if(credentialIds.includes(id))await checkDemolitionCredentials(p,route,width);
+        if(credentialsOnly)continue;
         const row=await p.evaluate(async()=>{
           await document.fonts.ready;
           const all=s=>Array.from(document.querySelectorAll(s)).filter(e=>e.getClientRects().length);
@@ -7302,7 +7683,7 @@ async function auditDemolitionReference(phase){
           for(const h of headings){
             const label=h.id+' '+h.parentElement.id+' '+h.innerText;
             const key=[['faq',/faq|常見問題/i],['process',/process|how .*works|流程/i],['pricing',/pricing|costs|收費及工期|清拆收費/i],
-              ['reviews',/reviews|評價/i],['scope',/housing-services|residential-scope|what we remove|清拆項目/i],
+              ['reviews',/reviews|評價/i],['scope',/ubw-scope|housing-services|residential-scope|office-scope|what we remove|清拆項目/i],
               ['projects',/examples|projects|案例|示例/i],['credentials',/contractor|承建商/i],
               ['related',/related|相關/i],['contact',/quote-checklist|contact|聯絡/i]]
               .find(([,re])=>re.test(label))?.[0];
@@ -7346,7 +7727,7 @@ async function auditDemolitionReference(phase){
   try{
     for(const zh of [false,true]){
       const ref=await measure('13',zh);
-      const selected=[...new Set(['13',...(phase==='all'?ids:[phase])])];
+      const selected=focused??[...new Set(['13',...(phase==='all'?ids:[phase])])];
       for(let j=0;j<selected.length;j+=3){
         await Promise.all(selected.slice(j,j+3).map(async id=>{
         const rows=id==='13'?ref:await measure(id,zh);
@@ -7369,6 +7750,9 @@ async function auditDemolitionReference(phase){
         }));
       }
     }
+    if(cardsOnly)return console.log('Project pairs verified on',pairIds.length*2,'routes at',widths.length,'widths');
+    if(menusOnly)return console.log('Sticky menus verified on',menuIds.length*2,'routes at',widths.length,'widths');
+    if(credentialsOnly)return console.log('Credentials verified on',credentialIds.length*2,'routes at',widths.length,'widths');
     console.log('Demolition reference comparisons complete.',reviews,'routes need review. Null = target not measured.');
     if(reviews)process.exitCode=1;
   }finally{await browser.close();}

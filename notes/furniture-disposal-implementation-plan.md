@@ -1,5 +1,7 @@
 # Furniture disposal service implementation plan
 
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
 Chinese service page `/zh/棄置傢俬/` · English counterpart `/furniture-disposal/`
 
 **Same URL.** Full-house clearance and multi-item clear-out live on this furniture disposal page — not a separate clearance page.

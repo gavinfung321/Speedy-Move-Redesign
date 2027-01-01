@@ -1,0 +1,289 @@
+{
+  "path": "/zh/棄置鋼琴/",
+  "local": {
+    "title": "鋼琴棄置服務及收費｜香港上門清走及回收鋼琴｜Speedy Move",
+    "meta": [
+      "<link rel=\"alternate\" hreflang=\"en-HK\" href=\"https://speedy-move.com/piano-removal/\">",
+      "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://speedy-move.com/piano-removal/\">",
+      "<link rel=\"alternate\" hreflang=\"zh-HK\" href=\"https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/\">",
+      "<link rel=\"canonical\" href=\"https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/\">",
+      "<meta name=\"description\" content=\"上門清走直身鋼琴、三角鋼琴、電子琴及損壞的舊鋼琴，最低收費 HK$980。了解樓梯搬運、鋼琴回收及捐贈安排，透過 WhatsApp 免費報價。\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<meta name=\"twitter:description\" content=\"上門清走直身鋼琴、三角鋼琴、電子琴及損壞的舊鋼琴，最低收費 HK$980。了解樓梯搬運、鋼琴回收及捐贈安排，透過 WhatsApp 免費報價。\">",
+      "<meta name=\"twitter:image\" content=\"https://speedy-move.com/piano-removal/preparation-share.jpg\">",
+      "<meta name=\"twitter:title\" content=\"鋼琴棄置服務及收費｜香港上門清走及回收鋼琴｜Speedy Move\">",
+      "<meta property=\"og:description\" content=\"上門清走直身鋼琴、三角鋼琴、電子琴及損壞的舊鋼琴，最低收費 HK$980。了解樓梯搬運、鋼琴回收及捐贈安排，透過 WhatsApp 免費報價。\">",
+      "<meta property=\"og:image\" content=\"https://speedy-move.com/piano-removal/preparation-share.jpg\">",
+      "<meta property=\"og:locale\" content=\"zh_HK\">",
+      "<meta property=\"og:site_name\" content=\"Speedy Move\">",
+      "<meta property=\"og:title\" content=\"鋼琴棄置服務及收費｜香港上門清走及回收鋼琴｜Speedy Move\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:url\" content=\"https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/\">"
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/#page",
+            "url": "https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/",
+            "name": "棄置鋼琴",
+            "inLanguage": "zh-HK",
+            "isPartOf": {
+              "@id": "https://speedy-move.com/#website"
+            },
+            "mainEntity": {
+              "@id": "https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/#service"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/#service",
+            "name": "棄置鋼琴",
+            "url": "https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/",
+            "serviceType": "棄置鋼琴",
+            "provider": {
+              "@id": "https://speedy-move.com/#business",
+              "@type": "LocalBusiness",
+              "name": "Speedy Move",
+              "url": "https://speedy-move.com/",
+              "image": "https://speedy-move.com/wp-content/uploads/speedy-move-home-share.jpg",
+              "logo": "https://speedy-move.com/wp-content/uploads/2023/10/Junk-removal-Hong-Kong-2.png",
+              "sameAs": [
+                "https://www.facebook.com/SpeedyMoveHK/",
+                "https://www.instagram.com/speedymovehk/",
+                "https://www.linkedin.com/company/speedymovehk/"
+              ],
+              "telephone": "+85298477838",
+              "email": "info@speedy-move.com",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Room N, 9/F, Kwun Tong Industrial Centre, 460 Kwun Tong Road",
+                "addressLocality": "Kowloon",
+                "addressRegion": "Hong Kong",
+                "addressCountry": "HK"
+              },
+              "areaServed": "Hong Kong"
+            },
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Hong Kong"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "棄置傢俬",
+            "item": "https://speedy-move.com/zh/棄置傢俬/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "棄置鋼琴",
+            "item": "https://speedy-move.com/zh/棄置鋼琴/"
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "鋼琴棄置服務",
+      "上門清走鋼琴的流程",
+      "棄置鋼琴收費",
+      "報價包括的項目",
+      "客戶評價",
+      "上門清走舊鋼琴",
+      "可清走的鋼琴種類",
+      "直身鋼琴及家用鋼琴",
+      "三角鋼琴及小型三角琴",
+      "數碼鋼琴及電子琴",
+      "大型鋼琴搬運及通道要求",
+      "舊鋼琴回收與捐贈",
+      "廢棄鋼琴回收",
+      "鋼琴捐贈",
+      "其他處理方法",
+      "政府回收服務與舊鋼琴處理",
+      "棄置鋼琴與搬琴的分別",
+      "上門清走鋼琴服務地區",
+      "棄置鋼琴常見問題",
+      "查詢鋼琴清運報價",
+      "聯絡資料"
+    ],
+    "links": [
+      [
+        "WhatsApp 查詢報價",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "棄置傢俬",
+        "/zh/棄置傢俬/"
+      ],
+      [
+        "查詢報價需要哪些資料？ →",
+        "#quote-checklist"
+      ],
+      [
+        "查看服務收費",
+        "/zh/收費/"
+      ],
+      [
+        "WhatsApp 查詢報價",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "5.0404 則評論查看所有評論→",
+        "https://share.google/3IVMyLSjZERIBvTpV"
+      ],
+      [
+        "一併清走",
+        "/zh/棄置傢俬/"
+      ],
+      [
+        "了解傢俬及電器捐贈安排",
+        "/zh/捐贈電器傢俬/"
+      ],
+      [
+        "查看政府 1823 家居廢物處理指引",
+        "https://www.1823.gov.hk/tc/faq/there-is-no-refuse-collection-service-near-my-home-how-should-i-dispose-household-refuse"
+      ],
+      [
+        "將鋼琴搬往新址",
+        "/zh/搬屋/"
+      ],
+      [
+        "查看服務地區",
+        "/zh/服務地區/"
+      ],
+      [
+        "更多常見問題",
+        "/zh/常見問題/"
+      ],
+      [
+        "服務條款",
+        "/zh/條款及細則/"
+      ],
+      [
+        "WhatsApp 查詢報價",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "WhatsApp：(852) 9847 7838",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "電話：(852) 9847 7838",
+        "tel:+85298477838"
+      ],
+      [
+        "電郵：info@speedy-move.com",
+        "mailto:info@speedy-move.com"
+      ]
+    ],
+    "anchors": [
+      "furniture-collection-process",
+      "furniture-quote",
+      "collection-scope",
+      "piano-options",
+      "service-areas",
+      "quote-checklist"
+    ],
+    "photos": [
+      [
+        "/piano-removal/wrapping.webp",
+        "師傅用塑膠包裝膜固定鋼琴上的保護氈"
+      ],
+      [
+        "/piano-removal/measuring.webp",
+        "師傅量度直身鋼琴的闊度"
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa-%2FALV-UjVP2PeKDVVCcL422K-DXKGqUdaLaqZsmLRk1DQnjEZVHTnOe_E%3Ds120-c-rp-mo-br100",
+        ""
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocIa--ytBZxHr88V3J7Rfl32ZLDZcOQ6hIdIqrWC-u0OOlirkA%3Ds120-c-rp-mo-ba12-br100",
+        ""
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocKGnipDq8QFcTqoR_GwgzpzSSg9SzBOyzZohUty8D_m9hrZMQ%3Ds120-c-rp-mo-ba12-br100",
+        ""
+      ],
+      [
+        "/furniture-disposal/piano.webp",
+        "搬運人員在單位內搬運直身鋼琴"
+      ],
+      [
+        "/piano-removal/upright.webp",
+        "客廳內的胡桃木色直身鋼琴"
+      ],
+      [
+        "/piano-removal/baby-grand.webp",
+        "打開琴蓋的黑色小型三角鋼琴"
+      ],
+      [
+        "/wp-content/uploads/piano-768x511.jpg",
+        ""
+      ],
+      [
+        "/piano-removal/doorway.webp",
+        "師傅量度門口闊度，評估鋼琴能否整部搬出"
+      ],
+      [
+        "/piano-removal/donation.webp",
+        "窗邊的木製直身鋼琴、琴凳及打開的樂譜"
+      ],
+      [
+        "/locations/quarry-bay/access.webp",
+        "升降機入口及轉向空間"
+      ],
+      [
+        "/whatsapp.svg",
+        ""
+      ]
+    ],
+    "hero": "--hero:url(\"/piano-removal/preparation.webp\");background-position:25% 10%;--bedding-edge:55%;--bedding-middle:45%",
+    "reviews": [
+      [
+        "2025-07-09T10:46:47.365473Z",
+        "Stephanie Cuvelier （譯自英文）這次使用 Speedy Move 的服務，體驗很好。客服非常出色，WhatsApp 回覆很快，報價沒有隱藏收費，也很快就幫我約好時間上門清走鋼琴。 他們處理清運工作既專業又有效率，我非常推薦 Speedy Move。"
+      ],
+      [
+        "2026-05-10T23:59:32.335717Z",
+        "Ching-tsz Yu 感謝Speedy Move同事的協助與努力，在約定的時間內清理好垃圾。由於是舊唐樓關係，時不時會有住客上落，他們會有禮貌地讓住客先使用樓梯，這個讓我好放心。"
+      ],
+      [
+        "2026-07-06T13:46:00.828862Z",
+        "Terese Lee （譯自英文）2026 年 7 月 6 日，JASON 小心又迅速地搬走了我們那張很重的舊梳化床和兩個很高的衣櫃。服務出色，價錢非常公道，我們十分滿意。雖然我們時間很緊，調度員還是安排了完全配合我們的清運時間。這間公司誠實、爽快、做事妥當，我們極力推薦。他們確實像大家在好評中所說的那麼好。"
+      ]
+    ],
+    "faq": [
+      "壞琴或年代久遠的鋼琴可以棄置嗎？可以。如琴身不穩、有組件鬆脫、琴鍵或腳踏損壞，請事先告知。",
+      "唐樓或沒有升降機的村屋可以搬走鋼琴嗎？唐樓及村屋須按樓梯、平台及轉角的相片和尺寸評估。樓梯搬運已包括在議定報價內。",
+      "清走一部直身鋼琴需要多久？一般直身鋼琴通常可在師傅到場後一小時內搬走。轉角狹窄或需經樓梯時，可能需時較長。",
+      "三角琴及小型三角琴可以清走嗎？可以。請提供琴身、升降機入口及內籠尺寸，並拍下通道較窄的轉角位置。",
+      "裝修後搬運通道變窄，鋼琴還可以搬走嗎？請拍下現時的搬運路線，包括新增的間隔、門框或入牆傢俬，方便在預約前重新評估通道空間。"
+    ],
+    "copy": [
+      "鋼琴棄置服務 上門清走，最低收費 HK$980。 WhatsApp 查詢報價",
+      "上門清走鋼琴的流程 傳送相片 透過 WhatsApp 傳送鋼琴的相片。 免費報價 收到所需資料後，我們通常可在 10 分鐘內報價。 預約時間 可安排即日清走，視乎檔期，最快可在 1 小時內上門。 輕鬆等候 師傅會在抵達前 15 至 30 分鐘致電通知您。查詢報價需要哪些資料？ →",
+      "棄置鋼琴收費 最低收費為 HK$980，只清走一部鋼琴亦適用。實際收費視乎鋼琴尺寸、重量、搬運通道、所需車輛及其他物品而定。 報價包括的項目 從單位內搬走鋼琴 搬運人手、樓梯搬運、額外搬運距離及上貨 車輛運輸及一般廢物處理費 只有泊車費及愉景灣車輛入閘費另計，按收據實報實銷。 查看服務收費WhatsApp 查詢報價",
+      "上門清走舊鋼琴 鋼琴可留在原位，請取走私人物品並清理通道。我們可從住宅、琴房或寫字樓搬走舊琴及壞琴。師傅到場後，通常可在一小時內清走直身鋼琴。 鋼琴可單獨清走。與梳化、床架、床褥、衣櫃或餐枱一併清走，通常比分開預約划算。 如準備換琴，請告知新琴送貨日期，以便查詢能否提前清走舊琴。",
+      "可清走的鋼琴種類 任何品牌均可，包括 Yamaha、Kawai、Steinway 及 Baldwin。 直身鋼琴及家用鋼琴傳統直立式鋼琴、小型直身琴及家用鋼琴均可清走，包括琴鍵或腳踏損壞的舊琴。 三角鋼琴及小型三角琴三角琴、小型三角琴（Baby Grand Piano）及沙龍琴須先評估門口闊度、轉角及升降機空間。 數碼鋼琴及電子琴數碼鋼琴、電鋼琴、電子鍵盤、電子風琴、管風琴及玩具鋼琴，連琴架及腳踏亦可清走。",
+      "大型鋼琴搬運及通道要求 裝修或添置傢俬後，原有路線未必仍然適用。我們會檢查門口、走廊、轉角、樓梯、平台及升降機內外尺寸。請先查詢貨𨋢預約安排，並告知我們大廈的升降機及地板保護要求。議定的保護措施已包括在報價內。 鋼琴的重量及搬運距離會影響所需人手。偏遠地點或車輛出入受限的屋苑亦可能需要較長車程。 鋼琴須整部搬走。我們不提供拆琴、吊車或外牆吊運服務。如通道不足，會在確認預約前告知您。",
+      "舊鋼琴回收與捐贈 廢棄鋼琴回收 我們一般先將合適的鋼琴送往回收設施。可回收的物料視乎鋼琴種類及狀況而定，包括木材、鑄鐵、鋼弦、金屬配件、毛氈及電子組件。如不獲接收，我們會安排妥善棄置。 鋼琴捐贈 如鋼琴仍可彈奏或修復，可自行聯絡音樂學校、慈善機構、社區中心、長者中心、服務團體或課後活動機構。對方會考慮場地、維修及搬運費用。 請提供鋼琴相片、尺寸、品牌、型號及琴齡（如適用），並說明琴鍵、腳踏及彈奏狀況，以及是否需要維修。預約收費搬運前，請先確認接收安排、通道及送達時間。了解傢俬及電器捐贈安排。 其他處理方法 您可自行向二手琴行查詢估價、在 Carousell 放售或轉贈親友。Speedy Move 不收購鋼琴，亦不提供免費上門回收服務。",
+      "政府回收服務與舊鋼琴處理 根據政府 1823 指引，市民可自行將棄置傢俬送往食環署公眾垃圾收集站。指引沒有列明政府會免費上門回收鋼琴。 請先確認收集站是否接收整部鋼琴及有何要求，再自行安排人手及車輛搬運。 查看政府 1823 家居廢物處理指引",
+      "棄置鋼琴與搬琴的分別 服務適用情況 鋼琴棄置清走不再保留的鋼琴，安排回收或棄置。 鋼琴搬運如需將鋼琴搬往新址，我們會按兩邊的搬運通道情況，透過 WhatsApp 另行報價。 鋼琴捐贈搬運您確認對方接收後，我們可提供收費搬運報價。",
+      "上門清走鋼琴服務地區 全港 18 區均可上門清走鋼琴，包括離島。村屋、偏遠地點或車輛出入受限的屋苑，請提供屋苑或村名及最近可供貨車到達的道路。查看服務地區",
+      "棄置鋼琴常見問題壞琴或年代久遠的鋼琴可以棄置嗎？可以。如琴身不穩、有組件鬆脫、琴鍵或腳踏損壞，請事先告知。唐樓或沒有升降機的村屋可以搬走鋼琴嗎？唐樓及村屋須按樓梯、平台及轉角的相片和尺寸評估。樓梯搬運已包括在議定報價內。清走一部直身鋼琴需要多久？一般直身鋼琴通常可在師傅到場後一小時內搬走。轉角狹窄或需經樓梯時，可能需時較長。三角琴及小型三角琴可以清走嗎？可以。請提供琴身、升降機入口及內籠尺寸，並拍下通道較窄的轉角位置。裝修後搬運通道變窄，鋼琴還可以搬走嗎？請拍下現時的搬運路線，包括新增的間隔、門框或入牆傢俬，方便在預約前重新評估通道空間。更多常見問題",
+      "查詢鋼琴清運報價 鋼琴全貌相片、種類及大約尺寸地址、樓層及狹窄門口、升降機、樓梯和平台的相片前往上落貨區的路線、搬運距離及大廈限制希望上門的日期、時間及新琴送貨或交吉期限 我們不收購鋼琴。能否即日或翌日上門視乎通道、人手及大廈安排。 服務條款 全屋或寫字樓清場請拍下各房間及所有棄置物品。完成後我們會提供現場影片。 我們只透過 WhatsApp 按相片及資料免費報價，不設上門報價。收到報價後，您可自行決定是否預約。 WhatsApp 查詢報價",
+      "聯絡資料 WhatsApp：(852) 9847 7838 電話：(852) 9847 7838 地址：香港九龍觀塘道460號觀塘工業中心9樓N室 電郵：info@speedy-move.com"
+    ]
+  },
+  "productionDifferences": {}
+}

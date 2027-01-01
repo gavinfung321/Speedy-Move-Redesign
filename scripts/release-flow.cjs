@@ -32,14 +32,15 @@ async function parallel(...tasks){
   if(failed)throw failed.reason;
   return results.map(r=>r.value);
 }
-async function api(endpoint,request=fetch){
-  assert(/^\/(v13\/deployments\/(speedy-move\.com|dpl_[a-zA-Z0-9]+)|v9\/projects\/prj_[a-zA-Z0-9]+)$/.test(endpoint),'Unexpected API path');
+async function api(endpoint,request=fetch,diagnostic=false){
+  const events=/^\/v3\/deployments\/dpl_[a-zA-Z0-9]+\/events\?limit=500$/.test(endpoint);
+  assert((diagnostic&&events)||/^\/(v13\/deployments\/(speedy-move\.com|dpl_[a-zA-Z0-9]+)|v9\/projects\/prj_[a-zA-Z0-9]+)$/.test(endpoint),'Unexpected API path');
   const token=process.env.VERCEL_TOKEN;
   if(token){
     const {orgId}=read(path.join(root,'.vercel/project.json'));
     assert(/^team_[a-zA-Z0-9]+$/.test(orgId),'Invalid team');
-    const response=await request('https://api.vercel.com'+endpoint+'?teamId='+orgId,{
-      method:'GET',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000),
+    const response=await request('https://api.vercel.com'+endpoint+(events?'&':'?')+'teamId='+orgId,{
+      method:'GET',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(diagnostic?4000:30000),
       headers:{Authorization:'Bearer '+token,'Cache-Control':'no-cache'}
     });
     assert.equal(response.status,200,'Vercel identity read failed: HTTP '+response.status);
@@ -49,8 +50,15 @@ async function api(endpoint,request=fetch){
   const win=process.platform==='win32';
   const args=['api',endpoint];
   const {stdout}=await execFile(win?'cmd.exe':'vercel',win?['/d','/c','vercel.cmd',...args]:args,
-    {cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:900000,windowsHide:true});
+    {cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:diagnostic?4000:900000,windowsHide:true});
   return JSON.parse(stdout);
+}
+async function readBuild(id){
+  assert(idPattern.test(id));
+  const info=await api('/v13/deployments/'+id,fetch,true);
+  identity(info,project(),id);
+  const events=await api('/v3/deployments/'+id+'/events?limit=500',fetch,true);
+  return {info,events};
 }
 async function inspect(ref,get=api) {
   assert(ref===prod || idPattern.test(ref),'Unrecognised deployment reference');
@@ -112,14 +120,26 @@ async function productionRead(previous){
     cfg.buildCommand==='node scripts/check-build.cjs && next build','Production safeguards changed');
   return {projectId,start,deployment:previous.deployment};
 }
-async function prepareUpload(previous,work){
+function inputHash(changes,dir=root){
+  return digest([...changes].sort().map(name=>{
+    assert(/^(app|components|lib|content|scripts)\/|^(package(-lock)?\.json|next\.config\.ts|proxy\.ts|tsconfig\.json|postcss\.config\.mjs)$/.test(name)
+      && name.split('/').every(part=>part&&!part.startsWith('.')&&!/[\\:]/.test(part)),'Invalid recovery input');
+    const file=path.join(dir,name);
+    assert(fs.lstatSync(file).isFile(),'Missing selected source');
+    return [name,sha(fs.readFileSync(file))];
+  }));
+}
+async function prepareUpload(previous,work,changes){
+  require('./release-workspace.cjs')();
   require('./check-build.cjs').verifyTools(root);
+  const inputs=inputHash(changes);
   const [proof,stage]=await parallel(()=>productionRead(previous),work);
   const ticket={};
-  preflights.set(ticket,proof);
+  preflights.set(ticket,{...proof,inputs});
   return {stage,ticket};
 }
 async function upload(stage,base,changes,previous,ticket) {
+  require('./release-workspace.cjs')();
   assert.equal(current().deployment,previous.deployment);
   verifyStage(stage);
   const projectId=project();
@@ -131,6 +151,7 @@ async function upload(stage,base,changes,previous,ticket) {
   assert.equal(current().deployment,previous.deployment);
   assert.equal(project(),projectId);
   verifyStage(stage);
+  assert.equal(inputHash(changes),proof?.inputs,'Selected files changed during preparation');
   const [{url,id},comparison]=await parallel(
     ()=>timed('Vercel upload and build',()=>deployIsolated(stage)),
     ()=>timed('Rollback, source scope and baseline during build',()=>prepareComparison(stage,previous)));
@@ -141,7 +162,8 @@ async function upload(stage,base,changes,previous,ticket) {
   assert.equal(sourceHash(stage),hash,'Staged files changed during upload');
   const receipt={id:info.id,url,projectId,stage,sha256:hash,assetHash:assetHash(stage),
     previous:previous.deployment,rollbackFolder:previous.folder||path.join(parent,'candidate-3NvzaB'),
-    previousSource:previous.sha256,base,changes,tooling:overlay,comparison};
+    previousSource:previous.sha256,base,changes,tooling:overlay,comparison,
+    inputs:proof.inputs,planHash:process.env.SPEEDY_SESSION_PLAN_HASH||null};
   write(path.join(parent,info.id+'.json'),receipt);
   console.log('Staged only. Review',info.id,url);
   return info.id;
@@ -272,12 +294,13 @@ async function gate(r,approval,ops,plan) {
   }
   if(report.textLayout)console.log('Text-only review: candidate layout bound to approval');
   const css=require('./release-scope.cjs').styleReview(r);
-  if(css && !report.changes.length)report.stylesheet=css;
+  if(css)report.stylesheet=css;
   const token=digest(report);
   await timed('Recheck identities before approval',checkIdentity);
   if(approval===undefined) return {report,token};
   assert.equal(approval,token,'Unapproved release differences. Review again.');
   checkScope(report.changes,plan);
+  if(r.inputs)assert.equal(inputHash(r.changes),r.inputs,'Selected source changed during verification');
   await timed('Promote approved deployment',()=>ops.promote(r.id));
   const live=async()=>identity(await ops.inspect(prod),r.projectId,r.id,r.url);
   await timed('Check promoted alias',live);
@@ -296,14 +319,74 @@ async function gate(r,approval,ops,plan) {
   return ops.record(r,token,{mode,routes,candidate:'passed',live:'passed',pages:Object.keys(after).length,
     assets:r.assetHash,pageHash:report.candidate});
 }
+// Advisory only. No review token, promotion lock, upload or approval is issued.
+async function eligibility(r,ops){
+  assert(idPattern.test(r.id)&&idPattern.test(r.previous)&&r.id!==r.previous&&urlPattern.test(r.url),'Invalid receipt');
+  assert(r.inputs && r.changes?.length && r.comparison?.baseline,'Missing staged source evidence. Prepare a fresh candidate.');
+  assert.deepEqual(r.tooling,overlay,'Release tooling changed');
+  function local(){
+    ops.checkRecord(r);
+    const prior=ops.current();
+    assert(prior.deployment===r.previous && prior.folder===r.rollbackFolder &&
+      prior.sha256===r.previousSource && prior.assetHash===ops.assetHash(r.rollbackFolder),'Verified parent changed');
+    assert.equal(ops.inputs(r.changes),r.inputs,'Selected source changed');
+    assert.equal(ops.assetHash(r.stage),r.assetHash,'Candidate inventory changed');
+    assert.equal(ops.project(),r.projectId,'Wrong linked project');
+  }
+  local();
+  await ops.stage(r);
+  const stamp=ops.treeStamp(r);
+  const routes=ops.localScope(r);
+  require('./release-scope.cjs').requireScope(routes);
+  assert.deepEqual(routes,r.comparison.routes,'Affected scope changed');
+  const [candidate]=await parallel(()=>ops.inspect(r.id),()=>ops.production(ops.current()));
+  identity(candidate,r.projectId,r.id,r.url);
+  const before=await ops.baseline(r,routes);
+  assert.equal(digest(before),r.comparison.baseline,'Production page fingerprints changed');
+  local();
+  assert.equal(ops.treeStamp(r),stamp,'Source or rollback changed during recovery checks');
+  return routes;
+}
+async function recovery(id){
+  require('./release-workspace.cjs')();
+  assert(idPattern.test(id),'Supply the exact staged ID');
+  const file=path.join(parent,id+'.json'),r=read(file);
+  assert.equal(r.id,id);
+  assert(path.dirname(r.stage)===parent && /^candidate-[a-zA-Z0-9]+$/.test(path.basename(r.stage)),'Unexpected staged folder');
+  const ops=operations(parent);
+  return eligibility(r,{...ops,inputs:inputHash,production:productionRead,
+    async stage(receipt){
+      await ops.stage(receipt);
+      const {inventoryFor,releaseAssets}=require('./check-release-assets.cjs');
+      const expected=inventoryFor(receipt.stage),prior=read(path.join(receipt.rollbackFolder,'scripts/release-assets.json'));
+      for(const key of releaseAssets(expected,prior)){
+        const file=path.join(root,'public',key);
+        assert(fs.lstatSync(file).isFile()&&sha(fs.readFileSync(file))===expected[key][1],'Changed local asset: '+key);
+      }
+    },
+    checkRecord(){
+      require('./check-build.cjs').verifyTools(root);
+      assert(!fs.existsSync(path.join(parent,'promotion.lock')),'Promotion lock present. Inspect production.');
+      for(const suffix of ['.verified.json','.next'])assert(!fs.existsSync(path.join(parent,id+suffix)),'Publication history exists. Inspect production.');
+      assert.deepEqual(read(file),r,'Receipt changed');
+      assert.deepEqual(current(),read(path.join(parent,r.previous+'.verified.json')),'Verified record mismatch');
+    }});
+}
+async function suggest(id){
+  const routes=await recovery(id);
+  console.log('Eligible for fresh review only:',routes.join(', '));
+  console.log('After confirming scope and intent: npm run release:review -- '+id+' --session');
+}
 async function main([action,id,approval,planPath,...extra]) {
   assert(idPattern.test(id) && !extra.length && ((action==='review' && approval===undefined && !planPath)
     || (action==='promote' && /^[a-f0-9]{64}$/.test(approval) && planPath)),'Expected review ID or promote ID APPROVED_DIGEST PLAN.json');
   const plan=planPath?read(planPath):undefined;
   const r=read(path.join(parent,id+'.json'));
   assert.equal(r.id,id);
+  if(r.inputs)assert.equal(inputHash(r.changes),r.inputs,'Selected source changed since staging');
   const lock=path.join(parent,'promotion.lock');
   if(action==='promote') {
+    if(r.planHash)assert.equal(digest(plan),r.planHash,'Original independent plan changed');
     const approved=read(path.join(parent,id+'.'+approval+'.review.json'));
     assert.equal(digest(approved),approval,'Missing approved report');
     if(process.env.SPEEDY_SESSION_PLAN){
@@ -322,21 +405,24 @@ async function main([action,id,approval,planPath,...extra]) {
       const expected=process.env.SPEEDY_SESSION_PLAN;
       if(expected){
         const plan=expectedPlan(expected,process.env.SPEEDY_SESSION_PLAN_HASH,result.report.changes);
-        if(result.report.stylesheet)console.log('CSS only, no page fingerprint changes. Review exact changed range',JSON.stringify(result.report.stylesheet));
+        if(result.report.stylesheet)console.log('Review exact stylesheet changes',JSON.stringify(result.report.stylesheet));
         console.log('Matched independently prepared plan',JSON.stringify(plan));
         console.log('Reviewed scope',result.report.mode,result.report.routes,'Source',r.sha256);
         console.log('Only after inspecting the report, approve with',JSON.stringify({id,digest:result.token,plan:expected}));
       }else console.log(JSON.stringify(result,null,2));
-    } else console.log('Verified production release',result);
+    } else console.log('Verified record',path.join(parent,id+'.verified.json'),'| Previous deployment',r.previous);
     return id;
   } finally {
     if(action==='promote') fs.unlinkSync(lock);
   }
 }
-module.exports={prepareUpload,verifyPublished,gate,record,upload,uploaded,inspect,parallel,api,prepareComparison,expectedPlan};
+module.exports={prepareUpload,verifyPublished,gate,record,upload,uploaded,inspect,parallel,api,prepareComparison,expectedPlan,readBuild,eligibility,recovery,suggest,inputHash};
 if(require.main===module){
+  require('./release-workspace.cjs')();
   const [action,id,option]=process.argv.slice(2);
-  if(action==='review'&&option==='--session'&&process.argv.length===5){
+  if(action==='recover'&&process.argv.length===4){
+    suggest(id).catch(e=>{console.error('Recovery blocked:',e.message);process.exitCode=1;});
+  }else if(action==='review'&&option==='--session'&&process.argv.length===5){
     assert(idPattern.test(id),'Expected immutable deployment ID');
     const win=process.platform==='win32';
     const args=['exec','--yes','--package=playwright@1.63.0','--','node','scripts/release-session.cjs',id];

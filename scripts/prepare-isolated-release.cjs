@@ -348,6 +348,33 @@ function directoryDispatch(base,stage){
 }
 
 const chairFiles=['app/[...slug]/page.tsx','app/globals.css','content/bodies/10766.html','content/bodies/10772.html'];
+const washerFiles=['app/[...slug]/page.tsx','app/globals.css','content/bodies/10640.html','content/bodies/8560.html','content/pages.json'];
+const washerAssets=['built-in.webp','hero.webp','hose-connections.webp','share.jpg','stacked-section.webp'].map(n=>'public/washer-dryer-removal/'+n);
+function washerOverlay(base,stage){
+  const [page,css,,,catalogue]=washerFiles,inventory='scripts/release-assets.json';
+  const read=(dir,file)=>fs.readFileSync(path.join(dir,file),'utf8').replaceAll('\r','');
+  const draft=read(stage,page),styles=read(stage,css);
+  const block=styles.match(/^article\.service-page\.washer-page \{[^]+?\n\}/gm);
+  const flag=draft.match(/^    : isWasher\n    \? "home-copy service-page furniture-subservice clearance-page washer-page"\n/m);
+  if(block?.length!==1||!flag||read(base,css).includes('.washer-types'))throw Error('Washer layout drift');
+  const layout=read(base,page).replace('    : useItemLayout\n',flag[0]+'    : useItemLayout\n')
+    .replace('const serviceContent = isAppliance || isFridge','const serviceContent = isAppliance || isFridge || isWasher')
+    .replace('if (useItemLayout || isFridge) {','if (useItemLayout || isFridge || isWasher) {');
+  const sheet=read(base,css).replaceAll('.furniture-checklist, .commercial-plan','.furniture-checklist, .washer-types, .commercial-plan')
+    .replaceAll(':has(.sofa-types, .fridge-types) #after-collection .furniture-routes',':has(.sofa-types, .fridge-types, .washer-types) #after-collection .furniture-routes');
+  const pages=JSON.parse(read(base,catalogue)),next=JSON.parse(read(stage,catalogue));
+  for(const route of ['/washer-dryer-removal/','/zh/棄置洗衣機及乾衣機/']){
+    const {description,socialImage}=next.find(p=>p.path===route);
+    Object.assign(pages.find(p=>p.path===route),{description,socialImage});
+  }
+  const hashes=JSON.parse(read(base,inventory));
+  for(const f of washerAssets){
+    const data=fs.readFileSync(path.join(stage,f));
+    hashes[f.slice(7)]=[data.length,sha(data)];
+  }
+  return {[page]:layout,[css]:sheet.trimEnd()+'\n\n'+block[0]+'\n',[catalogue]:JSON.stringify(pages,null,2)+'\n',
+    [inventory]:'{\n'+Object.keys(hashes).sort().map(k=>'  '+JSON.stringify(k)+': '+JSON.stringify(hashes[k])).join(',\n')+'\n}\n'};
+}
 const fridgeFiles=['app/[...slug]/page.tsx','app/globals.css','components/carousel-controls.tsx','content/bodies/10719.html','content/bodies/8590.html'];
 function fridgeOverlay(base,stage){
  const [page,css]=fridgeFiles;
@@ -400,7 +427,35 @@ function outdoorOverlay(base,stage){
   return {[page]:dispatch,[css]:styles,[asset]:manifest};
 }
 
+// Take only the reviewed Junk rules and the English section dispatch from shared sources.
+const junkFiles=["app/globals.css","content/bodies/4994.html","content/bodies/6686.html","content/sections/junk-after-collection-zh.html","content/sections/junk-faq-zh.html","content/sections/junk-faq.html","content/sections/junk-items-zh.html","content/sections/junk-items.html","lib/home-layout.ts"];
+function junkSelection(parentHash,changes){
+  return ['66f2932af47c82531b68fc1ee580f99a4df11a20cde3eaa1f388dee4dfad8bfe','436be6b7b62f00b7faea49d97fdf8c25d310bd0c1c8fa6b0aa8f2f5facc762c0'].includes(parentHash) &&
+    JSON.stringify([...changes].sort())===JSON.stringify(junkFiles);
+}
+function junkOverlay(base,stage){
+  const css='app/globals.css',layout='lib/home-layout.ts';
+  const read=(d,f)=>fs.readFileSync(path.join(d,f),'utf8');
+  const one=(s,re)=>{
+    const hits=s.match(re);
+    if(hits?.length!==1)throw Error('Junk Removal source boundaries changed');
+    return hits[0];
+  };
+  const rule=/^article\.junk-page:has\(#junk-pricing\) \{[\s\S]*?^\}/gm;
+  const original=read(base,css), draft=read(stage,css).replace(/\r\n/g,'\n');
+  const award=one(draft,/^article\.junk-page:has\(#junk-pricing\) \.homepage-award figure img \{[\s\S]*?^\}/gm);
+  const section='if (["junk-items-zh", "junk-home-comparison-zh"';
+  const shared=read(base,layout), updated=section.replace('["junk-items-zh"', '["junk-items", "junk-items-zh"');
+  if(shared.split(section).length!==2 || read(stage,layout).split(updated).length!==2)
+    throw Error('Junk Removal section dispatch changed');
+  return {
+    [css]:original.replace(one(original,rule),()=>award+'\n'+one(draft,rule)),
+    [layout]:shared.replace(section,updated)
+  };
+}
+
 async function prepare(base,changes) {
+  require('./release-workspace.cjs')();
   const directory=current().sha256===directoryParent && JSON.stringify([...changes].sort())===JSON.stringify(directoryFiles);
   const lock=current();
   const mattress=lock.sha256==='d902326ab76e2255d1cbec28e792a137c7f6eef0a4042417775a62d2e7fe008e' &&
@@ -417,6 +472,7 @@ async function prepare(base,changes) {
     JSON.stringify([...changes].sort())===JSON.stringify(residentialFiles);
   const outdoor=lock.sha256===outdoorParent && JSON.stringify([...changes].sort())===JSON.stringify(outdoorFiles);
   const table=tableSelection(lock.sha256,changes);
+  const washer=lock.sha256==='713d19b43cea1ee60c14adb115b9c075761d631cafc292575946623666c05326' && JSON.stringify([...changes].sort())===JSON.stringify(washerFiles);
   const chair=chairSelection(lock.sha256,changes);
   const demoHero=lock.sha256==='9474d1055cde2fa7e8e77b70918c871f17908895ee0d5a217b58898f55d767b2' &&
     [...changes].sort().join(' ')==='content/bodies/5531.html content/bodies/6796.html';
@@ -426,6 +482,12 @@ async function prepare(base,changes) {
     changes.length>0 && !residential && !changes.includes('scripts/release-assets.json') &&
     path.resolve(base)===path.resolve(lock.folder);
   const additions=await timed('Validate base assets',async()=>{
+    if(washer){
+      if(path.resolve(base)!==path.resolve(lock.folder) || sha(fs.readFileSync(path.join(base,'scripts/release-assets.json')))!==lock.assetHash)
+        throw Error('Washer parent inventory drift');
+      await check(base);
+      return washerAssets;
+    }
     if(chair){
       const assets=require('./check-release-assets.cjs'),manifest='scripts/release-assets.json';
       if(path.resolve(base)!==path.resolve(lock.folder) ||
@@ -494,6 +556,11 @@ async function prepare(base,changes) {
     const page='app/[...slug]/page.tsx';
     if(lock.sha256!=='3c7f7eda6a0b54d4a89a3d84e15ea22a7851f2d8dd4d5c83d4527513db708bff' || [...changes].sort().join(' ')!==page+' components/accordion-photos.tsx')throw Error('Unexpected photo release inputs');
     fs.writeFileSync(path.join(stage,page),photoDispatch(fs.readFileSync(path.join(base,page),'utf8')));
+  }
+  if(junkSelection(lock.sha256,changes)){
+    for(const [file,body] of Object.entries(junkOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),body);
+    require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
+      ['/junk-removal/','/zh/清理垃圾/'],'Junk Removal scope drift');
   }
   if(renovation){
     for(const [file,body] of Object.entries(renovationOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),body);
@@ -568,6 +635,20 @@ async function prepare(base,changes) {
     const routes=require('./release-scope.cjs').scope({stage,rollbackFolder:base});
     require('node:assert/strict').deepEqual(routes?.slice().sort(),['/bed-removal/','/zh/棄置床架/'],'Bed release scope drift');
   }
+  // Isolate only the reviewed desktop washer card rule from the mixed stylesheet.
+  if(lock.sha256==='66f2932af47c82531b68fc1ee580f99a4df11a20cde3eaa1f388dee4dfad8bfe' && changes.length===1 && changes[0]==='app/globals.css'){
+    const file=path.join(stage,changes[0]),draft=fs.readFileSync(file);
+    if(sha(draft)==='2742c4a2d720522b8732116f706a6c0beaa89ff94422b7cb82f3abc9cf9581ee'){
+      const block="  @media (min-width: 1024px) {\n    #after-collection .furniture-routes {\n      max-width: 60rem;\n      margin-inline: auto;\n      gap: 1.5rem;\n    }\n  }\n";
+      if(!draft.toString().replaceAll('\r','').includes('article.service-page:is(.washer-page, .ac-page) {\n'+block))
+        throw Error('Washer recycling styles changed');
+      const marker='article.service-page.washer-page {\n';
+      const previous=fs.readFileSync(path.join(base,changes[0]),'utf8');
+      fs.writeFileSync(file,previous.replace(marker,marker+block));
+      require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
+        ['/washer-dryer-removal/','/zh/棄置洗衣機及乾衣機/'],'Washer card scope drift');
+    }
+  }
   // Blog card sizing only, with the reviewed mixed workspace stylesheet.
   if(lock.sha256==='6b710fe7d0fdb10077732a53f531c81f6513a07cf0bb7463e646c3e32ad7a951' && changes.length===1 && changes[0]==='app/globals.css'){
     const css=changes[0],file=path.join(stage,css),draft=fs.readFileSync(file);
@@ -617,6 +698,14 @@ async function prepare(base,changes) {
     require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
       ['/exercise-equipment-removal/','/zh/棄置健身器材/'],'Exercise equipment scope drift');
   }
+  if(washer){
+    for(const [file,data] of Object.entries(washerOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),data);
+    const pinFile=path.join(stage,'scripts/release-tools.json'),pins=JSON.parse(fs.readFileSync(pinFile));
+    pins['scripts/release-assets.json']=sha(fs.readFileSync(path.join(stage,'scripts/release-assets.json')));
+    fs.writeFileSync(pinFile,JSON.stringify(pins,null,2)+'\n');
+    require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
+      ['/washer-dryer-removal/','/zh/棄置洗衣機及乾衣機/'],'Washer scope drift');
+  }
   if(lock.sha256==='c3befdf51e8361109ca5c3e5ec670cb21b39e0b3f1acb4792df268fecadaed1c' && JSON.stringify([...changes].sort())===JSON.stringify(fridgeFiles)){
     for(const [file,data] of Object.entries(fridgeOverlay(base,stage)))fs.writeFileSync(path.join(stage,file),data);
   }
@@ -632,8 +721,10 @@ async function prepare(base,changes) {
     require('node:assert/strict').deepEqual(require('./release-scope.cjs').scope({stage,rollbackFolder:base}),
       ['/massage-chair-disposal/','/zh/棄置按摩椅/'],'Massage chair scope drift');
   }
+  if(!treadmill&&!exercise&&!renovation&&!table&&!chair&&!applianceTiles&&!outdoor&&!washer)
+    require('./release-scope.cjs').isolateServicePair(base,stage,changes);
   await timed('Verify isolated package',()=>buildGate(stage,lock.folder||base));
-  console.log('Isolated folder:',stage,'\nSelected source files:',changes,'\nSource SHA-256:',sourceHash(stage));
+  console.log('Isolated folder:',stage,'\nSelected source files:',changes.join(', ')||'(assets only)','\nSource SHA-256:',sourceHash(stage));
   return stage;
 }
 
@@ -646,12 +737,12 @@ async function main(args) {
   if (args.length===1 && args[0]==='--assets-only') args.shift();
   const previous=current();
   const work=()=>timed('Prepare package',()=>prepare(base,args));
-  const {stage,ticket}=upload?await require('./release-flow.cjs').prepareUpload(previous,work):{stage:await work()};
+  const {stage,ticket}=upload?await require('./release-flow.cjs').prepareUpload(previous,work,args):{stage:await work()};
   await timed('Offline regression evidence',()=>require('./release-tests.cjs').ensure());
   verifyTools(stage);
   const rollbackFolder=previous.folder||path.join(parent,'candidate-3NvzaB');
   const preview=require('./release-scope.cjs').scope({stage,rollbackFolder});
-  if(Array.isArray(preview))console.log('Focused verification before upload',preview);
+  if(Array.isArray(preview)&&preview.length)console.log('Affected pages ('+preview.length+')',preview.join(', '));
   else {
     const actual=args.filter(f=>!fs.existsSync(path.join(rollbackFolder,f)) ||
       !fs.readFileSync(path.join(stage,f)).equals(fs.readFileSync(path.join(rollbackFolder,f))));
@@ -659,8 +750,12 @@ async function main(args) {
       actual.length?'Shared, new or unclassified source files':'No eligible page changes or asset-only scope';
     console.warn('No proven focused scope.',why,actual,'No automatic sitewide audit.');
   }
+  await timed('Resolve affected pages',()=>require('./release-scope.cjs').requireScope(preview));
+  const before=sourceHash(stage);
+  await timed('Local affected-page checks',()=>require('./release-preflight.cjs').run(stage,preview));
+  if(sourceHash(stage)!==before)throw Error('Isolated source changed during preflight');
+  verifyTools(stage);
   if (!upload) return;
-  require('./release-scope.cjs').requireScope(preview);
   return require('./release-flow.cjs').upload(stage,base,args,previous,ticket);
 }
 function cli(args){
@@ -668,7 +763,8 @@ function cli(args){
   if(args[1]==='--stage-only')return {action:'stage',args:['--upload',...args.slice(2)]};
   return {action:'session',args:args.slice(args[1]==='--session'?2:1)};
 }
-module.exports={chairSelection,tableSelection,termsOverlay,sourceHash,prepare,current,parent,releaseFiles,main,cli,mattressOverlay,treadmillSelection,treadmillOverlay,exerciseSelection,exerciseOverlay,renovationSelection,renovationOverlay};
+module.exports={junkSelection,junkOverlay,chairSelection,tableSelection,termsOverlay,sourceHash,prepare,current,parent,releaseFiles,main,cli,mattressOverlay,treadmillSelection,treadmillOverlay,exerciseSelection,exerciseOverlay,renovationSelection,renovationOverlay};
+if(require.main===module)require('./release-workspace.cjs')();
 const request=cli(process.argv.slice(2));
 if(require.main===module && request.action==='session'){
   verifyTools(root);

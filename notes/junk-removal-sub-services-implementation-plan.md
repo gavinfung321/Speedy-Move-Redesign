@@ -1,5 +1,7 @@
 # Junk Removal sub-service implementation plan
 
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
 ## Scope and order
 
 Work locally on one English and Traditional Chinese pair at a time. This plan adapts the [Furniture sub-service plan](furniture-sub-services-implementation-plan.md). Keep the [Junk Removal parent plan](junk-removal-implementation-plan.md) and the furniture team's progress log separate. This document records planning only. No page work, publication or IndexNow submission is approved by it.
@@ -12,8 +14,8 @@ Body numbers refer to HTML files in [content/bodies](../content/bodies/). Rechec
 | --- | --- | --- | --- | --- |
 | 1. Treadmill removal | Related | /treadmill-removal/ 8669 | /zh/棄置跑步機/ 10730 | Implemented locally. Pair checks passed. Unpublished |
 | 2. Renovation waste disposal | Direct | /renovation-waste-disposal/ 8615 | /zh/清理裝修廢料/ 10707 | Published and verified |
-| 3. Exercise equipment removal | Direct | /exercise-equipment-removal/ 8627 | /zh/棄置健身器材/ 10735 | Live on production alias `dpl_AXb9aGHMG2d6msaKooppfM2as9zh`. Guarded live verify failed on a stale Chinese page, so `current.json` still records the fridge release. |
-| 4. Glass removal | Related | /glass-removal/ 8679 | /zh/棄置玻璃/ 10712 | Pending |
+| 3. Exercise equipment removal | Direct | /exercise-equipment-removal/ 8627 | /zh/棄置健身器材/ 10735 | Published, verified and reconciled. IndexNow HTTP 200 for both URLs on 1 January 2027. |
+| 4. Glass removal | Related | /glass-removal/ 8679 | /zh/棄置玻璃/ 10712 | Procedure 6 local, Stage 4 review next, process audit unresolved |
 | 5. Scrap metal disposal | Direct | /scrap-metal-disposal/ 8684 | /zh/棄置廢金屬/ 10714 | Pending |
 | 6. Household rubbish removal | Direct | /trash-removal/ 8508 | /zh/家居垃圾處理/ 10677 | Pending |
 | 7. Carpet removal | Direct | /carpet-removal/ 8621 | /zh/棄置地毯/ 10665 | Pending |
@@ -56,16 +58,123 @@ Treat these as review questions. Confirm against the existing pair, business evi
 
 ## Workflow for each pair
 
-1. **Baseline** — Record the intended paid enquiry, dates and Hong Kong mobile GSC queries and landing pages for both languages. Separate preliminary data, note gaps and preserve successful answers. Capture current metadata, headings, structured data, links and visible terms before editing.
-2. **Content review** — Compare local and live pages with relevant organic competitors. Map each existing fact, link and anchor to keep, simplify, merge, relocate or remove, recording destinations and reasons. Resolve uncertain business terms before drafting. Record missing evidence or photos.
-3. **Bilingual implementation** — Once requested, work locally in both languages. Preserve URLs, titles, H1s, canonicals, alternates, schema, reviews, WhatsApp messages, prices, timing and exclusions unless separately approved. Check shared sections before duplicating content. Recheck concurrent edits before touching shared files. Reuse existing styles first. Scope any required service CSS to a unique service wrapper with a literal marker in both bodies. Leave furniture rules and unrelated shared styles untouched.
-4. **Rendered review** — Compare both pages from hero to footer against the matching local Sofa Removal reference without screenshots. Check widths of 320, 360, 375, 390, 430, 431, 438, 767, 768, 799, 800, 801, 900, 1023, 1024, 1116 and 1440px. Check computed typography, contrast, wrapping, overflow, crops, alignment, reading order, hover, keyboard focus, touch targets and open and closed disclosures.
-5. **Verification** — Verify localised links, anchors, pricing, WhatsApp, reviews, metadata, schema and equivalent policies. Follow [project instructions](../AGENTS.md). Check both target routes directly and run the applicable focused checker. Use `npm run check:consistency -- --junk` for Junk Removal and `npm run check:consistency -- --process-audit` for paired disposal checks. Record which routes were actually covered. Keep automated results separate from editorial review.
-6. **Record and release** — Update this plan after each pair. Record open issues before sign-off. Keep local completion, publication and IndexNow separate. Follow all guarded release requirements and recheck scope against concurrent work. Publication and IndexNow each require separate approval.
+Follow the [shared 10-step procedure](sub-service-procedures.md) for every pair, including revisits. Report the first outstanding procedure before recommending a stage. Stage 1 is procedure 4 and requires recorded evidence for 1–3 in both languages. Repeat 8 and 9 after each implementation stage and record 10 after owner review.
+
+1. **Baseline** — Record the intended paid enquiry, dates and Hong Kong mobile GSC queries and landing pages for both languages. Separate preliminary data, note gaps and preserve successful answers.
+2. **Content review** — Compare local and live pages with relevant Hong Kong competitors in both languages. Record dates, sources and gaps in evidence or photos.
+3. **Preservation record** — Capture current metadata, headings, structured data, links and visible terms before editing. Include photo and review sources, FAQs and WhatsApp prompts. Map each existing fact, link and anchor to keep, simplify, merge, relocate or remove, recording destinations and reasons. Resolve uncertain business terms before drafting. Record missing evidence or photos.
+4. **Stage 1** — Hero, three-step process, pricing, reviews and relevant item types. Once requested, work locally in both languages. Preserve URLs, titles, H1s, canonicals, alternates, schema, reviews, WhatsApp messages, prices, timing and exclusions unless separately approved. Check shared sections before duplicating content. Recheck concurrent edits before touching shared files. Reuse existing styles first. Scope any required service CSS to a unique service wrapper with a literal marker in both bodies. Leave furniture rules and unrelated shared styles untouched.
+5. **Stage 2** — Specialist handling, preparation, access, safety and exclusions.
+6. **Stage 3** — Recycling, alternatives, coverage, FAQs, guides and contact.
+7. **Stage 4** — Read-only bilingual review against the baseline and design reference. Report proposed refinements before editing.
+8. **Rendered review** — Compare both pages from hero to footer against the matching local Sofa Removal reference without screenshots. Check widths of 320, 360, 375, 390, 430, 431, 438, 767, 768, 799, 800, 801, 900, 1023, 1024, 1116 and 1440px. Check computed typography, contrast, wrapping, overflow, crops, alignment, reading order, hover without underlines, reduced motion, keyboard focus, touch targets and open and closed disclosures.
+9. **Verification** — Verify localised links, anchors, pricing, WhatsApp, reviews, metadata, schema and equivalent policies. Follow [project instructions](../AGENTS.md). Check both target routes directly and run the applicable focused checker. Use `npm run check:consistency -- --junk` for Junk Removal and `npm run check:consistency -- --process-audit` for paired disposal checks. Record which routes were actually covered. Keep automated results separate from editorial review.
+10. **Record and release** — Update this plan after each pair. Record open issues before sign-off. Keep local completion, publication and IndexNow separate. Follow all guarded release requirements and recheck scope against concurrent work. Publication and IndexNow each require separate approval.
 
 ### Per-pair review log
 
 For each pair add a dated entry with the intended enquiry, GSC period, content decisions, evidence, changed files, checks run, editorial findings, unresolved items and release status.
+
+#### Glass Removal / 棄置玻璃 — 1 January 2027
+
+Procedures 1–3 recorded for both pages. Procedure 4 implemented locally after baseline capture. Procedures 5 and 6 also implemented locally. Owner review pending. No publication or IndexNow. Recheck this record against both sources before editing. Preserve the following in both languages unless separately approved.
+
+**1. Paid enquiry and historical baseline**
+
+Target paid, assessed collection of intact or broken glass, large panels, fitted mirrors, doors and shower screens. Distinguish free WhatsApp quotations from paid removal. GSC Web, Hong Kong mobile, final data, inclusive Pacific dates. Prior 3 July–30 September 2026 vs 1 October–29 December 2026. Figures below are clicks / impressions / average position.
+
+- /glass-removal/ — 0 / 10 / 5.9 → 0 / 11 / 7.8. Recent “glass disposal near me” had two impressions, “how to dispose of glass table top” one. Too sparse to infer ranking trends.
+- /zh/棄置玻璃/ — 35 / 345 / 5.2 → 11 / 218 / 5.5. 上門回收玻璃 16 / 81 / 1.8 → 3 / 18 / 1.6. 大型玻璃回收 3 / 8 / 3.6 → 2 / 7 / 1.7. 玻璃回收價 5 / 33 / 2.2 → 1 / 26 / 2.7. 強化玻璃回收 2 / 17 / 9.4 → 0 / 5 / 4.8. 拆玻璃 1 / 41 / 4.6 → 0 / 24 / 5.7. 碎玻璃 0 / 27 / 6.9 recently. Retain the recycling answer and prominent breakage assessment. Lower exposure explains part of the click decline. Search queries can be withheld and clicks do not establish bookings.
+
+**2. Comparison evidence**
+
+Hong Kong review, 1 January 2027. These are relevant examples, not verified rank positions. [City of Glass](https://cityofglass.com.hk/) shows glass types and projects. [Ying Ho](https://yingho.com.hk/en/浴室清拆拆浴缸/) distinguishes screen removal from bathroom strip-out. [SK Fung](https://skfung.com.hk/en/shower-screen) explains measurements and replacement preparation. [上善服務](https://sshks.com/furniture-disposal) clarifies collection pricing and access. Keep Speedy Move’s own prices, inclusions, restrictions and FAQ answers. Do not import installation, repairs, buy-back, free pickup or guaranteed recycling claims.
+
+**3. Preservation record**
+
+Read-only comparison of localhost and production found matching titles, descriptions, Open Graph fields, canonicals, alternates, JSON-LD, article headings, paragraphs, lists, disclosure labels, hrefs, hero and image paths/alt text, and reviewer names and dates in each language. Capture a fresh rendered baseline before implementation if anything changes.
+
+| Field | English | Traditional Chinese |
+| --- | --- | --- |
+| Canonical path and source | /glass-removal/ · [8679](../content/bodies/8679.html) | /zh/棄置玻璃/ · [10712](../content/bodies/10712.html) |
+| SEO title | Glass Removal Service in Hong Kong - Speedy Move | 香港棄置玻璃服務｜碎玻璃、玻璃門及浴屏清拆｜Speedy Move |
+| H1 | Glass Removal in Hong Kong | 棄置玻璃服務 |
+| Description | Hong Kong glass removal from HK$980. Send photos of broken glass, mirrors, doors or shower screens for an access assessment and free WhatsApp quote. | 香港上門清走玻璃，最低收費 HK$980。碎玻璃、固定鏡、玻璃門及浴屏可先傳相片，經 WhatsApp 免費評估報價。 |
+| Schema service name and type | Glass Removal | 棄置玻璃 |
+
+Keep self-canonicals on https://speedy-move.com, reciprocal en-HK and zh-HK, English x-default, existing social titles, descriptions, URLs, locales and /wp-content/uploads/speedy-move-glass-removal-share.jpg. Keep the full WebPage #page → Service #service graph, #website reference, localised Home → service BreadcrumbList and existing LocalBusiness provider https://speedy-move.com/#business with its own home-share image. Do not add FAQ schema or alter shared metadata, navigation, category links, language switches or footer.
+
+**Section decisions in current order**
+
+| Current heading pair or block | Decision and destination | Purpose and protected terms |
+| --- | --- | --- |
+| Hero | Keep H1, simplify tagline only | Retain mirrors, panels and broken glass. Keep /disposal-heroes/glass-removal.webp at 48% 10% and existing quote action. |
+| How glass removal works / 上門清走玻璃的流程 | Merge four steps into three at #furniture-collection-process | WhatsApp photos or short video, free quote usually within 10 minutes after enough details, same-day subject to availability, access and work involved, arrival in as little as one hour, call 15–30 minutes before arrival. Merge the call into collection. |
+| Glass removal prices / 玻璃清運收費 | Keep minimum and inclusions visible at #furniture-quote. Group details in pricing disclosure | Minimum HK$980 even for one item. Quote depends on size, thickness, weight, fixings and spread of fragments. Includes on-site collection, agreed dismantling, labour, loading, stairs, lift transfers, extra carrying distance, transport and disposal. Only parking and Discovery Bay vehicle entry are extra at cost against receipts within agreed scope. Keep separate structural work distinction below. |
+| Customer Reviews / 客戶評價 | Keep after fees | Google review selection in order on both pages — Wan-Yee Fok (2024-06-25), Justine SI (2024-02-05), Iain (2024-02-14). Preserve original text, precise datetimes, attribution, rating source, avatars, links and expansion behaviour. Allow dynamic ages. |
+| Broken glass and clean-up / 碎玻璃及現場清理 | Keep prominent at #collection-scope. Use short handling points | Leave broken panes in place. Assess extent and spread first. Crew use gloves, eye protection and protective clothing, cover nearby surfaces and agree loose-shard collection using brushes, vacuums or adhesive pads. No promise of complete decontamination. |
+| Fixed mirrors, doors and shower screens / 固定鏡、玻璃門及浴屏 | Keep assessment and safety limits beside dismantling | Assess fixed panels and mirrors before booking. Safe access only. Exclude scaffolding, rope access and high-rise exterior glass. Structural work and reinstatement separately assessed and quoted. Preserve fitting and access evidence in FAQs. |
+| Glass removal areas / 玻璃服務地區 | Move to pricing/access disclosure with #service-areas and location link to reduce scrolling | All 18 districts. Confirm outlying island transport before booking. For village houses, remote or restricted vehicle access request estate or village name and nearest truck-accessible road. |
+| Glass removal FAQs / 玻璃棄置常見問題 | Keep #furniture-faq and all five answers below | Surface item types and recycling earlier without losing exclusions or practical photo guidance. |
+| Related services and guides / 相關服務及指南 | Keep #furniture-guides and localised destinations | Retain furniture collection, recycling advice, pricing inclusions and blog access. |
+| Get a free removal quote / 免費查詢清運報價 | Compact final contact at #quote-checklist. Keep the process link working | All items in photos or short video, approximate dimensions if known, damage or fixings, address, floor, lift size, stairs, carrying distance, preferred date and access restrictions. Remote quotes only via WhatsApp. A quote does not reserve a time. Keep Contact Info / 聯絡資料 intact. |
+
+**FAQ source and future destinations**
+
+**1. Move examples into the types section and retain both exclusions visibly to prevent unsuitable bookings.**
+
+- Which glass items do you take? We take plate, automotive and tempered glass, windows, doors, mirrors, shower screens, tabletops, display cases and glass furniture. We exclude wired glass and glass containing hazardous materials.
+- 你們可以處理哪些類型的玻璃？ 可清走平板玻璃、汽車玻璃、強化玻璃、窗玻璃、玻璃門、鏡、浴屏、玻璃枱面、展示櫃及玻璃傢俬。不接收夾絲玻璃或含危險物料的玻璃。
+
+**2. Split lifting equipment into handling and facility acceptance into recycling to clarify the limits.**
+
+- How do you ensure safe removal and disposal of glass? Large panes may need suction cups and lifting equipment. We arrange recycling where the facility accepts the glass and disposal for the rest.
+- 你們如何確保安全處理與棄置？ 大型玻璃或需使用吸盤及起重工具。符合回收場接收要求的玻璃會安排回收，其餘則送往合適設施處理。
+
+**3. Keep in FAQ for safe quotation photos.**
+
+- What photos do you need for a fitted mirror? From a safe distance, show the whole mirror, any visible clips and the space around it. Leave it attached.
+- 固定鏡報價需要哪些相片？ 請在安全距離拍下整塊鏡、可見的固定夾及周邊空間，毋須自行拆鏡。
+
+**4. Keep assessment in FAQ and cross-check with clean-up to avoid promising unconditional collection.**
+
+- Can you clear shattered glass? We assess the extent of the breakage first. Show us where the fragments have spread so we can plan collection and clean-up.
+- 已經碎裂的玻璃可以上門清理嗎？ 可以先評估。請說明玻璃破裂的程度及碎片散落範圍，方便安排收集及清理。
+
+**5. Keep in FAQ for dismantling evidence and route assessment.**
+
+- Can you dismantle large glass doors and shower screens? Send a full view and photos of the hinges or tracks. We check the fixings and route out before confirming which panels we can remove.
+- 可拆走玻璃門及浴屏嗎？ 請提供全貌及門鉸或路軌的相片。我們會先查看固定方式及搬運通道，再確認可拆走哪些玻璃面板。
+
+**Media, links and acceptance checks**
+
+- Preserve current localised alt text and image associations. Under /collection-photos/ keep glass-enquiry.webp (process and quotation), shower-measurement.webp (pricing) and glass-cleanup.webp (handling). Keep /wp-content/uploads/mirror-768x562.jpg for fitted glass. Guide images under /furniture-disposal/ are guide-sofa-share.jpg, facilities-recycling.webp and pricing-photo-quote.webp. Check suitability of individual mirrors, doors, shower screens and tabletops photos before creating any type grid. Four suitable photos and actual project evidence have not been verified.
+- Keep all three body WhatsApp actions (hero, pricing and final contact) at https://wa.me/85298477838 without prefilled text. Preserve shared header and floating contact actions. Keep the existing process → #quote-checklist link. If moving an anchor into a disclosure, verify direct fragment navigation reveals the content in both languages.
+- Preserve the following exact body links. The quotation, recycling and pricing inclusion fragments resolved locally in both languages. Retest all relocated destinations after editing.
+
+| Purpose | English | Traditional Chinese |
+| --- | --- | --- |
+| Pricing guide | /pricing/ | /zh/收費/ |
+| Service areas | /locations/ | /zh/服務地區/ |
+| More FAQs | /faq/ | /zh/常見問題/ |
+| Furniture disposal | /furniture-disposal/ | /zh/棄置傢俬/ |
+| Recycling guide | /how-do-i-get-rid-of-a-lot-of-junk-in-hong-kong/#recycling | /zh/香港十大最大垃圾處理場/#recycling |
+| Price inclusions | /pricing/#pricing-inclusions | /zh/收費/#pricing-inclusions |
+| All articles | /blog/ | /zh/網誌/ |
+
+Body SHA-256 at review, English then Chinese
+
+- 7d833512dc3f7d0eaefadf27d63ec7d4029b53307f68d9249a0d6370c6b6a1d4
+- 986c681928d77cb3aab71ca56ad2f89f084b6d771fc7e0a45598635bfc7fbbed
+
+**Procedure 4 local review, 1 January 2027** — Updated 8679 and 10712, app/globals.css and app/[...slug]/page.tsx (glass collection group only). Three steps, pricing disclosure with existing checklist link, rating and price jump, four cards using available mirror, shower, tabletop and broken glass images. Glass doors retained in text. Added localised Junk Removal links. Procedure 8 measured both pages at all 17 widths, checked open and closed fees, loaded photos, grid columns and overflow. Compared Sofa typography, checked keyboard and hover at 390 and 1440. Procedure 9 matched SEO, review text/dates, FAQs and original destinations. New Junk Removal links returned 200. The separate process audit reported 144 failures across 34 pairs including legacy four-step expectations and content baselines. Resolve relevant checks before release without weakening safeguards. No approval assumed.
+
+**Procedure 6 local review, 1 January 2027** — Glass bodies 8679 and 10712 and glass-scoped app/globals.css only. Coverage moved into fees, conditional recycling and disposal into two cards, four guide destinations into compact links, handling and recycling FAQ split between Stage 2 and cards. Five FAQs including the four-point quotation checklist and WhatsApp-only remote quote and reservation conditions. Shared item contact and map. Stage 2 link counts and hrefs, metadata, schema and review fingerprints matched. All eight internal paths per language and destination fragments checked locally. Direct #service-areas and #quote-checklist jump opened the disclosure below the header at 390 and 1440. Checked layout and disclosures at all 17 widths, hover and keyboard at 390 and 1440. Earlier process audit issues unresolved. Procedure 7 read-only review next. No release or IndexNow.
+
+**Procedure 5 local review, 1 January 2027** — Bodies 8679 and 10712 now use alternating Sofa rows for clean-up and dismantling. Fixed mirrors, doors, screens, equipment and prior safe-access assessment remain visible. Scaffolding, rope access and high-rise exterior exclusions and separate structural/reinstatement quotes are in the restrictions disclosure. Scoped app/globals.css to stabilise the mirror image. Both languages passed 17-width layout, image movement and overflow checks, plus keyboard and hover checks at 390 and 1440. Compared Stage 1 metadata, JSON-LD, images, reviews, FAQs and links. No change in reviewed fields. Earlier process audit issues remain open. No release.
+
+Repeat procedures 8 and 9 after each future implementation stage. Check the actual pair, including the five FAQs, price and exclusions, review identities, media and fragment behaviour. No redesign checks or release approvals inferred from this baseline.
+
 
 #### Treadmill Removal / 棄置跑步機服務 — 31 December 2026
 
@@ -232,6 +341,10 @@ Owner approved grouping the leftover type list. Both languages now name cardio, 
 #### Exercise equipment go-live — 1 January 2027
 
 Owner asked to publish this pair. Isolated overlay kept washer, pool-table and office edits out. First staging failed review because `faqByBody` still expected five FAQs on bodies 8627 and 10735. Those IDs now sit in the seven-question inventory, and the full heading total is 871. Restaged `dpl_AXb9aGHMG2d6msaKooppfM2as9zh`. Review matched the independent plan: English copy, links, markup and media; Chinese those fields plus metadata. Vercel promoted that ID. The first live heading audit still saw the previous Chinese page with five FAQs, so recording stopped. `current.json` remains `dpl_Hr9erC9HSLbfQhrE8o3M8ECSWgiX`. A later read-only recheck found both live pages identical to the candidate, 14 FAQs, matching fingerprints, and a passing focused origin audit. Search Console ownership file returned 200. Search Console API access was unavailable (API disabled). IndexNow was not sent. Next guarded release must stop until the live alias and `current.json` are reconciled.
+
+#### Exercise equipment reconciliation — 1 January 2027
+
+The live alias, approved review, rollback baseline and both focused audits matched. Recorded dpl_AXb9aGHMG2d6msaKooppfM2as9zh without republishing. Search Console file and owner access verified. IndexNow received both URLs at 13:21 HKT, HTTP 200, batch 256d6ac9-f020-4f99-88ec-76624673a2b3. This resolves the earlier release warning.
 
 ## Deferred work
 

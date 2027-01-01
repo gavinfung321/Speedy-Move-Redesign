@@ -1,12 +1,14 @@
 # Speedy Move furniture handover
 
-Seven of nine bilingual furniture services have been redesigned and published. **Piano Removal is next.** Its initial review is complete. The redesign has not started. Pool Table Stage 3 is implemented locally and waiting for owner review. The Pool Table competitor comparison was recorded on 1 January 2027. Follow the [10 procedures](furniture-sub-services-implementation-plan.md#procedures-for-each-pair) for every remaining pair. No publication, submission or change to a website is authorised by these notes.
+Seven of nine bilingual furniture services have been redesigned and published. **Piano Removal is next.** Procedures 1–3 are recorded. Piano Stage 4 refinements are local. Pool Table Stage 4 refinements are complete locally and pending release checks. The Pool Table competitor comparison was recorded on 1 January 2027. Follow the [10 procedures](furniture-sub-services-implementation-plan.md#procedures-for-each-pair) for every remaining pair. No publication, submission or change to a website is authorised by these notes.
 
 ## Start here
 
 1. Read [AGENTS.md](../AGENTS.md), the [nine-service plan](furniture-sub-services-implementation-plan.md) and the relevant [Piano plan](piano-removal-implementation-plan.md) or [Pool Table plan](pool-table-removal-implementation-plan.md). Follow the owner's latest request and check the files on disk before assuming this snapshot is current.
 2. Work from the maintained project root. Inspect the working tree without reverting existing edits. Resolve both routes through [language pairs](../content/language-pairs.json) and [body IDs](../content/body-index.json). Read the relevant installed Next.js guides before coding.
-3. Both Piano Removal pages currently show the same four collection steps locally and in production. Complete procedures 1–3, then Stage 1 when requested. Pool Table Stage 3 is already local. The Pool Table competitor review is recorded. Wait for Stage 3 owner review before Stage 4.
+3. For every furniture sub-service pair, including revisits, follow all 10 procedures in the shared plan. Before recommending or starting a stage, check the records for both languages and name the first outstanding procedure. Stage 1 is procedure 4. Verify that procedures 1–3 have documented evidence before starting it. Reuse current evidence, flag gaps and refresh stale findings. Run 8 and 9 after each implementation stage and record results under 10 after owner review. Never infer completion from a stage label alone.
+
+Piano procedures 1–3 recorded 1 January 2027. Stage 4 refinements local. Release checks pending. Pool Table Stage 4 refinements are local and unpublished.
 4. Use Sofa for the overall design, Outdoor for the latest compact layout and Table and Desk for specialist rows. Preserve service-specific exceptions. Keep English and Hong Kong Traditional Chinese aligned. Prefer concise wording and useful information for paid enquiries, including combined clearances. Keep single-item eligibility accurate.
 5. Complete only the requested stage. Report changed files, checks, unresolved issues and preview links. Separate proposals from completed work. Update the progress record after review. Leave the next stage for owner approval.
 

@@ -1,6 +1,8 @@
 # Pool Table Removal implementation plan
 
-**Status — Stage 3 implemented locally and waiting for owner review. Competitor comparison recorded on 1 January 2027. Unpublished.** This is service 9 of 9. Follow the [10 procedures](furniture-sub-services-implementation-plan.md#procedures-for-each-pair). The aim is paid disposal of unwanted pool, billiard and snooker tables, including combined collections at homes and businesses.
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
+**Status — Stage 4 refinements completed locally, pending release checks. Competitor comparison recorded on 1 January 2027. Unpublished.** This is service 9 of 9. Follow the [10 procedures](furniture-sub-services-implementation-plan.md#procedures-for-each-pair). The aim is paid disposal of unwanted pool, billiard and snooker tables, including combined collections at homes and businesses.
 
 ## Cursor prompts
 
@@ -113,7 +115,7 @@ Tong’s Workshop live page failed to load. Rankings were not independently rech
 
 - Show the key restriction outside an accordion. **Disposal only. No relocation, restoration, reassembly, levelling or felt replacement.** Suggested Chinese wording is「只提供拆卸及棄置服務，不提供搬遷、修復、重裝、校平或更換枱布。」Do not copy Piano’s intact-removal rule or promise standalone dismantling.
 - First photo row, “Slate Table Dismantling” /「厚石板桌球枱拆運方法」. Explain children’s and full-size tables, professional snooker tables, wood, metal and slate. Ask customers to clear the surface and set aside cues and balls to keep. Request a photo of the underside only if visible. The crew assesses the frame, slate sections and route before deciding what to separate. Antique tables need assessment and intact parts cannot be guaranteed.
-- Second row, “Access and Loading” /「搬運通道及上落貨安排」. Ask for dimensions, surrounding space, exit route, stairs, lift size, transfers, floor, carrying distance and access restrictions. Avoid invented weights, crew sizes, time guarantees or equipment claims.
+- Include access and loading in the dismantling bullets and quote panel. Ask for dimensions, surrounding space, exit route, stairs, lift size, transfers, floor, carrying distance and access restrictions. Avoid invented weights, crew sizes, time guarantees or equipment claims.
 - Use short orange bullets. Alternate the existing photos from 800px and stack photo first below it. Keep each image stable when opening adjacent disclosures. Avoid another accordion when the same issue is covered by an existing FAQ.
 
 ## Stage 3 — Recycling, alternatives, coverage, FAQs and contact
@@ -122,9 +124,14 @@ Tong’s Workshop live page failed to load. Rankings were not independently rech
 - For donation, customers must confirm size, access and acceptance of a dismantled table with the charity, school or community centre. They must arrange transport and reassembly independently. Do not offer Speedy Move delivery, link to a conflicting service or promise reuse. Keep alternatives short and avoid repeating the FAQ.
 - Consolidate coverage into the quote panel. Retain all 18 districts, homes and businesses, village houses, remote locations and restricted vehicle access. Request the estate or village name and nearest truck-accessible road. Preserve the area link.
 - Preserve the quote checklist’s photos or video of all items, dimensions, bed material, underside if visible, address, floor, lift size, stairs, carrying distance, preferred date and restrictions. Relocate the quotation anchor before removing the old block. Use the shared contact layout, WhatsApp, phone, email and map.
-- Retain five distinct FAQs covering relocation and reassembly exclusions, slate dismantling assessment, professional full-size snooker tables, antique parts and donated tables. Keep the FAQ link. Retain the three existing guide destinations for collection points, reuse and pricing, plus the blog link. Verify their wording and landing sections before suggesting any replacement.
+- Retain five distinct FAQs covering relocation and reassembly exclusions, slate dismantling assessment, professional full-size snooker tables, antique parts and donated tables. Keep the FAQ link. Keep the carousel removed. Use one localised recycling guide link to #recycling-methods and retain the existing pricing action.
 - Preserve the existing IDs `furniture-collection-process`, `furniture-quote`, `collection-scope`, `service-areas`, `furniture-faq`, `furniture-guides` and `quote-checklist`. Check deep links into collapsed panels. Verify the English collection-points fragment and both pricing-inclusions fragments. Keep the localised Furniture Disposal breadcrumb.
 
 ## Stage 4 — Read-only review
 
 Follow the shared plan’s 17-width checklist. Check the complete reading order, wrapping, crops, desktop row alignment, keyboard focus, open and closed panels, mobile guide carousel, touch targets and contact actions. Compare both languages with the original terms, price, reviews, all internal links and anchors, SEO and the saved GSC evidence. Report verified results, any limitations and prioritised proposals in chat. Wait for approval before changing anything or recording completion.
+
+
+### Stage 4 local checks
+
+Restored timing conditions, simplified scope, integrated access and professional tables, shortened donation and two FAQ answers, and linked directly to recycling guidance. Both languages passed 17 widths without horizontal overflow. Verified the 960px desktop grid, stacked mobile cards, seven keyboard disclosures at 390 and 1440px, five FAQs, HK$980 minimum and both guide fragments. Rendered SEO and review text matched production. Release checks and publication pending.

@@ -1,5 +1,7 @@
 # Cursor handover · Speedy Move Demolition
 
+For sub-service pairs, follow the [shared 10-step procedure](sub-service-procedures.md) alongside this document. Check both languages and state the first outstanding procedure before recommending a stage.
+
 **Resume at 15D-AI-5C-17B — Office Demolition.** The owner wants to review recommended operational and pricing answers before any edits. The [master plan](demolition-implementation-plan.md) owns the phase register, [17A evidence](demolition-implementation-plan.md#17a-office-demolition-audit), remaining work and scroll protocol.
 
 ## Paste into Cursor Agent

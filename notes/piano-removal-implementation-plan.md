@@ -1,6 +1,8 @@
 # Piano Removal implementation plan
 
-**Status at handover — review complete, proposed work only.** Complete procedures 1–3 from the [shared plan](furniture-sub-services-implementation-plan.md#procedures-for-each-pair), then start Stage 1 when requested. Keep both pages focused on paid piano disposal, including larger collections, and give customers a clear way to distinguish moving and donation transport.
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
+**Procedures 1–3 recorded on 1 January 2027. Stage 4 refinements local. Release checks pending.** Target paid piano disposal including combined clearances. Keep moving and accepted donation delivery separate.
 
 ## Cursor prompts
 
@@ -61,7 +63,38 @@ The leading government query accounted for about 37% of Chinese mobile clicks. K
 
 ## Competitor review
 
-Not recorded yet. Run procedures 1–3 before Stage 1. Compare relevant Hong Kong contractors in both languages, record the date and source links, and keep historical Search Console results separate.
+### Procedure 1 • Historical comparison verified 1 January 2027
+
+GSC Web, Hong Kong, MOBILE device rows, exact paired paths, final Pacific dates. Two consecutive 89-day periods. Earlier 2 July–29 September 2026 vs 30 September–27 December above. English 6/61 at 4.84 → 2/40 at 5.68. Chinese 228/2,446 at 9.81 → 116/1,238 at 5.93. Chinese CTR 9.32% → 9.37%. Lower exposure despite improved overall position. Query mix matters. No causal inference about demand, algorithm changes or leads. Query rows may omit anonymised searches.
+
+Earlier Chinese clicks/impressions and position for comparison with the table above: 環保局回收鋼琴 57/456 at 4.7, 棄置鋼琴 22/93 at 1.4, 棄置鋼琴收費 21/158 at 1.9, 鋼琴棄置服務 20/110 at 1.2, 廢棄鋼琴回收 19/165 at 4.5, 雜牌鋼琴回收 19/202 at 9.2. Later English piano removal had one impression, zero clicks. Protect paid intent first. Explain lesser-known brands qualify for paid disposal without implying resale value.
+
+### Procedure 2 • Hong Kong comparison, 1 January 2027
+
+Provider claims reviewed as content examples. No ranking order or independently verified job outcomes.
+
+- Junk Removal HK [EN](https://junkremoval.hk/en/dispose/piano/) and [ZH](https://junkremoval.hk/zh-hk/dispose/piano/) lead with type, floor, lift and photos. Their FAQs explain grand piano access and parts removal. Adopt the concise preparation cues. Speedy Move quotes by WhatsApp only and removes intact. No site visits or leg removal.
+- [Moving Master](https://movingmaster.com.hk/info/piano-disposal) gives indicative upright and grand ranges, walk-up answers and hoisting options. Explain our minimum versus actual quote and route limits. Do not borrow price ranges, crew counts or hoisting claims.
+- [Music City](https://musiccity.com.hk/faq) distinguishes resale assessment from chargeable disposal using condition and model details. Emphasise any brand and combined furniture collection. No buying, free pickup or valuation offer.
+- [Toby](https://www.hellotoby.com/en/hire/home/piano-recycling) offers provider matching. Keep our direct WhatsApp path and existing review evidence. Free quote does not mean free removal.
+- Official [1823 English](https://www.1823.gov.hk/en/faq/there-is-no-refuse-collection-service-near-my-home-how-should-i-dispose-household-refuse) and [Chinese](https://www.1823.gov.hk/tc/faq/there-is-no-refuse-collection-service-near-my-home-how-should-i-dispose-household-refuse) cover self-delivery of furniture. Neither establishes whole-piano acceptance or free home pickup. Keep a visible answer and advise checking first.
+
+### Procedure 3 • Paired preservation map
+
+[English baseline](piano-baseline-2027-01-01-en.json) and [Chinese baseline](piano-baseline-2027-01-01-zh.json) store rendered local values. Production returned 200 and matched the captured SEO, copy, media references, links, anchors and three review texts/dates per page, ignoring dynamic review ages and controls. Five FAQ answers per language. No redesign applied. Retain every destination and fragment target. Move the checklist link into fees if removed from Step 3.
+
+| Existing material | Action and destination | Reason |
+| --- | --- | --- |
+| Hero, H1, metadata, schema, breadcrumbs, review and contact sources | Keep baseline values and hero image. Simplify tagline punctuation only. | Protect identity and trust |
+| Process and home pickup | Merge arrival and call into booking. Keep upright duration in FAQ separately. | Arrival and work time differ |
+| Fees and checklist | Keep 棄置鋼琴收費 and visible minimum, inclusions and exceptions. Relocate all evidence requests, terms, video commitment and schedule conditions into pricing disclosures. | Avoid confusing a minimum with a fixed price |
+| Types and home preparation | Keep all models and brands, broken instruments and combined furniture link. Move replacement deadline into booking. | Qualify unusual pianos and larger jobs |
+| Access | Keep intact-only limits visible by types and route guidance. Preserve protection and access checks. | Avoid unsuitable bookings |
+| Recycling and donation | Condense into cards and supporting disclosure. Preserve material limits, charity checks, paid transport, resale alternatives and no purchase or free collection. | Differentiate dealer intent |
+| Government and options | Keep visible 1823 guidance, service comparison, moving link and piano-options anchor. | Protect search demand and separate services |
+| Coverage, FAQs and contact | Move coverage and restrictions into quote panel with service-areas anchor and link. Keep all five FAQ topics, phone, map, email and WhatsApp. | Reduce scrolling without losing answers |
+
+Detailed service conditions below remain binding. Remove only repeated wording after verifying its destination. Recheck rendered evidence after implementation.
 
 ## Stage 1 — Hero, collection, fees, reviews and types
 
@@ -69,7 +102,7 @@ Not recorded yet. Run procedures 1–3 before Stage 1. Compare relevant Hong Kon
 - Simplify the existing four collection steps to three covering photos, a free quote and booking. Quotes usually take 10 minutes once details are sufficient. Earliest arrival is one hour subject to availability. Keep the 15–30 minute advance call. Same-day or next-day service depends on access, crew and building arrangements. Preserve the existing checklist until all its terms have a destination.
 - Use “Piano Removal Fees” and「棄置鋼琴收費」. Show the HK$980 minimum even for one piano. Size, weight, access, vehicle and additional items affect the quote. Keep indoor collection, labour, stairs, extra carrying distance, loading, transport and standard disposal included. Only parking and Discovery Bay vehicle entry are extra at cost against receipts.
 - Use compact pricing and quote/access panels. Keep the local pricing link and quote actions. Preserve Stephanie Cuvelier, Ching-tsz Yu and Terese Lee, review wording, attribution, dates and translation labels directly after pricing.
-- Use four short photographic labels for Upright Pianos / 直身鋼琴, Grand Pianos / 三角鋼琴, Baby Grand Pianos / 小型三角琴 and Digital Pianos / 數碼鋼琴. Inspect existing photos first. Flag missing or misleading imagery. Keep the parent Furniture Disposal link in one centred sentence. Mention all brands including lesser-known makes, Yamaha, Kawai, Steinway and Baldwin. Retain console and parlour models, keyboards, organs, stands, pedals and toy pianos in relevant supporting content.
+- Use four short photographic labels for Upright Pianos / 直身鋼琴, Grand Pianos / 三角鋼琴, Digital Pianos / 數碼鋼琴 and Electronic Keyboards / 電子琴. Inspect existing photos first. Flag missing or misleading imagery. Keep the parent Furniture Disposal link in one centred sentence. Mention all brands including lesser-known makes, Yamaha, Kawai, Steinway and Baldwin. Retain console and parlour models, keyboards, organs, stands, pedals and toy pianos in relevant supporting content.
 
 ## Stage 2 — Preparation and access
 
@@ -89,3 +122,23 @@ Not recorded yet. Run procedures 1–3 before Stage 1. Compare relevant Hong Kon
 ## Stage 4 — Read-only review before refinements
 
 Compare both rendered pages against Sofa and Outdoor using the width checklist and keyboard tests in the shared plan. Verify the language switch, photos, accordion stability, all existing links and anchors, pricing, review selection, structured data and SEO against the baseline. Review the full mobile journey. Previous 390px page heights were 10,710px English and 9,286px Chinese. A 25–30% reduction is an editorial goal only. Preserve useful answers even if longer. Report findings before further edits. No release or submission is authorised.
+
+
+### Piano Stage 1 local review
+
+Three steps, rating, two hero actions, fees and quote panels, original reviews and four photographic cards. Baby grands grouped with grands. Keyboard image is AI-generated. Checklist stays until Stage 3. Both languages checked at 17 widths for columns and overflow. At 390 and 1440px keyboard toggles, photo stability, pricing hover and anchors passed. Saved SEO, schema, H1, original destinations and review content matched. Full visual crop, touch, reduced-motion and release review outstanding. Isolate shared route and CSS edits from concurrent work before release. No publication.
+
+
+### Piano Stage 2 local review
+
+Alternating preparation and access rows, visible intact-only limits, building protection and moving/donation panels. Retained piano-options and both localised moving destinations (HTTP 200). Both languages passed 17 widths for row order, keyboard expansion, photo stability and overflow. Checked focus and hover with reduced motion. Baseline titles, H1s, metadata, schema, review text and dates, links and anchors retained. Stage 3 and final review pending. Unpublished.
+
+
+### Piano Stage 3 local checks
+
+Recycling cards, donation and alternatives panels, visible unchanged 1823 guidance, pricing with coverage and checklist, five FAQs and shared contact with map. Both languages checked across 17 widths for overflow and columns. Keyboard panels, target sizes and checklist jump checked at 390 and 1440px. Saved titles, H1s, metadata, schema, review text and dates, link destinations, counts and anchors retained. Stage 4 review pending. Unpublished.
+
+
+### Piano Stage 4 refinements
+
+Simplified timing, brand and combined collection copy, recycling and upright FAQ. Removed the duplicate quote action inside the checklist. Donation information now uses three bullets. Government section unchanged. Both languages passed 17 widths with the donation panel open. Verified one pricing WhatsApp action, retained destinations, anchors, scheduling terms, HK$980 minimum and five FAQs. Rendered SEO and reviews matched the saved baseline. Release checks, publication and IndexNow pending.

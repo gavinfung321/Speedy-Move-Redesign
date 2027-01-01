@@ -59,7 +59,11 @@ async function workflow(stage,browser,run,approve){
   return results[0].value;
 }
 async function start(){
-  if(process.argv[2]!=='--stage')return withBrowser(endpoint=>session(process.argv[2],args=>command(args,endpoint),approval));
+  if(process.argv[2]!=='--stage'){
+    const id=process.argv[2];
+    await require('./release-flow.cjs').recovery(id);
+    return withBrowser(endpoint=>session(id,args=>command(args,endpoint),approval));
+  }
   const paths=JSON.parse(process.env.SPEEDY_SESSION_INPUT);
   delete process.env.SPEEDY_SESSION_INPUT;
   delete process.env.SPEEDY_SESSION_PLAN;
@@ -75,24 +79,33 @@ async function start(){
     process.env.SPEEDY_SESSION_PLAN_HASH=require('./release-pages.cjs').digest(plan);
   }
   assert(Array.isArray(paths)&&paths.length>=2&&paths.every(p=>typeof p==='string'&&p.length),'Missing base or approved changes');
-  const {report,timed}=require('./release-timing.cjs');
+  const {report,timed,staged}=require('./release-timing.cjs');
   const {main}=require('./prepare-isolated-release.cjs');
-  let promoted=false;
-  return report('release-session',async()=>{
-    const id=await workflow(
-      ()=>timed('Stage isolated build',()=>main(['--upload',...paths])),
-      withBrowser,
+  const {readBuild,suggest}=require('./release-flow.cjs');
+  let candidate,promotionStarted=false;
+  try{
+    return await report('release-session',()=>workflow(
+      async()=>{
+        candidate=await timed('Stage isolated build',()=>main(['--upload',...paths]));
+        staged(candidate);
+        return candidate;
+      },withBrowser,
       async(args,endpoint)=>{
+        if(args[0]==='promote')promotionStarted=true;
         await timed(args[0]==='review'?'Review command':'Promotion and live checks',()=>command(args,endpoint));
-        if(args[0]==='promote')promoted=true;
       },
-      ()=>timed('Waiting for approval',approval));
-    console.log(promoted?'Promotion and live checks complete':'Review only. No promotion.');
-    return id;
-  });
+      ()=>timed('Waiting for approval',approval)),undefined,readBuild);
+  }finally{
+    if(candidate&&!promotionStarted){
+      console.log('Staged ID',candidate);
+      try{await suggest(candidate);}
+      catch(error){console.warn('Recovery blocked:',error.message);}
+    }
+  }
 }
 module.exports={withBrowser,session,workflow};
 if(require.main===module){
+  require('./release-workspace.cjs')();
   require('./check-build.cjs').verifyTools(root);
   start().catch(error=>{console.error(error.message);process.exitCode=1;});
 }

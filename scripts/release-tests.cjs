@@ -10,7 +10,7 @@ const {root,sha}=require('./check-release-assets.cjs');
 const {verifyTools,overlay,buildGate}=require('./check-build.cjs');
 const folder=path.join(os.homedir(),'.speedy-move','test-proofs');
 const suites={
-  flow:['release-flow.test.cjs',74],
+  flow:['release-flow.test.cjs',89],
   assets:['release-assets.test.cjs',6],
   indexnow:['indexnow.test.mjs',8]
 };
@@ -31,7 +31,7 @@ function fingerprint(group){
   }else{
     const inputs=group==='assets'?
       ['check-build.cjs','check-release-assets.cjs','prepare-isolated-release.cjs','release-assets.json','release-assets.test.cjs','release-source.json']:
-      ['indexnow.mjs','indexnow.test.mjs','indexnow-legacy.json','release-pages.cjs','release-scope.cjs','check-release-assets.cjs'];
+      ['indexnow.mjs','indexnow.test.mjs','indexnow-legacy.json','release-pages.cjs','release-scope.cjs','check-release-assets.cjs','release-workspace.cjs'];
     for(const file of inputs)files.add('scripts/'+file);
   }
   const hashes=[...files].sort().map(name=>{
@@ -97,17 +97,17 @@ function ensure(groups=Object.keys(suites)){
       let hit=false;
       if(key)try{hit=fs.readFileSync(file,'utf8')===signature(key,id);}catch{}
       if(hit){
-        console.log(group,count,'previously passed, inputs unchanged');
+        require('./release-timing.cjs').detail(group,count,'previously passed, inputs unchanged');
         return;
       }
-      console.log(group,'running',count,'offline tests');
+      require('./release-timing.cjs').detail(group,'running',count,'offline tests');
       try{run(group);}catch(error){
         if(error.stdout)console.error(error.stdout);
         throw error;
       }
       verifyTools(root);
       assert.equal(fingerprint(group),id,'Test inputs changed during execution');
-      console.log(group,count,'passed');
+      require('./release-timing.cjs').detail(group,count,'passed');
       if(key){
         try{
           const temp=file+'.'+crypto.randomUUID();
@@ -122,4 +122,12 @@ function ensure(groups=Object.keys(suites)){
   verifyTools(root);
 }
 module.exports={ensure,passed,fingerprint,runnerHash,withProofLock};
-if(require.main===module)buildGate().then(()=>ensure()).catch(error=>{console.error(error.message);process.exitCode=1;});
+if(require.main===module)Promise.resolve().then(()=>{
+  require('./release-workspace.cjs')();
+  const args=process.argv.slice(2);
+  if(args.length){
+    if(args.length!==3 || args[0]!=='--approve-checker')throw Error('Expected --approve-checker <recorded hash> <reviewed hash>');
+    require('./check-build.cjs').approveChecker(root,args[1],args[2]);
+  }
+  return buildGate();
+}).then(()=>ensure()).catch(error=>{console.error(error.message);process.exitCode=1;});

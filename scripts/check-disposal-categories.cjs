@@ -1,6 +1,6 @@
 // Read only. Count referring pages, not duplicate links or shared navigation.
 const menus = {
-  '/':14, '/furniture-disposal/':0, '/appliance-removal/':0, '/junk-removal/':6
+  '/':13, '/furniture-disposal/':0, '/appliance-removal/':0, '/junk-removal/':0
 };
 const groups = {
   '/junk-removal/':['Household items|家居雜物','Furniture|傢俬','Appliances|電器','Renovation waste|裝修廢料','Fitness equipment|健身器材','Electronics|電子產品']
@@ -8,7 +8,6 @@ const groups = {
 const additions = {
   'yard-waste-removal':['trampoline-playset-removal'],
   'outdoor-furniture-removal':['trampoline-playset-removal'],
-  'bicycle-removal':['tire-recycling'], 'junk-removal':['tire-recycling'],
   'exercise-equipment-removal':['pool-table-removal'],
   'renovation-waste-disposal':['scrap-metal-disposal','junk-removal'],
   'locations/discovery-bay':['junk-removal','appliance-removal']
@@ -51,10 +50,10 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
         }
       }
       total+=destinations.length;
-      if(n===14){
+      if(n===13){
         const f=fingerprint(html);
         for(const field of Object.keys(f))check(f[field]===baseline[p][field],p+' homepage '+field);
-        check(new Set(destinations).size===34,p+' catalogue coverage');
+        check(new Set(destinations).size===33,p+' catalogue coverage');
         destinations.forEach(x=>targets.add(x));
       }else if(n){
         const labels=details.map(d=>d.querySelector('summary h3')?.text);
@@ -62,7 +61,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
         check(new Set(destinations).size===27&&new Set(destinations).size===destinations.length&&
           destinations.every(x=>x!==p&&x.startsWith('/zh/')===zh),p+' duplicate, missing or wrong language');
       }
-      if(family.includes(p)&&n!==14){
+      if(family.includes(p)&&n!==13){
         const quote=['/appliance-removal/','/furniture-disposal/'].includes(en)?'[data-shared="contact-info"] .cta a[href^="https://wa.me/85298477838?text="]':'#quote-checklist a[href*="wa.me"]';
         check(m.querySelector(quote)&&m.querySelector('details'),p+' quote or FAQs');
         for(const slug of additions[en.slice(1,-1)]||[]){
@@ -72,7 +71,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
       }
     }
   }));
-  check(total===157&&targets.size===68,'Catalogue totals '+total);
+  check(total===101&&targets.size===66,'Catalogue totals '+total);
   for(const p of targets)check(refs.get(p)?.size>=3&&targets.has(pairs[p]),p+' insufficient contextual links or missing pair');
   for(const href of links){
     const [p,id]=href.split('#');
@@ -108,7 +107,7 @@ async function audit({origin,parse,pairs,chromium,inventory,fingerprint,baseline
             const button=q('main a[href="/faq/"],main a[href="/zh/常見問題/"]');
             const following=button&&hs.find(e=>box(e).top>box(button).top);
             const gap=following?Math.round(box(following).top-box(button).bottom):null;
-            if(n!==14&&(!button||gap===null||gap<15||gap>110))errors.push('FAQ gap '+gap);
+            if(n!==13&&(!button||gap===null||gap<15||gap>110))errors.push('FAQ gap '+gap);
             if(!n&&following&&!following.closest('#furniture-guides,#quote-checklist,[data-shared^="blog-teaser"]'))errors.push('unexpected section after FAQ '+following.textContent);
             if(grid&&[...grid.querySelectorAll('summary img')].some(i=>!i.naturalWidth))errors.push('missing icons');
             if(guide&&faq>=0){

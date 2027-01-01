@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## All sub-services — mandatory workflow
+
+Follow the [shared 10-step procedure](notes/sub-service-procedures.md) for every sub-service pair, including Moving, Demolition, new services and revisits. Check both languages and report the first outstanding procedure before recommending or starting work. Stage 1 is procedure 4. Require recorded evidence for 1–3 first. Apply family instructions for layouts, business terms and additional checks.
+
 ## Furniture sub-services — current design reference
 
 For the nine English and Traditional Chinese pairs in the [furniture sub-service implementation plan](notes/furniture-sub-services-implementation-plan.md), follow that plan before editing. Use the latest local Sofa Removal pair in content/bodies/8395.html and content/bodies/10683.html and its responsive rules in app/globals.css as the design reference. Compare rendered pages in the matching language. Use the target service's own policies, evidence, links and SEO settings.
@@ -15,6 +19,8 @@ For the nine English and Traditional Chinese pairs in the [furniture sub-service
 For those pairs only, this plan takes precedence over older layout directions below, including references to ten services or 20 pages, four steps, quotation checklists, question headings and earlier card layouts. Use three steps without a checklist link, concise descriptive headings, alternating service sections, compact disclosures and responsive recycling cards. Preserve business conditions and all applicable verification and release safeguards. Leave the parent pages and other service families under their own rules.
 
 Work locally on one bilingual pair at a time. Record progress and outstanding checks in the plan. Publication and IndexNow each require separate approval.
+
+For every furniture sub-service pair, including revisits, follow all 10 procedures in the shared plan. Before recommending or starting a stage, check the records for both languages and name the first outstanding procedure. Stage 1 is procedure 4. Verify that procedures 1–3 have documented evidence before starting it. Reuse current evidence, flag gaps and refresh stale findings. Run 8 and 9 after each implementation stage and record results under 10 after owner review. Never infer completion from a stage label alone.
 
 ## Optional structured data (15D-AI-4B-8)
 
@@ -43,6 +49,14 @@ Aim for less than 60 seconds of automated processing from staging through verifi
 - For focused releases reuse the reviewed immutable candidate only within its verified digest and independently approved plan. Recheck the production baseline and candidate fingerprints. Use changed-link checks only with matching baseline evidence. Verify protected files and asset changes as described below. Do not add a standalone Demolition crawl. Review shared changes using the consumer rules below.
 - Inspect the actual differences before supplying approval to the session. Preserve the promotion lock, rollback copy, identity checks, live comparison, SEO and review checks, Search Console verification and verified record. Keep IndexNow separate. Do not restart a successful audit merely to report its result.
 - For routine go-live requests prepare the independent JSON plan before staging. Use `npm run deploy:prod -- --session --plan <absolute-plan-path> <verified-base-folder> <approved-relative-source-paths...>`. The plan only checks expectations. Inspect the saved review and scope before entering approval. Never pipe the suggested approval back automatically. Unexpected changes require a new review.
+
+### Finishing edits to scripts/check-consistency.cjs
+
+Treat the checker and its reviewed fingerprint as one task. Before editing, check for concurrent changes and save the starting diff. Coordinate overlapping edits. After the last edit, review the complete change since the recorded version, including any other edits to the checker. Local audits remain read-only and report a stale fingerprint even if the page checks pass.
+
+For a reviewed checker change, use `npm run test:release -- --approve-checker <recorded-hash> <reviewed-hash>` with the two exact SHA-256 values you inspected. Never pipe computed hashes into approval. This updates only the checker entry and runs offline release tests. It rejects concurrent edits, stale approvals and other mismatched tools. Review and reconcile other tooling separately first. If the command fails, inspect the lock and test output before retrying. Do not remove a concurrent review file or reset the lock.
+
+Rerun the affected local checks and confirm `npm run test:release` passes before marking the edit complete. A subsequent checker edit requires a fresh review. None of these steps authorises staging or publication.
 
 ## Isolated release safeguards (15D-AI-4B-26 and 28A–28F)
 
@@ -127,6 +141,8 @@ Do not introduce underlines on hover anywhere on Speedy Move, in either language
 For English and Traditional Chinese UI, match the established equivalent component on a current service or district page. Reuse shared styles and tokens from app/globals.css for font family, size, weight, line height, text, links, buttons, icons, borders, backgrounds and interaction states. Use the established language-specific font stack. Do not introduce new fonts, colours, tints or page-specific variants without explicit user approval. Use spacing and the existing type hierarchy to distinguish elements. Check contrast and compare computed styles with the reference component before sign-off.
 
 ## Service content decisions (15D-AI-5C-11F)
+
+For all collection and disposal pages, including the homepage collection process, use the [approved bilingual Step 3 wording](notes/sub-service-procedures.md#collection-step-3) when drafting or updating the page. It supersedes earlier arrival wording and separate advance-call steps. Keep homepage timing at body weight and preserve service-specific eligibility, timing and access conditions. Moving and demolition follow their own procedures.
 
 Maintain this policy here. For routine edits run the applicable checks. Change instructions only for durable decisions, design skills only when their workflow changes, and tests only for new or changed measurable expectations. Follow explicit owner requests. No automatic four-file updates.
 

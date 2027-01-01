@@ -1,5 +1,7 @@
 # Cursor handover — Exercise Equipment Removal / 棄置健身器材
 
+For sub-service pairs, follow the [shared 10-step procedure](sub-service-procedures.md) alongside this document. Check both languages and state the first outstanding procedure before recommending a stage.
+
 ## Start here
 
 The owner prioritised this bilingual pair ahead of Glass Removal because of customer demand. The initial page review, competitor comparison and Search Console investigation are complete. No new wording has been approved and neither page has been edited for this task.

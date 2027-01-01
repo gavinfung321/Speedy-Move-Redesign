@@ -1,0 +1,23 @@
+article.service-page:has(.treadmill-types) {
+  .page-hero a.hero-price-link { text-decoration: none; }
+  :is(.treadmill-types, .quote-intro) a:is(:hover, :focus-visible) {
+    color: var(--home-link-hover);
+    text-decoration: none;
+  }
+  #furniture-collection-process #quote-checklist { margin-top: 0; }
+  #furniture-quote .quote-intro h3 span { color: var(--text-link); white-space: nowrap; }
+  .treadmill-types .item-card img { aspect-ratio: 1; height: auto; }
+  .treadmill-types .item-card span { text-wrap: balance; }
+  .sofa-commercial p + details { margin-top: 1rem; }
+  #after-collection > p { margin-bottom: var(--heading-space, 1.5rem); }
+  #after-collection #furniture-guides {
+    max-width: 50rem;
+    margin-inline: auto;
+    margin-block-start: 24px;
+    text-align: start;
+    @media (max-width: 767px) { margin-block-start: 16px; }
+    ul { list-style: disc; padding-inline-start: 1.25rem; margin-top: .75rem; }
+    li + li { margin-top: .5rem; }
+    li::marker { color: var(--orange); }
+  }
+}

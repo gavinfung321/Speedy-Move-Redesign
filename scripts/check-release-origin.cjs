@@ -147,6 +147,7 @@ async function auditPages(origin,stage,routes,rollback,deliver,linkBaseline,text
     if(textLayout)console.log(reuse?'Exact candidate HTML, reuse layout checks':'HTML differs, repeat browser checks');
     deliver(JSON.stringify({origin,documents:[...documents],reuse}));
   }
+  if(failures.length)throw Error(failures.join('\n'));
   const baseline=routes&&linkBaseline?await linkBaseline():null;
   const {targets,requests}=planLinks(origin,links,baseline,paths,ids,assets);
   console.log('Internal link mode',baseline?'changed':'all','additional destination requests',requests.size);

@@ -14,6 +14,9 @@ export function proxy(request: NextRequest) {
   } catch {
     return new NextResponse("Malformed URL", { status: 400 });
   }
+  if (path === "/tire-recycling" || path === "/zh/棄置車胎") {
+    return new NextResponse(path.startsWith("/zh/") ? "此服務已停止。" : "This service has been discontinued.", { status: 410 });
+  }
   const destination = permanentRedirects.get(path);
   if (destination) {
     const url = new URL(destination, request.url);

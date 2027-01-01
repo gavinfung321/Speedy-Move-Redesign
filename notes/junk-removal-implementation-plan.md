@@ -1,5 +1,7 @@
 # Junk removal service page planning notes
 
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
 ## Deferred item pages and links — agreed 2026-12-09
 
 ### Clearance pages — agreed 2026-12-10

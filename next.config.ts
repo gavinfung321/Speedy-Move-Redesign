@@ -222,6 +222,7 @@ const nextConfig: NextConfig = {
           statusCode: 301,
         })),
       ),
+      // Let the proxy return 410 directly for both forms of the retired services.
       // Preserve Next's trailingSlash defaults for all other pages and files.
       {
         source: "/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/",
@@ -230,7 +231,7 @@ const nextConfig: NextConfig = {
         missing: [{ type: "header", key: "x-nextjs-data" }],
       },
       {
-        source: "/:notfile((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+$)",
+        source: "/:notfile((?!tire-recycling$|zh/%E6%A3%84%E7%BD%AE%E8%BB%8A%E8%83%8E$)(?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+$)",
         destination: "/:notfile/",
         permanent: true,
       },

@@ -1,6 +1,10 @@
 # Appliance sub-service implementation plan
 
+Use the [approved bilingual Step 3 wording](sub-service-procedures.md#collection-step-3) for collection timing and the advance call. This supersedes earlier timing examples in this plan.
+
 ## Scope and order
+
+For all ten pairs, reuse the shared stacked process, pricing and detail photo styles. From 480px up to 800px (exclusive), centre each photo and cap its width at 480px without narrowing the text. Preserve smaller phone and desktop layouts.
 
 The ten photo tiles on [Appliance Removal](../content/bodies/8524.html) and [棄置電器](../content/bodies/10648.html) define these 20 pages. Work locally on one bilingual pair at a time in parent order. Start with refrigerators as the pilot. Review that pair before applying its layout to another service. The parent pages, blog indexes and other service families remain outside this plan.
 
@@ -9,15 +13,64 @@ The initial inventory was checked against [language pairs](../content/language-p
 | Order and service | English route and body | Traditional Chinese route and body | FAQs | Local status |
 | --- | --- | --- | ---: | --- |
 | 1. Fridges and freezers | /refrigerator-removal/ [8590](../content/bodies/8590.html) | /zh/棄置雪櫃/ [10719](../content/bodies/10719.html) | 7 | Published and verified 31 December 2026 |
-| 2. Washers and dryers | /washer-dryer-removal/ [8560](../content/bodies/8560.html) | /zh/棄置洗衣機及乾衣機/ [10640](../content/bodies/10640.html) | 6 | Local pair unpublished. Competitor comparison and Stage 4 review recorded 1 January 2027 |
-| 3. Air conditioners | /air-conditioner-removal/ [8547](../content/bodies/8547.html) | /zh/棄置冷氣機/ [10627](../content/bodies/10627.html) | 5 | Pending |
-| 4. Dishwashers | /dishwasher-removal/ [8732](../content/bodies/8732.html) | /zh/棄置洗碗機/ [10635](../content/bodies/10635.html) | 5 | Pending |
-| 5. Microwaves | /microwave-disposal/ [8739](../content/bodies/8739.html) | /zh/棄置微波爐/ [10645](../content/bodies/10645.html) | 5 | Pending |
-| 6. Ovens and steam ovens | /oven-removal/ [oven-removal](../content/bodies/oven-removal.html) | /zh/棄置焗爐/ [oven-removal-zh](../content/bodies/oven-removal-zh.html) | 5 | Pending |
-| 7. Televisions | /television-removal/ [8606](../content/bodies/8606.html) | /zh/棄置電視/ [10722](../content/bodies/10722.html) | 5 | Pending |
-| 8. Computers | /computer-recycling/ [8645](../content/bodies/8645.html) | /zh/棄置電腦/ [10738](../content/bodies/10738.html) | 6 | Pending |
+| 2. Washers and dryers | /washer-dryer-removal/ [8560](../content/bodies/8560.html) | /zh/棄置洗衣機及乾衣機/ [10640](../content/bodies/10640.html) | 6 | Published and verified 1 January 2027. IndexNow pending |
+| 3. Air conditioners | /air-conditioner-removal/ [8547](../content/bodies/8547.html) | /zh/棄置冷氣機/ [10627](../content/bodies/10627.html) | 5 | Stages 1–4 reviewed locally. Unpublished |
+| 4. Dishwashers | /dishwasher-removal/ [8732](../content/bodies/8732.html) | /zh/棄置洗碗機/ [10635](../content/bodies/10635.html) | 6 | Reviewed locally, unpublished |
+| 5. Microwaves | /microwave-disposal/ [8739](../content/bodies/8739.html) | /zh/棄置微波爐/ [10645](../content/bodies/10645.html) | 5 | Reviewed locally, unpublished |
+| 6. Ovens and steam ovens | /oven-removal/ [oven-removal](../content/bodies/oven-removal.html) | /zh/棄置焗爐/ [oven-removal-zh](../content/bodies/oven-removal-zh.html) | 5 | Reviewed locally, unpublished |
+| 7. Televisions | /television-removal/ [8606](../content/bodies/8606.html) | /zh/棄置電視/ [10722](../content/bodies/10722.html) | 5 | Reviewed locally, unpublished |
+| 8. Computers | /computer-recycling/ [8645](../content/bodies/8645.html) | /zh/棄置電腦/ [10738](../content/bodies/10738.html) | 6 | Reviewed locally, unpublished |
 | 9. Printers and copiers | /printer-recycling/ [8651](../content/bodies/8651.html) | /zh/棄置打印機/ [10743](../content/bodies/10743.html) | 5 | Pending |
 | 10. Electronic waste | /electronic-waste-disposal/ [8632](../content/bodies/8632.html) | /zh/棄置電子廢物/ [10746](../content/bodies/10746.html) | 5 | Pending |
+
+### Preparation moved into FAQs, 1 January 2027
+
+Latest local revision for both languages supersedes the earlier standalone preparation rows. Refrigerator now has nine FAQs covering preparation, connections and leak precautions. Computer keeps six and e-waste keeps five, with backup, data erasure, accessories and damage guidance in the answers. Removed the refrigerator and computer preparation photos. E-waste preparation was text-only. Its full redesign is still pending. All three focused checks passed at 18 widths. Verified keyboard operation at 390, 744 and 1440px. Unpublished.
+
+### Computer baseline, 1 January 2027
+
+- Completed both pages using the TV layout. Preserved original anchor IDs, six FAQ questions, review names, SEO fields and schema against production. Compared 14 browser widths with TV, checked tablet photo limits, keyboard disclosures, hover with reduced motion, pricing, WhatsApp and ten local destinations per language. The --computer check passed at 18 widths with zero failures or manual items. Offline safeguards passed. No publication or IndexNow.
+
+- Paid collection for one computer or an office or school clearance. Exact-path Hong Kong mobile Search Console data for 1–28 December 2026 included “recycle laptop near me”, “where to throw away laptop”, 回收電腦 and 掉電腦. Sparse query data may be incomplete.
+- [Union Goodrich](https://www.uniongoodrich.com/) and [翼電腦](https://www.wingscomputer.com.hk/) advertise specialist data services. Keep Speedy Move’s exclusions visible and explain customer preparation before collection. Separate paid removal from eligible government pickup using the [English](https://www.wastereduction.gov.hk/en-hk/waste-reduction-programme/weee-hk) and [Chinese](https://www.wastereduction.gov.hk/zh-hk/waste-reduction-programme/weee-hk) guidance.
+- Saved local and live evidence before editing. Matching SEO titles, H1s, descriptions, canonicals, schema, review names, FAQ questions, links and anchors. Keep these SEO fields, electronics reviews, equipment photos, price and exceptions. Keep six FAQ topics, server access, battery limits and data responsibilities. Merge coverage and quote details into fees. Use the latest TV rows for bulk clearance and preparation, recycling cards and inline links to replace duplicate guides.
+
+### Television baseline, 1 January 2027
+
+- Latest local revision shortened model and accessory lists, clarified bracket photos and assessment, and replaced the accessory FAQ with the second-hand TV purchase question. Resale guidance now sits in that FAQ. Both languages passed the 18-width checker and 14-width browser checks. Unpublished.
+
+- Both pages now follow the latest oven layout with three steps, three type tiles, wall and accessory rows, recycling cards and five FAQs. Reused existing photos. Verified all prior IDs, titles, descriptions, canonicals, schema, review names and FAQ questions against production. Compared 14 widths against oven pages, including 480px tablet photo limits. Checked ten local destinations per language, pricing, WhatsApp, images, keyboard disclosures and reduced-motion hover. The --tv checker passed at 18 widths with no manual items. Offline safeguards passed. No deployment or IndexNow.
+
+- Paid WhatsApp enquiries for old or damaged TV pickup and assessed wall removal. Exact-page Hong Kong mobile GSC, 1–28 December 2026. English queries included “broken led tv sell”, “donate tv to charity” and “drop off tv”. Chinese included crt電視回收, 回收電視價錢 and 掉電視機. Query data can be partial.
+- [Junk Removal HK](https://junkremoval.hk/en/dispose/tv/) covers wall mounts. [米舖](https://www.mestore.hk/index.php?information_id=3&route=information%2Finformation) distinguishes stand and wall installations. Keep bracket assessment and wall repair exclusions explicit. Verified free collection guidance against [English](https://www.wastereduction.gov.hk/en-hk/waste-reduction-programme/weee-hk) and [Chinese](https://www.wastereduction.gov.hk/zh-hk/waste-reduction-programme/weee-hk) government pages. Separate this from paid removal and buyback.
+- Saved both local and production baselines before editing. Matching titles, descriptions, H1s, canonicals, schema, review names, questions, IDs and links. Preserve SEO, electronics reviews, hero, pricing and bracket photos, minimum, access costs, battery restrictions, older models and five FAQ topics. Move quote and area details into fees. Use related links inline. Keep no-buyback wording in the alternatives disclosure.
+
+### Oven baseline, 1 January 2027
+
+- Latest owner revision removes the standalone steam oven row and photo. Keep the mention in the types section, all five FAQs and the SEO titles. The commercial photo now sits on the right on desktop. Both local layouts passed the 14-width browser comparison.
+
+- Completed both local pages with three steps, three type tiles, built-in, steam and commercial rows, and three recycling cards. Preserved all five FAQ questions, prior anchor IDs, titles, H1s, descriptions, canonicals, schema and review names. Compared with microwave pages at 14 widths. Checked image loading, tablet cap, keyboard, reduced-motion hover, WhatsApp, pricing and 11 internal destinations per language. Offline safeguards passed. The --oven check passed at 18 widths. Reviewed and retained 須另行評估 in the cabinet FAQ because it identifies a separate assessment. No publication or IndexNow.
+
+- Paid WhatsApp enquiries for fitted, steam and commercial oven removal. Hong Kong mobile Search Console, exact landing pages, 1–28 December 2026. No reported English query rows. Chinese included 蒸焗爐回收, 搬爐 and 坐枱式. Results may omit anonymised queries.
+- [ROBAM HK](https://www.robam.com.hk/en/fee-schedule/) distinguishes dismantling and removal. [Bosch HK](https://www.bosch-home.com.hk/zh/c/spotlight/blt65767b390cfb0d5a/kitchen-modification-services) distinguishes cabinet work. Clarify ordinary dismantling with disposal and separate cabinetry assessment. Keep [professional gas disconnection](https://www.emsd.gov.hk/gsp/en/b04.html) visible before booking.
+- Saved live and local page evidence. Titles, H1s, descriptions, canonicals, schema, review names, FAQ questions, links and IDs matched. Both parent pages link to the correct oven route. Preserve SEO, reviews, service photos, HK$980 minimum, fee exceptions and all five FAQ topics. Move quote and area details into fees, preparation into FAQs and recycling alternatives into a disclosure. Replace manual guides with inline destinations. Follow the latest microwave page.
+
+### Microwave baseline, 1 January 2027
+
+- Completed both local pages. One built-in assessment row, three model tiles, three recycling cards and five concise FAQs. No model dropdown. Preserved SEO, review names and all original anchor IDs against production. Checked 10 internal destinations per language, reduced-motion hover, keyboard controls, loading and layout against dishwasher at 14 widths from 320 to 1440px. Both --microwave and --dishwasher passed at 18 widths. Offline safeguards passed. Awaiting owner review. No publication or IndexNow.
+
+- Paid WhatsApp pickup enquiries, including fitted units. Hong Kong mobile GSC, exact URLs, 1–28 December 2026. English queries included “microwave disposal near me” and “where do i dispose of a microwave”. Chinese included 回收微波爐 (4 clicks), 免費上門回收微波爐 (2), 微波爐 棄置 and 微波爐回收. Queries may be partial. Keep the HK$980 minimum clear from the hero and separate self-delivery from paid pickup.
+- [Bye Bye Junk](https://www.byebyejunk.hk/) offers multiple enquiry channels. [回收易](https://recycleeasyhk.com/) emphasises valuation. Keep our photo quote and no-buyback policy clear. [ALBA](https://weee.com.hk/hk/faq/) directs microwave enquiries to local collection points. Retain conditional GREEN@COMMUNITY guidance in both languages.
+- Saved both live and localhost baselines before editing. Titles, descriptions, H1s, canonicals, schema, review names, FAQ questions, anchors and links matched. Keep those SEO fields, original hero, pricing, model and fitting photos, reviews and terms. Move coverage and quote details into fees, preparation into the five FAQs, reuse and self-delivery into recycling. Use inline links instead of old guide cards and remove duplicate sections. Follow the latest dishwasher layout without the model dropdown.
+
+### Dishwasher review, 1 January 2027
+
+- Latest owner revision supersedes the initial model disclosure below. Shortened both hero subtitles, removed Sizes and Models / 尺寸及型號 and tightened all six FAQs. The focused 18-width check and keyboard checks passed locally. Unpublished.
+
+- Target paid WhatsApp enquiries for dishwasher removal, including fitted units. Read the original bodies before editing. Completed the production comparison, search and market research retrospectively. Exact-page Hong Kong mobile GSC data for 1–28 December 2026 showed no reported English query rows. Chinese queries included 洗碗機 回收, 洗碗機回收, 洗碗碟機, 回收商 and 嵌入式. Data may omit anonymised queries.
+- [Siemens HK](https://www.siemens-home.bsh-group.com.hk/en/kitchen-modifications-service) and [Bosch HK](https://www.bosch-home.com.hk/zh/service/kitchen-modification-services) cover kitchen modifications. Keep removal separate from specialist plumbing, fixed wiring and cabinet alterations. Retained conditional drop-off guidance with [English](https://www.wastereduction.gov.hk/en-hk/recycling-faq/greencommunity-faq) and [Chinese](https://www.wastereduction.gov.hk/zh-hk/recycling-faq/greencommunity-faq) official links. Confirm acceptance before transport.
+- Followed the AC layout. Retained the HK$980 minimum, agreed dismantling, access charges, receipt exceptions, installation-dependent timing, service photos, reviews, titles, schema and all five existing FAQs. Combined preparation into a sixth FAQ. Moved model variants, quote requirements, coverage and alternatives into disclosures. Replaced manual guides with contextual links, retaining original anchors. Removed redundant enquiry and recycling photos.
+- Both languages passed npm run check:consistency -- --dishwasher at 18 widths. Compared AC and dishwasher layouts at 14 widths from 320 to 1440px. Checked image loading, 480px cap, alternate desktop rows, keyboard disclosures, pricing hover with reduced motion, WhatsApp and 11 internal destinations per language. Offline safeguards passed. Owner visual review, publication and IndexNow remain separate.
 
 ## Design reference and decisions
 
@@ -54,7 +107,7 @@ Use the [furniture sub-service plan](furniture-sub-services-implementation-plan.
 
 ## Workflow and sign-off for each pair
 
-Complete these 10 procedures for every remaining pair. Do not start Stage 1 until procedures 1–3 are recorded.
+Follow the [shared 10-step procedure](sub-service-procedures.md) for every pair, including revisits. Report the first outstanding procedure before recommending a stage. Stage 1 is procedure 4 and requires recorded evidence for 1–3 in both languages. Repeat 8 and 9 after each implementation stage and record 10 after owner review.
 
 1. Record the paid enquiry, search intent and dated Hong Kong mobile Search Console queries by exact landing page for both languages. Flag partial or unavailable data.
 2. Compare production, local files and relevant Hong Kong competitors in English and Traditional Chinese. Record the review date and source links.
@@ -62,7 +115,7 @@ Complete these 10 procedures for every remaining pair. Do not start Stage 1 unti
 4. Stage 1: hero, process, pricing and reviews.
 5. Stage 2: types, preparation, access and specialist work.
 6. Stage 3: recycling, alternatives, areas, FAQs, guides and contact.
-7. Stage 4: full pair review against baselines and references.
+7. Stage 4: read-only full pair review against baselines and references.
 8. Check both languages at the planned widths, wrapping, crops, reading order, disclosures, keyboard, hover and reduced motion.
 9. Verify prices, translations, WhatsApp, links, official guidance, canonicals, headings, schema and reviews. Run the focused pair checker.
 10. Record results and gaps in this plan. Publish and IndexNow only with separate approval.
@@ -176,3 +229,26 @@ Gaps that need an owner decision before any copy change:
 Compared both local pages with Refrigerator Removal, Sofa Removal process wording, the 31 December baselines and the competitor notes above. Titles, descriptions, H1s, canonicals, reciprocal language links, Service schema and the existing social image were unchanged. Item pages do not emit FAQPage; that remains limited to the FAQ routes. Six visible FAQs match in both languages. `--washer` passed 18 widths on both routes with 0 failures. Page-body internal links returned 200. The pair remains unpublished.
 
 Remaining review items: type tiles still reuse older washer photos; Search Console query data is still unavailable; keyboard, hover and reduced-motion checks were not re-run in the browser on this pass. Hero support was later restored to name washer and dryer collection, including built-in models. The hose section, stacked section, quote checklist, hero and social image later received distinct approved photos.
+
+### Washer and Dryer Removal publication · 1 January 2027
+
+Published [English](https://speedy-move.com/washer-dryer-removal/) and [Traditional Chinese](https://speedy-move.com/zh/棄置洗衣機及乾衣機/) in dpl_6yB2NUJhj2KiszGNFB1cjynoviV3. Both have six FAQs, four tiles and updated descriptions and social image. No guide carousel or quote checklist. The pricing hover fix passed at 390 and 1440px along with keyboard and reduced-motion checks. The 18-width washer test and focused candidate and production checks passed. Confirmed Google verification file and account access. IndexNow remains separate.
+
+Pre-release Search Console check for Hong Kong mobile, 1–28 December 2026, exact paths, three-query sample. No English query rows returned. Chinese rows included 拆洗衣機, 乾衣機回收 and 二手洗衣機回收價格.
+
+Preflight required five new image entries. Staged checks caught stale FAQ counts and a missing contractor referral rule. Corrected both before promotion. Successful run 43.4s automated plus 11.2s approval. All attempts combined 121.9s automated, mainly repeated staging after guard corrections.
+
+### Air Conditioner Removal · 1 January 2027
+
+Purpose and paid enquiry: WhatsApp photo quotes for accessible window units and removal of detached split equipment. Preserve the distinction between dismantling, paid collection and public recycling. Existing English and Chinese titles, H1s, five FAQ answers, photos, contacts and links captured before editing. Local and live titles match. Hong Kong mobile Search Console, exact URLs, 1–28 December 2026, four-query samples: removal of aircon unit and sell ac near me each had 1 click, ac refuse station and ac removal service had none. 冷氣回收 5/54 clicks/impressions, 冷氣機回收 2/17, 上門回收冷氣機 1/5 and 免費拆冷氣 1/9. [Green Recycle](https://greenrecyclehk.com/en/services/air-conditioners) distinguishes detached equipment. Keep our assessed window dismantling charge visible and avoid implying free dismantling.
+
+- Stage 1 retained the AC hero, H1, original review selection and quote photo. Reused the washer three steps, HK$980 minimum per collection and visible receipt conditions. Window dismantling costs extra and split dismantling is arranged separately. Quote requirements and district coverage moved into fees, preserving #quote-checklist and #service-areas.
+- Stage 2 retained three photo categories, two plus one on phones and three from 768px. Portable, multi-split and central equipment remain in text. Reused the photo request and carrying images for alternating sections on access, brackets, reinstatement and safe preparation.
+- Stage 3 followed the latest washer ending. Three recycling, donation and disposal cards use 960px maximum desktop width. Kept the [official recycling information](https://www.wastereduction.gov.hk/en-hk/waste-reduction-programme/weee-hk) separate from paid work. Removed the manual guide grid and blog-index prompt, retaining the relevant deep links inline. All five FAQ answers per language unchanged, including the 30–60 minute window-unit duration. No new assets.
+- Stage 4 passed 17 planned widths, focused --ac checks at 18 widths, affected UI, heading inventory, language switches, keyboard, hover, reduced motion, image loading, local internal links and anchors, and TypeScript. Compared metadata, schema, reviews and FAQs with live pages. Verified three AC columns and four washer columns at 768 and 1440px. No publication or IndexNow. Release checker reconciled locally on 1 January 2027. The offline suite verifies the exact 127-route authoring inventory, excluding the two locally discontinued tyre pages. All 88 release tests passed. The separate Junk Removal diagnostic now passes at 29 widths in both languages after the local award and checker updates. Isolate shared changes and run the guarded checks only when publication is authorised.
+
+- AC review update. Removed Preparing for Collection / 上門清走前的準備 and the carrying photo from both pages. Kept the split-system notice and five FAQs, including preparation and refrigerant safety. Both local AC and affected UI checks passed. Checker fingerprint reconciled after AC and Junk Removal updates. Local checks now flag stale approvals. Follow the checker review procedure in AGENTS.md after future changes. All 89 offline tests passed.
+
+### Washer recycling card update · 1 January 2027
+
+Published both languages in dpl_Fyrz6QSdJeyVjojqXnnM3TksRdP9. Verified the 960px grid with 304px cards and 24px gaps at 1024 and 1440px, unchanged layouts at 390 and 1023px, and Search Console access. CSS only. No IndexNow submission.

@@ -1,0 +1,289 @@
+{
+  "path": "/piano-removal/",
+  "local": {
+    "title": "Piano Removal & Disposal Hong Kong | Speedy Move",
+    "meta": [
+      "<link rel=\"alternate\" hreflang=\"en-HK\" href=\"https://speedy-move.com/piano-removal/\">",
+      "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://speedy-move.com/piano-removal/\">",
+      "<link rel=\"alternate\" hreflang=\"zh-HK\" href=\"https://speedy-move.com/zh/%E6%A3%84%E7%BD%AE%E9%8B%BC%E7%90%B4/\">",
+      "<link rel=\"canonical\" href=\"https://speedy-move.com/piano-removal/\">",
+      "<meta name=\"description\" content=\"Piano disposal in Hong Kong from HK$980. We collect upright, grand and digital pianos, including broken instruments. Get a free quote on WhatsApp.\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<meta name=\"twitter:description\" content=\"Piano disposal in Hong Kong from HK$980. We collect upright, grand and digital pianos, including broken instruments. Get a free quote on WhatsApp.\">",
+      "<meta name=\"twitter:image\" content=\"https://speedy-move.com/piano-removal/preparation-share.jpg\">",
+      "<meta name=\"twitter:title\" content=\"Piano Removal &amp; Disposal Hong Kong | Speedy Move\">",
+      "<meta property=\"og:description\" content=\"Piano disposal in Hong Kong from HK$980. We collect upright, grand and digital pianos, including broken instruments. Get a free quote on WhatsApp.\">",
+      "<meta property=\"og:image\" content=\"https://speedy-move.com/piano-removal/preparation-share.jpg\">",
+      "<meta property=\"og:locale\" content=\"en_HK\">",
+      "<meta property=\"og:site_name\" content=\"Speedy Move\">",
+      "<meta property=\"og:title\" content=\"Piano Removal &amp; Disposal Hong Kong | Speedy Move\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:url\" content=\"https://speedy-move.com/piano-removal/\">"
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://speedy-move.com/piano-removal/#page",
+            "url": "https://speedy-move.com/piano-removal/",
+            "name": "Piano Removal",
+            "inLanguage": "en-HK",
+            "isPartOf": {
+              "@id": "https://speedy-move.com/#website"
+            },
+            "mainEntity": {
+              "@id": "https://speedy-move.com/piano-removal/#service"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://speedy-move.com/piano-removal/#service",
+            "name": "Piano Removal",
+            "url": "https://speedy-move.com/piano-removal/",
+            "serviceType": "Piano Removal",
+            "provider": {
+              "@id": "https://speedy-move.com/#business",
+              "@type": "LocalBusiness",
+              "name": "Speedy Move",
+              "url": "https://speedy-move.com/",
+              "image": "https://speedy-move.com/wp-content/uploads/speedy-move-home-share.jpg",
+              "logo": "https://speedy-move.com/wp-content/uploads/2023/10/Junk-removal-Hong-Kong-2.png",
+              "sameAs": [
+                "https://www.facebook.com/SpeedyMoveHK/",
+                "https://www.instagram.com/speedymovehk/",
+                "https://www.linkedin.com/company/speedymovehk/"
+              ],
+              "telephone": "+85298477838",
+              "email": "info@speedy-move.com",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Room N, 9/F, Kwun Tong Industrial Centre, 460 Kwun Tong Road",
+                "addressLocality": "Kowloon",
+                "addressRegion": "Hong Kong",
+                "addressCountry": "HK"
+              },
+              "areaServed": "Hong Kong"
+            },
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Hong Kong"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Furniture Disposal",
+            "item": "https://speedy-move.com/furniture-disposal/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Piano Removal",
+            "item": "https://speedy-move.com/piano-removal/"
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "Piano Removal",
+      "How piano collection works",
+      "Piano removal prices",
+      "Included in your quote",
+      "Customer Reviews",
+      "Piano collection from your home",
+      "Types of pianos we collect",
+      "Upright and console pianos",
+      "Grand and baby grand pianos",
+      "Digital pianos and keyboards",
+      "Moving a piano through narrow entrances",
+      "Piano recycling and donation",
+      "Recycling",
+      "Donation",
+      "Other options",
+      "Government recycling rules for pianos",
+      "Piano disposal vs moving",
+      "Piano removal areas",
+      "Piano removal FAQs",
+      "Get a free piano removal quote",
+      "Contact Info"
+    ],
+    "links": [
+      [
+        "Get a WhatsApp quote",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "Furniture Disposal",
+        "/furniture-disposal/"
+      ],
+      [
+        "What to send for a quote →",
+        "#quote-checklist"
+      ],
+      [
+        "View our pricing guide",
+        "/pricing/"
+      ],
+      [
+        "Get a WhatsApp quote",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "5.0404 reviewsRead all reviews→",
+        "https://share.google/3IVMyLSjZERIBvTpV"
+      ],
+      [
+        "sofas, beds, mattresses, wardrobes or tables",
+        "/furniture-disposal/"
+      ],
+      [
+        "Read our donation guide",
+        "/donation/"
+      ],
+      [
+        "View 1823 disposal guidance",
+        "https://www.1823.gov.hk/en/faq/there-is-no-refuse-collection-service-near-my-home-how-should-i-dispose-household-refuse"
+      ],
+      [
+        "piano moving",
+        "/moving/"
+      ],
+      [
+        "Find your service area",
+        "/locations/"
+      ],
+      [
+        "More frequently asked questions",
+        "/faq/"
+      ],
+      [
+        "Terms and Conditions",
+        "/terms-conditions/"
+      ],
+      [
+        "Get a WhatsApp quote",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "WhatsApp: (852) 9847 7838",
+        "https://wa.me/85298477838"
+      ],
+      [
+        "Call: (852) 9847 7838",
+        "tel:+85298477838"
+      ],
+      [
+        "Email: info@speedy-move.com",
+        "mailto:info@speedy-move.com"
+      ]
+    ],
+    "anchors": [
+      "furniture-collection-process",
+      "furniture-quote",
+      "collection-scope",
+      "piano-options",
+      "service-areas",
+      "quote-checklist"
+    ],
+    "photos": [
+      [
+        "/piano-removal/wrapping.webp",
+        "Movers securing a padded blanket around a piano with plastic wrap"
+      ],
+      [
+        "/piano-removal/measuring.webp",
+        "Mover measuring the width of an upright piano"
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa-%2FALV-UjVP2PeKDVVCcL422K-DXKGqUdaLaqZsmLRk1DQnjEZVHTnOe_E%3Ds120-c-rp-mo-br100",
+        ""
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocIa--ytBZxHr88V3J7Rfl32ZLDZcOQ6hIdIqrWC-u0OOlirkA%3Ds120-c-rp-mo-ba12-br100",
+        ""
+      ],
+      [
+        "/api/gbp/photo/?src=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocKGnipDq8QFcTqoR_GwgzpzSSg9SzBOyzZohUty8D_m9hrZMQ%3Ds120-c-rp-mo-ba12-br100",
+        ""
+      ],
+      [
+        "/furniture-disposal/piano.webp",
+        "Movers handling an upright piano"
+      ],
+      [
+        "/piano-removal/upright.webp",
+        "Walnut upright piano in a living room"
+      ],
+      [
+        "/piano-removal/baby-grand.webp",
+        "Black baby grand piano with its lid raised"
+      ],
+      [
+        "/wp-content/uploads/piano-768x511.jpg",
+        ""
+      ],
+      [
+        "/piano-removal/doorway.webp",
+        "Mover checking doorway clearance for an upright piano"
+      ],
+      [
+        "/piano-removal/donation.webp",
+        "A well-kept upright piano with a bench and open sheet music by a window"
+      ],
+      [
+        "/locations/quarry-bay/access.webp",
+        "Lift entrances and turning space"
+      ],
+      [
+        "/whatsapp.svg",
+        ""
+      ]
+    ],
+    "hero": "--hero:url(\"/piano-removal/preparation.webp\");background-position:25% 10%;--bedding-edge:55%;--bedding-middle:45%",
+    "reviews": [
+      [
+        "2025-07-09T10:46:47.365473Z",
+        "Stephanie Cuvelier I had a great experience with Speedy Move. They had exceptional customer service and were super prompt with responding on WhatsApp. They were able to give me a quotation with no hidden costs, and were extremely efficient in setting an appointment to remove the piano for me. I highly recommend Speedy Move for their professionalism and efficiency in handling my removal needs."
+      ],
+      [
+        "2026-05-10T23:59:32.335717Z",
+        "Ching-tsz Yu (Translated from Chinese) Thank you to the Speedy Move team for their help and hard work clearing the rubbish within the agreed time. In our old walk-up building, residents were coming and going. The crew politely let them use the stairs first, which really put me at ease."
+      ],
+      [
+        "2026-07-06T13:46:00.828862Z",
+        "Terese Lee July 6, 2026 JASON cleared away our heavy old sofabed and two very tall closets efficiently, carefully and speedily—most pleased with the GREAT service and the very fair price. The dispatcher was VERY GOOD in arranging a time for removal that perfectly suited our tight schedule. WE HIGHLY RECOMMEND THIS HONEST NO-NONSENSE GET THE JOB DONE super company. They REALLY ARE as good as all their fabulous reviews."
+      ]
+    ],
+    "faq": [
+      "Can you collect a broken or very old piano?Yes. Tell us if the piano is unstable or has loose parts, damaged keys or broken pedals.",
+      "Can you carry a piano down stairs without a lift?We assess walk-ups and village houses from photos and measurements of each flight, landing and turn. Stair carrying is included in the agreed quote.",
+      "How long does it take to remove an upright piano?A standard upright usually takes less than an hour after arrival. Tight turns or stairs can add time.",
+      "Can you collect grand and baby grand pianos?Yes. Include the piano’s dimensions, the lift entrance and interior measurements, and photos of tight turns.",
+      "What if renovations have narrowed the piano’s exit route?Show the route as it is now, including new partitions, doors or fitted furniture. We’ll reassess clearance before booking."
+    ],
+    "copy": [
+      "Piano Removal Piano disposal from HK$980. Get a WhatsApp quote",
+      "How piano collection works Send photos. WhatsApp us photos of your piano. Get a free quote. We usually quote within 10 minutes once we have enough details. Same-day collection. Depending on availability, we can arrive in as little as 1 hour. Sit back and relax. We’ll call 15–30 minutes before we arrive.What to send for a quote →",
+      "Piano removal prices Our minimum charge is HK$980, even for one piano. Your quote depends on the piano’s size and weight, access, the vehicle needed and any additional items. Included in your quote Collection from inside your property Labour, stair carrying, extra carrying distance and loading Transport and standard disposal fees Only parking and Discovery Bay vehicle entry fees are extra, at cost against receipts. View our pricing guideGet a WhatsApp quote",
+      "Piano collection from your home Leave your piano in place, remove personal items and clear the route. We collect old and broken pianos from homes, music rooms and offices. Once our crew arrives, removing a standard upright piano usually takes less than an hour. Collecting your piano together with sofas, beds, mattresses, wardrobes or tables usually costs less than booking separately. Expecting a replacement? Send the delivery date so we can check availability.",
+      "Types of pianos we collect We accept all brands, including Yamaha, Kawai, Steinway and Baldwin. Upright and console pianosTraditional uprights and compact consoles, including older pianos with damaged keys or pedals. Grand and baby grand pianosFor grand, baby grand and parlour pianos, we check doorways, turning space and lift dimensions. Digital pianos and keyboardsDigital pianos, electronic keyboards and organs with or without stands and pedals, plus toy pianos.",
+      "Moving a piano through narrow entrances Renovations or new furniture may have changed the route. We check doorways, corridors, turns, stairs, landings and lift dimensions, including the entrance. Check goods-lift booking rules and tell us if your building requires lift or floor protection. We include agreed protection in your quote. The piano’s weight and the distance to the truck affect how many crew members are needed. Remote locations or restricted access can add travel time. We remove pianos intact. We don’t dismantle them or offer cranes or external hoisting. If the route is unsuitable, we’ll tell you before booking.",
+      "Piano recycling and donation Recycling We normally take suitable pianos to a recycling facility first. Depending on the instrument, wood, cast iron, steel strings, metal fittings, felt and electronic components may be recovered. If the facility declines the piano, we arrange appropriate disposal. Donation For playable or repairable pianos, contact music schools, charities, community or retirement centres, service clubs or after-school programmes. Space, repairs and transport costs may affect acceptance. Send photos, dimensions and any known brand, model and age. Describe missing keys, pedal faults, playing condition and repairs. Confirm acceptance, access and delivery times before booking paid transport. Read our donation guide. Other options You could ask a second-hand dealer for a valuation, list the piano on Carousell or offer it to friends or family. Speedy Move doesn’t buy pianos or offer free collection.",
+      "Government recycling rules for pianos Government guidance allows residents to take unwanted furniture to public refuse collection points managed by the Food and Environmental Hygiene Department. It doesn’t confirm free piano collection from your home. Check whether the site accepts whole pianos and ask about requirements before arranging your own crew and vehicle. View 1823 disposal guidance",
+      "Piano disposal vs moving ServiceWhen to choose it DisposalWe collect unwanted pianos for recycling or disposal. MovingKeeping your piano? We quote for piano moving separately via WhatsApp based on access at both addresses. Donation deliveryOnce the recipient accepts, we can quote for paid delivery.",
+      "Piano removal areas We collect pianos across all 18 districts of Hong Kong, including the outlying islands.For village houses, remote locations or restricted vehicle access, send the estate or village name and nearest accessible road.Find your service area",
+      "Piano removal FAQsCan you collect a broken or very old piano?Yes. Tell us if the piano is unstable or has loose parts, damaged keys or broken pedals.Can you carry a piano down stairs without a lift?We assess walk-ups and village houses from photos and measurements of each flight, landing and turn. Stair carrying is included in the agreed quote.How long does it take to remove an upright piano?A standard upright usually takes less than an hour after arrival. Tight turns or stairs can add time.Can you collect grand and baby grand pianos?Yes. Include the piano’s dimensions, the lift entrance and interior measurements, and photos of tight turns.What if renovations have narrowed the piano’s exit route?Show the route as it is now, including new partitions, doors or fitted furniture. We’ll reassess clearance before booking.More frequently asked questions",
+      "Get a free piano removal quote Photos of the whole piano, its type and approximate dimensionsAddress, floor and photos of narrow openings, lifts, stairs and landingsRoute to the loading area, carrying distance and building restrictionsPreferred date and time, delivery or handover deadline We don’t buy pianos. Same-day or next-day slots depend on access, crew and building arrangements. Terms and Conditions For full flat or office clearances, photograph each room and all items to remove. We send a video after clearance. We provide free quotes through WhatsApp only, using your photos and details. No site visit or obligation to book. Get a WhatsApp quote",
+      "Contact Info WhatsApp: (852) 9847 7838 Call: (852) 9847 7838 Address: Room N, 9/F, Kwun Tong Industrial Centre, 460 Kwun Tong Road, Kowloon, Hong Kong Email: info@speedy-move.com"
+    ]
+  },
+  "productionDifferences": {}
+}

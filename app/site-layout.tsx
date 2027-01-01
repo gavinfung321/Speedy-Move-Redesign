@@ -62,7 +62,6 @@ const junkSpecialists: Record<string, [string, string]> = {
   "/hot-tub-removal/": ["Bathtubs & Hot Tubs", "浴缸及按摩浴缸"],
   "/renovation-waste-disposal/": ["Renovation Waste", "裝修廢料"],
   "/scrap-metal-disposal/": ["Scrap Metal", "廢金屬"],
-  "/tire-recycling/": ["Tyres", "車胎"],
 };
 
 const itemLabels: Record<string, [string, string]> = {

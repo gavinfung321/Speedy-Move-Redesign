@@ -58,7 +58,6 @@ const collectionAreas: Record<string, [heading: string, action: string, item: st
   "/renovation-waste-disposal/": ["Renovation waste collection areas", "collect renovation waste", "裝修廢料", "清理"],
   "/scrap-metal-disposal/": ["Scrap metal collection areas", "collect scrap metal", "廢金屬", "棄置"],
   "/television-removal/": ["Television collection areas", "collect televisions", "電視", "棄置"],
-  "/tire-recycling/": ["Tyre collection areas", "collect tyres", "廢車胎", "棄置"],
   "/trampoline-playset-removal/": ["Trampoline and playset removal areas", "remove trampolines and playsets", "彈床及遊樂設施", "棄置"],
   "/trash-removal/": ["Household waste collection areas", "collect household waste", "家居垃圾", "清理"],
   "/treadmill-removal/": ["Treadmill collection areas", "collect treadmills", "跑步機", "棄置"],

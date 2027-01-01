@@ -2,6 +2,30 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {gate,record}=require('./release-flow.cjs');
+test('local pre-upload fails closed on missing scope and incomplete source',t=>{
+  const {run}=require('./release-preflight.cjs');
+  const dir=temporary(t);
+  assert.throws(()=>run(dir,[]));
+  assert.throws(()=>run(dir,['/washer-dryer-removal/']),/Local pre-upload checks failed/);
+});
+test('offline projection enforces referral, metadata, language, schema and media checks',()=>{
+  const {validate}=require('./release-preflight.cjs');
+  const en='/washer-dryer-removal/',zh='/zh/washer/',pairs={[en]:zh,[zh]:en};
+  const pages=[en,zh].map(path=>({path,template:'item-service'}));
+  const html='<title>Title</title><meta name="description" content="Description">'+
+    pages.map(p=>'<link hreflang="x" href="https://speedy-move.com'+p.path+'">').join('')+
+    '<main><h1>Washer</h1><a href="https://wa.me/85260815096">6081 5096</a>'+
+    '<a href="https://wa.me/85298477838">Quote</a><img src="/photo.webp"></main>'+
+    '<script type="application/ld+json">{"@type":["WebPage","Service","BreadcrumbList"]}</script>';
+  for(const route of [en,zh]){
+    const check=(source,map=pairs)=>validate(route,source,pages,map,{'photo.webp':'hash'});
+    check(html);
+    assert.throws(()=>check(html,{[route]:pairs[route]}),/reciprocal pair/);
+    for(const [key,error] of [['6081 5096',/recycling contact/],['85298477838',/WhatsApp/],
+      ['Service',/Service/],['photo.webp',/unknown media/],['Description',/metadata/],
+      ['<h1>',/H1/],[zh,/language pair/]])assert.throws(()=>check(html.replace(key,'')),error);
+  }
+});
 test('renovation selection needs both bodies and the exact reviewed parent and layout files',()=>{
   const {renovationSelection}=require('./prepare-isolated-release.cjs');
   const id='c444f8e96d01a2c03c6ea24f7e9c96b5816839c267756de337af0f35daaf3cbb';
@@ -252,6 +276,32 @@ function temporary(t) {
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   return dir;
 }
+test('checker review binds both versions and never approves a concurrent or unrelated change',t=>{
+  const {approveChecker,verifyChecker,fingerprints}=require('./check-build.cjs');
+  const dir=temporary(t),file='scripts/check-consistency.cjs',lock=path.join(dir,'scripts/release-tools.json');
+  fs.mkdirSync(path.join(dir,'scripts'));
+  for(const name of overlay)fs.copyFileSync(path.join(root,name),path.join(dir,name));
+  const before=fs.readFileSync(lock,'utf8'),prior=verifyChecker(dir);
+  const changed=path.join(dir,file);
+  fs.appendFileSync(changed,'\n// reviewed\n');
+  const reviewed=fingerprints(dir)[file];
+  assert.throws(()=>verifyChecker(dir),/changed since review/);
+  assert.throws(()=>approveChecker(dir,'0'.repeat(64),reviewed),/stale/);
+  assert.throws(()=>approveChecker(dir,prior,'0'.repeat(64)),/changed during review/);
+  fs.writeFileSync(lock+'.review','busy');
+  assert.throws(()=>approveChecker(dir,prior,reviewed),{code:'EEXIST'});
+  assert.equal(fs.readFileSync(lock+'.review','utf8'),'busy');
+  fs.unlinkSync(lock+'.review');
+  const pkg=path.join(dir,'package.json');
+  fs.appendFileSync(pkg,' ');
+  assert.throws(()=>approveChecker(dir,prior,reviewed),/Other release tooling/);
+  assert.equal(fs.readFileSync(lock,'utf8'),before);
+  fs.copyFileSync(path.join(root,'package.json'),pkg);
+  approveChecker(dir,prior,reviewed);
+  assert.equal(verifyChecker(dir),reviewed);
+  assert.deepEqual(JSON.parse(fs.readFileSync(lock)),{...JSON.parse(before),[file]:reviewed});
+});
+
 test('combined session waits for staging, requires a separate exact approval and stops on failures',async()=>{
   const {workflow}=require('./release-session.cjs');
   const id='dpl_example',digest='2'.repeat(64),plan=path.resolve('plan.json');
@@ -441,6 +491,73 @@ function simulation(t) {
   };
   return {ops,state,dir};
 }
+test('recovery checks the exact staged pair without promotion or record writes',async t=>{
+  const {eligibility}=require('./release-flow.cjs'),{ops,state,dir}=simulation(t);
+  const routes=ops.scope(),before=ops.pages(prod);
+  const r={...receipt,previousSource:'parent',inputs:'selected',tooling:require('./check-build.cjs').overlay,
+    comparison:{routes,baseline:require('./release-pages.cjs').digest(before)}};
+  const reads={...ops,checkRecord(){},inputs:()=>r.inputs,treeStamp:()=>1,
+    production:async()=>{},baseline:()=>before,localScope:()=>routes,
+    current:()=>({deployment:r.previous,sha256:r.previousSource,folder:r.rollbackFolder,assetHash:'assets'})};
+  assert.deepEqual(await eligibility(r,reads),routes);
+  const fail=()=>{throw Error('blocked');};
+  for(const change of [{checkRecord:fail},{current:()=>({})},{inputs:()=>null},{stage:fail},{production:fail},
+    {localScope:()=>routes.slice(1)},{assetHash:()=>null},{project:()=>null},{baseline:()=>({})},
+    {inspect:()=>({...ops.inspect(r.id),readyState:'ERROR'})},{inspect:()=>({...ops.inspect(r.id),url:'wrong'})},
+    {treeStamp:(()=>{let n=0;return ()=>n++;})()}])
+    await assert.rejects(eligibility(r,{...reads,...change}));
+  for(const change of [{inputs:null},{changes:[]},{tooling:[]},{comparison:null},{id:r.previous}])
+    await assert.rejects(eligibility({...r,...change},reads));
+  assert.equal(state.calls,0);
+  assert.deepEqual(fs.readdirSync(dir),['current.json']);
+});
+test('recovery fingerprints honor selected files and reject path traversal',t=>{
+  const {inputHash}=require('./release-flow.cjs'),dir=temporary(t);
+  fs.mkdirSync(path.join(dir,'app'));
+  const files=['app/site.css','app/globals.css'];
+  for(const f of files)fs.writeFileSync(path.join(dir,f),'original');
+  const hash=inputHash(files,dir);
+  fs.writeFileSync(path.join(dir,'app/other.css'),'draft');
+  assert.equal(inputHash([...files].reverse(),dir),hash);
+  fs.writeFileSync(path.join(dir,files[0]),'changed');
+  assert.notEqual(inputHash(files,dir),hash);
+  assert.throws(()=>inputHash(['app/../package.json'],dir));
+});
+test('slow release diagnostics use only completed intervals and never serialize event text',async()=>{
+  const {diagnose,breakdown}=require('./release-timing.cjs');
+  const info={id:'dpl_test',createdAt:100,ready:2000};
+  const events=['Restored build cache','Creating an optimized production build','Compiled successfully',
+    'Generating static pages using 3 workers (0/139)','Generating static pages (139/139) in 100ms',
+    'Deploying outputs...','private'].map((text,i)=>({created:150+i*100,text}));
+  const data={deployment:info.id,steps:[{label:'Vercel upload and build',ms:2400}],targetMs:60000,automatedMs:59999};
+  let calls=0;
+  const read=async()=>{calls++;return {info,events};};
+  await diagnose(data,read);
+  assert.equal(calls,0);
+  data.automatedMs++;
+  await diagnose(data,read);
+  assert.equal(calls,1);
+  assert.deepEqual(data.build,{remoteMs:1900,cliOverheadMs:500,installMs:null,buildGateMs:null,compileMs:100,
+    typeCheckMs:null,staticMs:100,outputMs:1350,cacheRestored:true});
+  assert(!JSON.stringify(data).includes('private'));
+  assert.equal(breakdown(info,[],1).cliOverheadMs,null);
+  await diagnose(data,async()=>{throw Error('private');});
+  assert.equal(data.build,null);
+  await diagnose(data,async()=>({info:{...info,id:'wrong'},events}));
+  assert.equal(data.build,null);
+});
+test('release failure survives missing diagnostics and retains staged ID without approval',async t=>{
+  const {report,timed,staged}=require('./release-timing.cjs'),dir=temporary(t);
+  const error=Error('review failed');
+  await assert.rejects(report('release-session',async()=>{
+    await timed('Vercel upload and build',async()=>staged('dpl_recover'));
+    throw error;
+  },dir,async()=>{throw Error('diagnostics unavailable');}),e=>e===error);
+  const data=JSON.parse(fs.readFileSync(path.join(dir,fs.readdirSync(dir)[0])));
+  assert.equal(data.deployment,'dpl_recover');
+  assert.equal(data.published,false);
+  assert.equal(data.outcome,'failed');
+});
 test('local classification cannot start discovery on identity failure',async t=>{
   const {ops}=simulation(t);
   let classified=false,discovered=false;
@@ -715,6 +832,129 @@ test('service styles prove both owners before upload and fail closed on mixed or
   assert.equal(run(next),null);
 });
 
+function serviceFixture(t){
+  const base=temporary(t),stage=temporary(t);
+  const css='app/globals.css',changes=[css,'content/bodies/8395.html','content/bodies/10683.html'];
+  const old='body{color:black}article.service-page:has(.other-types){color:red}';
+  const block='article.service-page:has(.sample-types){.card{padding:1rem;&::before { content: none; }}}';
+  const write=(dir,n,s)=>fs.writeFileSync(path.join(dir,n),s);
+  for(const dir of [base,stage]){
+    fs.mkdirSync(path.join(dir,'content/bodies'),{recursive:true});
+    fs.mkdirSync(path.join(dir,'app'));
+    for(const name of ['pages','language-pairs','body-index'])
+      fs.copyFileSync(path.join(root,'content',name+'.json'),path.join(dir,'content',name+'.json'));
+    for(const n of changes.slice(1))write(dir,n,dir===base?'original':'<div class="sample-types">Updated</div>');
+    write(dir,css,dir===base?old:'body{color:green}'+block);
+  }
+  const isolate=()=>require('./release-scope.cjs').isolateServicePair(base,stage,changes);
+  return {base,stage,css,changes,old,block,write,isolate};
+}
+function separateStyles(t){
+  const f=serviceFixture(t),{base,stage,css,changes,block,old,write}=f;
+  const sheet='app/services/sample.css',entry='app/site.css';
+  const imports='@import "./globals.css";\n@import "./review-controls.css";\n';
+  const next=imports.replace('@import "./review','@import "./services/sample.css";\n@import "./review');
+  for(const n of changes.slice(1))fs.copyFileSync(path.join(stage,n),path.join(base,n));
+  write(base,css,old+block);
+  write(base,entry,imports);
+  write(stage,entry,next);
+  write(stage,css,'body{display:none}');
+  fs.mkdirSync(path.join(stage,'app/services'));
+  write(stage,sheet,block+'\n');
+  changes.splice(1,2,entry,sheet);
+  const receipt={stage,rollbackFolder:base};
+  return {...f,receipt,sheet,entry,next,read:(dir,n)=>fs.readFileSync(path.join(dir,n),'utf8')};
+}
+test('service CSS migration copies only the verified wrapper, with a review of all three files',t=>{
+  const {base,stage,css,sheet,entry,next,receipt,read,write,isolate,block,old}=separateStyles(t);
+  isolate();
+  assert.equal(read(stage,css),old);
+  assert.equal(read(base,css),old+block);
+  assert.deepEqual(scope(receipt),['/sofa-removal/','/zh/棄置梳化/']);
+  const review=require('./release-scope.cjs').styleReview;
+  assert.deepEqual(review(receipt).migration.map(x=>x.file),[css,sheet,entry]);
+  for(const [n,bad] of [[sheet,block.replace('1rem','2rem')],[css,old+'body{}'],[entry,next+next]]){
+    const good=read(stage,n);
+    write(stage,n,bad);
+    assert.equal(scope(receipt),null);
+    assert.equal(review(receipt),undefined);
+    write(stage,n,good);
+  }
+  write(stage,sheet,block+'body{}');
+  assert.throws(isolate,/unchanged rules/);
+});
+test('later dedicated CSS edits enforce the same pair, imports and selector boundaries',t=>{
+  const {base,stage,css,old,sheet,entry,next,receipt,write,isolate,block}=separateStyles(t);
+  isolate();
+  fs.mkdirSync(path.join(base,'app/services'));
+  write(base,css,old);
+  write(base,entry,next);
+  write(base,sheet,block+'\n');
+  const edit=block.replace('1rem','2rem');
+  const run=text=>{write(stage,sheet,text);return scope(receipt);};
+  const pair=['/sofa-removal/','/zh/棄置梳化/'];
+  assert.deepEqual(run(edit),pair);
+  assert.equal(require('./release-scope.cjs').styleReview(receipt).file,sheet);
+  for(const bad of [edit+'body{}',edit+edit,edit.replace('sample-types','other-types'),
+    edit.replace('.card','& + aside'),edit.replace('2rem','url(/image)'), '@import "x";'+edit])
+    assert.equal(run(bad),null);
+  write(stage,'content/bodies/8395.html','<div class="sample-types">New</div>');
+  assert.deepEqual(run(edit),pair);
+  write(stage,'content/bodies/5195.html','unrelated');
+  assert.equal(run(edit),null);
+});
+test('service isolation retains base CSS, rechecks ownership and works after another release',t=>{
+  const {base,stage,css,changes,old,block,write,isolate}=serviceFixture(t);
+  const read=dir=>fs.readFileSync(path.join(dir,css),'utf8');
+  const routes=()=>scope({stage,rollbackFolder:base});
+  const pair=['/sofa-removal/','/zh/棄置梳化/'];
+  isolate();
+  assert.equal(read(base),old);
+  assert.equal(read(stage),old+'\n'+block+'\n');
+  assert.deepEqual(routes(),pair);
+  write(stage,css,read(stage)+'body{color:blue}');
+  assert.equal(routes(),null);
+  const newer=old+block+'footer{display:grid}';
+  write(base,css,newer);
+  for(const n of changes.slice(1))write(base,n,'<div class="sample-types">Earlier</div>');
+  write(base,css,newer.replace('.card','\n.card'));
+  write(stage,css,block.replace('.card','\r\n.card'));
+  assert.throws(isolate,/unchanged service CSS/);
+  write(base,css,newer);
+  write(stage,css,block.replace('1rem','2rem')+'nav{display:none}');
+  isolate();
+  assert.equal(read(stage),newer.replace('1rem','2rem'));
+  assert.deepEqual(routes(),pair);
+  write(stage,'content/bodies/5195.html','<div class="sample-types"></div>');
+  assert.equal(routes(),null);
+});
+test('service isolation refuses ambiguous, mixed-language and unsafe changes',t=>{
+  const {base,stage,css,changes,block,write,isolate}=serviceFixture(t);
+  for(const bad of [block+block,block.replace('.card','& + body'),block.replace('.card','+ aside'),
+    block.replace('1rem','url(/photo)'),block.replace('.card','@font-face'),block+' .sample-types{color:red}']){
+    write(stage,css,bad);
+    assert.throws(isolate);
+    assert.equal(fs.readFileSync(path.join(stage,css),'utf8'),bad);
+  }
+  write(stage,css,block);
+  write(base,changes[1],'<div class="sample-types"></div>');
+  assert.throws(isolate,/ownership changed/);
+  write(base,changes[1],'original');
+  write(stage,'content/bodies/5195.html','<div class="sample-types"></div>');
+  assert.throws(isolate,/Ambiguous/);
+  write(stage,changes[2],'original');
+  changes[2]='content/bodies/5195.html';
+  assert.throws(isolate,/bilingual/);
+});
+test('publication tools reject linked worktrees, isolated copies and a different working directory',t=>{
+  const maintained=require('./release-workspace.cjs');
+  const primary=temporary(t),linked=temporary(t),isolated=temporary(t);
+  fs.mkdirSync(path.join(primary,'.git'));
+  fs.writeFileSync(path.join(linked,'.git'),'gitdir: '+path.join(primary,'.git/worktrees/task'));
+  assert.doesNotThrow(()=>maintained(primary,primary));
+  for(const [dir,cwd] of [[linked,linked],[isolated,isolated],[primary,linked],[linked,primary]])
+    assert.throws(()=>maintained(dir,cwd),/maintained workspace/);
+});
 test('publication defaults to the guarded session and preparation stays local',()=>{
   const {cli}=require('./prepare-isolated-release.cjs'),args=['base','content/bodies/8395.html'];
   assert.deepEqual(cli(args),{action:'prepare',args});
@@ -723,6 +963,35 @@ test('publication defaults to the guarded session and preparation stays local',(
   assert.deepEqual(cli(['--upload','--stage-only',...args]),{action:'stage',args:['--upload',...args]});
 });
 
+test('compact release output distinguishes each milestone and approval wait',()=>{
+  const {summary}=require('./release-timing.cjs');
+  const show=(action,extra={})=>summary({action,outcome:'passed',elapsedMs:70000,automatedMs:12000,approvalMs:58000,...extra});
+  assert.match(show('prepare'),/Local checks passed\. No upload/);
+  assert.match(show('stage'),/Staged only\. No promotion/);
+  assert.match(show('review'),/Review passed\. No promotion/);
+  assert.match(show('release-session'),/Review only\. No promotion.*12\.00s.*58\.00s/);
+  assert.match(show('release-session',{published:true,underTarget:true}),/^Publication verified.*12\.00s/);
+  assert.match(show('release-session',{published:true,automatedMs:60000,underTarget:false}),/target missed/);
+  const failed={outcome:'failed',steps:[]};
+  assert.match(show('release-session',failed),/No upload attempted/);
+  failed.steps.push({label:'Vercel upload and build'});
+  assert.match(show('release-session',failed),/No promotion/);
+  failed.steps.push({label:'Promotion and live checks'});
+  assert.match(show('release-session',{...failed,failedStep:'Live check'}),/^Stopped at Live check.*unverified/);
+});
+test('nested failure reports the innermost step, preserves errors and keeps private details out of timings',async t=>{
+  const {report,timed,summary,detail}=require('./release-timing.cjs'),dir=temporary(t);
+  const failure=Error('private diagnostic');
+  await assert.rejects(report('prepare',()=>timed('Package',()=>timed('Verify',()=>{
+    detail('private success detail');
+    throw failure;
+  })),dir),error=>error===failure);
+  const data=JSON.parse(fs.readFileSync(path.join(dir,fs.readdirSync(dir)[0])));
+  assert.equal(data.failedStep,'Verify');
+  assert.match(summary(data),/^Stopped at Verify .*No upload attempted/);
+  assert.equal(data.steps.length,2);
+  assert(!JSON.stringify(data).includes('private'));
+});
 test('session timing separates approval wait and never counts review only as publication',async t=>{
   const dir=temporary(t),{report,timed}=require('./release-timing.cjs');
   await report('release-session',()=>timed('Waiting for approval',async()=>{}),dir);
@@ -792,6 +1061,31 @@ test('known families expand together and unknown changes block unproven releases
     'components/site-header.tsx','content/sections/junk-other.html','content/language-pairs.json',
     'next.config.ts','scripts/release-assets.json','package.json','proxy.ts'])
     assert.equal(classify(['content/bodies/4994.html',other]),null,other);
+});
+test('Junk Removal isolates both shared files and requires the full reviewed bilingual selection',t=>{
+  const {junkSelection,junkOverlay}=require('./prepare-isolated-release.cjs');
+  const parent='66f2932af47c82531b68fc1ee580f99a4df11a20cde3eaa1f388dee4dfad8bfe';
+  const selection=["app/globals.css","content/bodies/4994.html","content/bodies/6686.html","content/sections/junk-after-collection-zh.html","content/sections/junk-faq-zh.html","content/sections/junk-faq.html","content/sections/junk-items-zh.html","content/sections/junk-items.html","lib/home-layout.ts"];
+  assert(junkSelection(parent,[...selection].reverse()));
+  assert(!junkSelection('other',selection));
+  for(const f of selection)assert(!junkSelection(parent,selection.filter(n=>n!==f)));
+  for(const f of ['proxy.ts','content/pages.json',selection[0]])assert(!junkSelection(parent,[...selection,f]));
+  const base=temporary(t),draft=temporary(t),css='app/globals.css',layout='lib/home-layout.ts';
+  const block='article.junk-page:has(#junk-pricing) {\n  color: red;\n}';
+  const award='article.junk-page:has(#junk-pricing) .homepage-award figure img {\n  width:140px;\n}';
+  const shared='if (["junk-items-zh", "junk-home-comparison-zh"]';
+  for(const dir of [base,draft]){
+    for(const name of ['app','lib'])fs.mkdirSync(path.join(dir,name),{recursive:true});
+  }
+  fs.writeFileSync(path.join(base,css),'body{}\n'+block);
+  fs.writeFileSync(path.join(base,layout),'original '+shared);
+  const edited=block.replace('red','blue');
+  fs.writeFileSync(path.join(draft,css),'body{display:none}\n'+award+'\n'+edited);
+  const updated=shared.replace('["junk-items-zh"','["junk-items", "junk-items-zh"');
+  fs.writeFileSync(path.join(draft,layout),'unrelated '+updated);
+  assert.deepEqual(junkOverlay(base,draft),{[css]:'body{}\n'+award+'\n'+edited,[layout]:'original '+updated});
+  fs.appendFileSync(path.join(draft,css),'\n'+edited);
+  assert.throws(()=>junkOverlay(base,draft),/boundaries/);
 });
 test('actual differences override a misleading receipt',t=>{
   const rollbackFolder=temporary(t),stage=temporary(t);
@@ -892,16 +1186,18 @@ test('every published body resolves to exactly its active routes',()=>{
   const pages=require('../content/pages.json').filter(p=>p.template!=='category');
   const index=require('../content/body-index.json'),pairs=require('../content/language-pairs.json');
   const bodies=pages.map(({path})=>'content/bodies/'+(path==='/'?'4993':index[path].id)+'.html');
-  // The unpublished legal translation is present only in the authoring catalogue.
-  const legal='/zh/條款及細則/',hasLegal=pages.some(p=>p.path===legal);
-  const paths=pages.map(p=>p.path).filter(p=>p!==legal).sort();
-  assert.equal(pages.length,hasLegal?129:128);
-  assert.equal(require('./check-release-assets.cjs').sha(JSON.stringify(paths)),'6f812096438b0f4dcd5531d41ad7e8b69b33a40fb8390bb1260165e8a847a2dd');
-  if(hasLegal){
-    assert.equal(index[legal].id,'zh-terms');
-    assert.equal(pairs[legal],'/terms-conditions/');
-    assert.equal(pairs['/terms-conditions/'],legal);
+  // Verified 129-route catalogue minus the two locally discontinued tyre routes.
+  const paths=pages.map(p=>p.path).sort();
+  assert.equal(paths.length,127);
+  assert.equal(require('./check-release-assets.cjs').sha(JSON.stringify(paths)),'19239a0ba3e4d5e3b10510ed9b422dcf0a55eaa6cc9f80c393f6f243958f2a2d');
+  for(const [route,id] of [['/tire-recycling/','8725'],['/zh/棄置車胎/','10762']]){
+    assert(!Object.hasOwn(index,route) && !Object.hasOwn(pairs,route) && !Object.values(pairs).includes(route));
+    assert.equal(classify(['content/bodies/'+id+'.html']),null);
   }
+  const legal='/zh/條款及細則/';
+  assert.equal(index[legal].id,'zh-terms');
+  assert.equal(pairs[legal],'/terms-conditions/');
+  assert.equal(pairs['/terms-conditions/'],legal);
   assert.equal(pairs['/buildings-department-removal-order-guide/'],'/zh/屋宇署清拆令指南/');
   for(const [i,{path}] of pages.entries()){
     const expected=pairs[path]?[path,pairs[path]].sort():[path];
@@ -910,7 +1206,7 @@ test('every published body resolves to exactly its active routes',()=>{
   assert.equal(classify(bodies),null);
   assert.equal(classify([...bodies].reverse()),null);
   assert.deepEqual(classify(['content/bodies/8767.html','content/bodies/4993.html','content/bodies/5784.html']),
-    ['/','/terms-conditions/',...(hasLegal?[legal]:[]),'/zh/首頁/'].sort());
+    ['/','/terms-conditions/',legal,'/zh/首頁/'].sort());
   for(const other of ['content/blog-posts.json','components/shared-sections.tsx','content/sections/unknown.html','content/bodies/3559.html'])
     assert.equal(classify([bodies[0],other]),null);
 });

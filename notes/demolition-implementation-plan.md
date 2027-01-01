@@ -1,10 +1,12 @@
 # Demolition implementation plan · Phase 15D-AI-5C
 
+For sub-service pairs, follow the [shared 10-step procedure](sub-service-procedures.md) alongside this document. Check both languages and state the first outstanding procedure before recommending a stage.
+
 ## Current priority
 
-Phases 12–16 are live. Office Demolition has completed its 17A audit. Four pairs remain to audit after Office. All ten pairs already exist. Prioritise qualified paid enquiries, especially public housing handovers and residential or rooftop jobs involving government correspondence. Finish existing pages before adding routes.
+Phases 12–16 are live. Office Demolition is at 17M locally. Four pairs remain to audit after Office. All ten pairs already exist. Prioritise qualified paid enquiries, especially public housing handovers and residential or rooftop jobs involving government correspondence. Finish existing pages before adding routes.
 
-**Next — 15D-AI-5C-17B.** Draft operating and pricing answers for owner review. Read the [Cursor handover](cursor-demolition-handover.md) and [17A findings](#17a-office-demolition-audit). No implementation, deployment or submission is authorised.
+**Next — 15D-AI-5C-17N.** Await owner review and separate release authorisation.
 
 ## Page register and search intent
 
@@ -17,13 +19,34 @@ Use [language pairs](../content/language-pairs.json) for reciprocal routes. Keep
 | 14 | /demolition-prices/ | /zh/清拆價錢/ | Live | 清拆價錢、清拆工程價目表. Own detailed tables, units, exclusions and like-for-like estimates. Link to each specialist service. |
 | 15 | /home-demolition/ | /zh/住宅清拆/ | Live | 住宅清拆、全屋清拆、裝修清拆、局部清拆. Help flat owners choose full or partial removal for renovation or handover. |
 | 16 | /demolition-and-restoration/ | /zh/清拆服務/ | Live | 清拆工程、清拆公司、清拆還原. Route customers by property and job, including specialist work. Keep detailed rates on Pricing. |
-| 17 | /office-demolition/ | /zh/辦公室清拆/ | 17A audited · 17B next | 辦公室還原、辦公室清拆、寫字樓清拆、寫字樓還原. Separate furniture clearance from strip-out and landlord reinstatement. Confirm access and deadlines. |
+| 17 | /office-demolition/ | /zh/辦公室清拆/ | 17M local · 17N pending | 辦公室還原、辦公室清拆、寫字樓清拆、寫字樓還原. Separate furniture clearance from strip-out and landlord reinstatement. Confirm access and deadlines. |
 | 18 | /shop-demolition/ | /zh/商舖清拆/ | Pending | 商舖清拆、地舖還原. Check shopfront, signage, retained fittings, trading hours and handover conditions. |
 | 19 | /restaurant-demolition/ | /zh/餐廳清拆/ | Pending | 餐廳清拆、食肆還原. Separate kitchen equipment, ducts and grease traps from standard strip-out. |
 | 20 | /demolition-projects/ | /zh/工程案例/ | Pending | 清拆工程案例. Help customers find a comparable project, inspect evidence and reach the relevant service. |
 | 21 | /demolition-faq/ | /zh/清拆常見問題/ | Pending | 清拆常見問題. Answer genuine cross-service concerns and route customers to prices and specialist help. |
 
 Reopen released pairs for a specific discrepancy, change in policy or performance finding. Monitor Google indexing, landing pages, mobile clicks, impressions, CTR and position across comparable complete periods. Keep deferred public housing guidance separate until demand warrants it.
+
+## 17M Office Demolition · local only
+
+Preserve the SEO titles, prices, five quotation fields, three projects, review attribution, specialist conditions and all original body links. The first project follows customer reviews so tenants can check comparable work before the detailed scope. Handover, lease comparison and specialist requirements stay on the page. The pricing tables match the pre-edit HTML exactly.
+
+Local comparison in CSS pixels with panels closed. Quote through contact measure minimum scroll from the top. Expanded is the largest single panel increase.
+
+| Language | Width | Height | Max | Quote | Scope | Price | Project | Contact | Expanded |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| EN | 390 | 9568 | 8724 | 0 | 3485 | 892 | 2623 | 7630 | 789 |
+| EN | 429 | 9489 | 8545 | 0 | 3297 | 774 | 2468 | 7451 | 734 |
+| EN | 768 | 9411 | 8387 | 0 | 3467 | 807 | 2720 | 7740 | 446 |
+| EN | 1440 | 8375 | 7475 | 0 | 3141 | 668 | 2159 | 6859 | 447 |
+| ZH | 390 | 8787 | 7943 | 0 | 3149 | 771 | 2404 | 6967 | 516 |
+| ZH | 429 | 8771 | 7827 | 0 | 3057 | 644 | 2299 | 6851 | 462 |
+| ZH | 768 | 9194 | 8170 | 0 | 3406 | 745 | 2684 | 7559 | 420 |
+| ZH | 1440 | 8055 | 7155 | 0 | 2953 | 641 | 2107 | 6568 | 446 |
+
+At 390px the tallest blocks are scope and pricing (EN 1169/1154, ZH 1061/1004). Project scroll fell from 6011/4741 to 2623/2404 EN/ZH. The trade-off is later detailed scope (previously 3315/2711). Keep the direct scope jump. Reviewed both reference flags. Projects precede scope intentionally. At 1440 the 329px process photos start 16px below the headings on both pairs. Centred shorter lists start 14px lower in EN and 13px lower in ZH. Keep natural alignment.
+
+Focused --office-demolition and --affected-ui passed. Checked sticky jumps in both directions, mobile project arrows, pricing hover, keyboard disclosure and expanded overflow. Repeat before publication if edits intervene. No release or submission.
 
 ## 17A Office Demolition audit
 

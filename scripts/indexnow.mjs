@@ -207,6 +207,7 @@ export async function send(items, deployment, {post, log, verify, report=console
 }
 
 async function main(){
+  require('./release-workspace.cjs')();
   const {submit,deployment,requested}=options(process.argv.slice(2));
   if(submit)require('./release-tests.cjs').ensure(['indexnow']);
   console.log(submit?'Submission preflight':'DRY RUN - GET only, no submissions or history writes');

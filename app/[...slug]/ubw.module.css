@@ -1,4 +1,7 @@
 .removal {
+  --demo-section-gap: 40px;
+  @media (min-width: 768px) { --demo-section-gap: 52px; }
+  @media (min-width: 1024px) { --demo-section-gap: 72px; }
   & :global(#furniture-collection-process) a:global(.uw-order-link) {
     display: block;
     width: fit-content;
@@ -93,8 +96,8 @@
   }
   & :global(.uw-block) h2 { text-align: center; margin: 0 0 24px; }
   & :global(#ubw-examples) + p { text-align: center; text-wrap: balance; }
-  & :global(#ubw-identification), & :global(#project-track) + p { text-align: center; }
-  & :global(#ubw-identification) a, & :global(#project-track) + p a {
+  & :global(#ubw-identification), & :global(#ubw-examples) ~ :global(.ph-examples) + p { text-align: center; }
+  & :global(#ubw-identification) a, & :global(#ubw-examples) ~ :global(.ph-examples) + p a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -154,6 +157,21 @@
   & :global(.uw-trust) > div { text-align: center; padding: 18px; }
   & :global(.uw-trust) strong, & :global(.uw-guide) strong, & :global(.uw-guide) b { display: block; margin-block: 8px; }
   & :global(.uw-trust) svg { margin: auto; color: var(--text-link); }
+  @media (min-width: 800px) {
+    & :global(.uw-block):has(> :global(.uw-trust)) > h2[id$="-contractor"]
+      ~ :is(:global(.uw-trust), p:not(:first-of-type), :global(.uw-rows)) {
+      max-width: 896px !important;
+      margin-inline: auto;
+    }
+    & :global(.uw-trust) ~ :global(.uw-rows) > details { max-width: none; }
+    & :global(.uw-block):has(> :global(.uw-trust)) > h2[id$="-contractor"] + p,
+    & :global(#ubw-contractor) + p {
+      text-align: center;
+      text-wrap: balance;
+    }
+    &:lang(en) :global(#ubw-contractor) ~ :global(.uw-trust) > div { padding-inline: 12px; }
+    &:lang(en) :global(.uw-trust) > div:first-child strong { margin-inline: -8px; }
+  }
   & :global(.uw-guide) { max-width: 896px; margin-inline: auto; color: var(--ink); font-weight: 400; }
   & :global(.uw-guide) strong { font-size: 1.25rem; line-height: 1.35; }
   & :global(.uw-guide) b, & :global(.uw-links) a, & :global(.uw-block) a:not(:is([aria-labelledby="ubw-related"],[aria-labelledby="housing-related"]) a,:global(.uw-guide),[href*="wa.me"]) { color: var(--text-link); font-weight: 700; }
@@ -188,6 +206,19 @@
 .removal.housing {
   & :global(.home-highlights) { margin-bottom: 0; }
   & :global(#furniture-collection-process) { padding-top: 24px !important; }
+  /* Give each adjoining pair one source of vertical spacing. */
+  & :global(#furniture-collection-process) + :global(.uw-block) { margin-top: 0; }
+  & :global(.home-reviews.furniture-reviews) {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    & + :global(.uw-block) { margin-top: var(--demo-section-gap); }
+    & + :global(#furniture-collection-process) { padding-top: var(--demo-section-gap) !important; }
+  }
+  & :global(.uw-block):has(+ [data-shared="faq"]) { margin-bottom: var(--demo-section-gap); }
+  & :global(.uw-block) + [data-shared="faq"] {
+    padding-block: 0;
+    & + :global(.uw-block) { margin-top: var(--demo-section-gap); }
+  }
 
   & :global(.uw-links):has(a + a) { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
   & :global(.ph-nav) {
@@ -209,7 +240,10 @@
       max-width: 1088px;
       margin: auto;
       display: flex;
-      justify-content: safe space-between;
+      @media (min-width: 768px) {
+        max-width: 896px;
+        justify-content: space-between;
+      }
       overflow-x: auto;
       padding: 0;
       scrollbar-width: none;
@@ -249,7 +283,8 @@
     & details > ul li { margin-top: 8px; }
     & details > :last-child:not(summary) { margin-bottom: 0; }
   }
-  & :global(#housing-handover) > :global(.ph-steps) {
+  & :global(#housing-handover) > :global(.ph-steps),
+  & :global(#office-handover) + :global(.ph-steps) {
     counter-reset: step;
     list-style: none;
     padding: 0;
@@ -336,13 +371,33 @@
 }
 
 
-.removal.housing.pricing {
-  &:where(:not(.residential)) :global(.ph-nav) > div { justify-content: safe center; }
-  @media (min-width: 768px) {
-    &:where(:not(.residential)) :global(.ph-nav) > div {
-      max-width: 896px;
-      justify-content: space-between;
+@media (max-width: 799px) {
+  .removal {
+    &.housing :global(.ph-examples) :global(#project-track:is([aria-labelledby="ubw-examples"], [aria-labelledby="housing-examples"], [aria-labelledby="residential-projects"], [aria-labelledby="price-examples"])) > div img {
+      aspect-ratio: 16/9;
+      object-fit: cover;
     }
+    & :global(#project-track[aria-labelledby="price-examples"]) p strong {
+      display: inline;
+      margin: 0;
+      white-space: nowrap;
+    }
+    & :global(#project-track:is([aria-labelledby="ubw-examples"], [aria-labelledby="housing-examples"], [aria-labelledby="residential-projects"], [aria-labelledby="price-examples"])) ~ :global(.project-controls) button {
+      margin-top: 28.125%;
+    }
+    & :global(#project-track[aria-labelledby="housing-examples"]) dl > div {
+      display: block;
+      margin-top: 6px;
+      padding-top: 6px;
+      & dt, & dd { display: inline; }
+      & dt { margin-inline-end: .5em; }
+    }
+  }
+}
+
+.removal.housing.pricing {
+  @media (width < 768px) {
+    &:where(:not(.residential)) :global(.ph-nav) > div { justify-content: safe center; }
   }
   & :global(.uw-links) {
     text-align: center;
@@ -352,8 +407,6 @@
     & :global(.uw-links) { margin-top: 24px; }
     & :global(#price-contractor) + p { text-align: center; text-wrap: balance; }
     & :global(#price-contractor) ~ :global(.uw-trust) {
-      max-width: 800px;
-      margin-inline: auto;
       gap: 16px;
     }
   }
@@ -440,7 +493,6 @@
     & :global(.dp-cards) > a[href] strong { white-space: nowrap; }
     & :global(.dp-row) > img { aspect-ratio: 2/1; }
     & :global(.dp-row) + :global(.uw-rows) { margin-top: 12px; }
-    &:where(:not(.residential)) :global(.uw-block) h2 { font-size: 28px; }
     @media (max-width:359px) {
       & :global(.dp-cards):not(:global(.dp-related)) { grid-template-columns: minmax(0,1fr); }
     }
@@ -491,14 +543,43 @@
   & :global(.uw-rows) details[name="office-scope"] p,
   & :global(.uw-rows) details[name="office-work"] p,
   & :global(.uw-rows) details[name="office-proof"] p { margin-block:8px 0; }
-  & :global(#office-reinstatement) + p,
-  & :global(#office-reinstatement) ~ :is(p, ul, table) { max-width: 800px; margin-inline: auto; }
-  & :global(#office-reinstatement) ~ table :is(th, td) { white-space: normal; }
-  & :global(.shop-lease) { display: grid; gap: 8px; padding: 0; list-style: none; }
-  & :global(.shop-lease) li { margin: 0; }
-  & :global(.case-facts) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 16px 12px; }
-  & :global(.case-facts) dt { font-size: 0.8125rem; color: var(--ink); }
-  & :global(.case-facts) dd { margin: 0; font-weight: 700; }
+  & :global(#office-handover) + :global(.ph-steps) { max-width: 800px; margin-inline: auto; }
+  & :global(#office-reinstatement) + p { text-align: center; text-wrap: balance; }
+  & :global(#office-reinstatement) ~ :is(table, :global(.uw-rows)),
+  & :global(#office-reinstatement) ~ :global(.uw-rows) > details {
+    max-width: 896px;
+    margin-inline: auto;
+  }
+  & :global(#office-reinstatement) ~ table {
+    table-layout: fixed;
+    & th:first-child { width: 34%; }
+    &:lang(en) th:first-child { width: max(34%, 120px); }
+    & :is(th, td, td span) { white-space: normal; vertical-align: top; }
+  }
+  & :global(#project-track[aria-labelledby="office-projects"]) {
+    & dl:global(.case-facts) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 0;
+      margin-block: 8px 12px;
+      font-size: .875rem;
+      & > div { position: relative; display: block; margin: 0; padding: 0; border: 0; }
+      & dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      & dd { font-weight: 700; white-space: nowrap; }
+      & > div + div dd::before { content: "·"; margin-inline: .4em; }
+      &:lang(en) {
+        column-gap: 10px;
+        & > div + div dd::before { content: none; }
+      }
+    }
+    & p + p { margin-top: 10px; }
+    & p strong { display: block; margin: 0; }
+    @media (max-width: 799px) {
+      & > div img { aspect-ratio: 16/9; object-fit: cover; }
+      & p strong { display: inline; margin-inline-end: .25em; }
+      & p + p { margin-top: 6px; }
+    }
+  }
   & :global(.uw-links) a { display:inline-flex; align-items:center; min-height:44px; margin-block:-8px; }
   & [data-shared="contact-info"] a:is([href^="tel:"],[href^="mailto:"]):is(:hover,:focus-visible) {
     --text-link: #ad5000;
@@ -565,6 +646,19 @@
   & :global(.dp-cards) > a[href] { overflow-wrap:anywhere; }
   & :global(.dp-cards) > a[href] b { white-space:normal; }
   & :global(.page-hero.hero-clear) { background-image:linear-gradient(to top,rgba(0,0,0,.72),transparent 80%),var(--hero); }
+}
+
+.removal.housing:has(:global(#ubw-process)) {
+  & :global(.uw-block) { margin-bottom: var(--demo-section-gap); }
+  & :global(.uw-block) + :global(.uw-block) { margin-top: var(--demo-section-gap); }
+  & :global(#furniture-collection-process) :global(.db-reading) summary {
+    font-size: 1rem;
+    padding-block: 10px;
+    min-height: 48px;
+  }
+  @media (max-width: 799px) {
+    & :global(.page-hero.hero-clear) { background-position: 66% center; }
+  }
 }
 
 .removal.housing:has(:global(#housing-process)),

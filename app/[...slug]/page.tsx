@@ -122,6 +122,11 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const isCarpet = page.path === "/carpet-removal/" || page.path === "/zh/棄置地毯/";
   const isFridge = page.path === "/refrigerator-removal/" || page.path === "/zh/棄置雪櫃/";
   const isWasher = page.path === "/washer-dryer-removal/" || page.path === "/zh/棄置洗衣機及乾衣機/";
+  const isComputer = page.path === "/computer-recycling/" || page.path === "/zh/棄置電腦/";
+  const isTelevision = page.path === "/television-removal/" || page.path === "/zh/棄置電視/";
+  const isOven = page.path === "/oven-removal/" || page.path === "/zh/棄置焗爐/";
+  const isMicrowave = page.path === "/microwave-disposal/" || page.path === "/zh/棄置微波爐/";
+  const isDishwasher = page.path === "/dishwasher-removal/" || page.path === "/zh/棄置洗碗機/";
   const isAirConditioner = page.path === "/air-conditioner-removal/" || page.path === "/zh/棄置冷氣機/";
   const isElectronics = body.includes("<section data-electronics-reviews>");
   const isKitchen = body.includes("<section data-appliance-reviews>") && !isAirConditioner && !isFridge && page.template === "item-service";
@@ -135,12 +140,25 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const isTable = page.path === "/table-desk-removal/" || page.path === "/zh/棄置桌子與書桌/";
   const isOutdoor = page.path === "/outdoor-furniture-removal/" || page.path === "/zh/戶外傢俬棄置/";
   const isPoolTable = page.path === "/pool-table-removal/" || page.path === "/zh/棄置桌球枱/";
-  const accordionPhotos = (isOutdoor || isTable || isWardrobe || isSofa || isMattress || isBed || isPoolTable) && <AccordionPhotos key={page.path} />;
+  const isPiano = page.path === "/piano-removal/" || page.path === "/zh/棄置鋼琴/";
+  const accordionPhotos = (isOutdoor || isTable || isWardrobe || isSofa || isMattress || isBed || isPoolTable || isPiano) && <AccordionPhotos key={page.path} />;
   const isRenovationWaste = page.path === "/renovation-waste-disposal/" || page.path === "/zh/清理裝修廢料/";
   const isChair = page.path === "/massage-chair-disposal/" || page.path === "/zh/棄置按摩椅/";
-  const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste || isPoolTable || isExerciseEquipment;
+  const useItemLayout = isChair || isTable || isWardrobe || isSofa || isMattress || isBed || isTreadmill || isRenovationWaste || isPoolTable || isExerciseEquipment || isPiano || collectionGroup === "glass";
   const serviceClass = isFridge
     ? "home-copy service-page furniture-subservice clearance-page fridge-page"
+    : isComputer
+    ? "home-copy service-page furniture-subservice clearance-page computer-page"
+    : isTelevision
+    ? "home-copy service-page furniture-subservice clearance-page television-page"
+    : isOven
+    ? "home-copy service-page furniture-subservice clearance-page oven-page"
+    : isMicrowave
+    ? "home-copy service-page furniture-subservice clearance-page microwave-page"
+    : isDishwasher
+    ? "home-copy service-page furniture-subservice clearance-page dishwasher-page"
+    : isAirConditioner
+    ? "home-copy service-page furniture-subservice clearance-page ac-page"
     : isWasher
     ? "home-copy service-page furniture-subservice clearance-page washer-page"
     : useItemLayout
@@ -156,7 +174,6 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
   const serviceBody = layoutCollectionAreas(serviceContent, page.path);
   const hero = body.startsWith('<section class="page-hero"');
   const isFurnitureDisposal = page.path === "/furniture-disposal/" || page.path === "/zh/棄置傢俬/";
-  const isPiano = page.path === "/piano-removal/" || page.path === "/zh/棄置鋼琴/";
   const isOffice = page.path === "/moving/office-relocation/" || page.path === "/zh/辦公室搬遷/";
   const reviewService = body.includes("<section data-junk-reviews>") ? "junk" : isOffice ? "office" : body.includes("<section data-moving-reviews>") ? "moving" : collectionGroup ? collectionGroup : isElectronics ? "electronics" : isWasher ? "washer" : isKitchen || isAppliance || isFridge || isAirConditioner ? "appliance" : isCarpet ? "carpet" : isBicycle ? "bicycle" : isOutdoor ? "outdoor" : isPiano ? "piano" : isChair ? "chair" : isTable ? "table" : isWardrobe ? "wardrobe" : isBed ? "bed" : isMattress ? "mattress" : isSofa ? "sofa" : "furniture";
   const showServiceReviews = isFurnitureDisposal || reviewService !== "furniture";
@@ -166,7 +183,7 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
     ? furnitureReviewsHtml(reviewData, furnitureLanguage, reviewService, page.path)
     : "";
   const withReviews = (html: string) => {
-    if (useItemLayout || isFridge || isWasher) {
+    if (useItemLayout || isFridge || isWasher || isAirConditioner || isDishwasher || isMicrowave || isOven || isTelevision || isComputer) {
       html = html.replace("<!--rating-->", () => reviewBadge(reviewData, furnitureLanguage))
         .replace('<section class="service-faq">', `<section class="home-copy${furnitureLanguage === "zh" ? " faq-zh" : ""}" id="furniture-faq" data-shared="faq">`);
     }
@@ -214,11 +231,11 @@ async function PageContent({ page, source }: { page: PageRecord; source: string 
       .replace("<!--company-reviews-->", () => companyReviewsHtml(reviews, furnitureLanguage, housing, pricing, residential, directory, office));
     return <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(demolitionJsonLd(page, body)).replace(/</g, "\\u003c") }} />
-      <article className={"home-copy service-page clearance-page " + styles.removal + (directory || housing || pricing || residential || office ? " " + styles.housing : "") + (directory || pricing || residential || office ? " " + styles.pricing : "") + (residential || directory || office ? " " + styles.residential : "") + (directory ? " " + styles.directory : "")}>
+      <article className={"home-copy service-page clearance-page " + styles.removal + " " + styles.housing + (directory || pricing || residential || office ? " " + styles.pricing : "") + (residential || directory || office ? " " + styles.residential : "") + (directory ? " " + styles.directory : "")}>
         <ImportedBody html={html} variant="home" language={furnitureLanguage} />
         {directory && <ProjectPhotoDialog zh={zh} />}
         <HomepageContact zh={zh} directory={directory} housing={housing} pricing={pricing} residential={residential} office={office} removalUrl={url} />
-        {(directory || housing || pricing || residential || office) && <ResidentialNavigation />}
+        <ResidentialNavigation />
         <GoogleCarousel /><HomeReviewDialog language={furnitureLanguage} />
       </article>
     </>;

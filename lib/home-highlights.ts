@@ -57,14 +57,14 @@ export function highlights(language: "zh" | "en", clearance = false, appliance =
   const features = items.map(([en, cn, d]) =>
     `<div role="listitem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><span>${zh ? cn : en}</span></div>`
   ).join("");
-  if (housing || pricing || office) return `<div class="home-highlights"><div role="list" class="home-benefits">${features}</div></div>`;
+  if (housing || (pricing && !office)) return `<div class="home-highlights"><div role="list" class="home-benefits">${features}</div></div>`;
   const logos = venues.map(([slug, en, cn, zoom, x, y]) =>
     `<span class="venue-logo"><img src="/demolition/logo-${slug}.webp" alt="${zh ? cn : en}" style="transform:scale(${zoom}) translate(${x}%, ${y}%)"></span>`
   ).join("");
   return `<div class="home-highlights">
     <div role="list" class="home-benefits">${features}</div>
     <div class="home-venues">
-      <strong>${zh ? "客戶信賴" : "Trusted by"}</strong>
+      <strong>${office ? (zh ? "曾參與工程的商場及物業" : "Project Experience") : (zh ? "客戶信賴" : "Trusted by")}</strong>
       <input type="checkbox" aria-label="${zh ? "暫停標誌輪播" : "Pause logo scrolling"}">
       <div class="venue-window"><div class="venue-track"><div>${logos}</div><div aria-hidden="true">${logos}</div></div></div>
     </div>

@@ -105,6 +105,145 @@ function componentStyles(before,after){
 
 // Compare whole service blocks, including nested rules. Never infer ownership
 // from a route supplied by the caller or a substring of a selector list.
+// A reusable release unit is one literal top-level wrapper and its two bodies.
+// Reconstruct it from the verified base. Never splice the rest of a draft stylesheet.
+const wrapper=/^article\.service-page:has\(\.([a-z][a-z0-9-]*-types)\)$/;
+function isolatedBlock(old,draft,marker){
+  const parse=require('postcss').parse;
+  const find=css=>{
+    const nodes=parse(css).nodes.filter(n=>n.toString().includes('.'+marker));
+    if(!nodes.length)return null;
+    const [rule]=nodes;
+    assert(nodes.length===1 && rule.type==='rule' && !rule.raws.selector &&
+      wrapper.exec(rule.selector)?.[1]===marker,'Ambiguous service CSS: '+marker);
+    const start=rule.source.start.offset,end=rule.source.end.offset;
+    const text=css.slice(start,end);
+    assert.equal(text,rule.toString(),'Unproven service CSS boundaries');
+    checkWrapper(text,marker);
+    return {start,end,text};
+  };
+  const a=find(old),b=find(draft);
+  const normalize=s=>s.replace(/\r\n/g,'\n');
+  assert(b && (!a||normalize(b.text)!==normalize(a.text)),'Missing or unchanged service CSS: '+marker);
+  return a?old.slice(0,a.start)+b.text+old.slice(a.end):old+'\n'+b.text+'\n';
+}
+function checkWrapper(text,marker){
+  // Only a literal pseudo-element on the current parent is allowed to use &.
+  const safe=text.replace(/&::before\s*\{\s*content:\s*none;\s*\}/g,'::before { content: none; }');
+  assert(!/[\\&]/.test(safe) && serviceStyles('',safe)?.[0]===marker,'Unsafe service CSS: '+marker);
+  const tree=require('postcss').parse(safe);
+  tree.walkAtRules(rule=>assert(rule.name==='media' && /^\((?:(?:min|max)-width:\s*\d+px|(?:\d+px <= )?width < \d+px)\)$/.test(rule.params),'Unproven nested media'));
+  tree.walkRules(rule=>{
+    if(rule.parent.type!=='root')assert(!rule.raws.selector && !/(^|,)\s*[+~]|[{}@]/.test(rule.selector),'Unproven nested selector');
+  });
+}
+function markerFiles(dir,names,marker){
+  const hits=[];
+  for(const file of names){
+    if(!/^(app|components|content|lib)\//.test(file)||!/\.(?:html|[cm]?[jt]sx?|json|mdx?)$/.test(file))continue;
+    const text=fs.readFileSync(path.join(dir,file),'utf8');
+    if(!text.includes(marker))continue;
+    assert(/^content\/bodies\/[a-z0-9-]+\.html$/.test(file) &&
+      require('next/dist/compiled/node-html-parser').parse(text).querySelector('.'+marker),'Shared or nonliteral marker: '+marker);
+    hits.push(file);
+  }
+  return hits.sort();
+}
+function provePair(base,stage,before,after,marker,old){
+  const bodies=markerFiles(stage,after,marker);
+  assert.equal(bodies.length,2,'Expected two service bodies');
+  const prior=markerFiles(base,before,marker);
+  // A first introduction must have no prior consumers or styles at all.
+  if(prior.length || old.includes('.'+marker))assert.deepEqual(prior,bodies,'Service ownership changed');
+  const routes=serviceOwners(stage,[marker],bodies);
+  assert(routes?.length===2,'Expected one bilingual item service');
+  assert.deepEqual(classify(bodies,base),routes.slice().sort(),'Parent pair mismatch');
+  return {routes:routes.sort(),bodies};
+}
+const serviceFile=/^app\/services\/([a-z][a-z0-9-]*)\.css$/;
+const globals='app/globals.css',entry='app/site.css';
+const cssRead=(dir,file)=>fs.readFileSync(path.join(dir,file),'utf8');
+function serviceImport(file){
+  return '@import "./'+file.slice(4)+'";';
+}
+function checkServiceFile(source,marker){
+  const nodes=require('postcss').parse(source).nodes;
+  assert(nodes.length===1 && nodes[0].type==='rule' && !nodes[0].raws.selector &&
+    wrapper.exec(nodes[0].selector)?.[1]===marker,'Expected a single service wrapper');
+  checkWrapper(nodes[0].toString(),marker);
+}
+// Derive the only permissible migration from the verified parent. Never carry
+// neighboring draft CSS or import changes into a release.
+function extraction(base,file){
+  const marker=serviceFile.exec(file)[1]+'-types';
+  const css=cssRead(base,globals),imports=cssRead(base,entry);
+  const nodes=require('postcss').parse(css).nodes.filter(n=>n.toString().includes('.'+marker));
+  assert.equal(nodes.length,1,'Missing or ambiguous service block');
+  const block=nodes[0].toString();
+  checkServiceFile(block,marker);
+  const anchor='@import "./review-controls.css";';
+  assert(imports.split(anchor).length===2 && !imports.includes(file.slice(4)),'Ambiguous CSS imports');
+  const start=nodes[0].source.start.offset,end=nodes[0].source.end.offset;
+  assert.equal(css.slice(start,end),block,'Unproven service block boundaries');
+  return {[globals]:css.slice(0,start)+css.slice(end),[file]:block+'\n',
+    [entry]:imports.replace(anchor,serviceImport(file)+'\n'+anchor)};
+}
+function serviceFileScope(base,stage,before,after,changed,file,receipt){
+  const marker=serviceFile.exec(file)[1]+'-types';
+  const proof=provePair(base,stage,before,after,marker,cssRead(base,globals));
+  assert.deepEqual(markerFiles(base,before,marker),proof.bodies,'Missing prior ownership');
+  const next=cssRead(stage,file);
+  checkServiceFile(next,marker);
+  if(!before.has(file)){
+    const expected=extraction(base,file);
+    assert.deepEqual([...changed].sort(),Object.keys(expected).sort());
+    for(const [name,value] of Object.entries(expected))assert.equal(cssRead(stage,name),value);
+    styleReviews.set(receipt,{migration:Object.keys(expected).map(name=>({
+      ...styleSummary(before.has(name)?cssRead(base,name):'',expected[name]),file:name
+    }))});
+  }else{
+    assert(changed.every(n=>n===file||proof.bodies.includes(n)));
+    assert.equal(cssRead(stage,entry).split(serviceImport(file)).length,2,'Unexpected import count');
+    assert(!cssRead(stage,globals).includes('.'+marker),'Duplicate global service CSS');
+    const old=cssRead(base,file);
+    checkServiceFile(old,marker);
+    assert.notEqual(old.replace(/\r\n/g,'\n'),next.replace(/\r\n/g,'\n'));
+    styleReviews.set(receipt,{...styleSummary(old,next),file});
+  }
+  return proof.routes;
+}
+function isolateServicePair(base,stage,changes){
+  const file=changes.find(n=>serviceFile.test(n));
+  if(file && !fs.existsSync(path.join(base,file))){
+    const expected=extraction(base,file);
+    assert.deepEqual([...changes].sort(),Object.keys(expected).sort(),'Select only the three CSS migration files');
+    assert(cssRead(stage,file)===expected[file] && cssRead(stage,entry)===expected[entry],
+      'Service migration requires unchanged rules and one new import');
+    assert(!cssRead(stage,globals).includes('.'+serviceFile.exec(file)[1]+'-types'),'Duplicate service rules');
+    fs.writeFileSync(path.join(stage,globals),expected[globals]);
+    console.log('Extracted',file,'from verified CSS. Other draft styles excluded.');
+    return;
+  }
+  const css='app/globals.css',bodies=changes.filter(n=>/^content\/bodies\/[a-z0-9-]+\.html$/.test(n)).sort();
+  if(changes.length!==3||!changes.includes(css)||bodies.length!==2)return;
+  const read=(dir,n)=>fs.readFileSync(path.join(dir,n),'utf8');
+  const old=read(base,css),draft=read(stage,css);
+  if(old===draft)return;
+  const after=files(stage);
+  const candidates=require('postcss').parse(draft).nodes.map(n=>wrapper.exec(n.selector)?.[1])
+    .filter(m=>m && bodies.every(n=>read(stage,n).includes(m)));
+  if(!candidates.length)return;
+  const markers=candidates.filter(m=>!after.some(n=>n.startsWith('content/bodies/')&&!bodies.includes(n)&&read(stage,n).includes(m)));
+  assert.equal(markers.length,1,'Ambiguous service wrappers');
+  const [marker]=markers;
+  const proof=provePair(base,stage,files(base),after,marker,old);
+  assert.deepEqual(proof.bodies,bodies,'Selected service bodies mismatch');
+  const next=isolatedBlock(old,draft,marker);
+  assert.equal(read(stage,css),draft,'Candidate stylesheet changed during isolation');
+  fs.writeFileSync(path.join(stage,css),next);
+  assert.deepEqual(scope({stage,rollbackFolder:base}),proof.routes,'Isolated service scope drift');
+  console.log('Isolated CSS wrapper:',marker,'All other styles retained from verified base.',proof.routes);
+}
 function serviceStyles(before,after){
   const parse=require('postcss').parse;
   function project(css){
@@ -482,6 +621,25 @@ function scope(receipt){
     if(!fs.readFileSync(path.join(base,name)).equals(fs.readFileSync(path.join(stage,name))))changed.push(name);
   }
   if(!changed.length)return null;
+  const sheet=changed.find(n=>serviceFile.test(n));
+  if(sheet){
+    try{return serviceFileScope(base,stage,before,after,changed,sheet,receipt);}
+    catch{return null;}
+  }
+  // Only this verified transition adds the English grid section to the shared renderer.
+  if(changed.includes('lib/home-layout.ts') && changed.includes('content/sections/junk-items.html')){
+    const {sourceHash,junkSelection}=require('./prepare-isolated-release.cjs');
+    const {sha}=require('./check-release-assets.cjs');
+    const parent=sourceHash(base);
+    if(!junkSelection(parent,changed))return null;
+    const pin=sha(JSON.stringify([...changed].sort().map(n=>[n,sha(fs.readFileSync(path.join(stage,n)))])));
+    const expected=parent==='436be6b7b62f00b7faea49d97fdf8c25d310bd0c1c8fa6b0aa8f2f5facc762c0'
+      ? 'f901d510f5dc4b67e165e7a10d61909ef2200602023a02657cc7b53eb5c58336'
+      : '524fb7867572edd418e10b531c9a40b5384d23cfe1e07d26fcc2fc9700b98ae7';
+    if(pin!==expected)return null;
+    const owners=classify(changed.filter(n=>n.startsWith('content/')),stage);
+    return owners?.length===2 && junk.every(p=>owners.includes(p)) ? owners : null;
+  }
   if(changed.length===7 && changed.includes('content/bodies/8702.html') && changed.includes('scripts/release-assets.json')){
     const {sha}=require('./check-release-assets.cjs');
     const pin=sha(JSON.stringify([...changed].sort().map(n=>[n,sha(fs.readFileSync(path.join(stage,n)))])));
@@ -492,6 +650,12 @@ function scope(receipt){
   const onlyCss=changed.length===1 && changed[0]==='app/globals.css';
   if(onlyCss){
     const [old,next]=[base,stage].map(dir=>fs.readFileSync(path.join(dir,'app/globals.css'),'utf8'));
+    // Exact washer-only rule with unchanged bilingual bodies.
+    if(require('./check-release-assets.cjs').sha(next)==='a08e2bba322d283fdc5087ee240a57653b9c085f806b9d2f8a20890f6ecfe0c4' &&
+       require('./prepare-isolated-release.cjs').sourceHash(base)==='66f2932af47c82531b68fc1ee580f99a4df11a20cde3eaa1f388dee4dfad8bfe'){
+      styleReviews.set(receipt,styleSummary(old,next));
+      return classify(['content/bodies/8560.html','content/bodies/10640.html'],stage);
+    }
     if(old.replace('.blog-index:is(#furniture-disposal, #junk-removal) .blog-grid:has(> :only-child) {','.blog-index[data-section] .blog-grid:has(> :only-child) {')===next &&
        require('./prepare-isolated-release.cjs').sourceHash(base)==='6b710fe7d0fdb10077732a53f531c81f6513a07cf0bb7463e646c3e32ad7a951'){
       styleReviews.set(receipt,styleSummary(old,next));
@@ -512,6 +676,14 @@ function scope(receipt){
     if(!exerciseSelection(sourceHash(base),changed))return null;
     const pin=sha(JSON.stringify([...changed].sort().map(n=>[n,sha(fs.readFileSync(path.join(stage,n)))])));
     if(pin!=='355867c4a84c72b77d34e1b2496d1798d5a60b27e2e34a61865a33f1cb2552db')return null;
+    return classify(changed.filter(n=>n.startsWith('content/bodies/')),stage);
+  }
+  // Bind the two washer bodies, layout, catalogue and five new media files to their reviewed base.
+  if(changed.length===6 && [...changed].sort().join(' ')==='app/[...slug]/page.tsx app/globals.css content/bodies/10640.html content/bodies/8560.html content/pages.json scripts/release-assets.json'){
+    const {sha}=require('./check-release-assets.cjs');
+    const pin=sha(JSON.stringify([...changed].sort().map(n=>[n,sha(fs.readFileSync(path.join(stage,n)))])));
+    if(pin!=='7b64341c17d93429ece123ce424b88ad1a09dc6811afbe531dd284aafaf22f70' ||
+       require('./prepare-isolated-release.cjs').sourceHash(base)!=='713d19b43cea1ee60c14adb115b9c075761d631cafc292575946623666c05326')return null;
     return classify(changed.filter(n=>n.startsWith('content/bodies/')),stage);
   }
   // Reviewed refrigerator dispatcher, scoped styles, carousel and translated bodies.
@@ -704,6 +876,22 @@ function scope(receipt){
   let serviceRoutes=[];
   if(changed.includes(css)){
     const old=read(base,css),next=read(stage,css);
+    // Re-derive ownership from the actual trees, without trusting preparation.
+    if(changed.length<=3 && changed.every(n=>n===css||n.startsWith('content/bodies/'))){
+      try{
+        const parse=require('postcss').parse;
+        const original=new Set(parse(old).nodes.map(n=>n.toString()));
+        const additions=parse(next).nodes.filter(n=>!original.has(n.toString()));
+        const marker=additions.length===1 && wrapper.exec(additions[0].selector)?.[1];
+        if(marker && isolatedBlock(old,next,marker)===next){
+          const proof=provePair(base,stage,before,after,marker,old);
+          if(changed.every(n=>n===css||proof.bodies.includes(n))){
+            if(onlyCss)styleReviews.set(receipt,styleSummary(old,next));
+            return proof.routes;
+          }
+        }
+      }catch{/* The original classifier independently handles other layouts. */}
+    }
     const markers=serviceStyles(old,next);
     if(markers){
       const prior=serviceOwners(base,markers,before),current=serviceOwners(stage,markers,after);
@@ -815,8 +1003,8 @@ function verifyPage(doc,route,partner,catalogue=require('../content/pages.json')
   const actual=types.flatMap(o=>o['@type']);
   for(const name of required)assert(actual.includes(name),route+' '+name);
   const quotes=doc.querySelectorAll('main a[href^="https://wa.me/"]');
-  // Three pages cite the recycling contractor separately from Speedy Move.
-  const contractor=en==='/refrigerator-removal/'||route==='/zh/香港十大最大垃圾處理場/';
+  // Five pages cite the recycling contractor separately from Speedy Move.
+  const contractor=en==='/washer-dryer-removal/'||en==='/refrigerator-removal/'||route==='/zh/香港十大最大垃圾處理場/';
   const referrals=quotes.filter(a=>a.getAttribute('href')==='https://wa.me/85260815096' && a.text.trim()==='6081 5096');
   assert.equal(referrals.length,contractor?1:0,route+' recycling contact');
   const own=quotes.filter(a=>!referrals.includes(a));
@@ -862,4 +1050,4 @@ async function verifyFocused(id,urls){
   assert.equal(digest(result),record.verification.pageHash,'Live pages changed since promotion');
   return true;
 }
-module.exports={sharedChecks,checkSharedUI,styleReview:r=>styleReviews.get(r),footerLinks,priorWardrobe,localizedConsumers,requireScope,textOnlySource,isTextReceipt:r=>textReceipts.has(r),matchesPair,classify,scope,releaseScope,componentStyles,replacements,verifyPage,verifyHome,verifyFocused,verifySitemapPaths};
+module.exports={isolateServicePair,sharedChecks,checkSharedUI,styleReview:r=>styleReviews.get(r),footerLinks,priorWardrobe,localizedConsumers,requireScope,textOnlySource,isTextReceipt:r=>textReceipts.has(r),matchesPair,classify,scope,releaseScope,componentStyles,replacements,verifyPage,verifyHome,verifyFocused,verifySitemapPaths};

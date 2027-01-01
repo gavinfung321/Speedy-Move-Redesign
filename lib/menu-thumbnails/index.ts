@@ -46,7 +46,6 @@ import photo43 from "./glass-removal.webp";
 import photo44 from "./hot-tub-removal.webp";
 import photo45 from "./renovation-waste-disposal.webp";
 import photo46 from "./scrap-metal-disposal.webp";
-import photo47 from "./tire-recycling.webp";
 
 export const servicePhotos: Record<string, string> = {
   "/junk-removal/": photo0.src,
@@ -96,5 +95,4 @@ export const servicePhotos: Record<string, string> = {
   "/hot-tub-removal/": photo44.src,
   "/renovation-waste-disposal/": photo45.src,
   "/scrap-metal-disposal/": photo46.src,
-  "/tire-recycling/": photo47.src,
 };

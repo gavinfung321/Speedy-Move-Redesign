@@ -32,7 +32,7 @@ function checkInventories(dir, backup = false) {
     JSON.parse(data);
     files.set(name, data);
   }
-  console.log('Verified', files.size - 1, 'protected inventories');
+  require('./release-timing.cjs').detail('Verified', files.size - 1, 'protected inventories');
   if (!backup) return;
   const parent = path.join(path.dirname(root), 'Speedy-Move-baselines');
   fs.mkdirSync(parent, { recursive: true });

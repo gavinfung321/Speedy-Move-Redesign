@@ -619,16 +619,6 @@
     "postType": "page"
   },
   {
-    "path": "/tire-recycling/",
-    "socialImage": "/wp-content/uploads/speedy-move-tire-recycling-share.jpg",
-    "title": "Tire Recycling",
-    "description": "Paid tyre collection in Hong Kong from HK$980. Tyres must be off the rims. Garage and car park collections require permission and suitable access.",
-    "seoTitle": "Tyre Recycling and Removal Service in Hong Kong - Speedy Move",
-    "language": "en",
-    "template": "item-service",
-    "postType": "page"
-  },
-  {
     "path": "/trampoline-playset-removal/",
     "socialImage": "/wp-content/uploads/speedy-move-trampoline-playset-removal-share.jpg",
     "title": "Trampoline &amp; Playset Removal",
@@ -1045,16 +1035,6 @@
     "template": "item-service",
     "postType": "page",
     "parentPath": "/zh/清理垃圾/"
-  },
-  {
-    "path": "/zh/棄置車胎/",
-    "socialImage": "/wp-content/uploads/speedy-move-tire-recycling-share.jpg",
-    "title": "棄置車胎",
-    "description": "香港上門清走車胎，最低收費 HK$980。車胎須預先拆離輪圈。車房及停車場須先確認許可及通道，重型車胎另作評估。",
-    "seoTitle": "香港棄置車胎服務｜舊輪胎回收及收費清運｜Speedy Move",
-    "language": "zh",
-    "template": "item-service",
-    "postType": "page"
   },
   {
     "path": "/zh/棄置鋼琴/",

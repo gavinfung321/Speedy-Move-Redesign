@@ -6,17 +6,49 @@ const lock = 'scripts/release-tools.json';
 const tools = ['package.json', ...[
   'check-build.cjs','check-release-assets.cjs','check-release-origin.cjs',
   'check-demolition-images.cjs','check-consistency.cjs','check-inventories.cjs','check-order-recovery.cjs',
-  'prepare-isolated-release.cjs','release-flow.cjs','release-pages.cjs','release-scope.cjs','release-timing.cjs','release-session.cjs',
-  'release-tests.cjs','release-assets.test.cjs','release-flow.test.cjs','release-assets.json',
+  'prepare-isolated-release.cjs','release-flow.cjs','release-pages.cjs','release-scope.cjs','release-timing.cjs','release-session.cjs','release-workspace.cjs',
+  'release-tests.cjs','release-preflight.cjs','release-assets.test.cjs','release-flow.test.cjs','release-assets.json',
   'indexnow.mjs','indexnow-legacy.json','indexnow.test.mjs','release-source.json'
 ].map(name=>'scripts/'+name)];
 
+function toolHash(dir,name) {
+  const file=path.join(dir,name);
+  assert(fs.lstatSync(file).isFile(),name);
+  return sha(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'));
+}
+const checker='scripts/check-consistency.cjs';
+function verifyChecker(dir=root) {
+  const expected=JSON.parse(fs.readFileSync(path.join(dir,lock),'utf8'))[checker];
+  const actual=toolHash(dir,checker);
+  if(actual!==expected)throw Error('Checker changed since review. Inspect the diff before updating the lock (see AGENTS.md).\nRecorded: '+expected+'\nCurrent:  '+actual);
+  return actual;
+}
+function approveChecker(dir,prior,reviewed) {
+  assert.match(prior,/^[a-f0-9]{64}$/);
+  assert.match(reviewed,/^[a-f0-9]{64}$/);
+  assert.notEqual(prior,reviewed,'No checker change');
+  const file=path.join(dir,lock),temp=file+'.review';
+  const fd=fs.openSync(temp,'wx');
+  let replaced=false;
+  try {
+    const original=fs.readFileSync(file,'utf8'),pins=JSON.parse(original);
+    assert.equal(pins[checker],prior,'Checker approval is stale');
+    assert.equal(toolHash(dir,checker),reviewed,'Checker changed during review');
+    pins[checker]=reviewed;
+    assert.deepEqual(fingerprints(dir),pins,'Other release tooling changed');
+    fs.writeFileSync(fd,JSON.stringify(pins,null,2)+'\n');
+    assert.equal(fs.readFileSync(file,'utf8'),original,'Release lock changed during review');
+    assert.equal(toolHash(dir,checker),reviewed,'Checker changed during review');
+    fs.renameSync(temp,file);
+    replaced=true;
+  } finally {
+    fs.closeSync(fd);
+    if(!replaced)fs.rmSync(temp,{force:true});
+  }
+  verifyChecker(dir);
+}
 function fingerprints(dir) {
-  return Object.fromEntries(tools.map(name=>{
-    const file=path.join(dir,name);
-    assert(fs.lstatSync(file).isFile(),name);
-    return [name,sha(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'))];
-  }));
+  return Object.fromEntries(tools.map(name=>[name,toolHash(dir,name)]));
 }
 function verifyTools(dir) {
   const reference=JSON.parse(fs.readFileSync(path.join(root,lock),'utf8'));
@@ -31,7 +63,7 @@ function verifyTools(dir) {
   const scripts=JSON.parse(fs.readFileSync(path.join(dir,'package.json'))).scripts;
   assert.equal(scripts.build,'node scripts/check-build.cjs && next build');
   assert.equal(scripts['deploy:prod'],'node scripts/prepare-isolated-release.cjs --upload');
-  console.log('Verified',tools.length,'release files');
+  require('./release-timing.cjs').detail('Verified',tools.length,'release files');
 }
 async function buildGate(dir=root,rollback) {
   verifyTools(dir);
@@ -47,5 +79,5 @@ async function buildGate(dir=root,rollback) {
   require('./check-inventories.cjs').checkInventories(path.join(dir,'scripts'));
   await checkRelease(dir,rollback);
 }
-module.exports={buildGate,verifyTools,fingerprints,overlay:[...tools,lock]};
+module.exports={buildGate,verifyTools,verifyChecker,approveChecker,fingerprints,overlay:[...tools,lock]};
 if(require.main===module) buildGate().catch(e=>{console.error(e.message);process.exitCode=1;});

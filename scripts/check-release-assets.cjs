@@ -181,7 +181,7 @@ async function validate(dir, expected, stats, selected) {
   proof?.save();
   if(stats)Object.assign(stats,{fresh,reused},local?{skipped}:{});
   if(require.main===module || /(?:prepare-isolated-release|release-flow|check-build)\.cjs$/.test(process.argv[1]||''))
-    console.log('Asset bytes read:',count-skipped,'local proofs reused:',skipped,'images decoded:',fresh);
+    require('./release-timing.cjs').detail('Asset bytes read:',count-skipped,'local proofs reused:',skipped,'images decoded:',fresh);
   return count;
 }
 
@@ -198,6 +198,8 @@ function inventoryFor(dir){
   if(!fs.existsSync(file))return JSON.parse(local);
   const bytes=fs.readFileSync(file);
   if(bytes.equals(local))return JSON.parse(local);
+  // Verified pre-washer rollback inventory.
+  if(sha(local)==='fe62cbd35d6176d52039e26c8c00b9caf55b148ffa44757f55eda424f1581f01' && sha(bytes)==='60bcbc98849206207c8f052b446595d28213d4cfb8f58fb8275aedf29952bc81')return JSON.parse(bytes);
   const outdoorInventory='0043d2e071bb42148a2344af4ebe6b1c6f03271b609cca48ecf0f7649801d1b8';
   if(sha(local)==='60bcbc98849206207c8f052b446595d28213d4cfb8f58fb8275aedf29952bc81' &&
       [combinedInventory,outdoorInventory,'b73292e4636be86f211488be3baf75569b6146f0bebd282aaa72bcd350545bc4'].includes(sha(bytes)))return JSON.parse(bytes);
@@ -226,7 +228,7 @@ async function validateRelease(dir,expected,previous){
 async function checkRelease(dir,rollback){
   const previous=rollback?JSON.parse(fs.readFileSync(path.join(rollback,'scripts/release-assets.json'),'utf8')):null;
   const count=await validateRelease(dir,inventoryFor(dir),previous);
-  console.log('Verified',count,'protected or changed public files');
+  require('./release-timing.cjs').detail('Verified',count,'protected or changed public files');
 }
 async function check(dir) {
   const expected = inventoryFor(dir);
